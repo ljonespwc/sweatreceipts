@@ -14,6 +14,33 @@ Format:
 
 ---
 
+## 2026-04-16
+
+- **Landing page v1 built and running.** All 9 sections rendering at localhost:3000.
+- Plan file: `~/.claude/plans/cozy-marinating-mountain.md`
+- Phase 0 complete: `product-marketing-context` (.agents/product-marketing-context.md), `impeccable teach` (.impeccable.md), `marketing-psychology` persuasion map (.agents/persuasion-map.md)
+- Phase 1 complete: `copywriting` → `humanizer` → `copy-editing` passes done, v2 elements from Lance's prior draft incorporated, Lance reviewed and gave section-by-section feedback. Final copy at .agents/landing-page-copy.md (v3).
+- Phase 2 partially complete: `shape` design brief done (.agents/design-brief.md), `impeccable craft` built the full page.
+- Supabase project created (`wdfgcnrnmrlthmbnkmga`, us-east-1), all keys in .env.local + Vercel.
+- Resend wired up for waitlist API route (src/app/api/waitlist/route.ts).
+- Fonts: Bricolage Grotesque (display) + Archivo (body). Coral/vermillion OKLCH palette.
+- Animations: scroll-triggered reveals, stat counter count-up, wipe effect (blockers dim + resolutions slide in), staggered stat badges.
+- "How it works" section split to light; final CTA stays dark. Mobile form stacks vertically.
+
+### Refinement skills still outstanding (Phase 2c-2g, Phase 3)
+
+| Phase | Skill | Purpose |
+|---|---|---|
+| 2c | `typeset` | Typography pass — font hierarchy, sizing, weight, readability |
+| 2d | `layout` | Spacing, visual rhythm, section breathing room |
+| 2e | `colorize` | Strategic color — accents, section differentiation |
+| 2f | `animate` | Polish the wipe effect, carousel transitions, hover states, micro-interactions |
+| 2g | `adapt` | Responsive pass — test 375px / 768px / 1440px, touch targets |
+| 3a | `page-cro` | Conversion optimization — CTA placement, form friction, visual hierarchy |
+| 3b | `critique` | UX evaluation with scoring |
+| 3c | `delight` | Personality, memorable touches |
+| 3d | `polish` | Final pixel-perfect pass |
+
 ## 2026-04-15 (evening)
 
 - Landing page plan finalized: 15 skills across 19 steps, 5 phases.
