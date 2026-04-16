@@ -11,7 +11,7 @@ export default function ScrollReveal({
   children: ReactNode;
   delay?: number;
   className?: string;
-  animation?: "reveal" | "wipe-trigger" | "resolution-card" | "stat-reveal";
+  animation?: "reveal" | "wipe-trigger" | "resolution-card" | "stat-reveal" | "slide-in-left" | "slide-in-right";
 }) {
   const ref = useRef<HTMLDivElement>(null);
 

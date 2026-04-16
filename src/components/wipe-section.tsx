@@ -34,9 +34,15 @@ export default function WipeSection({
 
   return (
     <div>
-      <div className={wiped ? "blockers-dimmed" : ""}>{blockers}</div>
+      {/* Mobile: stacked. Desktop: side-by-side */}
       <div ref={transitionRef}>{transition}</div>
-      <div>{resolutions}</div>
+
+      <div className="mt-14 lg:grid lg:grid-cols-2 lg:gap-16">
+        {/* Left: blockers */}
+        <div className={wiped ? "blockers-dimmed" : ""}>{blockers}</div>
+        {/* Right: resolutions */}
+        <div>{resolutions}</div>
+      </div>
     </div>
   );
 }

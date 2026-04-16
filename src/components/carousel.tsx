@@ -1,11 +1,17 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, Children, type ReactNode } from "react";
 
-export default function Carousel({ children }: { children: ReactNode }) {
+export default function Carousel({
+  children,
+  onItemClick,
+}: {
+  children: ReactNode;
+  onItemClick?: (index: number) => void;
+}) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const totalItems = Array.isArray(children) ? children.length : 1;
+  const totalItems = Children.count(children);
 
   function handleScroll() {
     const track = trackRef.current;
@@ -25,7 +31,22 @@ export default function Carousel({ children }: { children: ReactNode }) {
         onScroll={handleScroll}
         className="carousel-track px-6 lg:px-0"
       >
-        {children}
+        {Children.map(children, (child, i) => (
+          <button
+            key={i}
+            type="button"
+            onClick={() => onItemClick?.(i)}
+            className="shrink-0 cursor-pointer text-left transition-transform duration-300 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          >
+            {child}
+            {/* Expand hint */}
+            {onItemClick && (
+              <p className="mt-2 text-center text-xs text-text-muted-on-dark/50">
+                Click to expand
+              </p>
+            )}
+          </button>
+        ))}
       </div>
       {totalItems > 1 && (
         <div className="mt-6 flex justify-center gap-2">

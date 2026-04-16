@@ -14,6 +14,37 @@ Format:
 
 ---
 
+## 2026-04-16 (evening)
+
+- **Visual overhaul of landing page complete.** Major structural and visual improvements across all 9 sections.
+- Plan file: `~/.claude/plans/kind-percolating-deer.md`
+- **Layout restructured:** Broke single-column monotony. Most sections now 2-column on desktop (text + mockup). Width varies section to section (4xl/5xl/6xl). Blockers/resolutions side by side on desktop.
+- **Mockup placeholders throughout:** New `MockupPlaceholder` component with Apple-style frosted glass treatment (backdrop-blur, semi-transparent fill, edge-catch border). Used in 7 of 9 sections showing all 5 asset types.
+- **Carousel enhanced:** 5 cards (added Gallery Widget), click-to-expand via `<dialog>` modal (`MockupModal` component).
+- **How It Works upgraded:** SVG step icons in coral circles with number badges, dashed connecting line.
+- **Final CTA:** Flanking faded mockups on desktop, coral radial glow, accent line.
+- **Decorative polish:** Coral radial glows on dark sections, gradient accent lines, gradient footer border.
+- **Em dashes cleaned:** 15 → 3. Kept natural pivots, reworked AI-pattern "list-in-dashes" with colons/parentheses/restructuring.
+- **Heading treatment:** Coral highlight background on accent phrases (`bg-primary/10`). Size bumped from 2.75rem to 3.25rem max.
+- **Typeset pass:** Heading leading tightened (1.25 → 1.12), tracking-tight added, supporting text differentiated (text-base vs text-lg), dark section leading bumped, weight roles normalized.
+- **Layout pass:** 4-tier section padding rhythm (112 → 96 → 80 → 64px). Showcase sections breathe more, closing sections tighten toward CTA.
+- **Build fix:** Moved Resend client initialization from module scope to request handler — fixes build without env vars.
+- **Design brief updated:** `.impeccable.md` anti-reference clarified (generic glassmorphism banned, Apple-style glass permitted on mockups only). New mockup glass treatment spec added under principle #3.
+
+### Still outstanding
+
+| Phase | Skill | Purpose |
+|---|---|---|
+| — | (images) | Replace placeholder mockups with real/generated asset images — highest-impact next step |
+| 2e | `colorize` | Strategic color — accents, section differentiation |
+| 2f | `animate` | Polish animations, carousel transitions, hover states, micro-interactions |
+| 2g | `adapt` | Responsive pass — test 375px / 768px / 1440px, touch targets |
+| 3a | `page-cro` | Conversion optimization — CTA placement, form friction, visual hierarchy |
+| 3b | `critique` | UX evaluation with scoring |
+| 3c | `delight` | Personality, memorable touches |
+| 3d | `polish` | Final pixel-perfect pass |
+| 4a-c | SEO + ship | OG image, robots, sitemap, deploy |
+
 ## 2026-04-16
 
 - **Landing page v1 built and running.** All 9 sections rendering at localhost:3000.

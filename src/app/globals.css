@@ -43,6 +43,10 @@
   --space-4xl: 96px;
   --space-5xl: 128px;
 
+  /* Additional accent */
+  --color-sage: oklch(60% 0.1 145);
+  --color-sage-light: oklch(92% 0.03 145);
+
   /* Easing */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -62,6 +66,8 @@
   --color-text-muted-on-dark: var(--color-text-muted-on-dark);
   --color-border: var(--color-border);
   --color-border-dark: var(--color-border-dark);
+  --color-sage: var(--color-sage);
+  --color-sage-light: var(--color-sage-light);
   --font-display: var(--font-bricolage);
   --font-body: var(--font-archivo);
 }
@@ -164,4 +170,75 @@ body {
 .carousel-track > * {
   scroll-snap-align: start;
   flex-shrink: 0;
+}
+
+/* Slide-in animations for asymmetric layouts */
+.slide-in-left {
+  opacity: 0;
+  transform: translateX(-48px);
+  transition: opacity 700ms var(--ease-out-quart),
+    transform 700ms var(--ease-out-quart);
+}
+
+.slide-in-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slide-in-right {
+  opacity: 0;
+  transform: translateX(48px);
+  transition: opacity 700ms var(--ease-out-quart),
+    transform 700ms var(--ease-out-quart);
+}
+
+.slide-in-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Glass mockup gradient backgrounds — gives backdrop-blur something to frost */
+.glass-glow-light {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    oklch(62% 0.2 25 / 0.08) 0%,
+    oklch(92% 0.04 25 / 0.5) 60%,
+    transparent 100%
+  );
+}
+
+.glass-glow-dark {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    oklch(62% 0.2 25 / 0.12) 0%,
+    transparent 70%
+  );
+}
+
+/* Radial coral glow for dark sections */
+.glow-coral {
+  background-image: radial-gradient(
+    ellipse 600px 400px at 50% 0%,
+    oklch(62% 0.2 25 / 0.06),
+    transparent
+  );
+}
+
+/* Modal animations */
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalScaleIn {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-backdrop {
+  animation: modalFadeIn 200ms ease-out forwards;
+}
+
+.modal-content {
+  animation: modalScaleIn 300ms var(--ease-out-expo) forwards;
 }
