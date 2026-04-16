@@ -14,6 +14,32 @@ Format:
 
 ---
 
+## 2026-04-15 (afternoon)
+
+- Git initialized (`main` branch), initial commit with all scaffold + docs.
+- GitHub CLI (`gh`) installed; private repo created at `ljonespwc/sweatreceipts`.
+- Vercel CLI linked and first production deploy live.
+- GitHub integration on Vercel needs repo access granted — deferred; CLI deploys work fine for now.
+- Resend keys (API + webhook secret) added to `.env.local` and Vercel.
+- **Next up:** Supabase project setup, then start building.
+
+### Setup status
+
+| Item | Status | Blocking? |
+|---|---|---|
+| Git + GitHub repo (`ljonespwc/sweatreceipts`, private) | ✅ Done | — |
+| Vercel project + production deploy | ✅ Done | — |
+| Docs (strategy, PRD, mindset, context, progress) | ✅ Done | — |
+| AGENTS.md / CLAUDE.md wired up | ✅ Done | — |
+| Env vars on Vercel (OpenAI, Gemini, Resend, Supabase) | ✅ Done | — |
+| Supabase project (`wdfgcnrnmrlthmbnkmga`, us-east-1) | ✅ Done | — |
+| Auth decision (Clerk vs Supabase Auth) | TBD in PRD | **Soft yes** — affects the first authenticated page |
+| Upstash Redis | Placeholder keys | No — caching/rate limiting can come later |
+| Satori + Sharp | Not installed | No — install when building card generation |
+| Domain (sweatreceipts.com → Vercel) | Not connected | No — cosmetic until launch |
+| GitHub ↔ Vercel auto-deploys | Not connected | No — CLI deploys work fine |
+| CI/CD, monitoring, testing | Nothing set up | No — no code to test yet |
+
 ## 2026-04-15
 
 - Project scaffolded (Next.js 16.2.3 + React 19 + Tailwind 4 + TypeScript).
