@@ -1,43 +1,130 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
+import Image from "next/image";
 import WaitlistForm from "@/components/waitlist-form";
+
+const foxStates = [
+  { image: "/images/fox-overwhelmed.png", text: "Most coaches don't ask...", bubble: "bg-[oklch(85%_0.06_230/0.4)]" },
+  { image: "/images/fox-overwhelmed.png", text: "Proof changes everything.", bubble: "bg-[oklch(85%_0.06_150/0.4)]" },
+  { image: "/images/fox-proud.png", text: "You already have the gold.", bubble: "bg-[oklch(87%_0.06_80/0.4)]" },
+  { image: "/images/fox-proud.png", text: "One result. Ten assets.", bubble: "bg-[oklch(85%_0.05_290/0.4)]" },
+  { image: "/images/fox-frustrated.png", text: "Sound familiar?", bubble: "bg-[oklch(85%_0.06_230/0.4)]" },
+  { image: "/images/fox-confident.png", text: "This is the new way.", bubble: "bg-[oklch(85%_0.06_150/0.4)]" },
+  { image: "/images/fox-cta.png", text: "Let's go!", bubble: "bg-[oklch(87%_0.06_80/0.4)]" },
+];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [foxIndex, setFoxIndex] = useState(0);
+  const rafRef = useRef(0);
+  const sectionEls = useRef<HTMLElement[]>([]);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+  const updateFox = useCallback(() => {
+    if (!sectionEls.current.length) {
+      sectionEls.current = Array.from(document.querySelectorAll("section"));
+    }
+
+    const sections = sectionEls.current;
+    let current = 0;
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= 90) {
+        current = i;
+      }
+    }
+
+    setFoxIndex((prev) => (prev !== current ? current : prev));
+    setScrolled(window.scrollY > 40);
   }, []);
 
-  return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-bg/90 backdrop-blur-md shadow-[0_1px_0_var(--color-border)]"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-        <span className="font-display text-xl font-bold tracking-tight text-text">
-          SweatReceipts
-        </span>
+  useEffect(() => {
+    function handleScroll() {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = requestAnimationFrame(updateFox);
+    }
 
-        {/* Desktop: inline email form */}
-        <div className="hidden md:block">
-          <WaitlistForm variant="light" compact />
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    updateFox();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      cancelAnimationFrame(rafRef.current);
+    };
+  }, [updateFox]);
+
+  const fox = foxStates[Math.min(foxIndex, foxStates.length - 1)];
+  const currentIdx = Math.min(foxIndex, foxStates.length - 1);
+
+  return (
+    <div className="fixed top-0 left-0 right-0 z-50">
+      {/* Nav background — flat bar */}
+      <div
+        className={`absolute inset-x-0 top-0 h-[64px] transition-all duration-300 ${
+          scrolled
+            ? "bg-bg shadow-[0_1px_0_var(--color-border)]"
+            : "bg-transparent"
+        }`}
+      />
+
+      {/* Tab that drops down from the nav — desktop only */}
+      <div
+        className={`absolute left-1/2 top-[64px] hidden -translate-x-1/2 transition-all duration-300 lg:block ${
+          scrolled ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        <div className="h-[46px] w-[300px] rounded-b-2xl border border-t-0 border-border bg-bg" />
+      </div>
+
+      {/* Nav content row */}
+      <nav className="relative">
+        <div className="mx-auto flex h-[64px] max-w-6xl items-center px-6">
+          <span className="font-display text-xl font-bold tracking-tight text-text">
+            SweatReceipts
+          </span>
+
+          <div className="hidden flex-1 lg:block" />
+
+          {/* Desktop: inline email form */}
+          <div className="hidden md:block">
+            <WaitlistForm variant="light" compact />
+          </div>
+
+          {/* Mobile: scroll to bottom CTA */}
+          <a
+            href="#waitlist"
+            className="ml-auto rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover md:hidden"
+          >
+            Get Early Access
+          </a>
         </div>
 
-        {/* Mobile: scroll to bottom CTA */}
-        <a
-          href="#waitlist"
-          className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover md:hidden"
+        {/* Fox + caption in the tab — desktop only, side by side */}
+        <div
+          className={`pointer-events-none absolute left-1/2 top-[10px] hidden -translate-x-1/2 items-center gap-1 transition-opacity duration-300 lg:flex ${
+            scrolled ? "opacity-100" : "opacity-0"
+          }`}
         >
-          Get Early Access
-        </a>
-      </div>
-    </nav>
+          <div className="relative h-[90px] w-[60px] shrink-0">
+            {foxStates.map((state, i) => (
+              <Image
+                key={state.image + i}
+                src={state.image}
+                alt=""
+                width={60}
+                height={90}
+                className={`absolute inset-0 h-[90px] w-auto select-none transition-opacity duration-500 ${
+                  i === currentIdx ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            ))}
+          </div>
+          <span
+            key={fox.text}
+            className={`animate-[fadeIn_400ms_ease-out] whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-bold tracking-wide text-text ${fox.bubble}`}
+          >
+            {fox.text}
+          </span>
+        </div>
+      </nav>
+    </div>
   );
 }

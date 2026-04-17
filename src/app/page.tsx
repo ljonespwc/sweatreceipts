@@ -25,7 +25,7 @@ export default function Home() {
       <Nav />
 
       {/* ====== HERO (stats-led) ====== */}
-      <section className="relative bg-bg mesh-blue px-6 pt-32 pb-24 lg:pt-40 lg:pb-32">
+      <section className="relative bg-bg mesh-blue px-6 pt-40 pb-24 lg:pt-48 lg:pb-32">
         <div className="mx-auto w-full max-w-5xl">
           <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight text-text">
             83% of happy clients would gladly give a testimonial.
@@ -79,9 +79,6 @@ export default function Home() {
               />
             </ScrollReveal>
           </div>
-        </div>
-        <div className="pointer-events-none absolute bottom-4 right-6 hidden lg:block">
-          <Image src="/images/fox-overwhelmed.png" alt="" width={70} height={100} className="h-[100px] w-auto select-none" />
         </div>
       </section>
 
@@ -153,9 +150,6 @@ export default function Home() {
             </p>
           </blockquote>
         </ScrollReveal>
-        <div className="pointer-events-none absolute bottom-4 right-6 hidden lg:block">
-          <Image src="/images/fox-proud.png" alt="" width={70} height={100} className="h-[100px] w-auto select-none" />
-        </div>
       </section>
 
       {/* ====== YOU'VE GOT THE RECEIPTS (merged hero + material) ====== */}
@@ -414,9 +408,6 @@ export default function Home() {
             }
           />
         </div>
-        <div className="pointer-events-none absolute bottom-4 right-6 hidden lg:block">
-          <Image src="/images/fox-frustrated.png" alt="" width={70} height={100} className="h-[100px] w-auto select-none" />
-        </div>
       </section>
 
       {/* ====== CAROUSEL (GREEN) ====== */}
@@ -488,9 +479,6 @@ export default function Home() {
         <MockupModal isOpen={modalOpen} onClose={() => setModalOpen(false)}>
           {carouselModalContent[modalIndex]}
         </MockupModal>
-        <div className="pointer-events-none absolute bottom-4 right-6 hidden lg:block">
-          <Image src="/images/fox-confident.png" alt="" width={70} height={100} className="h-[100px] w-auto select-none" />
-        </div>
       </section>
 
       {/* ====== HOW IT WORKS + CTA (GOLD) ====== */}
