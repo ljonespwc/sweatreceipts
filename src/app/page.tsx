@@ -5,7 +5,6 @@ import Nav from "@/components/nav";
 import WaitlistForm from "@/components/waitlist-form";
 import ScrollReveal from "@/components/scroll-reveal";
 import Carousel from "@/components/carousel";
-import StatCounter from "@/components/stat-counter";
 import WipeSection from "@/components/wipe-section";
 import MockupPlaceholder from "@/components/mockup-placeholder";
 import MockupModal from "@/components/mockup-modal";
@@ -24,120 +23,65 @@ export default function Home() {
     <>
       <Nav />
 
-      {/* ====== HERO ====== */}
-      <section className="relative flex min-h-screen items-center bg-bg px-6 pt-20 pb-16">
-        <div className="mx-auto w-full max-w-6xl lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
-          {/* Left: copy + form */}
-          <div className="max-w-xl">
-            <h1 className="font-[family-name:var(--font-bricolage)] text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight text-text">
-              You&apos;ve got the receipts.
-              <br />
-              Now show them.
-            </h1>
-            <p className="mt-6 text-lg leading-relaxed text-text-muted">
-              Your clients are getting real results. SweatReceipts takes what
-              you already collect (body comp, photos, testimonials) and turns it
-              into professional cards, case studies, and showcase pages. One
-              entry. A full marketing library.
-            </p>
-            <div id="waitlist" className="mt-10 max-w-md">
-              <WaitlistForm variant="light" />
-              <p className="mt-3 text-sm text-text-muted">
-                Free to join. Be first when we launch.
+      {/* ====== HERO (stats-led) ====== */}
+      <section className="relative bg-bg px-6 pt-32 pb-24 lg:pt-40 lg:pb-32">
+        <div className="mx-auto w-full max-w-5xl">
+          {/* H1 spans full width */}
+          <h1 className="font-[family-name:var(--font-bricolage)] text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight text-text">
+            83% of your happy clients would hand you a testimonial.
+            <br />
+            <span className="text-primary bg-primary/10 px-1.5 rounded-sm">
+              Only 29% ever get asked.
+            </span>
+          </h1>
+
+          {/* Decorative accent line */}
+          <div className="my-8 h-px max-w-xs bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
+
+          {/* Body copy + mockup side by side */}
+          <div className="lg:grid lg:grid-cols-[1fr_auto] lg:items-start lg:gap-12">
+            <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
+              <p>
+                That gap isn&apos;t a gratitude problem. It&apos;s a systems
+                problem.
+              </p>
+              <p>
+                And the cost of ignoring it is steep. Testimonials lift landing
+                page conversion by 34%. Before/after imagery lifts it 83%.
+                Testimonials with actual numbers close 61% more deals.
+                &ldquo;Lost 22 lbs in 12 weeks&rdquo; instead of &ldquo;great
+                coach!&rdquo;
+              </p>
+              <p>
+                270% higher purchase likelihood when reviews are present. 92% of
+                buyers read them before spending a dollar. 88% trust a
+                stranger&apos;s review as much as a friend&apos;s
+                recommendation.
+              </p>
+              <p>
+                Most industries treat testimonials as decoration. A nice logo
+                wall. A quote in the footer.
+              </p>
+              <p className="text-text font-semibold text-xl">
+                Fitness is different.
               </p>
             </div>
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
-              <ScrollReveal animation="stat-reveal" delay={200}>
-                <StatBadge number="92%" label="read testimonials before buying" />
-              </ScrollReveal>
-              <ScrollReveal animation="stat-reveal" delay={350}>
-                <StatBadge number="34%" label="conversion lift from testimonials" />
-              </ScrollReveal>
-              <ScrollReveal animation="stat-reveal" delay={500}>
-                <StatBadge number="83%" label="boost from before/after imagery" />
-              </ScrollReveal>
-            </div>
-          </div>
 
-          {/* Right: hero mockup */}
-          <ScrollReveal animation="slide-in-right" delay={300} className="mt-12 flex justify-center lg:mt-0">
-            <div className="relative">
-              <div className="absolute -inset-8 rounded-3xl bg-[radial-gradient(ellipse_at_center,oklch(62%_0.2_25/0.08),transparent)]" />
-              <MockupPlaceholder
-                assetType="Transformation Card"
-                format="Instagram Square"
-                dimensions="1080 × 1080"
-                description="Before/after photos side by side. Client name 'Sarah K.', metrics: -22 lbs, body fat 28% → 19%, 12-week timeframe. Coach branding at bottom."
-                badgeColor="coral"
-                className="relative w-[320px] aspect-square shadow-xl shadow-primary/10 lg:w-[380px] lg:rotate-2 lg:hover:rotate-0 transition-transform duration-500"
-              />
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ====== STATS (DARK) ====== */}
-      <section className="relative bg-bg-dark px-6 py-28 lg:py-36">
-        <div className="glow-coral absolute inset-0 pointer-events-none" />
-        <div className="relative mx-auto max-w-5xl lg:grid lg:grid-cols-[1fr_auto] lg:items-start lg:gap-12">
-          {/* Left: stats copy */}
-          <div>
-            <ScrollReveal>
-              <h2 className="font-[family-name:var(--font-bricolage)] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text-on-dark">
-                <StatCounter value={83} />
-                {" "}of your happy clients would hand you a testimonial.
-                <br />
-                <span className="text-primary bg-primary/15 px-1.5 rounded-sm">
-                  Only <StatCounter value={29} /> ever get asked.
-                </span>
-              </h2>
-            </ScrollReveal>
-
-            {/* Decorative accent line */}
-            <div className="my-8 h-px max-w-xs bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-
-            <ScrollReveal delay={100}>
-              <div className="max-w-[65ch] space-y-5 text-lg leading-[1.7] text-text-muted-on-dark">
-                <p>
-                  That gap isn&apos;t a gratitude problem. It&apos;s a systems
-                  problem.
-                </p>
-                <p>
-                  And the cost of ignoring it is steep. Testimonials lift landing
-                  page conversion by 34%. Before/after imagery lifts it 83%.
-                  Testimonials with actual numbers close 61% more deals.
-                  &ldquo;Lost 22 lbs in 12 weeks&rdquo; instead of &ldquo;great
-                  coach!&rdquo;
-                </p>
-                <p>
-                  270% higher purchase likelihood when reviews are present. 92% of
-                  buyers read them before spending a dollar. 88% trust a
-                  stranger&apos;s review as much as a friend&apos;s
-                  recommendation.
-                </p>
-                <p>
-                  Most industries treat testimonials as decoration. A nice logo
-                  wall. A quote in the footer.
-                </p>
-                <p className="text-text-on-dark font-semibold text-xl">
-                  Fitness is different.
-                </p>
+            {/* Right: case study mockup, aligned with body text */}
+            <ScrollReveal animation="slide-in-right" delay={300} className="mt-12 hidden lg:mt-0 lg:block">
+              <div className="relative">
+                <div className="glass-glow-light pointer-events-none absolute -inset-8 rounded-3xl" />
+                <MockupPlaceholder
+                  assetType="Case Study"
+                  format="Web Page"
+                  dimensions="Full Page"
+                  description="Client hero photo, 'Sarah K.'s 12-Week Journey', metrics progression chart, before/after comparison, pull quote, weekly milestones timeline. Coach branding header."
+                  badgeColor="teal"
+                  className="relative w-[280px] aspect-[3/4]"
+                />
               </div>
             </ScrollReveal>
           </div>
-
-          {/* Right: case study mockup */}
-          <ScrollReveal animation="slide-in-right" delay={200} className="mt-10 hidden lg:mt-0 lg:block">
-            <MockupPlaceholder
-              assetType="Case Study"
-              format="Web Page"
-              dimensions="Full Page"
-              description="Client hero photo, 'Sarah K.'s 12-Week Journey', metrics progression chart, before/after comparison, pull quote, weekly milestones timeline. Coach branding header."
-              badgeColor="teal"
-              variant="dark"
-              className="w-[280px] aspect-[3/4]"
-            />
-          </ScrollReveal>
         </div>
       </section>
 
@@ -211,27 +155,26 @@ export default function Home() {
         </ScrollReveal>
       </section>
 
-      {/* ====== YOUR MATERIAL IS GOLD ====== */}
+      {/* ====== YOU'VE GOT THE RECEIPTS (merged hero + material) ====== */}
       <section className="bg-surface px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-[family-name:var(--font-bricolage)] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
-              You already have what every other industry{" "}
-              <span className="text-primary bg-primary/10 px-1.5 rounded-sm">wants.</span>
+              You&apos;ve got the receipts.{" "}
+              <span className="text-primary bg-primary/10 px-1.5 rounded-sm">Now show them off.</span>
             </h2>
           </ScrollReveal>
 
           <ScrollReveal delay={100}>
-            <div className="mt-10 max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
-              <p>
-                A SaaS company gets &ldquo;great software, highly
-                recommend.&rdquo;
-              </p>
+            <div className="mt-8 max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
               <p className="text-text font-semibold text-xl">
                 You get a woman in tears—happy tears—because she finally fits
                 into her wedding dress.
               </p>
-              <p>Those aren&apos;t the same thing.</p>
+              <p>
+                That&apos;s not a generic five-star review. That&apos;s proof
+                that changes lives. And you see it every week.
+              </p>
             </div>
           </ScrollReveal>
 
@@ -263,16 +206,13 @@ export default function Home() {
               <ScrollReveal delay={300}>
                 <div className="mt-10 max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
                   <p>
-                    That&apos;s more hard proof than a B2B company gets from a whole
-                    quarter of customers.
-                  </p>
-                  <p>
                     And where does it go? Camera roll. Voxer thread. Google Doc
                     nobody opens. A text buried under nine newer ones by Friday.
                   </p>
                   <p className="text-text font-semibold">
-                    Capture the win, and it sells for you long after the session
-                    ends.
+                    SweatReceipts turns what you already collect into professional
+                    cards, case studies, and showcase pages. One entry. A full
+                    marketing library on your site and social media.
                   </p>
                 </div>
               </ScrollReveal>
@@ -297,8 +237,8 @@ export default function Home() {
       </section>
 
       {/* ====== WHAT'S POSSIBLE ====== */}
-      <section className="bg-bg px-6 py-28 lg:py-36">
-        <div className="mx-auto max-w-6xl">
+      <section className="bg-bg px-6 py-24 lg:py-32">
+        <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-[family-name:var(--font-bricolage)] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
               One transformation. Ten marketing assets.{" "}
@@ -309,64 +249,11 @@ export default function Home() {
           </ScrollReveal>
 
           <ScrollReveal delay={100}>
-            <p className="mt-6 max-w-[65ch] text-lg leading-relaxed text-text-muted">
-              That single client result you just read about? It doesn&apos;t
-              make one Instagram post. It makes ten.
-            </p>
-          </ScrollReveal>
-
-          {/* 5-asset type showcase grid */}
-          <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-5 lg:gap-6">
-            <ScrollReveal delay={100}>
-              <MockupPlaceholder
-                assetType="Transformation Card"
-                dimensions="1080 × 1080"
-                description="IG Square. Before/after + metrics."
-                badgeColor="coral"
-                className="aspect-square"
-              />
-            </ScrollReveal>
-            <ScrollReveal delay={200}>
-              <MockupPlaceholder
-                assetType="Case Study"
-                dimensions="Full Page"
-                description="Story, photos, metrics timeline."
-                badgeColor="teal"
-                className="aspect-[3/4]"
-              />
-            </ScrollReveal>
-            <ScrollReveal delay={300}>
-              <MockupPlaceholder
-                assetType="Quote Card"
-                dimensions="1080 × 1080"
-                description="Extracted quote, social-ready."
-                badgeColor="amber"
-                className="aspect-square"
-              />
-            </ScrollReveal>
-            <ScrollReveal delay={400}>
-              <MockupPlaceholder
-                assetType="Wall of Love"
-                dimensions="Embed Page"
-                description="Multiple transformations, one page."
-                badgeColor="violet"
-                className="aspect-[4/3]"
-              />
-            </ScrollReveal>
-            <ScrollReveal delay={500} className="col-span-2 lg:col-span-1">
-              <MockupPlaceholder
-                assetType="Gallery Widget"
-                dimensions="Embeddable"
-                description="Stats + rotating results block."
-                badgeColor="sage"
-                className="aspect-[4/3]"
-              />
-            </ScrollReveal>
-          </div>
-
-          {/* Remaining body copy */}
-          <ScrollReveal delay={200}>
-            <div className="mx-auto mt-16 max-w-3xl space-y-5 text-lg leading-relaxed text-text-muted">
+            <div className="mt-8 max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
+              <p>
+                That single client result you just read about? It doesn&apos;t
+                make one Instagram post. It makes ten.
+              </p>
               <p>
                 A LinkedIn carousel. An Instagram card. A Reel. A case study
                 page on your website. Three extracted quotes for your email
@@ -529,8 +416,8 @@ export default function Home() {
         <div className="relative mx-auto max-w-6xl">
           <ScrollReveal>
             <h2 className="px-6 font-[family-name:var(--font-bricolage)] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text-on-dark lg:px-0">
-              This is what your clients&apos; results{" "}
-              <span className="text-primary bg-primary/15 px-1.5 rounded-sm">could look like.</span>
+              The testimonial,{" "}
+              <span className="text-primary bg-primary/15 px-1.5 rounded-sm">reimagined.</span>
             </h2>
             <p className="mt-4 px-6 text-lg text-text-muted-on-dark lg:px-0">
               Transformation cards. Case study pages. Extracted quotes. A wall of
@@ -547,7 +434,7 @@ export default function Home() {
                 description="Before photo (left), After photo (right). Client 'Sarah K.' centered below. Metrics: -22 lbs | BF 28% → 19% | 12 weeks. Coach branding bar."
                 badgeColor="coral"
                 variant="dark"
-                className="w-[320px] aspect-[4/5] lg:w-[380px]"
+                className="w-[300px] aspect-square lg:w-[340px]"
               />
               <MockupPlaceholder
                 assetType="Case Study"
@@ -556,7 +443,7 @@ export default function Home() {
                 description="Hero image, 'From postpartum to pull-ups: Jess M.'s 16-week journey'. Metrics dashboard, before/after comparison, testimonial quote, weekly timeline."
                 badgeColor="teal"
                 variant="dark"
-                className="w-[320px] aspect-[3/4] lg:w-[380px]"
+                className="w-[300px] aspect-square lg:w-[340px]"
               />
               <MockupPlaceholder
                 assetType="Quote Card"
@@ -565,7 +452,7 @@ export default function Home() {
                 description="Large quotation marks. 'I tried three trainers before Coach Rivera. This was the first time I actually saw my numbers change.' — Jess M. Coach branding."
                 badgeColor="amber"
                 variant="dark"
-                className="w-[320px] aspect-square lg:w-[380px]"
+                className="w-[300px] aspect-square lg:w-[340px]"
               />
               <MockupPlaceholder
                 assetType="Wall of Love"
@@ -574,7 +461,7 @@ export default function Home() {
                 description="Grid of 6-8 transformation card thumbnails. Page header: '14 client transformations.' Aggregate stats bar. Filter controls."
                 badgeColor="violet"
                 variant="dark"
-                className="w-[320px] aspect-[4/3] lg:w-[380px]"
+                className="w-[300px] aspect-square lg:w-[340px]"
               />
               <MockupPlaceholder
                 assetType="Gallery Widget"
@@ -583,7 +470,7 @@ export default function Home() {
                 description="Aggregate stats at top (avg weight lost, total transformations). Rotating transformation preview in center. 'View all →' link at bottom."
                 badgeColor="sage"
                 variant="dark"
-                className="w-[320px] aspect-[4/3] lg:w-[380px]"
+                className="w-[300px] aspect-square lg:w-[340px]"
               />
             </Carousel>
           </div>
@@ -662,7 +549,7 @@ export default function Home() {
       </section>
 
       {/* ====== FINAL CTA (DARK) ====== */}
-      <section className="relative bg-bg-dark px-6 py-16 lg:py-24">
+      <section id="waitlist" className="relative bg-bg-dark px-6 py-16 lg:py-24">
         <div className="glow-coral absolute inset-0 pointer-events-none" />
         <div className="relative mx-auto max-w-4xl">
           <ScrollReveal delay={100}>
@@ -718,19 +605,6 @@ export default function Home() {
         </p>
       </footer>
     </>
-  );
-}
-
-/* ====== Sub-components ====== */
-
-function StatBadge({ number, label }: { number: string; label: string }) {
-  return (
-    <div className="flex items-baseline gap-2">
-      <span className="font-[family-name:var(--font-bricolage)] text-2xl font-extrabold text-primary">
-        {number}
-      </span>
-      <span className="text-sm text-text-muted">{label}</span>
-    </div>
   );
 }
 

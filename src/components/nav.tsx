@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import WaitlistForm from "@/components/waitlist-form";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -19,16 +20,20 @@ export default function Nav() {
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <span
-          className="font-[family-name:var(--font-bricolage)] text-xl font-bold tracking-tight"
-          style={{ color: scrolled ? "var(--color-text)" : "var(--color-text)" }}
-        >
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+        <span className="font-[family-name:var(--font-bricolage)] text-xl font-bold tracking-tight text-text">
           SweatReceipts
         </span>
+
+        {/* Desktop: inline email form */}
+        <div className="hidden md:block">
+          <WaitlistForm variant="light" compact />
+        </div>
+
+        {/* Mobile: scroll to bottom CTA */}
         <a
           href="#waitlist"
-          className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+          className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover md:hidden"
         >
           Get Early Access
         </a>

@@ -4,8 +4,10 @@ import { useState, type FormEvent } from "react";
 
 export default function WaitlistForm({
   variant = "light",
+  compact = false,
 }: {
   variant?: "light" | "dark";
+  compact?: boolean;
 }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<
@@ -37,6 +39,13 @@ export default function WaitlistForm({
   }
 
   if (status === "success") {
+    if (compact) {
+      return (
+        <p className="text-sm font-semibold text-primary">
+          You&apos;re in! We&apos;ll let you know when we launch.
+        </p>
+      );
+    }
     return (
       <div
         className={`rounded-2xl px-6 py-5 text-center ${
@@ -60,36 +69,66 @@ export default function WaitlistForm({
   const isDark = variant === "dark";
 
   return (
-    <form onSubmit={handleSubmit} className="w-full max-w-md">
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            if (status === "error") setStatus("idle");
-          }}
-          placeholder="Enter your email"
-          className={`w-full rounded-full px-5 py-3 text-base outline-none transition-shadow focus:ring-2 focus:ring-primary/40 sm:flex-1 ${
-            isDark
-              ? "bg-surface-dark text-text-on-dark placeholder:text-text-muted-on-dark border border-border-dark"
-              : "bg-white text-text placeholder:text-text-muted border border-border"
-          } ${status === "error" ? "ring-2 ring-red-400/60" : ""}`}
-        />
-        <button
-          type="submit"
-          disabled={status === "loading"}
-          className="w-full rounded-full bg-primary px-6 py-3 text-base font-semibold text-white transition-all hover:bg-primary-hover active:scale-[0.97] disabled:opacity-60 sm:w-auto whitespace-nowrap"
-        >
-          {status === "loading" ? (
-            <span className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
-          ) : (
-            "Get Early Access"
+    <form onSubmit={handleSubmit} className={compact ? "flex items-center gap-2" : "w-full max-w-md"}>
+      {compact ? (
+        <>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (status === "error") setStatus("idle");
+            }}
+            placeholder="Enter your email"
+            className={`w-48 rounded-full border border-border bg-white px-4 py-2 text-sm text-text outline-none placeholder:text-text-muted focus:ring-2 focus:ring-primary/40 ${
+              status === "error" ? "ring-2 ring-red-400/60" : ""
+            }`}
+          />
+          <button
+            type="submit"
+            disabled={status === "loading"}
+            className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white transition-all hover:bg-primary-hover active:scale-[0.97] disabled:opacity-60 whitespace-nowrap"
+          >
+            {status === "loading" ? (
+              <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+            ) : (
+              "Get Early Access"
+            )}
+          </button>
+        </>
+      ) : (
+        <>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (status === "error") setStatus("idle");
+              }}
+              placeholder="Enter your email"
+              className={`w-full rounded-full px-5 py-3 text-base outline-none transition-shadow focus:ring-2 focus:ring-primary/40 sm:flex-1 ${
+                isDark
+                  ? "bg-surface-dark text-text-on-dark placeholder:text-text-muted-on-dark border border-border-dark"
+                  : "bg-white text-text placeholder:text-text-muted border border-border"
+              } ${status === "error" ? "ring-2 ring-red-400/60" : ""}`}
+            />
+            <button
+              type="submit"
+              disabled={status === "loading"}
+              className="w-full rounded-full bg-primary px-6 py-3 text-base font-semibold text-white transition-all hover:bg-primary-hover active:scale-[0.97] disabled:opacity-60 sm:w-auto whitespace-nowrap"
+            >
+              {status === "loading" ? (
+                <span className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+              ) : (
+                "Get Early Access"
+              )}
+            </button>
+          </div>
+          {status === "error" && (
+            <p className="mt-2 text-sm text-red-500">{errorMsg}</p>
           )}
-        </button>
-      </div>
-      {status === "error" && (
-        <p className="mt-2 text-sm text-red-500">{errorMsg}</p>
+        </>
       )}
     </form>
   );
