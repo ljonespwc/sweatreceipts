@@ -24,13 +24,13 @@ export default function Home() {
       <Nav />
 
       {/* ====== HERO (stats-led) ====== */}
-      <section className="relative bg-bg px-6 pt-32 pb-24 lg:pt-40 lg:pb-32">
+      <section className="relative bg-bg mesh-blue px-6 pt-32 pb-24 lg:pt-40 lg:pb-32">
         <div className="mx-auto w-full max-w-5xl">
           {/* H1 spans full width */}
           <h1 className="font-[family-name:var(--font-bricolage)] text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight text-text">
             83% of your happy clients would hand you a testimonial.
             <br />
-            <span className="text-primary bg-primary/10 px-1.5 rounded-sm">
+            <span className="text-primary">
               Only 29% ever get asked.
             </span>
           </h1>
@@ -42,19 +42,19 @@ export default function Home() {
           <div className="lg:grid lg:grid-cols-[1fr_auto] lg:items-start lg:gap-12">
             <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
               <p>
-                That gap isn&apos;t a gratitude problem. It&apos;s a systems
-                problem.
+                It&apos;s not that you don&apos;t want to ask. It&apos;s that
+                there&apos;s <strong className="text-text font-semibold">no easy way to do it</strong>.
               </p>
               <p>
                 And the cost of ignoring it is steep. Testimonials lift landing
-                page conversion by 34%. Before/after imagery lifts it 83%.
-                Testimonials with actual numbers close 61% more deals.
+                page conversion by <strong className="text-text font-semibold">34%</strong>. Before/after imagery lifts it <strong className="text-text font-semibold">83%</strong>.
+                Testimonials with actual numbers close <strong className="text-text font-semibold">61% more deals</strong>.
                 &ldquo;Lost 22 lbs in 12 weeks&rdquo; instead of &ldquo;great
                 coach!&rdquo;
               </p>
               <p>
-                270% higher purchase likelihood when reviews are present. 92% of
-                buyers read them before spending a dollar. 88% trust a
+                <strong className="text-text font-semibold">270%</strong> higher purchase likelihood when reviews are present. <strong className="text-text font-semibold">92%</strong> of
+                buyers read them before spending a dollar. <strong className="text-text font-semibold">88%</strong> trust a
                 stranger&apos;s review as much as a friend&apos;s
                 recommendation.
               </p>
@@ -86,22 +86,22 @@ export default function Home() {
       </section>
 
       {/* ====== WHY FITNESS ====== */}
-      <section className="bg-bg px-6 py-24 lg:py-32">
+      <section className="bg-bg mesh-green px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-5xl lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-start lg:gap-16">
           {/* Left: copy */}
           <div>
             <ScrollReveal>
               <h2 className="font-[family-name:var(--font-bricolage)] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
                 In fitness, proof isn&apos;t decoration.{" "}
-                <span className="text-primary bg-primary/10 px-1.5 rounded-sm">It&apos;s the whole business.</span>
+                <span className="text-primary">It&apos;s the whole business.</span>
               </h2>
             </ScrollReveal>
 
             <ScrollReveal delay={100}>
               <div className="mt-8 max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
                 <p>
-                  Half of all new fitness revenue comes from word of mouth.
-                  Referred clients stay 37% longer and spend 16% more. But 82% of
+                  <strong className="text-text font-semibold">Half of all new fitness revenue comes from word of mouth.</strong>{" "}
+                  Referred clients stay <strong className="text-text font-semibold">37% longer</strong> and spend <strong className="text-text font-semibold">16% more</strong>. But <strong className="text-text font-semibold">82%</strong> of
                   wellness buyers have moved past &ldquo;just trust me&rdquo;
                   marketing. They want proof.
                 </p>
@@ -109,8 +109,8 @@ export default function Home() {
                   Your prospects have been burned before. Other coaches, other
                   programs, other promises that didn&apos;t deliver. By the time
                   they find you, they&apos;re skeptical of everyone—even the
-                  coaches who actually get results. The only thing that cuts
-                  through? Someone who looks like them, who started where they
+                  coaches who actually get results. <strong className="text-text font-semibold">The only thing that cuts
+                  through?</strong> Someone who looks like them, who started where they
                   started, with numbers that tell the real story.
                 </p>
                 <p className="text-text font-semibold text-xl">
@@ -156,12 +156,12 @@ export default function Home() {
       </section>
 
       {/* ====== YOU'VE GOT THE RECEIPTS (merged hero + material) ====== */}
-      <section className="bg-surface px-6 py-24 lg:py-32">
+      <section className="bg-surface mesh-gold px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-[family-name:var(--font-bricolage)] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
               You&apos;ve got the receipts.{" "}
-              <span className="text-primary bg-primary/10 px-1.5 rounded-sm">Now show them off.</span>
+              <span className="text-primary">Now show them off.</span>
             </h2>
           </ScrollReveal>
 
@@ -195,9 +195,11 @@ export default function Home() {
                     'A 7am text: "I cried in the dressing room today"',
                     'A spouse who messages you: "I have my wife back"',
                   ].map((item, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <span className="mt-1.5 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-primary shadow-[0_0_6px_oklch(62%_0.2_25/0.4)]" />
-                      <span className="text-lg text-text">{item}</span>
+                    <li key={i}>
+                      <span className="-mx-3 inline-flex items-start gap-3 rounded-lg px-3 py-1.5 transition-colors duration-200 lg:hover:bg-primary/[0.07]">
+                        <span className="mt-2 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-primary shadow-[0_0_6px_oklch(62%_0.2_25/0.4)]" />
+                        <span className="text-lg text-text">{item}</span>
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -209,10 +211,10 @@ export default function Home() {
                     And where does it go? Camera roll. Voxer thread. Google Doc
                     nobody opens. A text buried under nine newer ones by Friday.
                   </p>
-                  <p className="text-text font-semibold">
+                  <p className="text-lg leading-relaxed text-text-muted">
                     SweatReceipts turns what you already collect into professional
-                    cards, case studies, and showcase pages. One entry. A full
-                    marketing library on your site and social media.
+                    cards, case studies, and showcase pages. <strong className="text-text font-semibold">One entry. A full
+                    marketing library on your site and social media.</strong>
                   </p>
                 </div>
               </ScrollReveal>
@@ -237,12 +239,12 @@ export default function Home() {
       </section>
 
       {/* ====== WHAT'S POSSIBLE ====== */}
-      <section className="bg-bg px-6 py-24 lg:py-32">
+      <section className="bg-bg mesh-teal px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-[family-name:var(--font-bricolage)] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
               One transformation. Ten marketing assets.{" "}
-              <span className="text-primary bg-primary/10 px-1.5 rounded-sm">
+              <span className="text-primary">
                 Working for you around the clock.
               </span>
             </h2>
@@ -252,7 +254,7 @@ export default function Home() {
             <div className="mt-8 max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
               <p>
                 That single client result you just read about? It doesn&apos;t
-                make one Instagram post. It makes ten.
+                make one Instagram post. <strong className="text-text font-semibold">It makes ten.</strong>
               </p>
               <p>
                 A LinkedIn carousel. An Instagram card. A Reel. A case study
@@ -262,14 +264,14 @@ export default function Home() {
                 results.
               </p>
               <p>
-                Case studies built as stories are 22 times more memorable than
-                raw facts. Systematic repurposing boosts reach by 300%. Same
+                Case studies built as stories are <strong className="text-text font-semibold">22 times more memorable</strong> than
+                raw facts. Systematic repurposing boosts reach by <strong className="text-text font-semibold">300%</strong>. Same
                 asset, reformatted for each platform.
               </p>
               <p>
                 The coaches filling their rosters right now aren&apos;t working
-                harder than you. They&apos;re turning every client result into
-                marketing that runs without them. On their website. In their
+                harder than you. They&apos;re <strong className="text-text font-semibold">turning every client result into
+                marketing that runs without them</strong>. On their website. In their
                 email. Across every platform. Twenty-four hours a day.
               </p>
             </div>
@@ -278,12 +280,12 @@ export default function Home() {
       </section>
 
       {/* ====== THREE BLOCKERS ====== */}
-      <section className="bg-surface px-6 py-24 lg:py-32">
+      <section className="bg-surface mesh-rose px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-[family-name:var(--font-bricolage)] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
               Three things standing between you and{" "}
-              <span className="text-primary bg-primary/10 px-1.5 rounded-sm">more clients.</span>
+              <span className="text-primary">more clients.</span>
             </h2>
           </ScrollReveal>
 
@@ -417,7 +419,7 @@ export default function Home() {
           <ScrollReveal>
             <h2 className="px-6 font-[family-name:var(--font-bricolage)] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text-on-dark lg:px-0">
               The testimonial,{" "}
-              <span className="text-primary bg-primary/15 px-1.5 rounded-sm">reimagined.</span>
+              <span className="text-primary">reimagined.</span>
             </h2>
             <p className="mt-4 px-6 text-lg text-text-muted-on-dark lg:px-0">
               Transformation cards. Case study pages. Extracted quotes. A wall of
@@ -483,12 +485,12 @@ export default function Home() {
       </section>
 
       {/* ====== HOW IT WORKS (LIGHT) ====== */}
-      <section className="bg-bg px-6 py-20 lg:py-28">
+      <section className="bg-bg mesh-fresh px-6 py-20 lg:py-28">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-[family-name:var(--font-bricolage)] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
               Built for coaches who&apos;d rather{" "}
-              <span className="text-primary bg-primary/10 px-1.5 rounded-sm">coach than design.</span>
+              <span className="text-primary">coach than design.</span>
             </h2>
           </ScrollReveal>
 
@@ -548,10 +550,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ====== FINAL CTA (DARK) ====== */}
-      <section id="waitlist" className="relative bg-bg-dark px-6 py-16 lg:py-24">
-        <div className="glow-coral absolute inset-0 pointer-events-none" />
-        <div className="relative mx-auto max-w-4xl">
+      {/* ====== FINAL CTA (LIGHT) ====== */}
+      <section id="waitlist" className="relative bg-bg mesh-warm px-6 py-16 lg:py-24">
+        <div className="mx-auto max-w-4xl">
           <ScrollReveal delay={100}>
             <div className="relative text-center">
               {/* Flanking mockups (desktop only) */}
@@ -561,7 +562,6 @@ export default function Home() {
                   dimensions="1080²"
                   description="Transformation card preview"
                   badgeColor="coral"
-                  variant="dark"
                   className="w-[180px] aspect-square -rotate-6 opacity-40 blur-[1px]"
                 />
               </div>
@@ -571,23 +571,22 @@ export default function Home() {
                   dimensions="1080²"
                   description="Quote card preview"
                   badgeColor="amber"
-                  variant="dark"
                   className="w-[180px] aspect-square rotate-6 opacity-40 blur-[1px]"
                 />
               </div>
 
               {/* Accent line */}
-              <div className="mx-auto mb-8 h-px w-[200px] bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+              <div className="mx-auto mb-8 h-px w-[200px] bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
 
-              <p className="font-[family-name:var(--font-bricolage)] text-[clamp(1.25rem,3vw,1.75rem)] font-bold text-text-on-dark">
+              <p className="font-[family-name:var(--font-bricolage)] text-[clamp(1.25rem,3vw,1.75rem)] font-bold text-text">
                 Your clients&apos; results deserve better than a Canva
                 template.
                 <br />
                 Be the first to give them that.
               </p>
               <div className="mx-auto mt-8 max-w-md">
-                <WaitlistForm variant="dark" />
-                <p className="mt-3 text-sm text-text-muted-on-dark">
+                <WaitlistForm variant="light" />
+                <p className="mt-3 text-sm text-text-muted">
                   Free. No credit card. We&apos;ll let you know the moment we
                   launch.
                 </p>
