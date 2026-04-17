@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Nav from "@/components/nav";
 import WaitlistForm from "@/components/waitlist-form";
 import ScrollReveal from "@/components/scroll-reveal";
@@ -25,6 +26,10 @@ export default function Home() {
 
       {/* ====== HERO (stats-led) ====== */}
       <section className="relative bg-bg mesh-blue px-6 pt-32 pb-24 lg:pt-40 lg:pb-32">
+        {/* Fox mascot - overwhelmed */}
+        <div className="pointer-events-none absolute bottom-8 right-8 hidden opacity-90 lg:block">
+          <Image src="/images/fox-overwhelmed.png" alt="" width={180} height={260} className="select-none" />
+        </div>
         <div className="mx-auto w-full max-w-5xl">
           {/* H1 spans full width */}
           <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight text-text">
@@ -153,7 +158,11 @@ export default function Home() {
       </section>
 
       {/* ====== YOU'VE GOT THE RECEIPTS (merged hero + material) ====== */}
-      <section className="bg-surface mesh-gold px-6 py-24 lg:py-32">
+      <section className="relative bg-surface mesh-gold px-6 py-24 lg:py-32">
+        {/* Fox mascot - proud */}
+        <div className="pointer-events-none absolute bottom-8 left-8 hidden opacity-90 lg:block">
+          <Image src="/images/fox-proud.png" alt="" width={160} height={230} className="select-none" />
+        </div>
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -228,7 +237,7 @@ export default function Home() {
       </section>
 
       {/* ====== WHAT'S POSSIBLE ====== */}
-      <section className="bg-bg mesh-teal px-6 py-24 lg:py-32">
+      <section className="bg-bg mesh-purple px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -272,7 +281,11 @@ export default function Home() {
       </section>
 
       {/* ====== THREE BLOCKERS ====== */}
-      <section className="bg-surface mesh-blue px-6 py-24 lg:py-32">
+      <section className="relative bg-surface mesh-blue px-6 py-24 lg:py-32">
+        {/* Fox mascot - frustrated */}
+        <div className="pointer-events-none absolute top-12 right-8 hidden opacity-90 lg:block">
+          <Image src="/images/fox-frustrated.png" alt="" width={150} height={220} className="select-none" />
+        </div>
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -397,23 +410,26 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ====== CAROUSEL (DARK) ====== */}
-      <section className="relative bg-bg-dark px-0 py-28 lg:py-36">
-        <div className="glow-coral absolute inset-0 pointer-events-none" />
+      {/* ====== CAROUSEL (GREEN) ====== */}
+      <section className="relative bg-bg mesh-green px-0 py-28 lg:py-36">
+        {/* Fox mascot - confident */}
+        <div className="pointer-events-none absolute bottom-8 left-8 z-10 hidden opacity-90 lg:block">
+          <Image src="/images/fox-confident.png" alt="" width={160} height={240} className="select-none" />
+        </div>
         <div className="relative mx-auto max-w-6xl">
           <ScrollReveal>
-            <h2 className="px-6 font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text-on-dark lg:px-0">
+            <h2 className="px-6 font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text lg:px-0">
               The testimonial,{" "}
               <span className="text-primary">reimagined.</span>
             </h2>
-            <p className="mt-4 px-6 text-lg text-text-muted-on-dark lg:px-0">
+            <p className="mt-4 px-6 text-lg text-text-muted lg:px-0">
               Transformation cards. Case study pages. Extracted quotes. A wall of
               love that updates itself. All from a single client entry.
             </p>
           </ScrollReveal>
 
           <div className="mt-12">
-            <Carousel onItemClick={openModal}>
+            <Carousel onItemClick={openModal} variant="light">
               <MockupPlaceholder
                 assetType="Transformation Card"
                 format="Instagram Square"
@@ -469,8 +485,8 @@ export default function Home() {
         </MockupModal>
       </section>
 
-      {/* ====== HOW IT WORKS (LIGHT) ====== */}
-      <section className="bg-bg mesh-fresh px-6 py-20 lg:py-28">
+      {/* ====== HOW IT WORKS + CTA (GOLD) ====== */}
+      <section id="waitlist" className="relative bg-bg mesh-gold px-6 py-20 lg:py-28">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -533,36 +549,15 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
 
-      {/* ====== FINAL CTA (LIGHT) ====== */}
-      <section id="waitlist" className="relative bg-bg mesh-warm px-6 py-16 lg:py-24">
-        <div className="mx-auto max-w-4xl">
+        {/* CTA area — same section, no break */}
+        <div className="mx-auto mt-20 max-w-4xl">
+          {/* Fox mascot - welcoming */}
+          <div className="pointer-events-none absolute bottom-0 right-8 hidden opacity-90 lg:block">
+            <Image src="/images/fox-cta.png" alt="" width={150} height={230} className="select-none" />
+          </div>
           <ScrollReveal delay={100}>
             <div className="relative text-center">
-              {/* Flanking mockups (desktop only) */}
-              <div className="pointer-events-none absolute -left-20 top-1/2 hidden -translate-y-1/2 lg:block">
-                <MockupPlaceholder
-                  assetType="Card"
-                  dimensions="1080²"
-                  description="Transformation card preview"
-                  badgeColor="coral"
-                  className="w-[180px] aspect-square -rotate-6 opacity-40 blur-[1px]"
-                />
-              </div>
-              <div className="pointer-events-none absolute -right-20 top-1/2 hidden -translate-y-1/2 lg:block">
-                <MockupPlaceholder
-                  assetType="Quote"
-                  dimensions="1080²"
-                  description="Quote card preview"
-                  badgeColor="amber"
-                  className="w-[180px] aspect-square rotate-6 opacity-40 blur-[1px]"
-                />
-              </div>
-
-              {/* Accent line */}
-              <div className="mx-auto mb-8 h-px w-[200px] bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
-
               <p className="font-display text-[clamp(1.25rem,3vw,1.75rem)] font-bold text-text">
                 Stop losing clients to coaches who show their work.
                 <br />

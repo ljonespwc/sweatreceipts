@@ -5,9 +5,11 @@ import { useRef, useState, Children, type ReactNode } from "react";
 export default function Carousel({
   children,
   onItemClick,
+  variant = "dark",
 }: {
   children: ReactNode;
   onItemClick?: (index: number) => void;
+  variant?: "light" | "dark";
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const itemWidthRef = useRef<number>(0);
@@ -45,7 +47,7 @@ export default function Carousel({
               className="shrink-0 cursor-pointer text-left transition-transform duration-300 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
               {child}
-              <p className="mt-2 text-center text-xs text-text-muted-on-dark/50">
+              <p className={`mt-2 text-center text-xs ${variant === "dark" ? "text-text-muted-on-dark/50" : "text-text-muted/50"}`}>
                 Click to expand
               </p>
             </button>
@@ -75,7 +77,7 @@ export default function Carousel({
               className={`h-2 rounded-full transition-all duration-300 ${
                 i === activeIndex
                   ? "w-8 bg-primary"
-                  : "w-2 bg-text-muted-on-dark/30"
+                  : `w-2 ${variant === "dark" ? "bg-text-muted-on-dark/30" : "bg-text-muted/30"}`
               }`}
             />
           ))}

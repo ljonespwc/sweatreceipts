@@ -40,10 +40,10 @@ export default function MockupPlaceholder({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl backdrop-blur-xl ${
+      className={`relative overflow-hidden rounded-2xl ${
         isLight
-          ? "bg-white/65 border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.06)] shadow-primary/5"
-          : "bg-white/[0.07] border border-white/[0.12] shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
+          ? "backdrop-blur-xl bg-white/65 border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.06)] shadow-primary/5"
+          : "bg-bg-dark border border-border-dark shadow-[0_8px_32px_rgba(0,0,0,0.3)]"
       } ${className}`}
     >
       {/* Corner banner ribbon */}
