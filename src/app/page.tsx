@@ -68,15 +68,14 @@ export default function Home() {
 
             {/* Right: case study mockup, aligned with body text */}
             <ScrollReveal animation="slide-in-right" delay={300} className="mt-12 flex justify-center lg:mt-0 lg:block">
-              <MockupPlaceholder
-                assetType="Case Study"
-                format="Web Page"
-                dimensions="Full Page"
-                description="Client hero photo, 'Sarah K.'s 12-Week Journey', metrics progression chart, before/after comparison, pull quote, weekly milestones timeline. Coach branding header."
-                badgeColor="teal"
-                banner="Typical Testimonial"
-                className="w-[280px] aspect-[3/4]"
-              />
+              <div className="relative overflow-hidden rounded-2xl shadow-lg">
+                <Image src="/images/testimonial-website.png" alt="Typical website testimonial card" width={360} height={296} className="w-[320px] lg:w-[360px]" />
+                <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
+                  <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
+                    Typical Testimonial
+                  </div>
+                </div>
+              </div>
             </ScrollReveal>
           </div>
         </div>
@@ -84,18 +83,18 @@ export default function Home() {
 
       {/* ====== WHY FITNESS ====== */}
       <section className="relative bg-bg mesh-green px-6 py-24 lg:py-32">
-        <div className="mx-auto max-w-5xl lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-start lg:gap-16">
-          {/* Left: copy */}
-          <div>
-            <ScrollReveal>
-              <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
-                In fitness, proof isn&apos;t decoration.{" "}
-                <span className="text-primary">It&apos;s the whole business.</span>
-              </h2>
-            </ScrollReveal>
+        <div className="mx-auto max-w-5xl">
+          <ScrollReveal>
+            <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
+              In fitness, proof isn&apos;t decoration.{" "}
+              <span className="text-primary">It&apos;s the whole business.</span>
+            </h2>
+          </ScrollReveal>
 
-            <ScrollReveal delay={100}>
-              <div className="mt-8 max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
+          <div className="mt-8 lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-start lg:gap-16">
+            <div>
+              <ScrollReveal delay={100}>
+                <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
                 <p>
                   Half of all new fitness revenue comes from word of mouth.
                   Referred clients stay 37% longer and spend 16% more.{" "}
@@ -115,22 +114,22 @@ export default function Home() {
                 <p className="text-text font-semibold text-xl">
                   That&apos;s a testimonial. That&apos;s a receipt.
                 </p>
+                </div>
+              </ScrollReveal>
+            </div>
+
+            {/* Right: quote card mockup */}
+            <ScrollReveal animation="slide-in-right" delay={200} className="mt-10 flex justify-center lg:mt-0">
+              <div className="relative overflow-hidden rounded-2xl shadow-lg">
+                <Image src="/images/testimonial-canva.png" alt="Typical Canva testimonial post" width={300} height={300} className="w-[280px] lg:w-[320px]" />
+                <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
+                  <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
+                    Typical Testimonial
+                  </div>
+                </div>
               </div>
             </ScrollReveal>
           </div>
-
-          {/* Right: quote card mockup */}
-          <ScrollReveal animation="slide-in-right" delay={200} className="mt-10 flex justify-center lg:mt-0">
-            <MockupPlaceholder
-              assetType="Quote Card"
-              format="Social Share"
-              dimensions="1080 × 1080"
-              description="Large quotation marks. 'I tried three trainers before Coach Rivera. This was the first time I actually saw my numbers change.' Attribution: Jess M., 16-week client. Coach branding at bottom."
-              badgeColor="amber"
-              banner="Typical Testimonial"
-              className="w-[280px] aspect-square lg:w-[340px]"
-            />
-          </ScrollReveal>
         </div>
 
         {/* Full-width blockquote below the two columns */}
@@ -190,7 +189,6 @@ export default function Home() {
                     "Before and after photos, 90 days apart",
                     "An 84-day habit streak that didn't break once",
                     "A resting heart rate down 12 bpm",
-                    'A 7am text: "I cried in the dressing room today"',
                     'A spouse who messages you: "I have my wife back"',
                   ].map((item, i) => (
                     <li key={i}>
@@ -213,15 +211,14 @@ export default function Home() {
 
             {/* Stories mockup */}
             <ScrollReveal animation="slide-in-right" delay={300} className="mt-10 flex justify-center lg:mt-0">
-              <MockupPlaceholder
-                assetType="Transformation Card"
-                format="Stories"
-                dimensions="1080 × 1920"
-                description="Full-height layout. Before/after photos stacked vertically, client name, metrics: -22 lbs, BF 28% → 19%, Squat PR +40 lbs. Swipe-up CTA. Coach branding."
-                badgeColor="coral"
-                banner="Typical Testimonial"
-                className="w-[220px] aspect-[9/16] lg:rotate-1 lg:hover:rotate-0 transition-transform duration-500"
-              />
+              <div className="relative overflow-hidden rounded-2xl shadow-lg">
+                <Image src="/images/testimonial-text.png" alt="Typical text message testimonial" width={380} height={310} className="w-[300px] lg:w-[380px]" />
+                <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
+                  <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
+                    Typical Testimonial
+                  </div>
+                </div>
+              </div>
             </ScrollReveal>
           </div>
         </div>
@@ -297,9 +294,13 @@ export default function Home() {
           <WipeSection
             transition={
               <ScrollReveal animation="wipe-trigger" delay={100}>
-                <p className="mt-14 text-center font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-bold leading-[1.15] tracking-tight text-text">
-                  What if all three disappeared?
-                </p>
+                <div className="mt-14 flex items-center justify-center gap-4">
+                  <Image src="/images/lock.png" alt="" width={48} height={48} className="h-[44px] w-auto select-none" />
+                  <p className="text-center font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-bold leading-[1.15] tracking-tight text-text">
+                    What if all three disappeared?
+                  </p>
+                  <Image src="/images/key.png" alt="" width={64} height={40} className="h-[36px] w-auto select-none" />
+                </div>
               </ScrollReveal>
             }
             blockers={
@@ -548,8 +549,8 @@ export default function Home() {
 
         {/* CTA area — same section, no break */}
         <div className="relative mx-auto mt-20 max-w-4xl">
-          {/* Fox mascot - welcoming */}
-          <div className="pointer-events-none absolute -right-4 bottom-0 hidden lg:block">
+          {/* Fox mascot - welcoming (absolute on desktop, inline on mobile) */}
+          <div className="pointer-events-none absolute right-8 bottom-4 hidden lg:block">
             <Image src="/images/fox-cta.png" alt="" width={110} height={160} className="h-[140px] w-auto select-none" />
           </div>
           <ScrollReveal delay={100}>
@@ -564,6 +565,10 @@ export default function Home() {
                 <p className="mt-3 text-sm text-text-muted">
                   We&apos;ll let you know the moment we launch.
                 </p>
+              </div>
+              {/* Fox below form on mobile/tablet */}
+              <div className="mt-6 flex justify-center lg:hidden">
+                <Image src="/images/fox-cta.png" alt="" width={90} height={130} className="h-[110px] w-auto select-none" />
               </div>
             </div>
           </ScrollReveal>

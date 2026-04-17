@@ -6,9 +6,9 @@ import WaitlistForm from "@/components/waitlist-form";
 
 const foxStates = [
   { image: "/images/fox-overwhelmed.png", text: "Most coaches don't ask...", bubble: "bg-[oklch(85%_0.06_230/0.4)]" },
-  { image: "/images/fox-overwhelmed.png", text: "Proof changes everything.", bubble: "bg-[oklch(85%_0.06_150/0.4)]" },
+  { image: "/images/fox-determined.png", text: "Proof changes everything.", bubble: "bg-[oklch(85%_0.06_150/0.4)]" },
   { image: "/images/fox-proud.png", text: "You already have the gold.", bubble: "bg-[oklch(87%_0.06_80/0.4)]" },
-  { image: "/images/fox-proud.png", text: "One result. Ten assets.", bubble: "bg-[oklch(85%_0.05_290/0.4)]" },
+  { image: "/images/fox-excited.png", text: "One result. Ten assets.", bubble: "bg-[oklch(85%_0.05_290/0.4)]" },
   { image: "/images/fox-frustrated.png", text: "Sound familiar?", bubble: "bg-[oklch(85%_0.06_230/0.4)]" },
   { image: "/images/fox-confident.png", text: "This is the new way.", bubble: "bg-[oklch(85%_0.06_150/0.4)]" },
   { image: "/images/fox-cta.png", text: "Let's go!", bubble: "bg-[oklch(87%_0.06_80/0.4)]" },
@@ -81,7 +81,7 @@ export default function Nav() {
             SweatReceipts
           </span>
 
-          <div className="hidden flex-1 lg:block" />
+          <div className="hidden flex-1 md:block" />
 
           {/* Desktop: inline email form */}
           <div className="hidden md:block">
