@@ -157,8 +157,6 @@ body {
   display: flex;
   gap: var(--space-lg);
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding: var(--space-lg);
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding-bottom: var(--space-md);
@@ -169,7 +167,6 @@ body {
 }
 
 .carousel-track > * {
-  scroll-snap-align: start;
   flex-shrink: 0;
 }
 

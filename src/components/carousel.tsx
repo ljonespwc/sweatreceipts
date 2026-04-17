@@ -12,7 +12,6 @@ export default function Carousel({
   variant?: "light" | "dark";
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const itemWidthRef = useRef<number>(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const totalItems = Children.count(children);
 
@@ -20,15 +19,24 @@ export default function Carousel({
     const track = trackRef.current;
     if (!track) return;
 
-    if (!itemWidthRef.current && track.firstElementChild) {
-      itemWidthRef.current =
-        (track.firstElementChild as HTMLElement).offsetWidth +
-        (parseInt(getComputedStyle(track).gap) || 0);
-    }
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (maxScroll <= 0) return;
 
-    const width = itemWidthRef.current || 1;
-    const next = Math.round(track.scrollLeft / width);
-    if (next !== activeIndex) setActiveIndex(next);
+    const progress = track.scrollLeft / maxScroll;
+    const next = Math.round(progress * (totalItems - 1));
+
+    setActiveIndex((prev) => (prev !== next ? next : prev));
+  }
+
+  function scrollToIndex(i: number) {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const targetScroll = (i / (totalItems - 1)) * maxScroll;
+
+    track.scrollTo({ left: targetScroll, behavior: "smooth" });
+    setActiveIndex(i);
   }
 
   return (
@@ -47,7 +55,11 @@ export default function Carousel({
               className="shrink-0 cursor-pointer text-left transition-transform duration-300 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
               {child}
-              <p className={`mt-2 text-center text-xs ${variant === "dark" ? "text-text-muted-on-dark/50" : "text-text-muted/50"}`}>
+              <p className={`mt-2 text-center text-xs transition-colors duration-300 ${
+                i === activeIndex
+                  ? "text-primary font-semibold"
+                  : variant === "dark" ? "text-text-muted-on-dark/50" : "text-text-muted/50"
+              }`}>
                 Click to expand
               </p>
             </button>
@@ -59,25 +71,16 @@ export default function Carousel({
         )}
       </div>
       {totalItems > 1 && (
-        <div className="mt-6 flex justify-center gap-2">
+        <div className="mt-6 flex justify-center gap-3">
           {Array.from({ length: totalItems }).map((_, i) => (
             <button
               key={i}
               aria-label={`Go to slide ${i + 1}`}
-              onClick={() => {
-                const track = trackRef.current;
-                if (!track) return;
-                const item = track.children[i] as HTMLElement;
-                item?.scrollIntoView({
-                  behavior: "smooth",
-                  block: "nearest",
-                  inline: "start",
-                });
-              }}
-              className={`h-2 rounded-full transition-all duration-300 ${
+              onClick={() => scrollToIndex(i)}
+              className={`h-2.5 w-2.5 rounded-full transition-all duration-300 ${
                 i === activeIndex
-                  ? "w-8 bg-primary"
-                  : `w-2 ${variant === "dark" ? "bg-text-muted-on-dark/30" : "bg-text-muted/30"}`
+                  ? "bg-primary"
+                  : `${variant === "dark" ? "bg-text-muted-on-dark/30" : "bg-text-muted/30"}`
               }`}
             />
           ))}
