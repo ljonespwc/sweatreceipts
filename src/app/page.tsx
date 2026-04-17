@@ -76,6 +76,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
+              <p className="mt-2 text-center text-xs italic text-text-muted">A nice review. But it doesn&apos;t show a single result.</p>
             </ScrollReveal>
           </div>
         </div>
@@ -120,13 +121,16 @@ export default function Home() {
 
             {/* Right: quote card mockup */}
             <ScrollReveal animation="slide-in-right" delay={200} className="mt-10 flex justify-center lg:mt-0">
-              <div className="relative overflow-hidden rounded-2xl shadow-lg">
-                <Image src="/images/testimonial-canva.png" alt="Typical Canva testimonial post" width={300} height={300} className="w-[280px] lg:w-[320px]" />
-                <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
-                  <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
-                    Typical Testimonial
+              <div>
+                <div className="relative overflow-hidden rounded-2xl shadow-lg">
+                  <Image src="/images/testimonial-canva.png" alt="Typical Canva testimonial post" width={300} height={300} className="w-[280px] lg:w-[320px]" />
+                  <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
+                    <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
+                      Typical Testimonial
+                    </div>
                   </div>
                 </div>
+                <p className="mt-2 text-center text-xs italic text-text-muted">Looks professional. Says nothing specific.</p>
               </div>
             </ScrollReveal>
           </div>
@@ -211,13 +215,16 @@ export default function Home() {
 
             {/* Stories mockup */}
             <ScrollReveal animation="slide-in-right" delay={300} className="mt-10 flex justify-center lg:mt-0">
-              <div className="relative overflow-hidden rounded-2xl shadow-lg">
-                <Image src="/images/testimonial-text.png" alt="Typical text message testimonial" width={380} height={310} className="w-[300px] lg:w-[380px]" />
-                <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
-                  <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
-                    Typical Testimonial
+              <div>
+                <div className="relative overflow-hidden rounded-2xl shadow-lg">
+                  <Image src="/images/testimonial-text.png" alt="Typical text message testimonial" width={380} height={310} className="w-[300px] lg:w-[380px]" />
+                  <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
+                    <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
+                      Typical Testimonial
+                    </div>
                   </div>
                 </div>
+                <p className="mt-2 text-center text-xs italic text-text-muted">Real and heartfelt. Gone from your feed by tomorrow.</p>
               </div>
             </ScrollReveal>
           </div>
