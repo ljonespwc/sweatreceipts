@@ -36,7 +36,7 @@ export default function Carousel({
       <div
         ref={trackRef}
         onScroll={handleScroll}
-        className="carousel-track px-6 lg:px-0"
+        className="carousel-track"
       >
         {Children.map(children, (child, i) =>
           onItemClick ? (

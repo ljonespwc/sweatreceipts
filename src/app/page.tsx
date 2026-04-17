@@ -27,7 +27,6 @@ export default function Home() {
       {/* ====== HERO (stats-led) ====== */}
       <section className="relative bg-bg mesh-blue px-6 pt-32 pb-24 lg:pt-40 lg:pb-32">
         <div className="mx-auto w-full max-w-5xl">
-          {/* H1 spans full width */}
           <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight text-text">
             83% of happy clients would gladly give a testimonial.
             <br />
@@ -62,12 +61,9 @@ export default function Home() {
                 <strong className="text-text font-semibold">Most industries treat testimonials as decoration.</strong>{" "}
                 A nice logo wall. A quote in the footer.
               </p>
-              <div className="flex items-center gap-4">
-                <p className="text-text font-semibold text-xl">
-                  Fitness is different.
-                </p>
-                <Image src="/images/fox-overwhelmed.png" alt="" width={80} height={115} className="hidden select-none lg:block" />
-              </div>
+              <p className="text-text font-semibold text-xl">
+                Fitness is different.
+              </p>
             </div>
 
             {/* Right: case study mockup, aligned with body text */}
@@ -84,10 +80,13 @@ export default function Home() {
             </ScrollReveal>
           </div>
         </div>
+        <div className="pointer-events-none absolute bottom-4 right-6 hidden lg:block">
+          <Image src="/images/fox-overwhelmed.png" alt="" width={70} height={100} className="h-[100px] w-auto select-none" />
+        </div>
       </section>
 
       {/* ====== WHY FITNESS ====== */}
-      <section className="bg-bg mesh-green px-6 py-24 lg:py-32">
+      <section className="relative bg-bg mesh-green px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-5xl lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-start lg:gap-16">
           {/* Left: copy */}
           <div>
@@ -154,6 +153,9 @@ export default function Home() {
             </p>
           </blockquote>
         </ScrollReveal>
+        <div className="pointer-events-none absolute bottom-4 right-6 hidden lg:block">
+          <Image src="/images/fox-proud.png" alt="" width={70} height={100} className="h-[100px] w-auto select-none" />
+        </div>
       </section>
 
       {/* ====== YOU'VE GOT THE RECEIPTS (merged hero + material) ====== */}
@@ -184,12 +186,9 @@ export default function Home() {
           <div className="mt-10 lg:grid lg:grid-cols-[1fr_auto] lg:items-start lg:gap-12">
             <div>
               <ScrollReveal delay={200}>
-                <div className="flex items-center gap-4">
-                  <p className="text-lg text-text-muted">
-                    On a random Tuesday, one of your clients hands you:
-                  </p>
-                  <Image src="/images/fox-proud.png" alt="" width={80} height={115} className="hidden shrink-0 select-none lg:block" />
-                </div>
+                <p className="text-lg text-text-muted">
+                  On a random Tuesday, one of your clients hands you:
+                </p>
                 <ul className="mt-6 space-y-4">
                   {[
                     "A 40-pound squat PR, logged week by week",
@@ -235,7 +234,7 @@ export default function Home() {
       </section>
 
       {/* ====== WHAT'S POSSIBLE ====== */}
-      <section className="bg-bg mesh-purple px-6 py-24 lg:py-32">
+      <section className="relative bg-bg mesh-purple px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -304,12 +303,9 @@ export default function Home() {
           <WipeSection
             transition={
               <ScrollReveal animation="wipe-trigger" delay={100}>
-                <div className="mt-14 flex items-center justify-center gap-4">
-                  <p className="text-center font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-bold leading-[1.15] tracking-tight text-text">
-                    What if all three disappeared?
-                  </p>
-                  <Image src="/images/fox-frustrated.png" alt="" width={80} height={115} className="hidden shrink-0 select-none lg:block" />
-                </div>
+                <p className="mt-14 text-center font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-bold leading-[1.15] tracking-tight text-text">
+                  What if all three disappeared?
+                </p>
               </ScrollReveal>
             }
             blockers={
@@ -418,20 +414,20 @@ export default function Home() {
             }
           />
         </div>
+        <div className="pointer-events-none absolute bottom-4 right-6 hidden lg:block">
+          <Image src="/images/fox-frustrated.png" alt="" width={70} height={100} className="h-[100px] w-auto select-none" />
+        </div>
       </section>
 
       {/* ====== CAROUSEL (GREEN) ====== */}
-      <section className="relative bg-bg mesh-green px-0 py-28 lg:py-36">
-        <div className="relative mx-auto max-w-6xl">
+      <section className="relative bg-bg mesh-green px-6 py-28 lg:py-36">
+        <div className="relative mx-auto max-w-5xl">
           <ScrollReveal>
-            <div className="flex items-center gap-4 px-6 lg:px-0">
-              <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
-                The testimonial,{" "}
-                <span className="text-primary">reimagined.</span>
-              </h2>
-              <Image src="/images/fox-confident.png" alt="" width={80} height={120} className="hidden shrink-0 select-none lg:block" />
-            </div>
-            <p className="mt-4 px-6 text-lg text-text-muted lg:px-0">
+            <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
+              The testimonial,{" "}
+              <span className="text-primary">reimagined.</span>
+            </h2>
+            <p className="mt-4 text-lg text-text-muted">
               Transformation cards. Case study pages. Extracted quotes. A wall of
               love that updates itself. All from a single client entry.
             </p>
@@ -492,6 +488,9 @@ export default function Home() {
         <MockupModal isOpen={modalOpen} onClose={() => setModalOpen(false)}>
           {carouselModalContent[modalIndex]}
         </MockupModal>
+        <div className="pointer-events-none absolute bottom-4 right-6 hidden lg:block">
+          <Image src="/images/fox-confident.png" alt="" width={70} height={100} className="h-[100px] w-auto select-none" />
+        </div>
       </section>
 
       {/* ====== HOW IT WORKS + CTA (GOLD) ====== */}
@@ -560,17 +559,18 @@ export default function Home() {
         </div>
 
         {/* CTA area — same section, no break */}
-        <div className="mx-auto mt-20 max-w-4xl">
+        <div className="relative mx-auto mt-20 max-w-4xl">
+          {/* Fox mascot - welcoming */}
+          <div className="pointer-events-none absolute -right-4 bottom-0 hidden lg:block">
+            <Image src="/images/fox-cta.png" alt="" width={110} height={160} className="h-[140px] w-auto select-none" />
+          </div>
           <ScrollReveal delay={100}>
             <div className="relative text-center">
-              <div className="flex items-center justify-center gap-4">
-                <p className="font-display text-[clamp(1.25rem,3vw,1.75rem)] font-bold text-text">
-                  Stop losing clients to coaches who show their work.
-                  <br />
-                  Start showing yours.
-                </p>
-                <Image src="/images/fox-cta.png" alt="" width={80} height={120} className="hidden shrink-0 select-none lg:block" />
-              </div>
+              <p className="font-display text-[clamp(1.25rem,3vw,1.75rem)] font-bold text-text">
+                Stop losing clients to coaches who show their work.
+                <br />
+                Start showing yours.
+              </p>
               <div className="mx-auto mt-8 max-w-md">
                 <WaitlistForm variant="light" />
                 <p className="mt-3 text-sm text-text-muted">
