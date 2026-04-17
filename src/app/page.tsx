@@ -28,10 +28,10 @@ export default function Home() {
         <div className="mx-auto w-full max-w-5xl">
           {/* H1 spans full width */}
           <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight text-text">
-            83% of your happy clients would hand you a testimonial.
+            83% of happy clients would gladly give a testimonial.
             <br />
             <span className="text-primary">
-              Only 29% ever get asked.
+              Only 29% are ever asked.
             </span>
           </h1>
 
@@ -42,25 +42,24 @@ export default function Home() {
           <div className="lg:grid lg:grid-cols-[1fr_auto] lg:items-start lg:gap-12">
             <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
               <p>
-                It&apos;s not that you don&apos;t want to ask. It&apos;s that
-                there&apos;s <strong className="text-text font-semibold">no easy way to do it</strong>.
+                It&apos;s not that you don&apos;t want to ask.{" "}
+                <strong className="text-text font-semibold">It&apos;s that there&apos;s no easy way to do it.</strong>
               </p>
               <p>
-                And the cost of ignoring it is steep. Testimonials lift landing
-                page conversion by <strong className="text-text font-semibold">34%</strong>. Before/after imagery lifts it <strong className="text-text font-semibold">83%</strong>.
-                Testimonials with actual numbers close <strong className="text-text font-semibold">61% more deals</strong>.
-                &ldquo;Lost 22 lbs in 12 weeks&rdquo; instead of &ldquo;great
-                coach!&rdquo;
+                And the cost of ignoring it is steep.
+                Testimonials lift landing page conversion by 34%.
+                Before and after imagery lifts it 83%.{" "}
+                <strong className="text-text font-semibold">Testimonials with actual numbers win 61% more clients.</strong>
               </p>
               <p>
-                <strong className="text-text font-semibold">270%</strong> higher purchase likelihood when reviews are present. <strong className="text-text font-semibold">92%</strong> of
-                buyers read them before spending a dollar. <strong className="text-text font-semibold">88%</strong> trust a
-                stranger&apos;s review as much as a friend&apos;s
+                270% higher purchase likelihood when reviews are present.{" "}
+                <strong className="text-text font-semibold">92% of buyers read them before spending a dollar.</strong>{" "}
+                88% trust a stranger&apos;s review as much as a friend&apos;s
                 recommendation.
               </p>
               <p>
-                Most industries treat testimonials as decoration. A nice logo
-                wall. A quote in the footer.
+                <strong className="text-text font-semibold">Most industries treat testimonials as decoration.</strong>{" "}
+                A nice logo wall. A quote in the footer.
               </p>
               <p className="text-text font-semibold text-xl">
                 Fitness is different.
@@ -75,6 +74,7 @@ export default function Home() {
                 dimensions="Full Page"
                 description="Client hero photo, 'Sarah K.'s 12-Week Journey', metrics progression chart, before/after comparison, pull quote, weekly milestones timeline. Coach branding header."
                 badgeColor="teal"
+                banner="Typical Testimonial"
                 className="w-[280px] aspect-[3/4]"
               />
             </ScrollReveal>
@@ -97,18 +97,20 @@ export default function Home() {
             <ScrollReveal delay={100}>
               <div className="mt-8 max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
                 <p>
-                  <strong className="text-text font-semibold">Half of all new fitness revenue comes from word of mouth.</strong>{" "}
-                  Referred clients stay <strong className="text-text font-semibold">37% longer</strong> and spend <strong className="text-text font-semibold">16% more</strong>. But <strong className="text-text font-semibold">82%</strong> of
-                  wellness buyers have moved past &ldquo;just trust me&rdquo;
-                  marketing. They want proof.
+                  Half of all new fitness revenue comes from word of mouth.
+                  Referred clients stay 37% longer and spend 16% more.{" "}
+                  <strong className="text-text font-semibold">But 82% of wellness buyers have moved past &ldquo;just trust me&rdquo;
+                  marketing.</strong>{" "}
+                  They want proof.
                 </p>
                 <p>
                   Your prospects have been burned before. Other coaches, other
                   programs, other promises that didn&apos;t deliver. By the time
                   they find you, they&apos;re skeptical of everyone—even the
-                  coaches who actually get results. <strong className="text-text font-semibold">The only thing that cuts
-                  through?</strong> Someone who looks like them, who started where they
-                  started, with numbers that tell the real story.
+                  coaches who actually get results.{" "}
+                  <strong className="text-text font-semibold">The only thing that cuts
+                  through? Someone who looks like them, who started where they
+                  started, with numbers that tell the real story.</strong>
                 </p>
                 <p className="text-text font-semibold text-xl">
                   That&apos;s a testimonial. That&apos;s a receipt.
@@ -125,6 +127,7 @@ export default function Home() {
               dimensions="1080 × 1080"
               description="Large quotation marks. 'I tried three trainers before Coach Rivera. This was the first time I actually saw my numbers change.' Attribution: Jess M., 16-week client. Coach branding at bottom."
               badgeColor="amber"
+              banner="Typical Testimonial"
               className="w-[280px] aspect-square lg:w-[340px]"
             />
           </ScrollReveal>
@@ -132,12 +135,12 @@ export default function Home() {
 
         {/* Full-width blockquote below the two columns */}
         <ScrollReveal delay={200}>
-          <blockquote className="mx-auto mt-12 max-w-5xl rounded-2xl border-l-4 border-primary bg-primary-light px-8 py-8">
+          <blockquote className="mx-auto mt-12 max-w-5xl rounded-2xl border-l-4 border-[oklch(75%_0.12_80)] bg-[oklch(94%_0.04_80)] px-8 py-8">
             <p className="text-lg leading-relaxed text-text">
               Coaches who showcase structured proof convert at{" "}
-              <strong className="text-primary font-bold">34–40%</strong>.
+              <strong className="text-[oklch(45%_0.15_145)] font-bold">34–40%</strong>.
               Coaches who don&apos;t?{" "}
-              <strong className="font-bold">10–20%</strong>. Same leads. Same
+              <strong className="text-[oklch(45%_0.22_20)] font-bold">10–20%</strong>. Same leads. Same
               effort. Two to three times the revenue.
             </p>
             <p className="mt-4 text-base text-text-muted">
@@ -161,13 +164,14 @@ export default function Home() {
 
           <ScrollReveal delay={100}>
             <div className="mt-8 max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
-              <p className="text-text font-semibold text-xl">
-                You get a woman in tears—happy tears—because she finally fits
-                into her wedding dress.
+              <p className="text-xl">
+                This isn&apos;t a five-star rating on a product page.{" "}
+                <strong className="text-text font-semibold">You get a
+                woman in tears—happy tears—because she finally fits into her
+                wedding dress.</strong>
               </p>
               <p>
-                That&apos;s not a generic five-star review. That&apos;s proof
-                that changes lives. And you see it every week.
+                That&apos;s proof that changes lives. And you see it every week.
               </p>
             </div>
           </ScrollReveal>
@@ -200,17 +204,10 @@ export default function Home() {
               </ScrollReveal>
 
               <ScrollReveal delay={300}>
-                <div className="mt-10 max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
-                  <p>
-                    And where does it go? Camera roll. Voxer thread. Google Doc
-                    nobody opens. A text buried under nine newer ones by Friday.
-                  </p>
-                  <p className="text-lg leading-relaxed text-text-muted">
-                    SweatReceipts turns what you already collect into professional
-                    cards, case studies, and showcase pages. <strong className="text-text font-semibold">One entry. A full
-                    marketing library on your site and social media.</strong>
-                  </p>
-                </div>
+                <p className="mt-10 max-w-[65ch] text-lg leading-relaxed text-text-muted">
+                  And where does it go? Camera roll. Voxer thread. Google Doc
+                  nobody opens. <strong className="text-text font-semibold">A text buried under nine newer ones by Friday.</strong>
+                </p>
               </ScrollReveal>
             </div>
 
@@ -222,6 +219,7 @@ export default function Home() {
                 dimensions="1080 × 1920"
                 description="Full-height layout. Before/after photos stacked vertically, client name, metrics: -22 lbs, BF 28% → 19%, Squat PR +40 lbs. Swipe-up CTA. Coach branding."
                 badgeColor="coral"
+                banner="Typical Testimonial"
                 className="w-[220px] aspect-[9/16] lg:rotate-1 lg:hover:rotate-0 transition-transform duration-500"
               />
             </ScrollReveal>
@@ -244,26 +242,29 @@ export default function Home() {
           <ScrollReveal delay={100}>
             <div className="mt-8 max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
               <p>
-                That single client result you just read about? It doesn&apos;t
-                make one Instagram post. <strong className="text-text font-semibold">It makes ten.</strong>
+                That client win you celebrated last week?{" "}
+                <strong className="text-text font-semibold">It doesn&apos;t make one Instagram post. It makes ten.</strong>
               </p>
               <p>
                 A LinkedIn carousel. An Instagram card. A Reel. A case study
                 page on your website. Three extracted quotes for your email
-                signature, your sales page, your DMs. A gallery entry that
-                updates your website automatically. All from one client&apos;s
-                results.
+                signature, your sales page, your DMs.{" "}
+                <strong className="text-text font-semibold">A gallery entry that
+                updates your website automatically.</strong>{" "}
+                All from one client&apos;s results.
               </p>
               <p>
-                Case studies built as stories are <strong className="text-text font-semibold">22 times more memorable</strong> than
-                raw facts. Systematic repurposing boosts reach by <strong className="text-text font-semibold">300%</strong>. Same
-                asset, reformatted for each platform.
+                Case studies built as stories are 22 times more memorable
+                than raw facts.{" "}
+                <strong className="text-text font-semibold">Systematic repurposing boosts reach by 300%.</strong>{" "}
+                Same asset, reformatted for each platform.
               </p>
               <p>
                 The coaches filling their rosters right now aren&apos;t working
-                harder than you. They&apos;re <strong className="text-text font-semibold">turning every client result into
-                marketing that runs without them</strong>. On their website. In their
-                email. Across every platform. Twenty-four hours a day.
+                harder than you.{" "}
+                <strong className="text-text font-semibold">They&apos;re turning every client result into
+                marketing that runs without them.</strong>{" "}
+                On their website. In their email. Across every platform. Twenty-four hours a day.
               </p>
             </div>
           </ScrollReveal>
@@ -271,7 +272,7 @@ export default function Home() {
       </section>
 
       {/* ====== THREE BLOCKERS ====== */}
-      <section className="bg-surface mesh-rose px-6 py-24 lg:py-32">
+      <section className="bg-surface mesh-blue px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -293,7 +294,7 @@ export default function Home() {
                 <ScrollReveal delay={100}>
                   <div className="blocker-item" data-blocker="0">
                     <p className="font-display text-2xl font-bold leading-snug text-text">
-                      &ldquo;You don&apos;t ask. At least not on purpose.&rdquo;
+                      &ldquo;You don&apos;t ask. Not the way you should.&rdquo;
                     </p>
                     <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-text-muted">
                       83% of your satisfied clients will say yes to a testimonial if
@@ -348,7 +349,7 @@ export default function Home() {
                         </p>
                         <p className="mt-2 text-base leading-relaxed text-text-muted">
                           Send a magic link after any milestone. Your client fills out a
-                          simple form (photos, their story, permission) on their own time.
+                          simple form (their story, their words) on their own time.
                           No awkward conversation.
                         </p>
                       </div>
@@ -376,17 +377,16 @@ export default function Home() {
                   <div data-resolution="2" className="rounded-2xl border-l-4 border-primary bg-bg p-8 transition-opacity duration-150">
                     <div className="flex items-start gap-3">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-primary">
-                        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-                        <polyline points="9 22 9 12 15 12 15 22" />
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
                       </svg>
                       <div>
                         <p className="font-display text-xl font-bold text-primary">
-                          Every result gets a home.
+                          Nothing gets lost. Everything gets used.
                         </p>
                         <p className="mt-2 text-base leading-relaxed text-text-muted">
-                          Your client adds the photos, the story, the numbers. It
-                          becomes a case study, a card, a quote—something that works for
-                          you long after the session ends.
+                          The photos, the metrics, the story — they go straight into a
+                          case study, a card, and a gallery on your site. Every result
+                          accounted for. None forgotten.
                         </p>
                       </div>
                     </div>
@@ -474,8 +474,8 @@ export default function Home() {
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
-              Built for coaches who&apos;d rather{" "}
-              <span className="text-primary">coach than design.</span>
+              Less time in Canva.{" "}
+              <span className="text-primary">More time with clients.</span>
             </h2>
           </ScrollReveal>
 
@@ -493,8 +493,8 @@ export default function Home() {
                     Enter your client&apos;s transformation.
                   </p>
                   <p className="mt-2 text-base leading-relaxed text-text-muted">
-                    Whatever you&apos;ve got: body comp, photos, measurements, a
-                    testimonial. Add what you have. Skip what you don&apos;t. Two
+                    Whatever you&apos;ve got—body comp, photos, measurements, a
+                    testimonial—add what you have. Skip what you don&apos;t. Two
                     minutes.
                   </p>
                 </div>
@@ -510,7 +510,7 @@ export default function Home() {
                   </p>
                   <p className="mt-2 text-base leading-relaxed text-text-muted">
                     Structured case studies, extracted quotes, professional cards
-                    in three formats: Instagram, Stories, LinkedIn. Ready to use.
+                    in three formats: Instagram, Facebook, LinkedIn. Ready to use.
                   </p>
                 </div>
               </ScrollReveal>
@@ -564,16 +564,14 @@ export default function Home() {
               <div className="mx-auto mb-8 h-px w-[200px] bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
 
               <p className="font-display text-[clamp(1.25rem,3vw,1.75rem)] font-bold text-text">
-                Your clients&apos; results deserve better than a Canva
-                template.
+                Stop losing clients to coaches who show their work.
                 <br />
-                Be the first to give them that.
+                Start showing yours.
               </p>
               <div className="mx-auto mt-8 max-w-md">
                 <WaitlistForm variant="light" />
                 <p className="mt-3 text-sm text-text-muted">
-                  Free. No credit card. We&apos;ll let you know the moment we
-                  launch.
+                  We&apos;ll let you know the moment we launch.
                 </p>
               </div>
             </div>

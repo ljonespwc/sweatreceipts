@@ -24,6 +24,7 @@ export default function MockupPlaceholder({
   badgeColor = "coral",
   variant = "light",
   className = "",
+  banner,
 }: {
   assetType: string;
   format?: string;
@@ -32,6 +33,7 @@ export default function MockupPlaceholder({
   badgeColor?: BadgeColor;
   variant?: "light" | "dark";
   className?: string;
+  banner?: string;
 }) {
   const isLight = variant === "light";
   const colors = isLight ? badgeColors : darkBadgeColors;
@@ -44,6 +46,19 @@ export default function MockupPlaceholder({
           : "bg-white/[0.07] border border-white/[0.12] shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
       } ${className}`}
     >
+      {/* Corner banner ribbon */}
+      {banner && (
+        <div className="pointer-events-none absolute -right-8 top-11 z-10 rotate-45">
+          <div className={`px-10 py-1 text-center text-[9px] font-bold uppercase tracking-wider ${
+            isLight
+              ? "bg-text/80 text-white"
+              : "bg-white/80 text-bg-dark"
+          }`}>
+            {banner}
+          </div>
+        </div>
+      )}
+
       {/* Top edge light catch */}
       <div
         className={`pointer-events-none absolute inset-x-0 top-0 h-px ${
