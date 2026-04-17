@@ -69,17 +69,14 @@ export default function Home() {
 
             {/* Right: case study mockup, aligned with body text */}
             <ScrollReveal animation="slide-in-right" delay={300} className="mt-12 hidden lg:mt-0 lg:block">
-              <div className="relative">
-                <div className="glass-glow-light pointer-events-none absolute -inset-8 rounded-3xl" />
-                <MockupPlaceholder
-                  assetType="Case Study"
-                  format="Web Page"
-                  dimensions="Full Page"
-                  description="Client hero photo, 'Sarah K.'s 12-Week Journey', metrics progression chart, before/after comparison, pull quote, weekly milestones timeline. Coach branding header."
-                  badgeColor="teal"
-                  className="relative w-[280px] aspect-[3/4]"
-                />
-              </div>
+              <MockupPlaceholder
+                assetType="Case Study"
+                format="Web Page"
+                dimensions="Full Page"
+                description="Client hero photo, 'Sarah K.'s 12-Week Journey', metrics progression chart, before/after comparison, pull quote, weekly milestones timeline. Coach branding header."
+                badgeColor="teal"
+                className="w-[280px] aspect-[3/4]"
+              />
             </ScrollReveal>
           </div>
         </div>
@@ -122,17 +119,14 @@ export default function Home() {
 
           {/* Right: quote card mockup */}
           <ScrollReveal animation="slide-in-right" delay={200} className="mt-10 flex justify-center lg:mt-0">
-            <div className="relative">
-              <div className="glass-glow-light pointer-events-none absolute -inset-8 rounded-3xl" />
-              <MockupPlaceholder
-                assetType="Quote Card"
-                format="Social Share"
-                dimensions="1080 × 1080"
-                description="Large quotation marks. 'I tried three trainers before Coach Rivera. This was the first time I actually saw my numbers change.' Attribution: Jess M., 16-week client. Coach branding at bottom."
-                badgeColor="amber"
-                className="relative w-[280px] aspect-square lg:w-[340px]"
-              />
-            </div>
+            <MockupPlaceholder
+              assetType="Quote Card"
+              format="Social Share"
+              dimensions="1080 × 1080"
+              description="Large quotation marks. 'I tried three trainers before Coach Rivera. This was the first time I actually saw my numbers change.' Attribution: Jess M., 16-week client. Coach branding at bottom."
+              badgeColor="amber"
+              className="w-[280px] aspect-square lg:w-[340px]"
+            />
           </ScrollReveal>
         </div>
 
@@ -222,17 +216,14 @@ export default function Home() {
 
             {/* Stories mockup */}
             <ScrollReveal animation="slide-in-right" delay={300} className="mt-10 hidden lg:mt-0 lg:flex lg:justify-center">
-              <div className="relative">
-                <div className="glass-glow-light pointer-events-none absolute -inset-8 rounded-3xl" />
-                <MockupPlaceholder
-                  assetType="Transformation Card"
-                  format="Stories"
-                  dimensions="1080 × 1920"
-                  description="Full-height layout. Before/after photos stacked vertically, client name, metrics: -22 lbs, BF 28% → 19%, Squat PR +40 lbs. Swipe-up CTA. Coach branding."
-                  badgeColor="coral"
-                  className="relative w-[220px] aspect-[9/16] lg:rotate-1 lg:hover:rotate-0 transition-transform duration-500"
-                />
-              </div>
+              <MockupPlaceholder
+                assetType="Transformation Card"
+                format="Stories"
+                dimensions="1080 × 1920"
+                description="Full-height layout. Before/after photos stacked vertically, client name, metrics: -22 lbs, BF 28% → 19%, Squat PR +40 lbs. Swipe-up CTA. Coach branding."
+                badgeColor="coral"
+                className="w-[220px] aspect-[9/16] lg:rotate-1 lg:hover:rotate-0 transition-transform duration-500"
+              />
             </ScrollReveal>
           </div>
         </div>
