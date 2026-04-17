@@ -26,10 +26,6 @@ export default function Home() {
 
       {/* ====== HERO (stats-led) ====== */}
       <section className="relative bg-bg mesh-blue px-6 pt-32 pb-24 lg:pt-40 lg:pb-32">
-        {/* Fox mascot - overwhelmed */}
-        <div className="pointer-events-none absolute bottom-8 right-8 hidden opacity-90 lg:block">
-          <Image src="/images/fox-overwhelmed.png" alt="" width={180} height={260} className="select-none" />
-        </div>
         <div className="mx-auto w-full max-w-5xl">
           {/* H1 spans full width */}
           <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight text-text">
@@ -66,13 +62,16 @@ export default function Home() {
                 <strong className="text-text font-semibold">Most industries treat testimonials as decoration.</strong>{" "}
                 A nice logo wall. A quote in the footer.
               </p>
-              <p className="text-text font-semibold text-xl">
-                Fitness is different.
-              </p>
+              <div className="flex items-center gap-4">
+                <p className="text-text font-semibold text-xl">
+                  Fitness is different.
+                </p>
+                <Image src="/images/fox-overwhelmed.png" alt="" width={80} height={115} className="hidden select-none lg:block" />
+              </div>
             </div>
 
             {/* Right: case study mockup, aligned with body text */}
-            <ScrollReveal animation="slide-in-right" delay={300} className="mt-12 hidden lg:mt-0 lg:block">
+            <ScrollReveal animation="slide-in-right" delay={300} className="mt-12 flex justify-center lg:mt-0 lg:block">
               <MockupPlaceholder
                 assetType="Case Study"
                 format="Web Page"
@@ -159,10 +158,6 @@ export default function Home() {
 
       {/* ====== YOU'VE GOT THE RECEIPTS (merged hero + material) ====== */}
       <section className="relative bg-surface mesh-gold px-6 py-24 lg:py-32">
-        {/* Fox mascot - proud */}
-        <div className="pointer-events-none absolute bottom-8 left-8 hidden opacity-90 lg:block">
-          <Image src="/images/fox-proud.png" alt="" width={160} height={230} className="select-none" />
-        </div>
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -189,9 +184,12 @@ export default function Home() {
           <div className="mt-10 lg:grid lg:grid-cols-[1fr_auto] lg:items-start lg:gap-12">
             <div>
               <ScrollReveal delay={200}>
-                <p className="text-lg text-text-muted">
-                  On a random Tuesday, one of your clients hands you:
-                </p>
+                <div className="flex items-center gap-4">
+                  <p className="text-lg text-text-muted">
+                    On a random Tuesday, one of your clients hands you:
+                  </p>
+                  <Image src="/images/fox-proud.png" alt="" width={80} height={115} className="hidden shrink-0 select-none lg:block" />
+                </div>
                 <ul className="mt-6 space-y-4">
                   {[
                     "A 40-pound squat PR, logged week by week",
@@ -221,7 +219,7 @@ export default function Home() {
             </div>
 
             {/* Stories mockup */}
-            <ScrollReveal animation="slide-in-right" delay={300} className="mt-10 hidden lg:mt-0 lg:flex lg:justify-center">
+            <ScrollReveal animation="slide-in-right" delay={300} className="mt-10 flex justify-center lg:mt-0">
               <MockupPlaceholder
                 assetType="Transformation Card"
                 format="Stories"
@@ -248,44 +246,53 @@ export default function Home() {
             </h2>
           </ScrollReveal>
 
-          <ScrollReveal delay={100}>
-            <div className="mt-8 max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
-              <p>
-                That client win you celebrated last week?{" "}
-                <strong className="text-text font-semibold">It doesn&apos;t make one Instagram post. It makes ten.</strong>
-              </p>
-              <p>
-                A LinkedIn carousel. An Instagram card. A Reel. A case study
-                page on your website. Three extracted quotes for your email
-                signature, your sales page, your DMs.{" "}
-                <strong className="text-text font-semibold">A gallery entry that
-                updates your website automatically.</strong>{" "}
-                All from one client&apos;s results.
-              </p>
-              <p>
-                Case studies built as stories are 22 times more memorable
-                than raw facts.{" "}
-                <strong className="text-text font-semibold">Systematic repurposing boosts reach by 300%.</strong>{" "}
-                Same asset, reformatted for each platform.
-              </p>
-              <p>
-                The coaches filling their rosters right now aren&apos;t working
-                harder than you.{" "}
-                <strong className="text-text font-semibold">They&apos;re turning every client result into
-                marketing that runs without them.</strong>{" "}
-                On their website. In their email. Across every platform. Twenty-four hours a day.
-              </p>
-            </div>
-          </ScrollReveal>
+          <div className="mt-8 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
+            <ScrollReveal delay={100}>
+              <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
+                <p>
+                  That client win you celebrated last week?{" "}
+                  <strong className="text-text font-semibold">It doesn&apos;t make one Instagram post. It makes ten.</strong>
+                </p>
+                <p>
+                  A LinkedIn carousel. An Instagram card. A Reel. A case study
+                  page on your website. Three extracted quotes for your email
+                  signature, your sales page, your DMs.{" "}
+                  <strong className="text-text font-semibold">A gallery entry that
+                  updates your website automatically.</strong>{" "}
+                  All from one client&apos;s results.
+                </p>
+                <p>
+                  Case studies built as stories are 22 times more memorable
+                  than raw facts.{" "}
+                  <strong className="text-text font-semibold">Systematic repurposing boosts reach by 300%.</strong>{" "}
+                  Same asset, reformatted for each platform.
+                </p>
+                <p>
+                  The coaches filling their rosters right now aren&apos;t working
+                  harder than you.{" "}
+                  <strong className="text-text font-semibold">They&apos;re turning every client result into
+                  marketing that runs without them.</strong>{" "}
+                  On their website. In their email. Across every platform. Twenty-four hours a day.
+                </p>
+              </div>
+            </ScrollReveal>
+
+            {/* Cards fan image */}
+            <ScrollReveal animation="slide-in-right" delay={200} className="mt-10 flex justify-center lg:mt-0 lg:items-center">
+              <Image
+                src="/images/cards-fan.png"
+                alt="Marketing cards fanned out"
+                width={480}
+                height={270}
+                className="select-none"
+              />
+            </ScrollReveal>
+          </div>
         </div>
       </section>
 
       {/* ====== THREE BLOCKERS ====== */}
       <section className="relative bg-surface mesh-blue px-6 py-24 lg:py-32">
-        {/* Fox mascot - frustrated */}
-        <div className="pointer-events-none absolute top-12 right-8 hidden opacity-90 lg:block">
-          <Image src="/images/fox-frustrated.png" alt="" width={150} height={220} className="select-none" />
-        </div>
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -297,9 +304,12 @@ export default function Home() {
           <WipeSection
             transition={
               <ScrollReveal animation="wipe-trigger" delay={100}>
-                <p className="mt-14 text-center font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-bold leading-[1.15] tracking-tight text-text">
-                  What if all three disappeared?
-                </p>
+                <div className="mt-14 flex items-center justify-center gap-4">
+                  <p className="text-center font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-bold leading-[1.15] tracking-tight text-text">
+                    What if all three disappeared?
+                  </p>
+                  <Image src="/images/fox-frustrated.png" alt="" width={80} height={115} className="hidden shrink-0 select-none lg:block" />
+                </div>
               </ScrollReveal>
             }
             blockers={
@@ -412,16 +422,15 @@ export default function Home() {
 
       {/* ====== CAROUSEL (GREEN) ====== */}
       <section className="relative bg-bg mesh-green px-0 py-28 lg:py-36">
-        {/* Fox mascot - confident */}
-        <div className="pointer-events-none absolute bottom-8 left-8 z-10 hidden opacity-90 lg:block">
-          <Image src="/images/fox-confident.png" alt="" width={160} height={240} className="select-none" />
-        </div>
         <div className="relative mx-auto max-w-6xl">
           <ScrollReveal>
-            <h2 className="px-6 font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text lg:px-0">
-              The testimonial,{" "}
-              <span className="text-primary">reimagined.</span>
-            </h2>
+            <div className="flex items-center gap-4 px-6 lg:px-0">
+              <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
+                The testimonial,{" "}
+                <span className="text-primary">reimagined.</span>
+              </h2>
+              <Image src="/images/fox-confident.png" alt="" width={80} height={120} className="hidden shrink-0 select-none lg:block" />
+            </div>
             <p className="mt-4 px-6 text-lg text-text-muted lg:px-0">
               Transformation cards. Case study pages. Extracted quotes. A wall of
               love that updates itself. All from a single client entry.
@@ -552,17 +561,16 @@ export default function Home() {
 
         {/* CTA area — same section, no break */}
         <div className="mx-auto mt-20 max-w-4xl">
-          {/* Fox mascot - welcoming */}
-          <div className="pointer-events-none absolute bottom-0 right-8 hidden opacity-90 lg:block">
-            <Image src="/images/fox-cta.png" alt="" width={150} height={230} className="select-none" />
-          </div>
           <ScrollReveal delay={100}>
             <div className="relative text-center">
-              <p className="font-display text-[clamp(1.25rem,3vw,1.75rem)] font-bold text-text">
-                Stop losing clients to coaches who show their work.
-                <br />
-                Start showing yours.
-              </p>
+              <div className="flex items-center justify-center gap-4">
+                <p className="font-display text-[clamp(1.25rem,3vw,1.75rem)] font-bold text-text">
+                  Stop losing clients to coaches who show their work.
+                  <br />
+                  Start showing yours.
+                </p>
+                <Image src="/images/fox-cta.png" alt="" width={80} height={120} className="hidden shrink-0 select-none lg:block" />
+              </div>
               <div className="mx-auto mt-8 max-w-md">
                 <WaitlistForm variant="light" />
                 <p className="mt-3 text-sm text-text-muted">
