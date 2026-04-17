@@ -14,6 +14,36 @@ Format:
 
 ---
 
+## 2026-04-16 (late evening)
+
+- **Major section restructure + copy overhaul.** Stats section promoted to hero (light bg, full-width H1, no form). Old hero merged with Material is Gold into "You've got the receipts" section. Redundant 5-asset grid removed (carousel covers it).
+- **Section-by-section copy edits with Lance.** Reworked every section's heading and body copy for clarity, coaching-native language, and reduced redundancy. Key changes:
+  - Hero: "83% of happy clients would gladly give a testimonial. Only 29% are ever asked."
+  - Why Fitness: kept, strengthened bolding on phrases not numbers
+  - Receipts: "This isn't a five-star rating on a product page" setup, removed SweatReceipts pitch (covered below)
+  - What's Possible: "That client win you celebrated last week?"
+  - Blockers: "Not the way you should", resolutions rewritten ("Nothing gets lost. Everything gets used.")
+  - How It Works: "Less time in Canva. More time with clients."
+  - CTA: "Stop losing clients to coaches who show their work. Start showing yours."
+- **Apple TV gradient mesh backgrounds** on every light section (blue, green, gold, teal, blue, fresh, warm). Intensity tuned with Lance — softer version saved (L 83-89%, C 0.05-0.09).
+- **Scroll-driven blocker/resolution fades.** Blockers fade out progressively as you scroll; resolutions fade in. Direct DOM mutation with rAF throttling, no React re-renders on scroll.
+- **Nav: inline email form** on desktop, scroll-to-CTA on mobile.
+- **Carousel heading:** "The testimonial, reimagined." Uniform square cards.
+- **Callout blockquote:** amber background with green (34-40%) and red (10-20%) stat colors.
+- **"Typical Testimonial" corner banners** on first three mockup placeholders.
+- **Bullet list hover highlight** matches section mesh color (gold).
+- **Glass mockup glow wrappers removed** — glass blurs the section mesh naturally.
+- **Code cleanup** via 3-agent review: wipe-section rAF throttling, carousel cached getComputedStyle, modal redundant scroll lock removed, `font-display` token used everywhere.
+- **Typeset + layout skill passes:** heading leading tightened (1.12), tracking-tight, body text hierarchy (text-lg vs text-base), 4-tier section padding rhythm.
+- **CTA section switched to light background.** Only carousel stays dark.
+- Deployed to Vercel production via CLI.
+
+### Next up
+
+- Run remaining impeccable skills: `colorize`, `animate`, `adapt`, `page-cro`, `critique`, `delight`, `polish`
+- **Imagery is the top priority.** Replace placeholder mockups with real/generated images. Add strategic placeholder images throughout sections. This is the single highest-impact thing left.
+- Connect GitHub auto-deploys to Vercel (currently CLI-only)
+
 ## 2026-04-16 (evening)
 
 - **Visual overhaul of landing page complete.** Major structural and visual improvements across all 9 sections.
