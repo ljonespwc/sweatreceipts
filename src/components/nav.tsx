@@ -21,7 +21,7 @@ export default function Nav() {
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-        <span className="font-[family-name:var(--font-bricolage)] text-xl font-bold tracking-tight text-text">
+        <span className="font-display text-xl font-bold tracking-tight text-text">
           SweatReceipts
         </span>
 

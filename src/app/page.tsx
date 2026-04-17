@@ -27,7 +27,7 @@ export default function Home() {
       <section className="relative bg-bg mesh-blue px-6 pt-32 pb-24 lg:pt-40 lg:pb-32">
         <div className="mx-auto w-full max-w-5xl">
           {/* H1 spans full width */}
-          <h1 className="font-[family-name:var(--font-bricolage)] text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight text-text">
+          <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight text-text">
             83% of your happy clients would hand you a testimonial.
             <br />
             <span className="text-primary">
@@ -91,7 +91,7 @@ export default function Home() {
           {/* Left: copy */}
           <div>
             <ScrollReveal>
-              <h2 className="font-[family-name:var(--font-bricolage)] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
+              <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
                 In fitness, proof isn&apos;t decoration.{" "}
                 <span className="text-primary">It&apos;s the whole business.</span>
               </h2>
@@ -159,7 +159,7 @@ export default function Home() {
       <section className="bg-surface mesh-gold px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
-            <h2 className="font-[family-name:var(--font-bricolage)] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
+            <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
               You&apos;ve got the receipts.{" "}
               <span className="text-primary">Now show them off.</span>
             </h2>
@@ -196,7 +196,7 @@ export default function Home() {
                     'A spouse who messages you: "I have my wife back"',
                   ].map((item, i) => (
                     <li key={i}>
-                      <span className="-mx-3 inline-flex items-start gap-3 rounded-lg px-3 py-1.5 transition-colors duration-200 lg:hover:bg-primary/[0.07]">
+                      <span className="-mx-3 inline-flex items-start gap-3 rounded-lg px-3 py-1.5 transition-colors duration-200 lg:hover:bg-[oklch(88%_0.08_80/0.5)]">
                         <span className="mt-2 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-primary shadow-[0_0_6px_oklch(62%_0.2_25/0.4)]" />
                         <span className="text-lg text-text">{item}</span>
                       </span>
@@ -242,7 +242,7 @@ export default function Home() {
       <section className="bg-bg mesh-teal px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
-            <h2 className="font-[family-name:var(--font-bricolage)] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
+            <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
               One transformation. Ten marketing assets.{" "}
               <span className="text-primary">
                 Working for you around the clock.
@@ -283,7 +283,7 @@ export default function Home() {
       <section className="bg-surface mesh-rose px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
-            <h2 className="font-[family-name:var(--font-bricolage)] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
+            <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
               Three things standing between you and{" "}
               <span className="text-primary">more clients.</span>
             </h2>
@@ -292,7 +292,7 @@ export default function Home() {
           <WipeSection
             transition={
               <ScrollReveal animation="wipe-trigger" delay={100}>
-                <p className="mt-14 text-center font-[family-name:var(--font-bricolage)] text-[clamp(1.5rem,3.5vw,2.25rem)] font-bold leading-[1.15] tracking-tight text-text">
+                <p className="mt-14 text-center font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-bold leading-[1.15] tracking-tight text-text">
                   What if all three disappeared?
                 </p>
               </ScrollReveal>
@@ -300,8 +300,8 @@ export default function Home() {
             blockers={
               <div className="space-y-10">
                 <ScrollReveal delay={100}>
-                  <div className="blocker-item">
-                    <p className="font-[family-name:var(--font-bricolage)] text-2xl font-bold leading-snug text-text">
+                  <div className="blocker-item" data-blocker="0">
+                    <p className="font-display text-2xl font-bold leading-snug text-text">
                       &ldquo;You don&apos;t ask. At least not on purpose.&rdquo;
                     </p>
                     <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-text-muted">
@@ -313,8 +313,8 @@ export default function Home() {
                 </ScrollReveal>
 
                 <ScrollReveal delay={200}>
-                  <div className="blocker-item">
-                    <p className="font-[family-name:var(--font-bricolage)] text-2xl font-bold leading-snug text-text">
+                  <div className="blocker-item" data-blocker="1">
+                    <p className="font-display text-2xl font-bold leading-snug text-text">
                       &ldquo;It takes forever.&rdquo;
                     </p>
                     <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-text-muted">
@@ -328,8 +328,8 @@ export default function Home() {
                 </ScrollReveal>
 
                 <ScrollReveal delay={300}>
-                  <div className="blocker-item">
-                    <p className="font-[family-name:var(--font-bricolage)] text-2xl font-bold leading-snug text-text">
+                  <div className="blocker-item" data-blocker="2">
+                    <p className="font-display text-2xl font-bold leading-snug text-text">
                       &ldquo;Your best results have no home.&rdquo;
                     </p>
                     <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-text-muted">
@@ -345,15 +345,14 @@ export default function Home() {
             }
             resolutions={
               <div className="mt-10 space-y-8 lg:mt-0">
-                <ScrollReveal animation="resolution-card" delay={200}>
-                  <div className="rounded-2xl border-l-4 border-primary bg-bg p-8">
+                  <div data-resolution="0" className="rounded-2xl border-l-4 border-primary bg-bg p-8 transition-opacity duration-150">
                     <div className="flex items-start gap-3">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-primary">
                         <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" />
                         <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" />
                       </svg>
                       <div>
-                        <p className="font-[family-name:var(--font-bricolage)] text-xl font-bold text-primary">
+                        <p className="font-display text-xl font-bold text-primary">
                           A link asks for you.
                         </p>
                         <p className="mt-2 text-base leading-relaxed text-text-muted">
@@ -364,17 +363,15 @@ export default function Home() {
                       </div>
                     </div>
                   </div>
-                </ScrollReveal>
 
-                <ScrollReveal animation="resolution-card" delay={400}>
-                  <div className="rounded-2xl border-l-4 border-primary bg-bg p-8">
+                  <div data-resolution="1" className="rounded-2xl border-l-4 border-primary bg-bg p-8 transition-opacity duration-150">
                     <div className="flex items-start gap-3">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-primary">
                         <circle cx="12" cy="12" r="10" />
                         <path d="M12 6v6l4 2" />
                       </svg>
                       <div>
-                        <p className="font-[family-name:var(--font-bricolage)] text-xl font-bold text-primary">
+                        <p className="font-display text-xl font-bold text-primary">
                           Under two minutes, not sixty.
                         </p>
                         <p className="mt-2 text-base leading-relaxed text-text-muted">
@@ -384,17 +381,15 @@ export default function Home() {
                       </div>
                     </div>
                   </div>
-                </ScrollReveal>
 
-                <ScrollReveal animation="resolution-card" delay={600}>
-                  <div className="rounded-2xl border-l-4 border-primary bg-bg p-8">
+                  <div data-resolution="2" className="rounded-2xl border-l-4 border-primary bg-bg p-8 transition-opacity duration-150">
                     <div className="flex items-start gap-3">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-primary">
                         <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
                         <polyline points="9 22 9 12 15 12 15 22" />
                       </svg>
                       <div>
-                        <p className="font-[family-name:var(--font-bricolage)] text-xl font-bold text-primary">
+                        <p className="font-display text-xl font-bold text-primary">
                           Every result gets a home.
                         </p>
                         <p className="mt-2 text-base leading-relaxed text-text-muted">
@@ -405,7 +400,6 @@ export default function Home() {
                       </div>
                     </div>
                   </div>
-                </ScrollReveal>
               </div>
             }
           />
@@ -417,7 +411,7 @@ export default function Home() {
         <div className="glow-coral absolute inset-0 pointer-events-none" />
         <div className="relative mx-auto max-w-6xl">
           <ScrollReveal>
-            <h2 className="px-6 font-[family-name:var(--font-bricolage)] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text-on-dark lg:px-0">
+            <h2 className="px-6 font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text-on-dark lg:px-0">
               The testimonial,{" "}
               <span className="text-primary">reimagined.</span>
             </h2>
@@ -488,7 +482,7 @@ export default function Home() {
       <section className="bg-bg mesh-fresh px-6 py-20 lg:py-28">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
-            <h2 className="font-[family-name:var(--font-bricolage)] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
+            <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
               Built for coaches who&apos;d rather{" "}
               <span className="text-primary">coach than design.</span>
             </h2>
@@ -578,7 +572,7 @@ export default function Home() {
               {/* Accent line */}
               <div className="mx-auto mb-8 h-px w-[200px] bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
 
-              <p className="font-[family-name:var(--font-bricolage)] text-[clamp(1.25rem,3vw,1.75rem)] font-bold text-text">
+              <p className="font-display text-[clamp(1.25rem,3vw,1.75rem)] font-bold text-text">
                 Your clients&apos; results deserve better than a Canva
                 template.
                 <br />

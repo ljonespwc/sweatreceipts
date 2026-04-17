@@ -129,13 +129,14 @@ body {
   transform: translateX(0);
 }
 
-/* Blocker fade-out effect — dims when resolutions appear */
+/* Blocker/resolution fade — opacity set directly by WipeSection scroll handler */
 .blocker-item {
-  transition: opacity 600ms var(--ease-out-quart);
+  transition: opacity 150ms ease-out;
 }
 
-.blockers-dimmed .blocker-item {
-  opacity: 0.3;
+[data-resolution] {
+  opacity: 0.15;
+  transition: opacity 150ms ease-out;
 }
 
 /* Stat section — scale in */

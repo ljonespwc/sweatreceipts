@@ -1,4 +1,6 @@
-const badgeColors: Record<string, string> = {
+type BadgeColor = "coral" | "teal" | "amber" | "violet" | "sage";
+
+const badgeColors: Record<BadgeColor, string> = {
   coral: "bg-[oklch(62%_0.2_25/0.2)] text-[oklch(62%_0.2_25)]",
   teal: "bg-[oklch(62%_0.12_180/0.2)] text-[oklch(62%_0.12_180)]",
   amber: "bg-[oklch(72%_0.15_75/0.2)] text-[oklch(72%_0.15_75)]",
@@ -6,7 +8,7 @@ const badgeColors: Record<string, string> = {
   sage: "bg-[oklch(60%_0.1_145/0.2)] text-[oklch(60%_0.1_145)]",
 };
 
-const darkBadgeColors: Record<string, string> = {
+const darkBadgeColors: Record<BadgeColor, string> = {
   coral: "bg-[oklch(62%_0.2_25/0.25)] text-[oklch(72%_0.15_25)]",
   teal: "bg-[oklch(62%_0.12_180/0.25)] text-[oklch(72%_0.08_180)]",
   amber: "bg-[oklch(72%_0.15_75/0.25)] text-[oklch(80%_0.1_75)]",
@@ -27,7 +29,7 @@ export default function MockupPlaceholder({
   format?: string;
   dimensions?: string;
   description: string;
-  badgeColor?: "coral" | "teal" | "amber" | "violet" | "sage";
+  badgeColor?: BadgeColor;
   variant?: "light" | "dark";
   className?: string;
 }) {
@@ -72,7 +74,7 @@ export default function MockupPlaceholder({
         {/* Dimensions */}
         {dimensions && (
           <p
-            className={`mt-2 font-[family-name:var(--font-bricolage)] text-sm font-bold ${
+            className={`mt-2 font-display text-sm font-bold ${
               isLight ? "text-text/30" : "text-text-on-dark/30"
             }`}
           >

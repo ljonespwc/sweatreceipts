@@ -10,18 +10,23 @@ export default function Carousel({
   onItemClick?: (index: number) => void;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const itemWidthRef = useRef<number>(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const totalItems = Children.count(children);
 
   function handleScroll() {
     const track = trackRef.current;
     if (!track) return;
-    const scrollLeft = track.scrollLeft;
-    const itemWidth = track.firstElementChild
-      ? (track.firstElementChild as HTMLElement).offsetWidth +
-        parseInt(getComputedStyle(track).gap)
-      : 1;
-    setActiveIndex(Math.round(scrollLeft / itemWidth));
+
+    if (!itemWidthRef.current && track.firstElementChild) {
+      itemWidthRef.current =
+        (track.firstElementChild as HTMLElement).offsetWidth +
+        (parseInt(getComputedStyle(track).gap) || 0);
+    }
+
+    const width = itemWidthRef.current || 1;
+    const next = Math.round(track.scrollLeft / width);
+    if (next !== activeIndex) setActiveIndex(next);
   }
 
   return (
@@ -31,22 +36,25 @@ export default function Carousel({
         onScroll={handleScroll}
         className="carousel-track px-6 lg:px-0"
       >
-        {Children.map(children, (child, i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => onItemClick?.(i)}
-            className="shrink-0 cursor-pointer text-left transition-transform duration-300 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-          >
-            {child}
-            {/* Expand hint */}
-            {onItemClick && (
+        {Children.map(children, (child, i) =>
+          onItemClick ? (
+            <button
+              key={i}
+              type="button"
+              onClick={() => onItemClick(i)}
+              className="shrink-0 cursor-pointer text-left transition-transform duration-300 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              {child}
               <p className="mt-2 text-center text-xs text-text-muted-on-dark/50">
                 Click to expand
               </p>
-            )}
-          </button>
-        ))}
+            </button>
+          ) : (
+            <div key={i} className="shrink-0">
+              {child}
+            </div>
+          )
+        )}
       </div>
       {totalItems > 1 && (
         <div className="mt-6 flex justify-center gap-2">
