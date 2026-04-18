@@ -385,23 +385,18 @@ export default function Home() {
                 <p>
                   A LinkedIn carousel. An Instagram card. A Reel. A case study
                   page on your website. Three extracted quotes for your email
-                  signature, your sales page, your DMs.{" "}
-                  <strong className="text-text font-semibold">A gallery entry that
-                  updates your website automatically.</strong>{" "}
-                  All from one client&apos;s results.
-                </p>
-                <p>
-                  Case studies built as stories are 22 times more memorable
-                  than raw facts.{" "}
-                  <strong className="text-text font-semibold">Systematic repurposing boosts reach by 300%.</strong>{" "}
-                  Same asset, reformatted for each platform.
+                  signature, your sales page, your DMs.
+                  A gallery entry that
+                  updates your website automatically.{" "}
+                  <strong className="text-text font-semibold">All from one client&apos;s results.</strong>
                 </p>
                 <p>
                   The coaches filling their rosters right now aren&apos;t working
-                  harder than you.{" "}
-                  <strong className="text-text font-semibold">They&apos;re turning every client result into
-                  marketing that runs without them.</strong>{" "}
-                  On their website. In their email. Across every platform. Twenty-four hours a day.
+                  harder than you.
+                  They&apos;re turning every client result into
+                  marketing that runs without them.
+                  On their website. In their email.{" "}
+                  <strong className="text-text font-semibold">Across every platform. Twenty-four hours a day.</strong>
                 </p>
               </div>
             </ScrollReveal>
