@@ -14,6 +14,27 @@ Format:
 
 ---
 
+## 2026-04-17
+
+- **Page narrative restructured.** Section order is now: Hero (stats) → Why Fitness → Receipts → Blockers → What's Possible → Carousel → How It Works + CTA. Blockers and What's Possible were swapped so pain follows the "camera roll" gut punch, then possibility feels like the resolution.
+- **Fox mascot fully integrated.** 7 unique poses (overwhelmed, determined, proud, excited, frustrated, confident, welcoming). Fox lives in a curved tab dropping from the sticky nav, changes pose and speech bubble per section as you scroll. CTA fox stays on-page near the form.
+- **Real testimonial images replacing placeholders.** Three "Typical Testimonial" cards (website review, Canva template, text message screenshot) with red corner banners and captions. These contrast with the reimagined carousel cards.
+- **Supporting imagery added.** Cards fan (One Transformation section), lock and key flanking "What if all three disappeared?", fox-whisper next to the callout blockquote.
+- **Apple TV gradient mesh backgrounds** on every section. Color flow: blue → green → gold → purple → blue → green → gold.
+- **Section-by-section copy edits.** Hero reworked ("gladly give"), Why Fitness bolding refined, Receipts intro changed, blockers/resolutions rewritten, CTA sharpened. Em dashes reduced from 15 to 2.
+- **Carousel fixed.** Free scroll (no snap), proportional dot tracking, click-to-scroll, active card indicator.
+- **Scroll-driven blocker/resolution fades** with rAF-throttled direct DOM mutation.
+- **How It Works + CTA merged** into one seamless gold section.
+- Live on Vercel production via CLI deploys. GitHub auto-deploys not yet connected.
+
+### Next up
+
+- Run remaining impeccable design skills (colorize, animate, adapt, page-cro, critique, delight, polish)
+- Replace carousel placeholder cards with real/generated reimagined testimonial mockups
+- Generate two more fox-related Pixar images if needed
+- Consider image optimization (PNGs are ~2MB total)
+- Connect GitHub auto-deploys to Vercel
+
 ## 2026-04-16 (late evening)
 
 - **Major section restructure + copy overhaul.** Stats section promoted to hero (light bg, full-width H1, no form). Old hero merged with Material is Gold into "You've got the receipts" section. Redundant 5-asset grid removed (carousel covers it).

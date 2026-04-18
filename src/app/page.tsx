@@ -52,13 +52,12 @@ export default function Home() {
                 <strong className="text-text font-semibold">Testimonials with actual numbers win 61% more clients.</strong>
               </p>
               <p>
-                270% higher purchase likelihood when reviews are present.{" "}
-                <strong className="text-text font-semibold">92% of buyers read them before spending a dollar.</strong>{" "}
+                92% of buyers read reviews before spending a dollar.{" "}
                 88% trust a stranger&apos;s review as much as a friend&apos;s
                 recommendation.
               </p>
               <p>
-                <strong className="text-text font-semibold">Most industries treat testimonials as decoration.</strong>{" "}
+                Most industries treat testimonials as decoration.{" "}
                 A nice logo wall. A quote in the footer.
               </p>
               <p className="text-text font-semibold text-xl">
@@ -68,15 +67,17 @@ export default function Home() {
 
             {/* Right: case study mockup, aligned with body text */}
             <ScrollReveal animation="slide-in-right" delay={300} className="mt-12 flex justify-center lg:mt-0 lg:block">
-              <div className="relative overflow-hidden rounded-2xl shadow-lg">
-                <Image src="/images/testimonial-website.png" alt="Typical website testimonial card" width={360} height={296} className="w-[320px] lg:w-[360px]" />
-                <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
-                  <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
-                    Typical Testimonial
+              <div>
+                <div className="relative overflow-hidden rounded-2xl shadow-lg">
+                  <Image src="/images/testimonial-website.png" alt="Typical website testimonial card" width={360} height={296} className="w-[320px] lg:w-[360px]" />
+                  <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
+                    <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
+                      Typical Testimonial
+                    </div>
                   </div>
                 </div>
+                <p className="mt-2 text-center text-xs italic text-text-muted">A nice review. But it doesn&apos;t show a single result.</p>
               </div>
-              <p className="mt-2 text-center text-xs italic text-text-muted">A nice review. But it doesn&apos;t show a single result.</p>
             </ScrollReveal>
           </div>
         </div>
@@ -97,19 +98,20 @@ export default function Home() {
               <ScrollReveal delay={100}>
                 <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
                 <p>
-                  Half of all new fitness revenue comes from word of mouth.
-                  Referred clients stay 37% longer and spend 16% more.{" "}
-                  <strong className="text-text font-semibold">But 82% of wellness buyers have moved past &ldquo;just trust me&rdquo;
-                  marketing.</strong>{" "}
-                  They want proof.
+                  <strong className="text-text font-semibold">Half of all new fitness revenue comes from word of mouth.</strong>{" "}
+                  Referred clients stay 37% longer and spend 16% more.
+                  But 82% of wellness buyers have moved past &ldquo;just trust me&rdquo;
+                  marketing.{" "}
+                  <strong className="text-text font-semibold">They want proof.</strong>
                 </p>
                 <p>
                   Your prospects have been burned before. Other coaches, other
                   programs, other promises that didn&apos;t deliver. By the time
                   they find you, they&apos;re skeptical of everyone—even the
-                  coaches who actually get results.{" "}
-                  <strong className="text-text font-semibold">The only thing that cuts
-                  through? Someone who looks like them, who started where they
+                  coaches who actually get results.
+                  The only thing that cuts
+                  through?{" "}
+                  <strong className="text-text font-semibold">Someone who looks like them, who started where they
                   started, with numbers that tell the real story.</strong>
                 </p>
                 <p className="text-text font-semibold text-xl">
@@ -136,9 +138,11 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Full-width blockquote below the two columns */}
+        {/* Full-width blockquote with fox */}
         <ScrollReveal delay={200}>
-          <blockquote className="mx-auto mt-12 max-w-5xl rounded-2xl border-l-4 border-[oklch(75%_0.12_80)] bg-[oklch(94%_0.04_80)] px-8 py-8">
+          <div className="mx-auto mt-12 flex max-w-5xl items-center gap-4">
+            <Image src="/images/fox-whisper.png" alt="" width={100} height={100} className="hidden h-[100px] w-auto shrink-0 select-none lg:block" />
+          <blockquote className="flex-1 rounded-2xl border-l-4 border-[oklch(75%_0.12_80)] bg-[oklch(94%_0.04_80)] px-8 py-8">
             <p className="text-lg leading-relaxed text-text">
               Coaches who showcase structured proof convert at{" "}
               <strong className="text-[oklch(45%_0.15_145)] font-bold">34–40%</strong>.
@@ -152,6 +156,7 @@ export default function Home() {
               <em>see</em> what you actually do.
             </p>
           </blockquote>
+          </div>
         </ScrollReveal>
       </section>
 
@@ -168,25 +173,22 @@ export default function Home() {
           <ScrollReveal delay={100}>
             <div className="mt-8 max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
               <p className="text-xl">
-                This isn&apos;t a five-star rating on a product page.{" "}
+                Other industries get thank-you emails.{" "}
                 <strong className="text-text font-semibold">You get a
-                woman in tears—happy tears—because she finally fits into her
+                woman in tears because she finally fits into her
                 wedding dress.</strong>
               </p>
               <p>
-                That&apos;s proof that changes lives. And you see it every week.
+                That&apos;s proof that changes lives. And you see it every week:
               </p>
             </div>
           </ScrollReveal>
 
           {/* Bullet list + Stories mockup side by side */}
-          <div className="mt-10 lg:grid lg:grid-cols-[1fr_auto] lg:items-start lg:gap-12">
+          <div className="mt-4 lg:grid lg:grid-cols-[1fr_auto] lg:items-start lg:gap-12">
             <div>
               <ScrollReveal delay={200}>
-                <p className="text-lg text-text-muted">
-                  On a random Tuesday, one of your clients hands you:
-                </p>
-                <ul className="mt-6 space-y-4">
+                <ul className="space-y-4">
                   {[
                     "A 40-pound squat PR, logged week by week",
                     "4% body fat dropped, measured three different ways",
