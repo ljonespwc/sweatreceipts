@@ -18,6 +18,7 @@ const foxStates = [
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [foxIndex, setFoxIndex] = useState(0);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const rafRef = useRef(0);
   const sectionEls = useRef<HTMLElement[]>([]);
 
@@ -87,13 +88,13 @@ export default function Nav() {
             <WaitlistForm variant="light" compact />
           </div>
 
-          {/* Mobile: scroll to bottom CTA */}
-          <a
-            href="#waitlist"
+          {/* Mobile: open bottom sheet */}
+          <button
+            onClick={() => setSheetOpen(true)}
             className="ml-auto whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover md:hidden"
           >
             Get Early Access
-          </a>
+          </button>
         </div>
 
         {/* Fox + caption in the tab — desktop only, side by side */}
@@ -124,6 +125,30 @@ export default function Nav() {
           </span>
         </div>
       </nav>
+
+      {/* Mobile bottom sheet */}
+      {sheetOpen && (
+        <div className="fixed inset-0 z-[60] md:hidden">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/50 animate-[modalFadeIn_200ms_ease-out]"
+            onClick={() => setSheetOpen(false)}
+          />
+          {/* Sheet */}
+          <div className="absolute inset-x-0 bottom-0 animate-[sheetSlideUp_300ms_var(--ease-out-expo)] rounded-t-2xl bg-bg px-6 pb-8 pt-6 shadow-[0_-8px_32px_rgba(0,0,0,0.12)]">
+            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-border" />
+            <p className="text-center font-display text-lg font-bold text-text">
+              Get early access
+            </p>
+            <p className="mt-1 text-center text-sm text-text-muted">
+              We&apos;ll let you know the moment we launch.
+            </p>
+            <div className="mt-5">
+              <WaitlistForm variant="light" />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

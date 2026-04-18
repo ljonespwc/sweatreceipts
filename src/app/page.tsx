@@ -404,7 +404,7 @@ export default function Home() {
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
               The testimonial,{" "}
-              <span className="text-primary">reimagined.</span>
+              <span className="text-primary">reimagined by SweatReceipts.</span>
             </h2>
             <p className="mt-4 text-lg text-text-muted">
               Transformation cards. Case study pages. Extracted quotes. A wall of

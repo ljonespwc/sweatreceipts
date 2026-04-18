@@ -69,7 +69,7 @@ export default function WaitlistForm({
   const isDark = variant === "dark";
 
   return (
-    <form onSubmit={handleSubmit} className={compact ? "flex items-center gap-2" : "w-full max-w-md"}>
+    <form onSubmit={handleSubmit} className={compact ? "relative flex items-center gap-2" : "w-full max-w-md"}>
       {compact ? (
         <>
           <input
@@ -95,6 +95,9 @@ export default function WaitlistForm({
               "Get Early Access"
             )}
           </button>
+          {status === "error" && (
+            <p className="absolute -bottom-6 left-0 text-xs text-red-500">{errorMsg}</p>
+          )}
         </>
       ) : (
         <>

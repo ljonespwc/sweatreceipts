@@ -314,6 +314,12 @@ body {
   100% { box-shadow: 0 0 0 0 oklch(62% 0.2 25 / 0); }
 }
 
+/* Bottom sheet slide up */
+@keyframes sheetSlideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
 /* Modal animations */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(4px); }
