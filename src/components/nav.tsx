@@ -77,9 +77,7 @@ export default function Nav() {
       {/* Nav content row */}
       <nav className="relative">
         <div className="mx-auto flex h-[64px] max-w-6xl items-center px-6">
-          <span className="font-display text-xl font-bold tracking-tight text-text">
-            SweatReceipts
-          </span>
+          <Image src="/images/logo.png" alt="SweatReceipts" width={200} height={50} className="h-[48px] w-auto select-none" />
 
           <div className="hidden flex-1 md:block" />
 
