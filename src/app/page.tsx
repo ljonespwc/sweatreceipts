@@ -234,7 +234,7 @@ export default function Home() {
       </section>
 
       {/* ====== THREE BLOCKERS ====== */}
-      <section className="relative bg-surface mesh-purple px-6 py-24 lg:py-32">
+      <section className="relative bg-bg mesh-blue px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -303,14 +303,14 @@ export default function Home() {
             }
             resolutions={
               <div className="mt-10 space-y-8 lg:mt-0">
-                  <div data-resolution="0" className="rounded-2xl border-l-4 border-primary bg-bg p-8 transition-opacity duration-150">
+                  <div data-resolution="0" className="rounded-2xl border-l-4 border-[oklch(55%_0.12_150)] bg-bg p-8 transition-opacity duration-150">
                     <div className="flex items-start gap-3">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-primary">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-[oklch(45%_0.14_150)]">
                         <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" />
                         <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" />
                       </svg>
                       <div>
-                        <p className="font-display text-xl font-bold text-primary">
+                        <p className="font-display text-xl font-bold text-[oklch(45%_0.14_150)]">
                           A link asks for you.
                         </p>
                         <p className="mt-2 text-base leading-relaxed text-text-muted">
@@ -322,14 +322,14 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div data-resolution="1" className="rounded-2xl border-l-4 border-primary bg-bg p-8 transition-opacity duration-150">
+                  <div data-resolution="1" className="rounded-2xl border-l-4 border-[oklch(62%_0.15_75)] bg-bg p-8 transition-opacity duration-150">
                     <div className="flex items-start gap-3">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-primary">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-[oklch(48%_0.15_75)]">
                         <circle cx="12" cy="12" r="10" />
                         <path d="M12 6v6l4 2" />
                       </svg>
                       <div>
-                        <p className="font-display text-xl font-bold text-primary">
+                        <p className="font-display text-xl font-bold text-[oklch(48%_0.15_75)]">
                           Under two minutes, not sixty.
                         </p>
                         <p className="mt-2 text-base leading-relaxed text-text-muted">
@@ -364,7 +364,7 @@ export default function Home() {
       </section>
 
       {/* ====== WHAT'S POSSIBLE ====== */}
-      <section className="relative bg-bg mesh-blue px-6 py-24 lg:py-32">
+      <section className="relative bg-bg mesh-green px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -416,7 +416,7 @@ export default function Home() {
       </section>
 
       {/* ====== CAROUSEL (GREEN) ====== */}
-      <section className="relative bg-bg mesh-green px-6 py-28 lg:py-36">
+      <section className="relative bg-bg mesh-gold px-6 py-28 lg:py-36">
         <div className="relative mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -487,7 +487,7 @@ export default function Home() {
       </section>
 
       {/* ====== HOW IT WORKS + CTA (GOLD) ====== */}
-      <section id="waitlist" className="relative bg-bg mesh-gold px-6 py-20 lg:py-28">
+      <section id="waitlist" className="relative bg-bg mesh-blue px-6 py-20 lg:py-28">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">

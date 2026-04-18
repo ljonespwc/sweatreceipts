@@ -14,6 +14,28 @@ Format:
 
 ---
 
+## 2026-04-17 (evening)
+
+- **All 7 impeccable design skills completed** (colorize, animate, adapt, page-cro, critique, delight, polish). Each run as recommend-then-approve — no changes without explicit sign-off.
+- **Mesh gradient cleanup.** Reduced from 7 colors (rainbow cycling) to 3 (blue, green, gold) in a repeating pattern: blue → green → gold → blue → green → gold → blue. Purple mesh removed. Fox nav bubble colors updated to match.
+- **Resolution card color differentiation.** Three resolution cards now have distinct colors: sage green (link), amber (speed), coral (action) — borders, icons, and titles.
+- **Inline stat coloring added then pulled back.** Initially colored all stats coral; critique flagged stat overload. Removed coral from hero and Why Fitness stats, then from blocker stats. Only the blockquote green/red contrast pair remains colored.
+- **Waitlist success state polished.** Copy changed to "Spot saved. We'll be in touch soon." Added a subtle coral glow pulse animation on the success div.
+- **Accessibility fixes.** Carousel dot touch targets increased from 10px to 44px (with cursor-pointer). Nav mobile CTA got whitespace-nowrap to prevent text wrapping. Three JSX whitespace bugs fixed.
+- **Favicon added.** Fox face cropped from logo → favicon.ico (32×32), apple-touch-icon.png (180×180), icon-192.png. Scaffold SVGs deleted from public/.
+- **Page CRO and critique assessments delivered.** Heuristic score: 26/40. Key findings documented for future work.
+
+### Still outstanding
+
+- **Replace carousel placeholder mockups** with real/generated reimagined testimonial images — flagged as P0 in critique, single biggest visual gap
+- **Add OG image** for social sharing (1200×630) — no image currently, link previews are text-only
+- **Add mid-page CTA** after carousel — page has only two conversion points (nav + bottom), long scroll between them
+- **Introduce product name earlier** in the page — "SweatReceipts" only appears in the nav logo, not in any heading or body copy
+- **Add founder credibility signal** and launch timeline near CTA
+- **Dark section treatment** on carousel per design spec (1-2 dark sections for drama)
+- **Image optimization** — PNGs are ~2MB total
+- **Connect GitHub auto-deploys** to Vercel
+
 ## 2026-04-17
 
 - **Page narrative restructured.** Section order is now: Hero (stats) → Why Fitness → Receipts → Blockers → What's Possible → Carousel → How It Works + CTA. Blockers and What's Possible were swapped so pain follows the "camera roll" gut punch, then possibility feels like the resolution.

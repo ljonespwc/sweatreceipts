@@ -41,26 +41,26 @@ export default function WaitlistForm({
   if (status === "success") {
     if (compact) {
       return (
-        <p className="text-sm font-semibold text-primary">
-          You&apos;re in! We&apos;ll let you know when we launch.
+        <p className="animate-[fadeIn_400ms_ease-out] text-sm font-semibold text-primary">
+          Spot saved. We&apos;ll be in touch soon.
         </p>
       );
     }
     return (
       <div
-        className={`rounded-2xl px-6 py-5 text-center ${
+        className={`animate-[successPulse_800ms_ease-out_forwards] rounded-2xl px-6 py-5 text-center ${
           variant === "dark"
             ? "bg-surface-dark text-text-on-dark"
             : "bg-primary-light text-text"
         }`}
       >
-        <p className="text-lg font-semibold">You&apos;re in.</p>
+        <p className="text-lg font-semibold">Spot saved.</p>
         <p
           className={`mt-1 text-sm ${
             variant === "dark" ? "text-text-muted-on-dark" : "text-text-muted"
           }`}
         >
-          We&apos;ll let you know the moment we launch.
+          We&apos;ll be in touch soon.
         </p>
       </div>
     );

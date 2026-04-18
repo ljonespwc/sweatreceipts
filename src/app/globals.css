@@ -306,6 +306,14 @@ body {
     radial-gradient(ellipse 60% 50% at 50% 45%, oklch(88% 0.04 300) 0%, transparent 45%);
 }
 
+/* Success pulse — single gentle bg glow on waitlist confirmation */
+@keyframes successPulse {
+  0% { opacity: 0; transform: translateY(4px); }
+  40% { opacity: 1; transform: translateY(0); }
+  60% { box-shadow: 0 0 0 8px oklch(62% 0.2 25 / 0.12); }
+  100% { box-shadow: 0 0 0 0 oklch(62% 0.2 25 / 0); }
+}
+
 /* Modal animations */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(4px); }

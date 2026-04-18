@@ -71,18 +71,20 @@ export default function Carousel({
         )}
       </div>
       {totalItems > 1 && (
-        <div className="mt-6 flex justify-center gap-3">
+        <div className="mt-6 flex justify-center gap-1">
           {Array.from({ length: totalItems }).map((_, i) => (
             <button
               key={i}
               aria-label={`Go to slide ${i + 1}`}
               onClick={() => scrollToIndex(i)}
-              className={`h-2.5 w-2.5 rounded-full transition-all duration-300 ${
+              className="flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center"
+            >
+              <span className={`block h-2.5 w-2.5 rounded-full transition-all duration-300 ${
                 i === activeIndex
                   ? "bg-primary"
                   : `${variant === "dark" ? "bg-text-muted-on-dark/30" : "bg-text-muted/30"}`
-              }`}
-            />
+              }`} />
+            </button>
           ))}
         </div>
       )}
