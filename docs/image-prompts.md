@@ -108,6 +108,28 @@ A screenshot of an iPhone text message conversation used as a testimonial, photo
 
 ---
 
+## Section Supporting Images
+
+### Coaching Checklist Notebook (Hero section)
+
+3D Pixar-style render, semi-realistic, warm lighting, soft shadows. A wooden clipboard with a metal clip at the top, holding a single sheet of paper. The clipboard is floating at a slight angle with a soft drop shadow beneath it. The paper shows a handwritten coaching checklist. Four items are neatly crossed off with a line through them: "Program design", "Check-in call", "Update measurements", "Send meal plan". The fifth item at the bottom reads "Ask for testimonial" with an empty checkbox, clearly unchecked. A pen is clipped to the side of the clipboard. The clipboard is the only object, isolated with generous space around it. Clean white background, no desk, no surface, no other elements.
+
+**File:** `checklist-notebook.png`
+
+### Empty Testimonials Phone (Why Fitness section)
+
+3D Pixar-style render, semi-realistic, warm lighting, soft shadows. A smartphone standing upright at a slight angle, floating with a soft drop shadow beneath it. The screen shows a fitness coach's profile page that looks active and polished at the top — profile photo, name, bio, follower count. Below the profile area, a tab bar shows sections like "Programs", "About", and "Testimonials" with the Testimonials tab selected and highlighted. The content area below the tabs is conspicuously empty — a large blank white space with a small text line in the center that reads "No testimonials yet." The contrast between the polished profile above and the empty testimonials section is stark. The phone is the only object, isolated with generous space around it. Clean white background, no desk, no surface, no other elements.
+
+**File:** `empty-results-phone.png`
+
+### Buried Client Text Phone (Receipts section)
+
+3D Pixar-style render, semi-realistic, warm lighting, soft shadows. A smartphone lying flat at a slight angle, screen facing up, showing a lock screen notification stack. The top notification is partially visible and cut off — a mundane notification like a calendar reminder. Below it, barely visible and being pushed down, is a text message notification that reads "OMG I just tried on my old jeans and they FIT" with a small heart emoji. Below that, more stacked notifications are fading out and overlapping, pushing the client message further down. A small badge on the messages icon shows "47". The client's celebration text is clearly being buried and lost in the noise. Clean white background, no other elements.
+
+**File:** `buried-text-phone.png`
+
+---
+
 ## Logo
 
 ### SweatReceipts Logo with Fox Icon

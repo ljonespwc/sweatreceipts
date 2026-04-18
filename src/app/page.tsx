@@ -25,7 +25,7 @@ export default function Home() {
       <Nav />
 
       {/* ====== HERO (stats-led) ====== */}
-      <section className="relative bg-bg mesh-blue px-6 pt-40 pb-24 lg:pt-48 lg:pb-32">
+      <section className="relative bg-bg mesh-blue px-6 pt-40 pb-16 lg:pt-48 lg:pb-20">
         <div className="mx-auto w-full max-w-5xl">
           <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight text-text">
             83% of happy clients would gladly give a testimonial.
@@ -39,7 +39,7 @@ export default function Home() {
           <div className="my-8 h-px max-w-xs bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
 
           {/* Body copy + mockup side by side */}
-          <div className="lg:grid lg:grid-cols-[1fr_auto] lg:items-start lg:gap-12">
+          <div className="lg:flex lg:items-center lg:gap-6">
             <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
               <p>
                 It&apos;s not that you don&apos;t want to ask.{" "}
@@ -65,26 +65,16 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Right: case study mockup, aligned with body text */}
+            {/* Right: coaching checklist */}
             <ScrollReveal animation="slide-in-right" delay={300} className="mt-12 flex justify-center lg:mt-0 lg:block">
-              <div>
-                <div className="relative overflow-hidden rounded-2xl shadow-lg">
-                  <Image src="/images/testimonial-website.png" alt="Typical website testimonial card" width={360} height={296} className="w-[320px] lg:w-[360px]" />
-                  <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
-                    <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
-                      Typical Testimonial
-                    </div>
-                  </div>
-                </div>
-                <p className="mt-2 text-center text-xs italic text-text-muted">A nice review. But it doesn&apos;t show a single result.</p>
-              </div>
+              <Image src="/images/checklist-notebook.png" alt="Coaching checklist with every item crossed off except Ask for testimonial" width={484} height={471} className="w-[290px] lg:w-[340px] select-none" />
             </ScrollReveal>
           </div>
         </div>
       </section>
 
       {/* ====== WHY FITNESS ====== */}
-      <section className="relative bg-bg mesh-green px-6 py-24 lg:py-32">
+      <section className="relative bg-bg mesh-green px-6 py-16 lg:py-20">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -93,7 +83,7 @@ export default function Home() {
             </h2>
           </ScrollReveal>
 
-          <div className="mt-8 lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-start lg:gap-16">
+          <div className="mt-8 lg:flex lg:items-center lg:gap-12">
             <div>
               <ScrollReveal delay={100}>
                 <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
@@ -121,19 +111,9 @@ export default function Home() {
               </ScrollReveal>
             </div>
 
-            {/* Right: quote card mockup */}
+            {/* Right: empty testimonials phone */}
             <ScrollReveal animation="slide-in-right" delay={200} className="mt-10 flex justify-center lg:mt-0">
-              <div>
-                <div className="relative overflow-hidden rounded-2xl shadow-lg">
-                  <Image src="/images/testimonial-canva.png" alt="Typical Canva testimonial post" width={300} height={300} className="w-[280px] lg:w-[320px]" />
-                  <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
-                    <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
-                      Typical Testimonial
-                    </div>
-                  </div>
-                </div>
-                <p className="mt-2 text-center text-xs italic text-text-muted">Looks professional. Says nothing specific.</p>
-              </div>
+              <Image src="/images/empty-results-phone.png" alt="Coach's profile page with empty testimonials section showing No testimonials yet" width={220} height={403} className="w-[170px] lg:w-[180px] select-none" />
             </ScrollReveal>
           </div>
         </div>
@@ -161,7 +141,7 @@ export default function Home() {
       </section>
 
       {/* ====== YOU'VE GOT THE RECEIPTS (merged hero + material) ====== */}
-      <section className="relative bg-surface mesh-gold px-6 py-24 lg:py-32">
+      <section className="relative bg-surface mesh-gold px-6 py-16 lg:py-20">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -184,8 +164,8 @@ export default function Home() {
             </div>
           </ScrollReveal>
 
-          {/* Bullet list + Stories mockup side by side */}
-          <div className="mt-4 lg:grid lg:grid-cols-[1fr_auto] lg:items-start lg:gap-12">
+          {/* Bullet list + phone side by side */}
+          <div className="mt-4 lg:flex lg:items-center lg:gap-12">
             <div>
               <ScrollReveal delay={200}>
                 <ul className="space-y-4">
@@ -206,35 +186,25 @@ export default function Home() {
                   ))}
                 </ul>
               </ScrollReveal>
-
-              <ScrollReveal delay={300}>
-                <p className="mt-10 max-w-[65ch] text-lg leading-relaxed text-text-muted">
-                  And where does it go? Camera roll. Voxer thread. Google Doc
-                  nobody opens. <strong className="text-text font-semibold">A text buried under nine newer ones by Friday.</strong>
-                </p>
-              </ScrollReveal>
             </div>
 
-            {/* Stories mockup */}
-            <ScrollReveal animation="slide-in-right" delay={300} className="mt-10 flex justify-center lg:mt-0">
-              <div>
-                <div className="relative overflow-hidden rounded-2xl shadow-lg">
-                  <Image src="/images/testimonial-text.png" alt="Typical text message testimonial" width={380} height={310} className="w-[300px] lg:w-[380px]" />
-                  <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
-                    <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
-                      Typical Testimonial
-                    </div>
-                  </div>
-                </div>
-                <p className="mt-2 text-center text-xs italic text-text-muted">Real and heartfelt. Gone from your feed by tomorrow.</p>
-              </div>
+            {/* Buried text phone */}
+            <ScrollReveal animation="slide-in-right" delay={300} className="mt-10 flex justify-center lg:mt-0 lg:shrink-0">
+              <Image src="/images/buried-text-phone-v2.png" alt="Phone lock screen with a client celebration text buried under other notifications" width={713} height={579} className="w-[320px] lg:w-[440px] select-none" />
             </ScrollReveal>
           </div>
+
+          <ScrollReveal delay={300}>
+            <p className="mt-10 max-w-[65ch] text-lg leading-relaxed text-text-muted">
+              And where does it go? Camera roll. Voxer thread. Google Doc
+              nobody opens. <strong className="text-text font-semibold">A text buried under nine newer ones by Friday.</strong>
+            </p>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* ====== THE STATUS QUO (before) ====== */}
-      <section className="relative bg-bg mesh-blue px-6 py-24 lg:py-32">
+      <section className="relative bg-bg mesh-blue px-6 py-16 lg:py-20">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text text-center">
@@ -299,7 +269,7 @@ export default function Home() {
       </section>
 
       {/* ====== THREE BLOCKERS ====== */}
-      <section className="relative bg-bg mesh-green px-6 py-24 lg:py-32">
+      <section className="relative bg-bg mesh-green px-6 py-16 lg:py-20">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -429,7 +399,7 @@ export default function Home() {
       </section>
 
       {/* ====== CAROUSEL ====== */}
-      <section className="relative bg-bg mesh-gold px-6 py-28 lg:py-36">
+      <section className="relative bg-bg mesh-gold px-6 py-16 lg:py-24">
         <div className="relative mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -500,7 +470,7 @@ export default function Home() {
       </section>
 
       {/* ====== WHAT'S POSSIBLE ====== */}
-      <section className="relative bg-bg mesh-blue px-6 py-24 lg:py-32">
+      <section className="relative bg-bg mesh-blue px-6 py-16 lg:py-20">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -552,7 +522,7 @@ export default function Home() {
       </section>
 
       {/* ====== HOW IT WORKS + CTA ====== */}
-      <section id="waitlist" className="relative bg-bg mesh-green px-6 py-20 lg:py-28">
+      <section id="waitlist" className="relative bg-bg mesh-green px-6 py-14 lg:py-20">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
