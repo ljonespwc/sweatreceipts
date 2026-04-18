@@ -10,8 +10,8 @@ const foxStates = [
   { image: "/images/fox-proud.png", text: "You already have the gold.", bubble: "bg-[oklch(87%_0.06_80/0.4)]" },
   { image: "/images/fox-cringe.png", text: "This is it?", bubble: "bg-[oklch(85%_0.06_230/0.4)]" },
   { image: "/images/fox-frustrated.png", text: "Sound familiar?", bubble: "bg-[oklch(85%_0.06_150/0.4)]" },
-  { image: "/images/fox-excited.png", text: "One result. Ten assets.", bubble: "bg-[oklch(87%_0.06_80/0.4)]" },
-  { image: "/images/fox-confident.png", text: "This is the new way.", bubble: "bg-[oklch(85%_0.06_230/0.4)]" },
+  { image: "/images/fox-confident.png", text: "This is the new way.", bubble: "bg-[oklch(87%_0.06_80/0.4)]" },
+  { image: "/images/fox-excited.png", text: "One result. Ten assets.", bubble: "bg-[oklch(85%_0.06_230/0.4)]" },
   { image: "/images/fox-cta.png", text: "Let's go!", bubble: "bg-[oklch(85%_0.06_150/0.4)]" },
 ];
 

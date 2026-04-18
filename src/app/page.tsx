@@ -428,60 +428,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ====== WHAT'S POSSIBLE ====== */}
-      <section className="relative bg-bg mesh-gold px-6 py-24 lg:py-32">
-        <div className="mx-auto max-w-5xl">
-          <ScrollReveal>
-            <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
-              One transformation. Ten marketing assets.{" "}
-              <span className="text-primary">
-                Working for you around the clock.
-              </span>
-            </h2>
-          </ScrollReveal>
-
-          <div className="mt-8 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
-            <ScrollReveal delay={100}>
-              <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
-                <p>
-                  That client win you celebrated last week?{" "}
-                  <strong className="text-text font-semibold">It doesn&apos;t make one Instagram post. It makes ten.</strong>
-                </p>
-                <p>
-                  A LinkedIn carousel. An Instagram card. A Reel. A case study
-                  page on your website. Three extracted quotes for your email
-                  signature, your sales page, your DMs.
-                  A gallery entry that
-                  updates your website automatically.{" "}
-                  <strong className="text-text font-semibold">All from one client&apos;s results.</strong>
-                </p>
-                <p>
-                  The coaches filling their rosters right now aren&apos;t working
-                  harder than you.
-                  They&apos;re turning every client result into
-                  marketing that runs without them.
-                  On their website. In their email.{" "}
-                  <strong className="text-text font-semibold">Across every platform. Twenty-four hours a day.</strong>
-                </p>
-              </div>
-            </ScrollReveal>
-
-            {/* Cards fan image */}
-            <ScrollReveal animation="slide-in-right" delay={200} className="mt-10 flex justify-center lg:mt-0 lg:items-center">
-              <Image
-                src="/images/cards-fan.png"
-                alt="Marketing cards fanned out"
-                width={480}
-                height={270}
-                className="select-none"
-              />
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ====== CAROUSEL (GREEN) ====== */}
-      <section className="relative bg-bg mesh-blue px-6 py-28 lg:py-36">
+      {/* ====== CAROUSEL ====== */}
+      <section className="relative bg-bg mesh-gold px-6 py-28 lg:py-36">
         <div className="relative mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -551,7 +499,59 @@ export default function Home() {
         </MockupModal>
       </section>
 
-      {/* ====== HOW IT WORKS + CTA (GOLD) ====== */}
+      {/* ====== WHAT'S POSSIBLE ====== */}
+      <section className="relative bg-bg mesh-blue px-6 py-24 lg:py-32">
+        <div className="mx-auto max-w-5xl">
+          <ScrollReveal>
+            <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
+              One transformation. Ten marketing assets.{" "}
+              <span className="text-primary">
+                Working for you around the clock.
+              </span>
+            </h2>
+          </ScrollReveal>
+
+          <div className="mt-8 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
+            <ScrollReveal delay={100}>
+              <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
+                <p>
+                  That client win you celebrated last week?{" "}
+                  <strong className="text-text font-semibold">It doesn&apos;t make one Instagram post. It makes ten.</strong>
+                </p>
+                <p>
+                  A LinkedIn carousel. An Instagram card. A Reel. A case study
+                  page on your website. Three extracted quotes for your email
+                  signature, your sales page, your DMs.
+                  A gallery entry that
+                  updates your website automatically.{" "}
+                  <strong className="text-text font-semibold">All from one client&apos;s results.</strong>
+                </p>
+                <p>
+                  The coaches filling their rosters right now aren&apos;t working
+                  harder than you.
+                  They&apos;re turning every client result into
+                  marketing that runs without them.
+                  On their website. In their email.{" "}
+                  <strong className="text-text font-semibold">Across every platform. Twenty-four hours a day.</strong>
+                </p>
+              </div>
+            </ScrollReveal>
+
+            {/* Cards fan image */}
+            <ScrollReveal animation="slide-in-right" delay={200} className="mt-10 flex justify-center lg:mt-0 lg:items-center">
+              <Image
+                src="/images/cards-fan.png"
+                alt="Marketing cards fanned out"
+                width={480}
+                height={270}
+                className="select-none"
+              />
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ====== HOW IT WORKS + CTA ====== */}
       <section id="waitlist" className="relative bg-bg mesh-green px-6 py-20 lg:py-28">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
