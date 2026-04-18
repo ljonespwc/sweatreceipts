@@ -56,6 +56,12 @@ All fox poses share the same base character description for consistency.
 
 **File:** `fox-whisper.png`
 
+### Pose 9: Cringing / Facepalm (Status Quo section)
+
+3D Pixar-style animated fox character, semi-realistic render, warm lighting, soft shadows. Orange-red fur, expressive green eyes, friendly face. Wearing a fitted charcoal quarter-zip pullover, black joggers, and white sneakers. Whistle on a lanyard around neck. One hand covering eyes in a facepalm, peeking through slightly spread fingers with one visible eye, other hand on hip. Mouth pulled to one side in a cringing wince, as if looking at something painfully mediocre. Clean white background, no other elements.
+
+**File:** `fox-cringe.png`
+
 ---
 
 ## Supporting Images

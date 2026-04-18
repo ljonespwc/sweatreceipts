@@ -233,8 +233,73 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ====== THREE BLOCKERS ====== */}
+      {/* ====== THE STATUS QUO (before) ====== */}
       <section className="relative bg-bg mesh-blue px-6 py-24 lg:py-32">
+        <div className="mx-auto max-w-5xl">
+          <ScrollReveal>
+            <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text text-center">
+              This is what your best results{" "}
+              <span className="text-primary">look like right now.</span>
+            </h2>
+          </ScrollReveal>
+
+          <div className="mt-14 grid gap-8 sm:grid-cols-3">
+            <ScrollReveal delay={100}>
+              <div className="group">
+                <div className="relative overflow-hidden rounded-2xl shadow-lg transition-transform duration-300 lg:group-hover:scale-[1.02]">
+                  <Image src="/images/testimonial-website.png" alt="Generic five-star website testimonial with no specific results" width={360} height={296} className="w-full" />
+                  <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
+                    <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
+                      Typical Testimonial
+                    </div>
+                  </div>
+                </div>
+                <p className="mt-3 text-center text-sm text-text-muted">
+                  A five-star review.{" "}
+                  <span className="text-text font-medium">Zero results mentioned.</span>
+                </p>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={200}>
+              <div className="group">
+                <div className="relative overflow-hidden rounded-2xl shadow-lg transition-transform duration-300 lg:group-hover:scale-[1.02]">
+                  <Image src="/images/testimonial-canva.png" alt="Generic Canva testimonial template with vague praise" width={300} height={300} className="w-full" />
+                  <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
+                    <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
+                      Typical Testimonial
+                    </div>
+                  </div>
+                </div>
+                <p className="mt-3 text-center text-sm text-text-muted">
+                  Thirty minutes in Canva.{" "}
+                  <span className="text-text font-medium">Says nothing specific.</span>
+                </p>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={300}>
+              <div className="group">
+                <div className="relative overflow-hidden rounded-2xl shadow-lg transition-transform duration-300 lg:group-hover:scale-[1.02]">
+                  <Image src="/images/testimonial-text.png" alt="Text message testimonial screenshot that will disappear from feed" width={380} height={310} className="w-full" />
+                  <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
+                    <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
+                      Typical Testimonial
+                    </div>
+                  </div>
+                </div>
+                <p className="mt-3 text-center text-sm text-text-muted">
+                  Real and heartfelt.{" "}
+                  <span className="text-text font-medium">Gone by tomorrow.</span>
+                </p>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ====== THREE BLOCKERS ====== */}
+      <section className="relative bg-bg mesh-green px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -364,7 +429,7 @@ export default function Home() {
       </section>
 
       {/* ====== WHAT'S POSSIBLE ====== */}
-      <section className="relative bg-bg mesh-green px-6 py-24 lg:py-32">
+      <section className="relative bg-bg mesh-gold px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -416,7 +481,7 @@ export default function Home() {
       </section>
 
       {/* ====== CAROUSEL (GREEN) ====== */}
-      <section className="relative bg-bg mesh-gold px-6 py-28 lg:py-36">
+      <section className="relative bg-bg mesh-blue px-6 py-28 lg:py-36">
         <div className="relative mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -487,7 +552,7 @@ export default function Home() {
       </section>
 
       {/* ====== HOW IT WORKS + CTA (GOLD) ====== */}
-      <section id="waitlist" className="relative bg-bg mesh-blue px-6 py-20 lg:py-28">
+      <section id="waitlist" className="relative bg-bg mesh-green px-6 py-20 lg:py-28">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
