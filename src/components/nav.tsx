@@ -62,7 +62,7 @@ export default function Nav() {
       <div
         className={`absolute inset-x-0 top-0 h-[64px] transition-all duration-300 ${
           scrolled
-            ? "bg-bg shadow-[0_1px_0_var(--color-border)]"
+            ? "bg-bg shadow-[0_1px_0_oklch(82%_0.015_25)]"
             : "bg-transparent"
         }`}
       />
@@ -73,7 +73,7 @@ export default function Nav() {
           scrolled ? "opacity-100" : "opacity-0"
         }`}
       >
-        <div className="h-[46px] w-[300px] rounded-b-2xl border border-t-0 border-border bg-bg" />
+        <div className="h-[46px] w-[300px] rounded-b-2xl border border-t-0 border-[oklch(82%_0.015_25)] bg-bg" />
       </div>
 
       {/* Nav content row */}
