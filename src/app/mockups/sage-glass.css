@@ -1,0 +1,189 @@
+/* ============================================
+   Sage Glass — Shared Visual System for Mockups
+   Cool-neutral light aesthetic for coach-facing
+   marketing assets. Distinct from sweatreceipts.com
+   landing page (which is coral-warm).
+   ============================================ */
+
+:root {
+  /* Sage Glass palette */
+  --sg-gradient-start: oklch(96% 0.018 160); /* pale sage */
+  --sg-gradient-end: oklch(92% 0.022 200);   /* cool mist-blue */
+  --sg-emerald: oklch(48% 0.12 160);          /* brand accent */
+  --sg-emerald-soft: oklch(48% 0.12 160 / 0.12);
+  --sg-graphite: oklch(28% 0.01 270);         /* primary type */
+  --sg-graphite-muted: oklch(42% 0.01 270);   /* secondary type */
+  --sg-graphite-subtle: oklch(55% 0.01 270);  /* tertiary type, labels */
+  --sg-hairline: oklch(85% 0.01 200);          /* fine dividers */
+
+  /* Glass system */
+  --sg-glass-fill: oklch(100% 0 0 / 0.55);
+  --sg-glass-border-top: oklch(100% 0 0 / 0.6);
+  --sg-glass-border-bottom: oklch(100% 0 0 / 0.2);
+  --sg-glass-shadow: 0 8px 32px oklch(40% 0.04 200 / 0.08);
+  --sg-glass-radius: 20px;
+  --sg-glass-radius-lg: 24px;
+
+  /* Photo placeholder — soft gray gradient */
+  --sg-photo-start: oklch(88% 0.005 240);
+  --sg-photo-end: oklch(80% 0.008 240);
+}
+
+/* ============================================
+   Background — sage-to-mist gradient
+   Apply .sg-gradient to any asset container
+   ============================================ */
+.sg-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--sg-gradient-start) 0%,
+    var(--sg-gradient-end) 100%
+  );
+  position: relative;
+  isolation: isolate;
+}
+
+/* Specular corner highlight — upper-left Apple TV sheen */
+.sg-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 60% at 0% 0%,
+    oklch(100% 0 0 / 0.22) 0%,
+    oklch(100% 0 0 / 0.08) 25%,
+    transparent 55%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* All direct children sit above the specular layer */
+.sg-gradient > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   Glass panel — for data, metrics, quote overlays
+   Surgical use only — not a default surface
+   ============================================ */
+.sg-glass {
+  background: var(--sg-glass-fill);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: var(--sg-glass-radius);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  box-shadow: var(--sg-glass-shadow);
+  position: relative;
+}
+
+/* Edge-catch gradient border — bright top/left, faint bottom/right */
+.sg-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--sg-glass-border-top) 0%,
+    var(--sg-glass-border-bottom) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.sg-glass-lg {
+  border-radius: var(--sg-glass-radius-lg);
+}
+
+/* ============================================
+   Photo placeholder — soft gray gradient block
+   Will be replaced with real Nano Banana Pro imagery
+   ============================================ */
+.sg-photo-placeholder {
+  background: linear-gradient(
+    160deg,
+    var(--sg-photo-start) 0%,
+    var(--sg-photo-end) 100%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+.sg-photo-placeholder::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: oklch(45% 0.005 240);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 16px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ============================================
+   Typography — Geist everywhere
+   ============================================ */
+.sg-body {
+  font-family: var(--font-geist), system-ui, sans-serif;
+  color: var(--sg-graphite);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01", "cv11";
+}
+
+.sg-tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ============================================
+   Utility — fine hairline divider
+   ============================================ */
+.sg-hairline-v {
+  width: 1px;
+  background: var(--sg-hairline);
+  align-self: stretch;
+}
+
+.sg-hairline-h {
+  height: 1px;
+  background: var(--sg-hairline);
+  width: 100%;
+}
+
+/* ============================================
+   Mockup page chrome — tiny identifier label
+   above the asset, invisible when screenshotting
+   the asset itself
+   ============================================ */
+.sg-mockup-chrome {
+  font-family: var(--font-geist), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: oklch(55% 0.01 270);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sg-mockup-page {
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 32px;
+  gap: 32px;
+}
