@@ -62,6 +62,22 @@ All fox poses share the same base character description for consistency.
 
 **File:** `fox-cringe.png`
 
+### Pose 10: Fox + Founder (Letter footer)
+
+Requires a reference photo of Lance for Gemini/Nano Banana to render the founder's likeness.
+
+3D Pixar-style animated scene, semi-realistic render, warm lighting, soft shadows. Two characters standing side by side, both facing the viewer, both smiling warmly.
+
+On the left: the fox character. Orange-red fur, expressive green eyes, friendly face. Wearing a fitted charcoal quarter-zip pullover, black joggers, and white sneakers. Whistle on a lanyard around neck. His right arm is draped casually over the shoulders of the person next to him.
+
+On the right: the founder (Lance, rendered from the provided reference photo). Wearing matching athletic-casual attire — a fitted slate-gray performance crewneck or quarter-zip, dark joggers, and clean white sneakers. His left arm is draped casually over the fox's shoulders. Natural, relaxed posture, easy genuine smile.
+
+Both characters are roughly the same height, standing close together like good friends or partners. Both facing the camera directly. The composition feels warm and equal — two collaborators, not a mascot and a handler.
+
+Clean white background, no other elements.
+
+**File:** `fox-and-founder.png`
+
 ---
 
 ## Supporting Images
