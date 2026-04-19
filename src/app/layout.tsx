@@ -20,14 +20,14 @@ export const metadata: Metadata = {
   title: "SweatReceipts — Turn Client Transformations into Marketing",
   description:
     "Fitness coaches spend 30-60 minutes per transformation post in Canva. SweatReceipts turns client results into a full marketing library—cards, case studies, showcase pages—in under 2 minutes.",
-  metadataBase: new URL("https://sweatreceipts.com"),
+  metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://sweatreceipts.com"),
   openGraph: {
     title: "SweatReceipts — Turn Client Transformations into Marketing",
     description:
       "Turn client transformation data into professional cards, case studies, and showcase pages. One entry. A full marketing library.",
     siteName: "SweatReceipts",
     type: "website",
-    url: "https://sweatreceipts.com",
+    url: "/",
     images: [
       {
         url: "/images/og-image.png",
