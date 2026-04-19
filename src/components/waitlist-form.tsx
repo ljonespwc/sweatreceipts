@@ -80,14 +80,14 @@ export default function WaitlistForm({
               if (status === "error") setStatus("idle");
             }}
             placeholder="Enter your email"
-            className={`w-48 rounded-full border border-border bg-white px-4 py-2 text-sm text-text outline-none placeholder:text-text-muted focus:ring-2 focus:ring-primary/40 ${
+            className={`w-48 rounded-full border border-border bg-white px-4 py-1.5 text-sm text-text outline-none placeholder:text-text-muted focus:ring-2 focus:ring-primary/40 ${
               status === "error" ? "ring-2 ring-red-400/60" : ""
             }`}
           />
           <button
             type="submit"
             disabled={status === "loading"}
-            className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white transition-all hover:bg-primary-hover active:scale-[0.97] disabled:opacity-60 whitespace-nowrap"
+            className="rounded-full bg-primary px-5 py-1.5 text-sm font-semibold text-white transition-all hover:bg-primary-hover active:scale-[0.97] disabled:opacity-60 whitespace-nowrap"
           >
             {status === "loading" ? (
               <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -96,7 +96,7 @@ export default function WaitlistForm({
             )}
           </button>
           {status === "error" && (
-            <p className="absolute -bottom-6 left-0 text-xs text-red-500">{errorMsg}</p>
+            <p className="absolute -bottom-4 left-0 text-xs text-red-500">{errorMsg}</p>
           )}
         </>
       ) : (
