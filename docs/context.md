@@ -46,14 +46,7 @@ Assets split into two categories with very different strategic roles:
 
 ## Business model (at a glance)
 
-| Tier | Price | Transformations | Notes |
-|---|---|---|---|
-| **Free** | $0 | Trial only | SweatReceipts-branded hosted URLs |
-| **Active** | $15/mo | 2/mo + per-card overage | Low base keeps dormant coaches subscribed |
-| **Pro** | $79/mo ($59/mo annual) | Unlimited | All templates, priority AI, Phase 2 features |
-| **Agency** | $149/mo | Unlimited | White-label, teams, removable attribution |
-
-Aggressive annual discount (~20% off) shifts cancellation decisions from monthly to yearly. Gross margins expected at 95%+.
+Subscription SaaS. **Pricing is TBD** — current thinking puts the monthly range at **$29–$79/month**, with the tier structure and pricing model (flat vs. usage-based vs. hybrid) still being explored. No free tier. No agency/white-label tier. Annual billing is likely to carry a discount to shift cancellation decisions from monthly to yearly. Gross margins expected at 95%+.
 
 ---
 

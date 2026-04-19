@@ -34,13 +34,13 @@ The strategy rests on four pillars:
 
 **A defensible niche.** Generic testimonial tools don't understand fitness data. Coaching platforms don't do marketing output. Consumer before/after apps aren't for coaches. SweatReceipts is the first tool purpose-built for this exact job.
 
-**Retention-by-architecture.** Hosted assets (case study pages, walls of love, galleries) embed on the coach's own domain via iframe but serve from SweatReceipts infrastructure. Cancellation breaks the coach's marketing site visibly. Combined with a $15/month base tier, this creates durable retention without gimmicks.
+**Retention-by-architecture.** Hosted assets (case study pages, walls of love, galleries) embed on the coach's own domain via iframe but serve from SweatReceipts infrastructure. Cancellation breaks the coach's marketing site visibly. Combined with a low monthly base, this creates durable retention without gimmicks.
 
 **A pre-built distribution advantage.** Lance's position at Precision Nutrition — the largest nutrition coaching certifier in the world — provides direct access to the ideal customer base. CEO and founder relationships unlock partnership opportunities no competitor can replicate.
 
 Product name: **SweatReceipts** (sweatreceipts.com, secured).
 Target market: Canada and US health/fitness coaches with 5+ clients.
-Business model: Tiered SaaS with low base + per-card overage + unlimited tier + aggressive annual discount.
+Business model: Subscription SaaS. Pricing TBD — monthly range expected at $29–$79/month; tier structure and pricing model (flat vs. usage-based vs. hybrid) still being explored.
 Expected retention: <3% monthly churn once library exceeds 10 transformations (hypothesis).
 
 ---
@@ -150,12 +150,11 @@ This is not a gimmick. It's a fair trade: coaches get infrastructure that active
 
 Supplementing this:
 
-- **$15/month Active tier** removes dormancy-churn (why pay $79 if I'm not actively creating? vs. $15 barely registers)
-- **Per-card overage pricing** captures burst usage without forcing upgrades
-- **Annual billing with ~20% discount** shifts the cancellation decision from monthly to yearly
-- **Deactivation UX** shows coaches concrete consequences of cancellation and offers pause/downgrade alternatives
+- **A low monthly base** keeps dormant coaches subscribed instead of cancelling between client engagements
+- **Annual billing with a discount** shifts the cancellation decision from monthly to yearly
+- **Deactivation UX** shows coaches concrete consequences of cancellation and offers pause alternatives
 
-Full architectural detail in PRD Section 8.13 (Retention Architecture).
+Pricing specifics (monthly price, whether usage-based overage applies, tier structure) are TBD and being explored. Full architectural detail in PRD Section 8.13 (Retention Architecture).
 
 ### Moat 2: The Precision Nutrition Channel
 
@@ -501,7 +500,7 @@ Product and execution risks are documented in the PRD (Section 18). This section
 
 **Impact:** High. Would cap LTV and make the unit economics unattractive.
 
-**Mitigation:** Core retention architecture (PRD Section 8.13). Hosted assets on coach's domain, low base tier, per-card overage, annual billing, deactivation UX. This is the defining architectural decision of the business.
+**Mitigation:** Core retention architecture (PRD Section 8.13). Hosted assets on coach's domain, a low monthly base, annual billing with a discount, deactivation UX. Specific pricing mechanics (flat vs. usage-based) are TBD. This is the defining architectural decision of the business.
 
 ### Risk: AI Cost Explosion
 
@@ -580,7 +579,7 @@ The strategy doesn't commit to any end state. Build a great product in a great n
 
 **Phase 1 — Canada + US health/fitness coaches only:**
 - SAM: ~200,000 coaches
-- At blended $60/mo ARPU (weighted average across Active/Pro/Agency): $144M/year addressable
+- At blended $60/mo ARPU (midpoint of the $29–$79/mo range being explored): $144M/year addressable
 - Realistic capture (1–3%): $1.4M–$4.3M/year revenue at maturity
 
 **Phase 2+ — Expansion to adjacent niches and geographies:**

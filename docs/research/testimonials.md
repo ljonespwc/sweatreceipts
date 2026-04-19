@@ -450,7 +450,7 @@ One 10-minute client interview video (captured well, with data overlays) should 
 | 9. Email newsletter feature | Email | Uses full interview quotes |
 | 10. Case study PDF / one-pager | Email, ads, decks | Sales-motion asset |
 
-**That's a 10× asset multiplier from a single, well-captured source.** If SweatReceipts can make this workflow frictionless — capture once, format automatically for each destination — the math on a $29/$79/$149 subscription is trivially justified.
+**That's a 10× asset multiplier from a single, well-captured source.** If SweatReceipts can make this workflow frictionless — capture once, format automatically for each destination — the math on a subscription in the $29–$79/month range is trivially justified.
 
 ---
 

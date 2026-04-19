@@ -105,7 +105,7 @@ Health and fitness coaches in Canada and the United States with at least five cu
 
 ### 2.4 Business Model
 
-Subscription SaaS with a low base tier ($15/mo Active), an unlimited tier ($79/mo Pro), and an Agency tier ($149/mo) for white-label and teams. The Active tier includes 2 transformations/month with per-card overage pricing — keeping dormant coaches subscribed at low cost while scaling revenue with active usage. Aggressive annual discounts (roughly 20% off) drive annual billing adoption. Free tier exists for product trial only, with SweatReceipts-branded hosted URLs. Gross margins expected at 95%+ given low infrastructure and AI costs relative to subscription revenue.
+Subscription SaaS. **Pricing is TBD** — current working range is **$29–$79/month**, and the pricing model (flat tiers, usage-based, hybrid base + overage, etc.) is still being explored. No free tier. No agency/white-label tier. Annual billing is expected to carry a discount that shifts cancellation decisions from monthly to yearly. Gross margins expected at 95%+ given low infrastructure and AI costs relative to subscription revenue.
 
 ### 2.5 Launch Strategy Summary
 
@@ -179,15 +179,15 @@ None of these solve the full pipeline: **client data in → multi-format marketi
 Realistic Canadian and U.S. health and fitness coaches with at least 5 clients, reachable through digital marketing:
 
 - Estimated ~200,000 coaches
-- At $79/month average revenue per user (ARPU), SAM = ~$190M/year
+- At a $60/month blended ARPU assumption (midpoint of the $29–$79/mo range being explored), SAM = ~$144M/year
 
 ### 4.3 Serviceable Obtainable Market (SOM)
 
-Assuming modest capture over 3 years:
+Assuming modest capture over 3 years (using the same $60/mo ARPU assumption):
 
-- 1% capture = 2,000 coaches × $79/mo = $1.9M ARR
-- 2% capture = 4,000 coaches × $79/mo = $3.8M ARR
-- 5% capture = 10,000 coaches × $79/mo = $9.5M ARR
+- 1% capture = 2,000 coaches × $60/mo = $1.44M ARR
+- 2% capture = 4,000 coaches × $60/mo = $2.88M ARR
+- 5% capture = 10,000 coaches × $60/mo = $7.2M ARR
 
 ### 4.4 Growth Vectors Post-MVP
 
@@ -242,7 +242,7 @@ Assuming modest capture over 3 years:
 
 ### 5.2 Secondary Persona: The Newly Online Coach
 
-A personal trainer transitioning from a gym job to an online coaching business. Has 5–15 clients, is actively building their brand, and needs every marketing asset they can get. Price-sensitive; likely on the $15/month Active tier initially, paying per-card overages as volume grows. Natural upgrade path to Pro once creating 5+ transformations per month.
+A personal trainer transitioning from a gym job to an online coaching business. Has 5–15 clients, is actively building their brand, and needs every marketing asset they can get. Price-sensitive; likely on the entry-priced plan initially. Natural upgrade path to a higher tier once transformation volume scales.
 
 ### 5.3 Secondary Persona: The Group Program Operator
 
@@ -265,7 +265,6 @@ A coach running a $99–$299/month group coaching program with 50–200 members.
 | Gallery widget for website | High | High | High |
 | Aggregate stats (Phase 2) | Medium | Low | Critical |
 | Case study pages | High | High | Medium |
-| White-label option | Low | Low | High |
 
 ---
 
@@ -295,7 +294,7 @@ The product MUST support lifestyle-photo-only and data-only transformations, wit
 
 **B1:** Reach 100 paying customers within 6 months of launch.
 **B2:** Achieve monthly churn rate below 5% after customers have 10+ transformations in their library.
-**B3:** Validate the pricing model with a healthy mix across tiers — roughly 40% Active, 50% Pro, 10% Agency once mature. Active tier should retain dormant-but-growing coaches who would otherwise churn; Pro tier should capture active content creators.
+**B3:** Validate the pricing model. Exact tier structure, price points, and pricing approach (flat vs. usage-based vs. hybrid) are TBD — pre-launch customer development should resolve these before billing is implemented. The entry-priced plan should retain dormant-but-growing coaches; the higher-priced plan should capture active content creators.
 **B4:** Secure at least one material distribution partnership (ideally with Precision Nutrition) before paid marketing spend begins.
 
 ### 6.3 Non-Goals
@@ -336,7 +335,7 @@ Platform-optimized image files (PNG) generated server-side via Satori + Sharp. D
 - Stories / Reels vertical (1080×1920)
 - LinkedIn horizontal (1200×627)
 
-Each card includes: coach branding, verified badge, client name or initials, photos (or data-only layout), key metrics with deltas, timeline, optional testimonial excerpt, and SweatReceipts attribution (removable on Agency tier).
+Each card includes: coach branding, verified badge, client name or initials, photos (or data-only layout), key metrics with deltas, timeline, optional testimonial excerpt, and SweatReceipts attribution.
 
 **Asset 2: Case Study Web Page (Hosted — embedded on coach's domain)**
 A structured, shareable web page containing the full transformation narrative. Hosted on SweatReceipts infrastructure but designed to be embedded on the coach's own website via iframe (e.g., `yourdomain.com/success/sarah-k`). The iframe serves the content while the visitor's browser displays the coach's URL. Auto-formatted in problem → approach → results → testimonial structure. Includes photos, metrics grid, full testimonial, program details, and a call-to-action for the coach. If the coach cancels, the iframe content fails to load — creating a natural retention hook.
@@ -574,7 +573,7 @@ SweatReceipts uses AI (Anthropic Claude / OpenAI / Gemini — provider choice TB
   - Strip SweatReceipts navigation/chrome (coach sees only their content)
   - Auto-resize based on content height (via postMessage to parent)
   - Inherit coach branding (logo, colors) from the coach's workspace config
-  - Display a subtle "Powered by SweatReceipts" footer (removable on Agency tier)
+  - Display a subtle "Powered by SweatReceipts" footer
 - MUST also be accessible as a standalone sharable URL (sweatreceipts.com/coach/[slug]/[transformation-slug]) for social sharing, email, etc.
 - MUST respect client permissions (if the client has not approved public display, the page MUST 404)
 - MUST fail gracefully (iframe shows a minimal "This content is temporarily unavailable" message) if the coach's subscription is inactive — the host page doesn't break catastrophically, but the content is clearly missing
@@ -641,48 +640,37 @@ SweatReceipts uses AI (Anthropic Claude / OpenAI / Gemini — provider choice TB
 
 ### 8.10 Subscription & Payments
 
-#### 8.10.1 Pricing Philosophy
+#### 8.10.1 Pricing Status — TBD
 
-Pricing is designed around three realities specific to this product:
+**Pricing specifics are not yet decided.** Current working parameters:
 
-1. **Not every coach creates transformations at the same cadence.** Some add 10/month; some add 2/month; some add none for a stretch. A flat unlimited subscription over-charges light users and under-monetizes heavy users.
-2. **Hosted assets create ongoing value; portable assets create one-time value.** Coaches should pay ongoing fees for ongoing value (hosted pages, embeds) and marginal fees for marginal production (per-card creation).
-3. **Dormancy risk is real.** A coach who "got what they came for" with a flat $79/month plan cancels. A coach with a $15/month base has no reason to cancel even during dormant periods — and is still subscribed when they land their next client.
+- **Monthly price range:** $29–$79/month
+- **No free tier.** Trial mechanics (if any) are TBD.
+- **No agency/white-label tier.** Team seats, custom domains, and removable attribution are not on the roadmap.
+- **Pricing model:** still being explored. Flat tiered, usage-based, hybrid base + overage, and other approaches are all on the table pending pre-launch customer development.
 
-The pricing model is therefore **low base + included monthly allowance + per-card overage + unlimited tier for power users + aggressive annual discount.**
+Final tier count, price points, included allowances, and overage mechanics will be locked via pre-launch interviews with coaches in the PN directory. Treat any specific numbers that appear in this document as illustrative, not committed.
 
-#### 8.10.2 Tiers
+#### 8.10.2 Pricing Philosophy (Working Hypotheses)
 
-| Tier | Monthly | Annual (per month, billed yearly) | Included transformations/month | Per-card overage | Key features |
-|------|---------|-----------------------------------|-------------------------------|------------------|--------------|
-| **Free** | $0 | — | 1 transformation (lifetime) | — | SweatReceipts-branded hosted URLs only (no coach-domain embedding), 1 card template, no wall of love, no custom branding |
-| **Active** | $15/mo | $12/mo ($144/yr) | 2 transformations/month | $15/card | Full coach branding, iframe embeds on coach's own domain, case study pages, wall of love, 2 card templates, quote extraction |
-| **Pro** | $79/mo | $59/mo ($708/yr) | Unlimited | — | All templates, customizable wall of love and gallery widget, priority AI, Phase 2+ features as released (social captions, AI voice, etc.) |
-| **Agency** | $149/mo | $119/mo ($1,428/yr) | Unlimited | — | All Pro features + white-label (remove SweatReceipts branding), custom domain support, team access (up to 5 seats), PDF exports (Phase 3) |
+Three realities inform how we're thinking about pricing, regardless of the final model:
 
-**Self-sorting logic:** A coach creating 3+ transformations per month saves money on Pro vs. Active with overages ($15 + 3×$15 = $60 vs. $79 — Active is cheaper). At 5+ transformations per month, Pro is clearly better ($15 + 5×$15 = $90 > $79). This is intentional — heavy users naturally migrate to Pro; light users stay on Active at a sustainable price.
+1. **Not every coach creates transformations at the same cadence.** Some add 10/month; some add 2/month; some add none for a stretch. A flat unlimited subscription over-charges light users and under-monetizes heavy users — so usage-based elements may be attractive.
+2. **Hosted assets create ongoing value; portable assets create one-time value.** Coaches should pay ongoing fees for ongoing value (hosted pages, embeds). Whether marginal production is also usage-billed is open.
+3. **Dormancy risk is real.** A coach who "got what they came for" on a flat, expensive plan cancels. A low monthly base gives dormant coaches a cheap reason to stay subscribed — so whatever the final model, the entry-priced plan should be low enough to keep dormant coaches on the books.
 
-#### 8.10.3 Annual Billing
-
-- Annual billing saves ~20% (displayed prominently as "Save 2 months")
-- Annual MUST be the default/recommended option in the upgrade UI
-- Annual billing discount applies to all paid tiers (Active, Pro, Agency)
-- Annual plans include the same monthly transformation allowance (multiplied by 12) with no rollover
-- Overage pricing on annual Active plan is the same $15/card rate, billed at end of month
-
-#### 8.10.4 Billing Requirements
+#### 8.10.3 Billing Requirements
 
 - Card payment via Stripe or Lemon Squeezy (TBD — see [OQ-01])
-- Monthly and annual billing options available; annual is default recommendation
-- Prorated upgrades/downgrades
-- 14-day free trial on Active and Pro tiers (no credit card required; degrade to Free tier if trial expires)
-- Failed payment recovery (retry cadence: 1 day, 3 days, 7 days, then downgrade to Free tier)
-- Overage pricing (Active tier): charges MUST be communicated clearly before each card is generated — "This is your 3rd card this month. Creating it will charge $15 to your card on file. Continue?" — no surprise charges
-- Annual subscribers MAY purchase per-card overages (e.g., an annual Active subscriber who exceeds 2 transformations in a given month)
+- Monthly and annual billing options available; annual is the default recommendation
+- Annual billing is expected to carry a discount; exact percentage TBD
+- Prorated upgrades/downgrades between paid plans
+- Failed payment recovery (retry cadence: 1 day, 3 days, 7 days, then suspend hosted assets)
+- If the final model includes usage-based overages, charges MUST be communicated clearly before each overage event is triggered — no surprise charges
 
-#### 8.10.5 Asset Access on Subscription Lapse
+#### 8.10.4 Asset Access on Subscription Lapse
 
-**If a coach downgrades to Free tier or cancels entirely:**
+**If a coach cancels:**
 - Previously downloaded cards remain in the coach's possession (portable assets are permanent)
 - Hosted assets (case study pages, wall of love, gallery widget) stop serving — iframe embeds on the coach's site will show a minimal placeholder ("This content is temporarily unavailable")
 - Direct SweatReceipts URLs to case study pages return a 404 or redirect to a coach-configurable URL
@@ -729,14 +717,14 @@ The product architecture addresses this in three ways:
 **1. Portable vs. hosted asset split.**
 Downloaded cards and copied quotes are portable — they work independently of subscription. This is intentional; it makes the product feel generous and trustworthy. But hosted assets (case study pages, wall of love, gallery widget) are server-dependent — they only work while the subscription is active. Over time, coaches integrate these hosted assets into their own websites (wall of love at yourdomain.com/results, case studies linked from sales pages, gallery widget on homepages), creating a dependency that makes cancellation actively costly.
 
-**2. Low base tier to prevent dormancy churn.**
-The $15/month Active tier gives dormant coaches a cheap reason to stay subscribed. A coach not actively creating new transformations has no pressure to cancel — they're paying $15 to keep their infrastructure alive. When they land their next client, they're already subscribed and can immediately add a new transformation (paying the $15 per-card overage, which is still cheaper than churning and re-signing later).
+**2. Low monthly base to prevent dormancy churn.**
+The entry-priced plan needs to be low enough that a dormant coach has no real pressure to cancel — they're paying a small amount to keep their infrastructure alive. When they land their next client, they're already subscribed and can immediately add a new transformation. Specific price point and inclusions are TBD (see §8.10.1).
 
-**3. Per-card overage pricing at the low tier.**
-Beyond the 2 included monthly transformations, the Active tier charges $15 per additional card. This monetizes burst usage (5 cards in a month = $75) without requiring a plan upgrade. It also preserves revenue during moderate-activity periods without forcing a Pro subscription.
+**3. Usage-sensitive pricing (possible).**
+Whether the final model includes per-card overages, credit bundles, or stays fully flat is open. The working hypothesis is that some form of usage sensitivity lets the entry plan stay cheap while still monetizing burst usage from growing coaches.
 
-**4. Unlimited tier for power users.**
-A coach creating 5+ transformations per month is clearly doing this at scale. Pro at $79/month is a natural upgrade and doesn't require per-card decision-making. The unlimited tier also unlocks Phase 2+ premium features (social captions, AI voice, customization).
+**4. Higher-priced plan for power users.**
+A coach creating many transformations per month should have a natural "stop counting" option at a higher price point — either unlimited or a high-allowance plan. Specifics TBD.
 
 #### 8.13.3 Deactivation UX Requirements
 
@@ -752,7 +740,7 @@ When a coach initiates cancellation, the flow MUST:
 
 2. **Offer a pause option.** Let coaches pause their subscription for 1–3 months instead of canceling. During a paused subscription, hosted assets continue to serve (or show a "paused" state that's less jarring than cancellation), and no monthly fee is charged. At the end of the pause, the subscription resumes. This captures coaches experiencing a temporary slowdown rather than a permanent exit.
 
-3. **Offer a downgrade.** If the coach is on Pro or Agency, offer Active ($15) as an alternative to full cancellation. The Active tier keeps the infrastructure alive at minimal cost.
+3. **Offer a downgrade.** If the coach is on a higher-priced plan, offer the entry-priced plan as an alternative to full cancellation. The entry plan keeps the infrastructure alive at minimal cost.
 
 4. **Allow full cancellation.** After showing impact and alternatives, coaches MUST be able to confirm cancellation in a single click. No dark patterns, no forced phone calls, no 10-step exit surveys. Honest friction only.
 
@@ -765,10 +753,9 @@ When a coach initiates cancellation, the flow MUST:
 | Hosted case study pages (iframe-embedded on coach site) | Embed infrastructure on coach's own website | Yes |
 | Hosted wall of love | Primary conversion page for coach; breaks if canceled | Yes |
 | Hosted gallery widget | Secondary embed for homepages, sidebars | Yes |
-| $15/month Active tier | Dormancy floor; prevents "I'll cancel and come back" churn | Yes |
-| Per-card overage pricing | Monetizes burst usage without forcing upgrade | Yes |
-| Unlimited Pro tier | Natural upgrade path for power users | Yes |
-| Annual billing with ~20% discount | Shifts decision frequency from monthly to yearly | Yes |
+| Low-priced entry plan | Dormancy floor; prevents "I'll cancel and come back" churn | Yes |
+| Higher-priced plan for power users | Natural upgrade path | Yes |
+| Annual billing with a discount | Shifts decision frequency from monthly to yearly | Yes |
 | Pause subscription | Captures temporary slowdowns instead of full exits | Phase 2 |
 | Deactivation impact UX | Honest friction at cancellation moment | Yes |
 | Time-based credibility badge ("member since 2026") | Compounding status value | Deferred (not MVP) |
@@ -781,7 +768,7 @@ When a coach initiates cancellation, the flow MUST:
 
 ### 9.1 Flow: Coach Sign-Up and Onboarding
 
-1. Visitor arrives at sweatreceipts.com and clicks "Start Free Trial"
+1. Visitor arrives at sweatreceipts.com and clicks "Get Started" (exact CTA copy TBD)
 2. Sign-up form: email + password OR "Continue with Google"
 3. Email verification (Google OAuth skips this)
 4. Welcome screen: "Tell us about your coaching business"
@@ -959,11 +946,11 @@ Three hosted asset types can be embedded on the coach's site: individual case st
 ### 9.8 Flow: Coach Upgrades / Downgrades Subscription
 
 1. Coach navigates to Settings → Subscription
-2. Current plan displayed with usage (e.g., "2/2 transformations this month on Active, 1 overage card billed at $15")
-3. Coach clicks "Upgrade to Pro" (or "Downgrade to Active")
+2. Current plan displayed with relevant usage (specific usage meters depend on final pricing model — see §8.10.1)
+3. Coach clicks "Upgrade" or "Downgrade"
 4. For upgrades: Stripe/Lemon Squeezy checkout flow with proration; annual option highlighted
 5. For downgrades: confirmation step showing what changes (features lost, pricing that will apply)
-6. Immediate access to new tier features (or degradation on downgrade effective at next billing period)
+6. Immediate access to new plan features (or degradation on downgrade effective at next billing period)
 7. Confirmation email sent
 
 ### 9.9 Flow: Coach Attempts to Cancel Subscription
@@ -979,7 +966,7 @@ Three hosted asset types can be embedded on the coach's site: individual case st
    - "Your SweatReceipts-hosted pages will return 404 after cancellation."
 3. **Alternatives offered:**
    - "Pause subscription for 1, 2, or 3 months" (if available in MVP) — hosted assets remain active, no billing
-   - "Downgrade to Active ($15/mo)" — keeps hosted infrastructure alive at minimum cost (shown only if coach is on Pro or Agency)
+   - "Downgrade to the entry-priced plan" — keeps hosted infrastructure alive at minimum cost (shown only if coach is on a higher plan)
 4. **Confirm cancellation** — single-click confirm after alternatives are reviewed. No forced surveys, no additional friction.
 5. **Post-cancellation:**
    - Subscription ends at end of current billing period
@@ -1021,11 +1008,10 @@ coaches
   logo_url            text
   brand_color_primary text  -- hex
   brand_color_secondary text -- hex
-  subscription_tier   text NOT NULL DEFAULT 'free'  -- 'free', 'active', 'pro', 'agency'
-  subscription_status text NOT NULL DEFAULT 'trial'
-    -- 'trial', 'active', 'past_due', 'paused', 'cancelled', 'grace_period', 'archived'
+  subscription_tier   text NOT NULL  -- final tier identifiers TBD (see §8.10.1); treat as opaque plan key
+  subscription_status text NOT NULL
+    -- 'active', 'past_due', 'paused', 'cancelled', 'grace_period', 'archived'
   billing_interval    text DEFAULT 'monthly'  -- 'monthly', 'annual'
-  trial_ends_at       timestamptz
   current_period_start timestamptz
   current_period_end  timestamptz
   paused_until        timestamptz  -- if subscription_status = 'paused'
@@ -1033,7 +1019,7 @@ coaches
   grace_period_ends_at timestamptz  -- 90 days after cancellation; hosted assets still active until this date
   archive_ends_at     timestamptz   -- 12 months after cancellation; data deleted after this
   stripe_customer_id  text  -- or lemon_squeezy_customer_id
-  transformations_included_per_month integer  -- current plan's allowance (e.g., 2 for Active, null for unlimited)
+  transformations_included_per_month integer  -- current plan's allowance; null if unlimited (if usage-based pricing is adopted)
   transformations_used_this_period integer DEFAULT 0
   created_at          timestamptz DEFAULT now()
   updated_at          timestamptz DEFAULT now()
@@ -1580,7 +1566,7 @@ Card templates MUST:
 - Clear sections: intro, photos, metrics, narrative, testimonial, CTA
 - Mobile-responsive (single column on phone)
 - OpenGraph meta tags for rich social sharing previews
-- Visible attribution to SweatReceipts at the bottom (can be removed on Agency white-label tier)
+- Visible attribution to SweatReceipts at the bottom
 
 ### 13.5 Client Submission UI Requirements
 
@@ -1649,7 +1635,7 @@ Phase 2: Adopt product analytics platform (PostHog, Mixpanel, or Amplitude). Pos
 
 - **Sign-up to first transformation:** % of sign-ups who create a transformation
 - **Testimonial request to submission:** % of magic links that result in a completed submission
-- **Free trial to paid:** % of trials that convert to Active, Pro, or Agency
+- **Signup to paid:** % of signups that convert to a paid plan
 - **First transformation to fifth:** % of coaches who reach 5 transformations (predictor of retention)
 - **Widget embed to impression:** % of coaches whose widget is actually installed and loading
 
@@ -1682,11 +1668,11 @@ Per Lance's preference, delivery is described in **phases** rather than time-bou
 - Wall of Love: configurable, iframe-embeddable aggregated testimonial page
 - Quote extraction and display in dashboard
 - Gallery widget: Web Component + iframe options
-- Subscription management: Free, Active ($15/mo with 2 transformations included + $15 overage), Pro ($79/mo unlimited), Agency ($149/mo white-label + team)
-- Annual billing option with ~20% discount
-- Subscription-aware degradation of hosted assets (active/trial/grace → full content; cancelled/paused → placeholder)
+- Subscription management (specific plans, prices, and pricing model TBD — see §8.10.1)
+- Annual billing option with a discount
+- Subscription-aware degradation of hosted assets (active/grace → full content; cancelled/paused → placeholder)
 - Deactivation UX (impact screen, downgrade/pause alternatives, honest cancellation)
-- Email notifications (signup, testimonial received, trial ending, overage charged)
+- Email notifications (signup, testimonial received, billing events)
 - Transformation approval workflow
 
 **Explicitly deferred to Phase 2+:**
@@ -1697,10 +1683,8 @@ Per Lance's preference, delivery is described in **phases** rather than time-bou
 - Pause subscription feature (Phase 2 if not MVP)
 - Results portfolio aggregator page
 - Content calendar view
-- White-label deep customization
 - CSV import/export
 - Advanced analytics dashboard
-- Team member seats (Agency tier ships with basic single-seat Agency; multi-seat in Phase 2)
 
 **Exit criteria:**
 - All MUST requirements in Sections 8–11 implemented
@@ -1708,7 +1692,6 @@ Per Lance's preference, delivery is described in **phases** rather than time-bou
 - Hosted assets (case study, wall of love, gallery) all iframe-embeddable on coach's domain
 - Subscription-aware degradation verified for all hosted asset types
 - Payments processing successfully for at least one real customer (annual and monthly billing both tested)
-- Overage billing working for Active tier
 - Deployed to production domain sweatreceipts.com
 - Basic documentation/help center with at minimum: getting started, FAQ, embed instructions for major platforms, privacy policy, terms of service
 
@@ -1727,10 +1710,9 @@ Per Lance's preference, delivery is described in **phases** rather than time-bou
 - Client approval review flow (client can see AI-processed version before publishing)
 - Email reminder system for pending testimonials
 - CSV export of transformation data
-- Multi-seat support for Agency tier
 
 **Exit criteria:**
-- Social captions, video scripts, and AI voice features available to Pro tier
+- Social captions, video scripts, and AI voice features available on the higher-priced plan
 - Pause subscription feature live
 - Coach analytics dashboard live with at least 5 metrics
 - At least 2 new card templates added
@@ -1742,7 +1724,6 @@ Per Lance's preference, delivery is described in **phases** rather than time-bou
 - PDF case study export (coach-branded)
 - Content calendar view (scheduling UI for all assets)
 - CSV bulk import of historical transformation data
-- Agency tier features: white-label (custom domain), team member seats
 - AI monthly transformation report
 - Advanced permission management
 - Integrations (optional, demand-driven): Zapier, Trainerize webhook, TrueCoach
@@ -1784,11 +1765,10 @@ This metric captures both acquisition (new coaches using the product) and retent
 
 - **MRR:** Monthly Recurring Revenue
 - **ARR:** Annual Recurring Revenue (MRR × 12)
-- **Paid conversion rate:** % of free trials that convert to paid
+- **Paid conversion rate:** % of signups that convert to paid
   - Target: 25%+
-- **Tier mix:** % of paid customers on each tier
-  - Target: healthy distribution with Active as the retention floor and Pro as the revenue driver
-  - Hypothesis: ~40% Active, ~50% Pro, ~10% Agency once mature
+- **Plan mix:** % of paid customers on each plan
+  - Target: healthy distribution with the entry-priced plan as the retention floor and the higher-priced plan as the revenue driver
 - **Churn rate:** % of paid customers who cancel per month
   - Target: < 5% monthly for first 6 months; trending below 3% as library grows
 - **LTV:CAC:** Lifetime value to customer acquisition cost ratio
@@ -1799,10 +1779,10 @@ This metric captures both acquisition (new coaches using the product) and retent
 Given the retention-architecture focus of this product, these metrics warrant specific attention:
 
 **Subscription state metrics:**
-- **Monthly churn rate** by tier (Free, Active, Pro, Agency)
+- **Monthly churn rate** by plan
 - **Annual subscriber share:** % of paid customers on annual billing
 - **Pause-instead-of-cancel rate:** % of cancellation initiations that resolve as pauses (Phase 2 metric)
-- **Downgrade rate:** Pro → Active and Agency → Pro moves (indicator of price sensitivity without full churn)
+- **Downgrade rate:** moves from higher-priced plan to entry plan (indicator of price sensitivity without full churn)
 - **Resubscription rate during grace period:** % of cancelled coaches who resubscribe within the 90-day grace window
 
 **Hosted asset engagement (the retention mechanism):**
@@ -1811,18 +1791,18 @@ Given the retention-architecture focus of this product, these metrics warrant sp
 - **Hosted asset load volume:** Total iframe/widget loads per month per coach (engagement indicator)
 - **Wall of love views:** Because this tends to be the coach's primary conversion page, tracking unique views is important
 
-**Usage-based indicators (tied to pricing model):**
-- **Transformations per coach per month:** Distribution; identify Active-tier coaches creating enough volume to warrant Pro upgrade
-- **Overage charges per Active customer:** Average $15 overage charges billed per month — revenue indicator AND churn risk signal (too many overages = upgrade friction)
-- **Active → Pro upgrade rate:** % of Active subscribers who upgrade within 3/6/12 months
-- **Cold Active subscribers:** Active customers with zero transformations for 2+ months (churn risk flag)
+**Usage-based indicators (tied to pricing model, if usage-based pricing is adopted):**
+- **Transformations per coach per month:** Distribution; identify entry-plan coaches creating enough volume to warrant an upgrade
+- **Overage charges per entry-plan customer:** Average overage revenue per month — revenue indicator AND churn risk signal (too many overages = upgrade friction)
+- **Entry-plan → higher-plan upgrade rate:** % of entry-plan subscribers who upgrade within 3/6/12 months
+- **Cold entry-plan subscribers:** Entry-plan customers with zero transformations for 2+ months (churn risk flag)
 
 **Leading retention indicators:**
 - **Time to first embed:** Days from signup to first iframe install on external domain
 - **Time to first transformation:** Should correlate with time to first embed
 - **Correlation between transformation count and churn:** Hypothesis — coaches with 10+ transformations churn at < 2%
 - **Correlation between embed count and churn:** Hypothesis — coaches with 3+ embeds on their domain churn at < 1.5%
-- **30/60/90-day retention:** Cohort retention curves by acquisition channel and tier
+- **30/60/90-day retention:** Cohort retention curves by acquisition channel and plan
 
 ### 16.5 Product Health Metrics
 
@@ -1924,7 +1904,7 @@ Leverage Lance's position at Precision Nutrition to conduct pre-launch customer 
 | R10 | AI costs exceed revenue | Low | Low | Sonnet 4.6 is cost-effective. Per-transformation cost estimated at <$0.10. Not a constraint at current pricing. |
 | R11 | Solo developer burns out or faces blocker | Medium | High | Maintain a lean MVP. Cut aggressively. Use managed services (Supabase, Vercel, Clerk / Supabase Auth) to minimize DevOps burden. Document as you go. |
 | R12 | Competitive response from a well-funded entrant | Low | High | Speed to market. Niche depth. Community relationships (PN, anchor partners). Asset library compounds defensibility over time. |
-| R13 | "Got what I came for" churn — coaches batch-create assets for existing clients then cancel | High | High | Core retention architecture addresses this: (1) Hosted assets (case study pages, wall of love, gallery widget) embedded on coach's domain break if they cancel — cancellation is actively costly. (2) Low $15/mo Active tier removes the "why am I paying this?" friction during dormant months. (3) Per-card overage pricing captures burst revenue without requiring Pro upgrade. (4) Deactivation UX shows concrete impact and offers pause/downgrade alternatives. See Section 8.13 for full detail. |
+| R13 | "Got what I came for" churn — coaches batch-create assets for existing clients then cancel | High | High | Core retention architecture addresses this: (1) Hosted assets (case study pages, wall of love, gallery widget) embedded on coach's domain break if they cancel — cancellation is actively costly. (2) A low monthly entry plan removes the "why am I paying this?" friction during dormant months. (3) Higher-priced plan for power users avoids upgrade friction at scale. (4) Deactivation UX shows concrete impact and offers pause/downgrade alternatives. See Section 8.13 for full detail. Specific prices and pricing model TBD (see §8.10.1). |
 | R14 | Coaches refuse to embed iframes on their site (security concerns, platform restrictions) | Low | Medium | Iframe embedding is standard on Squarespace, Wix, Webflow, WordPress. Provide clear instructions for each major platform. Offer direct-link alternatives (share sweatreceipts.com URL) for coaches who can't embed. Web Component option also available. |
 | R15 | Subscription-aware degradation breaks coach sites in visible, embarrassing ways | Medium | Medium | Graceful placeholder content (not blank, not broken) when subscription is inactive. 90-day grace period after cancellation before placeholders appear. Clear email warnings 7 and 3 days before grace period ends. Easy one-click resubscription. |
 
@@ -1968,15 +1948,15 @@ For MVP, client removal requests go through the coach manually. Should we build 
 **[OQ-03] Precision Nutrition partnership structure**
 What partnership form does PN leadership find most attractive? Endorsement? Revenue share? Equity? Integration? This is a conversation Lance needs to have with the PN CEO and with John Berardi.
 
-**[OQ-04] Pricing validation**
-The proposed pricing structure ($15 Active with 2 included + $15/card overage, $79 Pro unlimited, $149 Agency, plus aggressive annual discounts) is strategically motivated but unvalidated. Pre-launch interviews through the PN coach directory should include:
-- Reaction to the tiered pricing model
-- Perceived value of hosted assets vs. downloadable cards
-- Sensitivity to per-card overage charges (friction? fair?)
-- Willingness to commit to annual billing
-- Price points that feel "too cheap" or "too expensive"
+**[OQ-04] Pricing — all of it**
+Pricing is open. Working range is $29–$79/month; tier count, inclusions, and whether to use flat / usage-based / hybrid pricing are all TBD. Pre-launch interviews through the PN coach directory should resolve:
+- Price points that feel "too cheap" or "too expensive" within the $29–$79 range
+- Perceived value of hosted assets vs. downloadable cards (does usage-based pricing on card generation feel fair, or punitive?)
+- Reaction to flat-tier vs. hybrid base-plus-overage models
+- Willingness to commit to annual billing and what discount level moves the decision
+- Whether a higher "unlimited" ceiling (e.g., $79) is necessary or whether a single price point would cover demand
 
-Specific numbers ($15, $79, $149, overage amounts) should be treated as hypotheses to validate, not commitments.
+Every dollar figure currently in this document is a hypothesis, not a commitment.
 
 **[OQ-05] Card template designs**
 The PRD specifies "two templates at launch" but exact visual design is TBD. Needs a design pass (professional designer or Lance himself). Existing mockups (mockup-asset-transformation-cards.jsx) are strong starting points.
@@ -1992,9 +1972,6 @@ Current plan: AI generates structured narrative from raw testimonial + metrics. 
 
 **[OQ-09] Magic link security model**
 Current plan: tokenized URLs, 14-day expiration, one-time use (consumed on first successful submission). Should we add email verification (type in email before accessing the form) for additional security? Adds friction; probably not for MVP.
-
-**[OQ-10] Free tier generosity**
-Currently specified: 3 transformations lifetime on Free tier. Too restrictive (coaches can't meaningfully try the product)? Too generous (reduces urgency to upgrade)? Needs A/B testing post-launch.
 
 **[OQ-11] What constitutes a "good" generated quote?**
 The AI quote extraction quality will determine how much coaches trust the product. Need an evaluation framework: human rating of AI-generated quotes against the raw testimonial. Possibly an internal benchmark dataset before launch.
@@ -2012,22 +1989,19 @@ The architecture MUST support model experiments. What's the right abstraction �
 Email support only for MVP? Live chat in Phase 2? Self-serve help center from day one? What's Lance's bandwidth as a solo founder?
 
 **[OQ-16] Pause subscription — MVP or Phase 2?**
-The retention architecture benefits significantly from a pause option in the deactivation flow. Building it requires billing integration work (pausing rather than cancelling in Stripe/Lemon Squeezy). Is the retention impact worth including in MVP, or is "downgrade to Active" sufficient as the primary alternative to cancellation at launch?
+The retention architecture benefits significantly from a pause option in the deactivation flow. Building it requires billing integration work (pausing rather than cancelling in Stripe/Lemon Squeezy). Is the retention impact worth including in MVP, or is "downgrade to the entry-priced plan" sufficient as the primary alternative to cancellation at launch?
 
 **[OQ-17] Iframe vs Web Component for Wall of Love**
 Wall of Love is specified as iframe-embedded because it's a full-page aggregate. But a Web Component with Shadow DOM would offer better SEO for the coach (the content would be indexed within the coach's page) and smoother style integration. Is iframe the right default, or should Web Component be offered as a primary option?
 
 **[OQ-18] Grace period duration**
-90 days of grace period (hosted assets continue serving after cancellation) is generous — supports resubscription without visible site breakage. But it also delays the retention mechanism. Should this be shorter (30 days)? Longer (6 months)? Configurable per tier?
+90 days of grace period (hosted assets continue serving after cancellation) is generous — supports resubscription without visible site breakage. But it also delays the retention mechanism. Should this be shorter (30 days)? Longer (6 months)? Configurable per plan?
 
-**[OQ-19] Overage billing model — charge immediately or monthly?**
-When an Active-tier coach creates their 3rd transformation (first overage), do we:
-(a) Charge $15 immediately to their card on file, with clear consent UX
+**[OQ-19] Overage billing model — if usage-based pricing is adopted**
+If the final pricing model includes per-card (or per-transformation) overages, the two main options are:
+(a) Charge the overage amount immediately on each trigger, with clear consent UX
 (b) Accumulate overages and charge at end of billing period
-Option (a) is transparent but creates friction. Option (b) is smoother but could create "surprise bill" issues. Recommendation: Option (b) with a clear in-product meter showing current-period overage accumulation. Needs validation.
-
-**[OQ-20] Free tier scope**
-Current spec: 1 transformation lifetime, SweatReceipts-branded hosted URLs only, no coach-domain embedding. Is this restrictive enough to drive upgrades without being useless? Should Free tier allow iframe embedding (even with SweatReceipts branding visible)? Needs A/B testing post-launch.
+Option (a) is transparent but creates friction. Option (b) is smoother but could create "surprise bill" issues. Recommendation: Option (b) with a clear in-product meter showing current-period overage accumulation. Needs validation — and depends on [OQ-04] resolving in favor of a usage-based model.
 
 ---
 
