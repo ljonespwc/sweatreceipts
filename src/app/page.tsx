@@ -10,10 +10,12 @@ import WipeSection from "@/components/wipe-section";
 import MockupPlaceholder from "@/components/mockup-placeholder";
 import MockupModal from "@/components/mockup-modal";
 import StepIcon from "@/components/step-icon";
+import FounderLetter from "@/components/founder-letter";
 
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalIndex, setModalIndex] = useState(0);
+  const [letterOpen, setLetterOpen] = useState(false);
 
   function openModal(index: number) {
     setModalIndex(index);
@@ -604,6 +606,14 @@ export default function Home() {
                 <p className="mt-3 text-sm text-text-muted">
                   We&apos;ll let you know the moment we launch.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setLetterOpen(true)}
+                  className="mt-5 inline-flex items-center gap-1.5 text-base font-medium text-text underline decoration-primary/50 decoration-2 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+                >
+                  Where we stand on AI in coaching
+                  <span aria-hidden="true">→</span>
+                </button>
               </div>
               {/* Fox below form on mobile/tablet */}
               <div className="mt-6 flex justify-center lg:hidden">
@@ -613,6 +623,9 @@ export default function Home() {
           </ScrollReveal>
         </div>
       </section>
+
+      {/* Founder letter modal */}
+      <FounderLetter isOpen={letterOpen} onClose={() => setLetterOpen(false)} />
 
       {/* ====== FOOTER ====== */}
       <footer className="bg-bg-dark px-6 py-12">

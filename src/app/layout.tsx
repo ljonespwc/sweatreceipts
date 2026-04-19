@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Archivo } from "next/font/google";
+import { Bricolage_Grotesque, Archivo, Caveat } from "next/font/google";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -13,6 +13,13 @@ const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const caveat = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
   display: "swap",
 });
 
@@ -55,7 +62,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${archivo.variable} antialiased`}
+      className={`${bricolage.variable} ${archivo.variable} ${caveat.variable} antialiased`}
     >
       <body className="min-h-screen flex flex-col overflow-x-hidden">{children}</body>
     </html>

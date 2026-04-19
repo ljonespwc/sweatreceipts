@@ -14,6 +14,21 @@ Format:
 
 ---
 
+## 2026-04-18
+
+- **"Status Quo" section added** between Receipts and Blockers. Three "Typical Testimonial" images with captions — the visual gut punch that bridges "you have gold" → "you're wasting it". Added new fox-cringe pose to nav flow.
+- **Section-specific images generated and wired up.** Replaced duplicated "Typical Testimonial" images in sections 1-3 with purpose-built Pixar-style renders: coaching checklist (hero), empty testimonials phone (why fitness), buried text phone (receipts). All three sections converted to consistent flex layout.
+- **Carousel and What's Possible swapped.** Narrative now runs: Status Quo → Blockers → Carousel (product showcase) → What's Possible (scale claim) → How It Works → CTA. Coach sees the asset types before hearing the volume promise.
+- **Founder letter added.** Link in the CTA area ("Where we stand on AI in coaching →") opens a modal styled like a personal letter — warm paper texture, Caveat signature, Bricolage title. Letter runs ~380 words and addresses the AI-in-coaching question honestly. Includes a Pixar-style fox-and-founder image below the signature.
+- **Mobile bottom sheet for waitlist.** Mobile CTA no longer scrolls to the bottom — opens a slide-up sheet with the full waitlist form.
+- **Section padding tightened ~33%.** Tighter vertical rhythm across all sections.
+- **Product name introduced in carousel heading.** "The testimonial, reimagined by SweatReceipts."
+- **OG image and meta tags wired up** for social sharing across iMessage, LinkedIn, Twitter/X, Slack.
+
+### Still outstanding
+
+- **Replace carousel placeholder mockups** with real/generated reimagined testimonial images — still the P0 from critique, single biggest remaining visual gap
+
 ## 2026-04-17 (evening)
 
 - **All 7 impeccable design skills completed** (colorize, animate, adapt, page-cro, critique, delight, polish). Each run as recommend-then-approve — no changes without explicit sign-off.
