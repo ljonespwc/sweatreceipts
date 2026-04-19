@@ -5,6 +5,7 @@ type GradientTheme = {
   label: string;
   start: string;
   end: string;
+  accent: string;
 };
 
 const QUOTE =
@@ -15,30 +16,38 @@ const EDITORIAL_HEADLINE =
 
 const COACH_TAGLINE = "Strength coaching for women returning to training.";
 
+// Per-theme accent colors — matched to the Quote Card per-theme quote marks
+// so the two assets read as a family. On this card the accent is used on a
+// single element: the arrow in the hero metric ("95 → 205"), where the
+// before-to-after change actually happens.
 const THEMES: GradientTheme[] = [
   {
     slug: "sage",
     label: "Sage → Mist",
     start: "oklch(96% 0.018 160)",
     end: "oklch(92% 0.022 200)",
+    accent: "oklch(48% 0.12 160)", // emerald
   },
   {
     slug: "butter",
     label: "Butter → Champagne",
     start: "oklch(97% 0.025 95)",
     end: "oklch(93% 0.03 75)",
+    accent: "oklch(60% 0.14 80)", // rich gold
   },
   {
     slug: "ice",
     label: "Ice → Sky",
     start: "oklch(97% 0.018 225)",
     end: "oklch(92% 0.028 245)",
+    accent: "oklch(45% 0.17 240)", // deep royal blue
   },
   {
     slug: "rose",
     label: "Rose → Petal",
     start: "oklch(96% 0.022 350)",
     end: "oklch(93% 0.03 340)",
+    accent: "oklch(48% 0.18 345)", // deep berry-rose
   },
 ];
 
@@ -111,6 +120,7 @@ function TransformationCard({ theme }: { theme: GradientTheme }) {
           boxShadow: "0 24px 80px oklch(30% 0.02 240 / 0.12)",
           ["--sg-gradient-start" as string]: theme.start,
           ["--sg-gradient-end" as string]: theme.end,
+          ["--sg-accent" as string]: theme.accent,
         } as React.CSSProperties
       }
     >
@@ -128,7 +138,7 @@ function TransformationCard({ theme }: { theme: GradientTheme }) {
               width: 44,
               height: 44,
               borderRadius: 10,
-              background: "var(--sg-emerald)",
+              background: "var(--sg-graphite)",
               color: "white",
               display: "flex",
               alignItems: "center",
@@ -232,7 +242,7 @@ function TransformationCard({ theme }: { theme: GradientTheme }) {
               fontWeight: 600,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "var(--sg-graphite-subtle)",
+              color: "var(--sg-accent)",
             }}
           >
             In her words
@@ -264,7 +274,7 @@ function TransformationCard({ theme }: { theme: GradientTheme }) {
           alignItems: "center",
         }}
       >
-        <SupportMetric label="Weight" value="−19 lbs" />
+        <SupportMetric label="Weight" value="−19 lb" />
         <div className="sg-hairline-v" />
         <SupportMetric label="Body fat" value="31% → 23%" />
         <div className="sg-hairline-v" />
@@ -373,7 +383,7 @@ function HeroMetric() {
             letterSpacing: "-0.01em",
           }}
         >
-          lbs
+          lb
         </span>
       </div>
     </div>

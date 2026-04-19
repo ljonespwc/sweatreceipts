@@ -14,6 +14,19 @@ Format:
 
 ---
 
+## 2026-04-19
+
+- **Pricing scrubbed across all product docs.** Removed Free/Active/Pro/Agency tier names and locked $15/$79/$149 numbers. Docs now reference a $29–$79/mo working range with pricing model TBD (see [prd.md](prd.md) §8.10.1).
+- **GTM doc landed.** Added [`docs/gtm.md`](gtm.md) covering the launch sequence, channel playbook, viral-loop mechanics, and partnership tactics. Aligned to strategy.md §9 milestones (100 paying coaches by Month 6).
+- **Asset mockup briefs landed.** Added [`docs/asset-mockup-briefs.md`](asset-mockup-briefs.md) — full shared-context brief for all five MVP assets with Coach Rivera / Jess M. as consistent hypothetical subjects, Sage Glass visual system, and per-asset breakdowns.
+- **Transformation Card mockup shipped.** New `/mockups` route tree with four gradient variants (Sage, Butter, Ice, Rose) at native 1080 × 1080. Three adopt the editorial headline treatment; Rose keeps full-size photos with tagline-only header. Live at [`src/app/mockups/card/page.tsx`](../src/app/mockups/card/page.tsx). Route is noindex.
+- **Quote Card mockup shipped.** Same four gradient variants at 1080 × 1080. Quote body sits in a white glass panel with a large decorative quote mark hanging over the top-left corner. Live at [`src/app/mockups/quote/page.tsx`](../src/app/mockups/quote/page.tsx).
+- **Sage Glass accent system locked.** Coach monogram is graphite (neutral placeholder for future coach logos). Each theme carries one per-theme accent color (emerald / gold / royal blue / berry-rose), used on a single element per card: the "IN HER WORDS" eyebrow on the Transformation Card, and the decorative quote mark on the Quote Card. All other type stays graphite. "lb" standardized across both cards (editorial style).
+
+### Still outstanding
+
+- **Landing-page carousel mockup cards** — still the old dark placeholders. Need to decide what they should show now that real asset mockups are being built at `/mockups`. Options: embed a thumbnail of the real mockup, keep a stylized version, or rewrite the carousel entirely. Not urgent — flagging for later.
+
 ## 2026-04-18
 
 - **"Status Quo" section added** between Receipts and Blockers. Three "Typical Testimonial" images with captions — the visual gut punch that bridges "you have gold" → "you're wasting it". Added new fox-cringe pose to nav flow.
