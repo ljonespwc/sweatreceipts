@@ -2,10 +2,9 @@ import Link from "next/link";
 
 const MOCKUPS = [
   { slug: "card", name: "Transformation Card", note: "Portable · 3 aspect ratios" },
-  { slug: "case-study", name: "Case Study Page", note: "Hosted · full web page" },
   { slug: "quote", name: "Quote Card", note: "Portable · 2 aspect ratios" },
+  { slug: "case-study", name: "Case Study Page", note: "Hosted · full web page" },
   { slug: "wall", name: "Wall of Love", note: "Hosted · full web page" },
-  { slug: "gallery", name: "Gallery Widget", note: "Hosted · 3 layout variants" },
 ];
 
 export default function MockupsIndex() {

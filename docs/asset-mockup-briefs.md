@@ -2,7 +2,7 @@
 
 **For:** high-fidelity mockup generation via LLM design tool
 **Visual system:** Sage Glass (cool-neutral light)
-**Consistency:** all five assets share the same coach, hero client, and visual vocabulary
+**Consistency:** all four MVP assets share the same coach, hero client, and visual vocabulary. A fifth asset (Gallery Widget) has been deferred to Phase 2 — its brief is kept at the bottom of this doc for reference.
 
 ---
 
@@ -341,7 +341,13 @@ All seven clients from the supporting roster above, with Jess M. featured. Inven
 
 ---
 
-# Asset 5 — Gallery Widget
+# Deferred to Phase 2 — Gallery Widget
+
+> **Status:** Moved out of MVP. Kept here for future reference.
+>
+> **Why deferred:** (1) The aggregate stats row ("14 clients · avg +89 lb…") reads awkwardly with a single client on day one, which undermines credibility for first-time coaches. (2) Requires a dedicated configuration UI that doesn't exist in MVP. (3) The Wall of Love already carries the hosted-aggregate role in MVP, so there's no retention story missing. Natural Phase 2 asset once coaches have 5+ published transformations.
+
+# Asset 5 — Gallery Widget *(Phase 2)*
 
 ### 1. Name & tagline
 **Gallery Widget.** A compact, embeddable block that shows aggregate proof + a rotating recent transformation. Lives on the coach's homepage, about page, or blog sidebar — the ambient-proof asset.
@@ -399,21 +405,20 @@ Jess M. as the currently-displayed transformation. Aggregate stats as above. Six
 **Recommended prompt structure when submitting these briefs:**
 
 1. Start every prompt by pasting the **Shared Context** block first (coach, client, Sage Glass system). This anchors the world.
-2. Then paste the specific asset brief (1 of 5).
+2. Then paste the specific asset brief (1 of 4).
 3. Request a **single hero mockup** first. Iterate on composition and typography before requesting variants.
 4. Once the hero mockup is tight, request the variant aspect ratios / breakpoints as a second pass.
-5. For the **multi-asset family shot** (all five together as a product-suite composition for marketing the landing page itself), request it last — once each asset's hero mockup is locked individually, ask the LLM to render all five as a grouped composition with consistent Sage Glass treatment.
+5. For the **multi-asset family shot** (all four together as a product-suite composition for marketing the landing page itself), request it last — once each asset's hero mockup is locked individually, ask the LLM to render all four as a grouped composition with consistent Sage Glass treatment.
 
-**Render-order suggestion:**
-1. Transformation Card (simplest, establishes the visual system)
-2. Quote Card (validates the system works without photography)
-3. Gallery Widget (compact, tests the embed context)
-4. Case Study Page (longest-form, most content)
-5. Wall of Love (most complex aggregation)
+**Render-order (as built):**
+1. Transformation Card *(built — /mockups/card)*
+2. Quote Card *(built — /mockups/quote)*
+3. Case Study Page *(next)*
+4. Wall of Love *(last)*
 
-**Consistency checkpoints to verify across all five before shipping:**
-- Jess M.'s deadlift numbers (95 → 205 lbs) match in every asset
-- Emerald appears in the same weight/role everywhere (logo, one hero delta, one CTA)
-- Specular highlight is always upper-left, never upper-right or centered
-- Coach logo is always rendered the same way (RS monogram or wordmark — pick one and use it everywhere, or use monogram on square assets and wordmark on wide ones)
+**Consistency checkpoints to verify across all four before shipping:**
+- Jess M.'s deadlift numbers (95 → 205 lb) match in every asset
+- Per-theme accent appears on exactly one element per asset (eyebrow label, quote mark, CTA button — one thing, one color)
+- Coach monogram is graphite across all themes (neutral placeholder for real coach logos)
+- "lb" everywhere (editorial convention, not "lbs")
 - No coral, no mesh, no warmth from the landing page has leaked in

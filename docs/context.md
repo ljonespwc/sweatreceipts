@@ -27,20 +27,21 @@ SweatReceipts is the first purpose-built bridge: structured transformation data 
 
 ---
 
-## The five MVP asset types
+## The four MVP asset types
 
 Assets split into two categories with very different strategic roles:
 
 ### Portable assets (demonstrate value, don't retain)
 1. **Transformation cards** — server-rendered PNGs in three formats: Instagram square (1080×1080), Stories/Reels vertical (1080×1920), LinkedIn horizontal (1200×627). Downloaded and reused forever — they work even after cancellation. Intentional.
-2. **Extracted testimonial quotes** — AI-processed standalone quotes, 2–3 per transformation, tagged by type (results / process / emotional) with suggested use cases.
+2. **Quote cards / extracted quotes** — AI-processed standalone quotes, 2–3 per transformation, tagged by type (results / process / emotional). Rendered as share-ready Quote Card PNGs (square + vertical) and also available as copy-paste text.
 
 ### Hosted assets (the retention engine)
 3. **Case study web page** — structured page per transformation, embedded on the coach's domain via iframe (e.g., `yourcoachsite.com/success/sarah-k`). Coach's URL in the address bar; SweatReceipts serves the content.
-4. **Wall of love** — aggregated testimonial page embedded on the coach's site (typically `/results` or `/testimonials`). Primary conversion page for their prospects.
-5. **Transformation gallery widget** — smaller embeddable block (Web Component with Shadow DOM, or iframe). Lives on homepage, about page, or blog sidebar. Shows aggregate stats + rotating recent transformations.
+4. **Wall of love** — aggregated testimonial page embedded on the coach's site (typically `/results` or `/testimonials`). Primary conversion page for their prospects. Works with a single transformation on day one; value compounds as the coach adds more.
 
 **Why this split matters:** portable assets make the product feel generous and non-extractive. Hosted assets create real retention — if a coach cancels, their embedded iframes stop loading and their marketing site visibly breaks. Not a trap; honest friction. Full detail in PRD §7 and §8.13.
+
+**What was deferred:** the Transformation Gallery Widget (a compact embeddable block showing aggregate stats + rotating transformations) has moved to Phase 2. It required multiple transformations to be credible and didn't add enough to the MVP once the Wall of Love covered the hosted-aggregate role.
 
 ---
 

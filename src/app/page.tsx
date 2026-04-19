@@ -370,8 +370,8 @@ export default function Home() {
                           Under two minutes, not sixty.
                         </p>
                         <p className="mt-2 text-base leading-relaxed text-text-muted">
-                          Enter the data once. Get cards, case study pages, quotes, and
-                          gallery entries. Done.
+                          Enter the data once. Get cards, quote cards, case study
+                          pages, and a wall of love. Done.
                         </p>
                       </div>
                     </div>
@@ -388,7 +388,7 @@ export default function Home() {
                         </p>
                         <p className="mt-2 text-base leading-relaxed text-text-muted">
                           The photos, the metrics, the story — they go straight into a
-                          case study, a card, and a gallery on your site. Every result
+                          case study, a card, and your wall of love. Every result
                           accounted for. None forgotten.
                         </p>
                       </div>
@@ -409,7 +409,7 @@ export default function Home() {
               <span className="text-primary">reimagined by SweatReceipts.</span>
             </h2>
             <p className="mt-4 text-lg text-text-muted">
-              Transformation cards. Case study pages. Extracted quotes. A wall of
+              Transformation cards. Quote cards. Case study pages. A wall of
               love that updates itself. All from a single client entry.
             </p>
           </ScrollReveal>
@@ -418,46 +418,37 @@ export default function Home() {
             <Carousel onItemClick={openModal} variant="light">
               <MockupPlaceholder
                 assetType="Transformation Card"
-                format="Instagram Square"
-                dimensions="1080 × 1080"
-                description="Before photo (left), After photo (right). Client 'Sarah K.' centered below. Metrics: -22 lbs | BF 28% → 19% | 12 weeks. Coach branding bar."
+                format="Downloadable PNG · 3 aspect ratios"
+                dimensions="1080 × 1080 · 1080 × 1920 · 1200 × 627"
+                description="Editorial-headline transformation card with a before/after photo pair, hero metric (e.g. deadlift 95 → 205 lb), supporting metrics strip, and a pulled client quote. Coach-branded; post-ready for IG feed, Stories, and LinkedIn."
                 badgeColor="coral"
                 variant="dark"
                 className="w-[300px] aspect-square lg:w-[340px]"
               />
               <MockupPlaceholder
-                assetType="Case Study"
-                format="Web Page"
-                dimensions="Full Page"
-                description="Hero image, 'From postpartum to pull-ups: Jess M.'s 16-week journey'. Metrics dashboard, before/after comparison, testimonial quote, weekly timeline."
-                badgeColor="teal"
-                variant="dark"
-                className="w-[300px] aspect-square lg:w-[340px]"
-              />
-              <MockupPlaceholder
                 assetType="Quote Card"
-                format="Social Share"
-                dimensions="1080 × 1080"
-                description="Large quotation marks. 'I tried three trainers before Coach Rivera. This was the first time I actually saw my numbers change.' — Jess M. Coach branding."
+                format="Downloadable PNG · 2 aspect ratios"
+                dimensions="1080 × 1080 · 1080 × 1920"
+                description="Standalone client quote as hero, in a white glass panel with a decorative quote mark. Attribution block: name, age, program. Small result-snapshot line below. AI-extracted from the full testimonial, coach-editable."
                 badgeColor="amber"
                 variant="dark"
                 className="w-[300px] aspect-square lg:w-[340px]"
               />
               <MockupPlaceholder
-                assetType="Wall of Love"
-                format="Embed Page"
-                dimensions="Full Width"
-                description="Grid of 6-8 transformation card thumbnails. Page header: '14 client transformations.' Aggregate stats bar. Filter controls."
-                badgeColor="violet"
+                assetType="Case Study Page"
+                format="Hosted · iframe embed on coach's domain"
+                dimensions="Full web page"
+                description="Structured long-form page: hero headline + action photo, metrics dashboard, problem → approach → results narrative, pulled client quote, program details, CTA. Served from SweatReceipts, embedded at yourdomain.com/success/client-slug."
+                badgeColor="teal"
                 variant="dark"
                 className="w-[300px] aspect-square lg:w-[340px]"
               />
               <MockupPlaceholder
-                assetType="Gallery Widget"
-                format="Embeddable Block"
-                dimensions="Responsive"
-                description="Aggregate stats at top (avg weight lost, total transformations). Rotating transformation preview in center. 'View all →' link at bottom."
-                badgeColor="sage"
+                assetType="Wall of Love"
+                format="Hosted · iframe embed on coach's domain"
+                dimensions="Full web page"
+                description="Aggregated testimonial page: headline + subhead, aggregate stats bar (clients / avg results / consistency), masonry grid of transformation cards. Works from day one with a single transformation; grows as the coach adds more."
+                badgeColor="violet"
                 variant="dark"
                 className="w-[300px] aspect-square lg:w-[340px]"
               />
@@ -494,7 +485,7 @@ export default function Home() {
                   A LinkedIn carousel. An Instagram card. A Reel. A case study
                   page on your website. Three extracted quotes for your email
                   signature, your sales page, your DMs.
-                  A gallery entry that
+                  A wall of love entry that
                   updates your website automatically.{" "}
                   <strong className="text-text font-semibold">All from one client&apos;s results.</strong>
                 </p>
@@ -638,55 +629,47 @@ export default function Home() {
   );
 }
 
-/* Carousel modal expanded content */
+/* Carousel modal expanded content — order matches the carousel above.
+   Keep items in sync (count and order) with the carousel children in
+   the "The testimonial, reimagined" section. */
 const carouselModalContent = [
   <MockupPlaceholder
     key="modal-card"
     assetType="Transformation Card"
-    format="Instagram Square"
-    dimensions="1080 × 1080"
-    description="Before photo (left half), After photo (right half). Client name 'Sarah K.' centered below photos. Metrics row: -22 lbs | BF 28% → 19% | 12 weeks. Coach branding bar at bottom with logo area. Coral accent color on metrics. Clean, bold typography."
+    format="Downloadable PNG · 3 aspect ratios"
+    dimensions="1080 × 1080 · 1080 × 1920 · 1200 × 627"
+    description="Editorial-headline transformation card with before/after photo pair, hero metric (deadlift 95 → 205 lb), supporting metrics strip, and a pulled client quote. Coach-branded; post-ready for IG feed, Stories, and LinkedIn."
     badgeColor="coral"
     variant="dark"
     className="aspect-square w-full max-w-lg mx-auto"
   />,
   <MockupPlaceholder
-    key="modal-study"
-    assetType="Case Study"
-    format="Web Page"
-    dimensions="Full Scrollable Page"
-    description="Hero image area at top. Headline: 'From postpartum to pull-ups: Jess M.'s 16-week journey'. Metrics dashboard: weight, body fat, strength gains. Before/after photo comparison section. Pull quote: 'I tried three trainers before Coach Rivera.' Weekly milestones timeline. Coach CTA footer with booking link."
-    badgeColor="teal"
-    variant="dark"
-    className="aspect-[3/4] w-full max-w-lg mx-auto"
-  />,
-  <MockupPlaceholder
     key="modal-quote"
     assetType="Quote Card"
-    format="Social Share"
-    dimensions="1080 × 1080"
-    description="Large decorative quotation marks at top. Quote text: 'I tried three trainers before Coach Rivera. This was the first time I actually saw my numbers change.' Attribution: Jess M., 16-week client. Result highlight: -22 lbs, BF 28% → 19%. Coach logo and branding at bottom."
+    format="Downloadable PNG · 2 aspect ratios"
+    dimensions="1080 × 1080 · 1080 × 1920"
+    description="Standalone client quote as the hero, in a white glass panel with a decorative quote mark. Attribution block shows name, age, program. Small result-snapshot line below. AI-extracted from the full testimonial, coach-editable."
     badgeColor="amber"
     variant="dark"
     className="aspect-square w-full max-w-lg mx-auto"
   />,
   <MockupPlaceholder
-    key="modal-wall"
-    assetType="Wall of Love"
-    format="Embed Page"
-    dimensions="Full Width, Scrollable"
-    description="Page header: 'Coach Rivera's Client Transformations'. Aggregate stats bar: 14 transformations, avg -18 lbs, avg 12 weeks. Grid of 6-8 transformation card thumbnails with client photos, names, and headline metrics. Filter controls: by goal, by timeframe. Each card clickable for full case study."
-    badgeColor="violet"
+    key="modal-study"
+    assetType="Case Study Page"
+    format="Hosted · iframe embed on coach's domain"
+    dimensions="Full web page"
+    description="Structured long-form page: hero headline + action photo, metrics dashboard, problem → approach → results narrative, pulled client quote, program details, CTA. Served from SweatReceipts, embedded at yourdomain.com/success/client-slug."
+    badgeColor="teal"
     variant="dark"
-    className="aspect-[4/3] w-full max-w-2xl mx-auto"
+    className="aspect-[3/4] w-full max-w-lg mx-auto"
   />,
   <MockupPlaceholder
-    key="modal-gallery"
-    assetType="Gallery Widget"
-    format="Embeddable Block"
-    dimensions="Responsive, ~400px tall"
-    description="Compact embeddable widget for coach's homepage or sidebar. Top: aggregate stats (28 transformations, 4.9★ avg rating). Center: rotating transformation preview showing current client photo, name, headline result. Bottom: 'View all transformations →' link. Fits in any website sidebar or section."
-    badgeColor="sage"
+    key="modal-wall"
+    assetType="Wall of Love"
+    format="Hosted · iframe embed on coach's domain"
+    dimensions="Full web page"
+    description="Aggregated testimonial page: headline + subhead, aggregate stats bar (clients / avg results / consistency), masonry grid of transformation cards. Works from day one with a single transformation; value compounds as the coach adds more."
+    badgeColor="violet"
     variant="dark"
     className="aspect-[4/3] w-full max-w-2xl mx-auto"
   />,

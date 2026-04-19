@@ -1,0 +1,427 @@
+import Link from "next/link";
+
+/* ============================================
+   GALLERY WIDGET — Sage/Mist variant
+   --------------------------------------------
+   This mockup places the widget inside a simulated
+   "coach's website" — a cream/stone host page with
+   surrounding page content — so we can see how the
+   widget reads when it's NOT alone on a canvas.
+
+   For the real product: the widget is a Web Component
+   with Shadow DOM, embedded via:
+     <script src="https://sweatreceipts.com/widget.js" async></script>
+     <div data-sweatreceipts="rivera-strength-co"></div>
+
+   Product-decision note captured in-file for reference:
+   "At 14 transformations; aggregate stats logic for the
+   single-transformation case is a product decision —
+   likely swaps to client-specific stats ('Deadlift +110 lb
+   · −19 lb · 16 weeks') instead of ('1 client · avg ...')."
+   ============================================ */
+
+const QUOTE_MARK = "oklch(48% 0.12 160)"; // emerald (Sage/Mist theme)
+const ACCENT = "oklch(48% 0.12 160)"; // same — used on "VIEW ALL" link
+
+export default function GalleryMockupPage() {
+  return (
+    <main className="sg-mockup-page" style={{ background: "#ffffff" }}>
+      {/* Top chrome */}
+      <div
+        style={{
+          width: "100%",
+          maxWidth: 1280,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "baseline",
+        }}
+      >
+        <Link
+          href="/mockups"
+          className="sg-mockup-chrome"
+          style={{ textDecoration: "none", color: "inherit" }}
+        >
+          ← All mockups
+        </Link>
+        <span className="sg-mockup-chrome">
+          Asset 5 of 5 · Gallery Widget · Sage/Mist · Desktop inline (1200 × 320)
+        </span>
+      </div>
+
+      <span className="sg-mockup-chrome" style={{ alignSelf: "flex-start", maxWidth: 1280, width: "100%" }}>
+        Shown embedded on a simulated coach website
+      </span>
+
+      {/* Simulated host page — coach's own website */}
+      <HostPage>
+        {/* THE WIDGET — sits inline between host sections */}
+        <GalleryWidget />
+      </HostPage>
+    </main>
+  );
+}
+
+/* ============================================
+   Simulated coach website — light cream host
+   page with a fake nav, a fake section heading
+   above the widget, and a fake section below so
+   the widget has context around it.
+   ============================================ */
+function HostPage({ children }: { children: React.ReactNode }) {
+  return (
+    <div
+      style={{
+        width: "100%",
+        maxWidth: 1280,
+        background: "oklch(98% 0.008 85)", // warm cream — coach's site
+        border: "1px solid oklch(88% 0.01 85)",
+        borderRadius: 8,
+        overflow: "hidden",
+        fontFamily: "var(--font-geist), system-ui, sans-serif",
+        color: "oklch(22% 0.01 85)",
+      }}
+    >
+      {/* Fake coach-site nav */}
+      <nav
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          padding: "18px 40px",
+          borderBottom: "1px solid oklch(90% 0.01 85)",
+        }}
+      >
+        <div style={{ fontSize: 18, fontWeight: 700, letterSpacing: "-0.01em" }}>
+          Rivera Strength Co.
+        </div>
+        <div
+          style={{
+            display: "flex",
+            gap: 28,
+            fontSize: 14,
+            color: "oklch(45% 0.01 85)",
+            fontWeight: 500,
+          }}
+        >
+          <span>About</span>
+          <span>Programs</span>
+          <span>Results</span>
+          <span>Blog</span>
+          <span>Book a Consult</span>
+        </div>
+      </nav>
+
+      {/* Fake content above the widget */}
+      <div style={{ padding: "56px 40px 32px", maxWidth: 900, margin: "0 auto" }}>
+        <p
+          style={{
+            fontSize: 13,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            color: "oklch(50% 0.01 85)",
+            margin: 0,
+            marginBottom: 16,
+          }}
+        >
+          About Rivera Strength Co.
+        </p>
+        <h2
+          style={{
+            fontSize: 36,
+            fontWeight: 700,
+            letterSpacing: "-0.02em",
+            lineHeight: 1.15,
+            margin: 0,
+            marginBottom: 20,
+          }}
+        >
+          Strength coaching for women returning to training — after pregnancy, injury, or a long break.
+        </h2>
+        <p
+          style={{
+            fontSize: 17,
+            lineHeight: 1.55,
+            color: "oklch(32% 0.01 85)",
+            margin: 0,
+          }}
+        >
+          I work with clients 1:1 over 12–24 week programs. Every program is data-led: we track five
+          metrics weekly, adjust based on what the numbers say, and build strength that holds after
+          the program ends. The section below shows a few of the clients I&apos;ve worked with.
+        </p>
+      </div>
+
+      {/* THE WIDGET — renders here, inline in the host page */}
+      <div style={{ padding: "8px 40px 48px" }}>{children}</div>
+
+      {/* Fake content below the widget */}
+      <div style={{ padding: "0 40px 56px", maxWidth: 900, margin: "0 auto" }}>
+        <p
+          style={{
+            fontSize: 13,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            color: "oklch(50% 0.01 85)",
+            margin: 0,
+            marginBottom: 16,
+          }}
+        >
+          How I Work
+        </p>
+        <p
+          style={{
+            fontSize: 17,
+            lineHeight: 1.55,
+            color: "oklch(32% 0.01 85)",
+            margin: 0,
+          }}
+        >
+          Training plans are built around your real life — not a template. Strength work, recovery,
+          sleep, and habits are all part of the program. Programming runs through Trainerize;
+          check-ins happen weekly by voice memo or video.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================
+   THE GALLERY WIDGET ITSELF
+   Desktop inline layout — 1200 × 320
+   ============================================ */
+function GalleryWidget() {
+  return (
+    <section
+      className="sg-gradient sg-body"
+      style={
+        {
+          width: "100%",
+          maxWidth: 1200,
+          height: 320,
+          margin: "0 auto",
+          borderRadius: 24,
+          padding: 0,
+          display: "grid",
+          gridTemplateColumns: "minmax(0, 420fr) minmax(0, 580fr)",
+          overflow: "hidden",
+          boxShadow: "0 8px 32px oklch(40% 0.04 200 / 0.08)",
+          ["--sg-gradient-start" as string]: "oklch(96% 0.018 160)",
+          ["--sg-gradient-end" as string]: "oklch(92% 0.022 200)",
+          ["--sg-accent" as string]: ACCENT,
+        } as React.CSSProperties
+      }
+    >
+      {/* LEFT — aggregate stats */}
+      <StatsBlock />
+
+      {/* RIGHT — featured transformation preview */}
+      <FeatureBlock />
+    </section>
+  );
+}
+
+function StatsBlock() {
+  return (
+    <div
+      style={{
+        padding: "36px 36px 28px",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        position: "relative",
+        zIndex: 1,
+      }}
+    >
+      {/* Header */}
+      <div>
+        <p
+          style={{
+            fontSize: 11,
+            fontWeight: 600,
+            letterSpacing: "0.12em",
+            textTransform: "uppercase",
+            color: "var(--sg-graphite-subtle)",
+            margin: 0,
+            marginBottom: 4,
+          }}
+        >
+          Client Results
+        </p>
+        <p
+          style={{
+            fontSize: 13,
+            color: "var(--sg-graphite-muted)",
+            margin: 0,
+          }}
+        >
+          Rivera Strength Co. · Tracked over 3 years
+        </p>
+      </div>
+
+      {/* 3 aggregate stats */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(3, 1fr)",
+          gap: 16,
+        }}
+      >
+        <Stat value="14" label="Clients" />
+        <Stat value="+89 lb" label="Avg strength gain" />
+        <Stat value="91%" label="Consistency" />
+      </div>
+
+      {/* View-all link */}
+      <a
+        href="#"
+        style={{
+          fontSize: 13,
+          fontWeight: 600,
+          color: "var(--sg-accent)",
+          textDecoration: "none",
+          letterSpacing: "0.01em",
+          alignSelf: "flex-start",
+        }}
+      >
+        View all 14 transformations →
+      </a>
+    </div>
+  );
+}
+
+function Stat({ value, label }: { value: string; label: string }) {
+  return (
+    <div>
+      <div
+        className="sg-tnum"
+        style={{
+          fontSize: 32,
+          fontWeight: 700,
+          letterSpacing: "-0.02em",
+          lineHeight: 1,
+          color: "var(--sg-graphite)",
+        }}
+      >
+        {value}
+      </div>
+      <div
+        style={{
+          fontSize: 11,
+          color: "var(--sg-graphite-subtle)",
+          marginTop: 6,
+          letterSpacing: "0.02em",
+        }}
+      >
+        {label}
+      </div>
+    </div>
+  );
+}
+
+function FeatureBlock() {
+  return (
+    <div
+      className="sg-glass sg-glass-lg"
+      style={{
+        margin: 20,
+        padding: 0,
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.35fr)",
+        overflow: "hidden",
+      }}
+    >
+      {/* Photo of featured client */}
+      <div
+        className="sg-photo-placeholder"
+        data-label="Jess M.&#10;post-program action shot"
+        style={{
+          minHeight: 280,
+          borderRadius: "inherit",
+        }}
+      />
+
+      {/* Quote + attribution + dots */}
+      <div
+        style={{
+          padding: "28px 28px 24px",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          gap: 12,
+          position: "relative",
+          zIndex: 2,
+        }}
+      >
+        <div>
+          {/* Small decorative quote mark */}
+          <span
+            aria-hidden
+            style={{
+              fontFamily: "Georgia, 'Times New Roman', serif",
+              fontSize: 54,
+              lineHeight: 0.6,
+              color: QUOTE_MARK,
+              opacity: 0.3,
+              display: "block",
+              marginBottom: 4,
+            }}
+          >
+            &ldquo;
+          </span>
+          <p
+            style={{
+              fontSize: 18,
+              fontWeight: 600,
+              lineHeight: 1.3,
+              color: "var(--sg-graphite)",
+              margin: 0,
+              letterSpacing: "-0.015em",
+            }}
+          >
+            My body came with me.
+          </p>
+        </div>
+
+        <div>
+          <div
+            style={{
+              fontSize: 15,
+              fontWeight: 700,
+              letterSpacing: "-0.01em",
+              color: "var(--sg-graphite)",
+            }}
+          >
+            Jess M.
+          </div>
+          <div
+            className="sg-tnum"
+            style={{
+              fontSize: 12,
+              color: "var(--sg-graphite-muted)",
+              marginTop: 3,
+              letterSpacing: "0.01em",
+            }}
+          >
+            Deadlift 95 → 205 lb · 16 weeks
+          </div>
+
+          {/* Pagination dots — one per transformation, current in emerald */}
+          <div style={{ display: "flex", gap: 5, marginTop: 14 }}>
+            {Array.from({ length: 7 }).map((_, i) => (
+              <span
+                key={i}
+                style={{
+                  width: 6,
+                  height: 6,
+                  borderRadius: "50%",
+                  background:
+                    i === 0 ? "var(--sg-accent)" : "oklch(42% 0.01 270 / 0.2)",
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

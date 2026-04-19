@@ -262,7 +262,7 @@ A coach running a $99–$299/month group coaching program with 50–200 members.
 | Coach-driven mode (fast card creation) | Critical | Critical | Critical |
 | Hybrid mode (client testimonial layer) | High | Medium | Medium |
 | Client-driven mode (self-service) | Medium | High | Low |
-| Gallery widget for website | High | High | High |
+| Wall of Love for website | High | High | High |
 | Aggregate stats (Phase 2) | Medium | Low | Critical |
 | Case study pages | High | High | Medium |
 
@@ -325,7 +325,7 @@ The product does not enhance, crop, color-correct, or otherwise modify client ph
 
 Every client transformation represents a compounding marketing asset. The same coaching engagement — one client, one set of results — can produce multiple marketing outputs when properly structured. SweatReceipts' core thesis is that **the coach's job is to enter the data once; the product's job is to generate everything downstream.**
 
-### 7.2 The MVP Asset Types (Five)
+### 7.2 The MVP Asset Types (Four)
 
 Assets fall into two categories: **portable assets** (downloaded, used outside SweatReceipts) and **hosted assets** (served from SweatReceipts infrastructure, embedded on the coach's own domain). Portable assets are lead magnets and consumption features; hosted assets are the retention engine.
 
@@ -337,22 +337,20 @@ Platform-optimized image files (PNG) generated server-side via Satori + Sharp. D
 
 Each card includes: coach branding, verified badge, client name or initials, photos (or data-only layout), key metrics with deltas, timeline, optional testimonial excerpt, and SweatReceipts attribution.
 
-**Asset 2: Case Study Web Page (Hosted — embedded on coach's domain)**
+**Asset 2: Extracted Testimonial Quotes (Portable)**
+AI-processed standalone quotes extracted from the full client testimonial. Each transformation produces 2–3 quotes, each tagged by type (results-based, process-based, or emotional) and with a suggested use case (website hero, email signature, testimonial wall, social caption, etc.). Rendered as platform-optimized Quote Card PNGs (Instagram square, Stories vertical) and also available as copy-paste text from the coach dashboard.
+
+**Asset 3: Case Study Web Page (Hosted — embedded on coach's domain)**
 A structured, shareable web page containing the full transformation narrative. Hosted on SweatReceipts infrastructure but designed to be embedded on the coach's own website via iframe (e.g., `yourdomain.com/success/sarah-k`). The iframe serves the content while the visitor's browser displays the coach's URL. Auto-formatted in problem → approach → results → testimonial structure. Includes photos, metrics grid, full testimonial, program details, and a call-to-action for the coach. If the coach cancels, the iframe content fails to load — creating a natural retention hook.
 
 Also accessible via a direct SweatReceipts URL (sweatreceipts.com/coach/[slug]/[transformation-slug]) as a fallback and for sharing (e.g., in email, DMs, or social posts).
 
-**Asset 3: Wall of Love (Hosted — embedded on coach's domain)**
-An aggregated testimonial page combining quotes, photos, and transformation highlights from multiple approved clients. Embedded on the coach's website (typically at `yourdomain.com/results` or `yourdomain.com/testimonials`) via iframe. Serves as the primary conversion page for new prospects — the single destination that showcases breadth of client success. Coach configures which transformations appear, in what order, and whether to emphasize specific quote types (results-based, process-based, or emotional). Updates automatically as new transformations are approved. Like the case study page, it fails to load if the coach's subscription lapses.
-
-**Asset 4: Extracted Testimonial Quotes (Portable)**
-AI-processed standalone quotes extracted from the full client testimonial. Each transformation produces 2–3 quotes, each tagged by type (results-based, process-based, or emotional) and with a suggested use case (website hero, email signature, testimonial wall, social caption, etc.). Quotes are copyable and editable from the coach dashboard.
-
-**Asset 5: Transformation Gallery Widget (Hosted — embedded on coach's domain)**
-A smaller embeddable component (sidebar or inline block on any coach site page) showing aggregate stats (total clients, average weight lost, average body fat change) and a rotating feed of recent transformation cards. Implemented as a Web Component with Shadow DOM for style isolation, or as an iframe if simpler for the host. Updates automatically as new transformations are added. Distinct from the Wall of Love (full page) — the gallery widget is a smaller, reusable block that can live on a coach's homepage, about page, or blog sidebar.
+**Asset 4: Wall of Love (Hosted — embedded on coach's domain)**
+An aggregated testimonial page combining quotes, photos, and transformation highlights from multiple approved clients. Embedded on the coach's website (typically at `yourdomain.com/results` or `yourdomain.com/testimonials`) via iframe. Serves as the primary conversion page for new prospects — the single destination that showcases breadth of client success. Coach configures which transformations appear, in what order, and whether to emphasize specific quote types (results-based, process-based, or emotional). Updates automatically as new transformations are approved. Like the case study page, it fails to load if the coach's subscription lapses. Works gracefully with a single transformation (renders that one transformation at hero scale); value compounds as the coach adds more.
 
 ### 7.3 Phase 2+ Asset Types (Not MVP)
 
+- **Transformation Gallery Widget** — a compact embeddable block (Web Component or iframe) showing aggregate stats plus a rotating transformation feed. Deferred from MVP because (1) it requires multiple transformations to be credible — the aggregate stats read awkwardly with a single client; (2) it requires a dedicated configuration UI; (3) the retention story works equally well with the Wall of Love as the sole aggregation surface. Natural Phase 2 asset once coaches have 5+ published transformations.
 - **Social media captions** — AI-generated platform-specific captions with hashtags
 - **Video scripts / talking points** — structured 60–90 second scripts for Reels, Shorts, TikTok
 - **PDF case studies** — coach-branded downloadable PDFs for proposals and sales emails
@@ -372,7 +370,7 @@ The cost of switching away from SweatReceipts grows over time because the coach 
 
 More importantly, **hosted assets create active retention dependence.** When a coach embeds a case study page or wall of love on their own website, those pages are served from SweatReceipts. If the coach cancels their subscription, the embedded iframe fails to load — their marketing page breaks. This makes cancellation an actively costly decision, not a passive one. A coach who downloaded cards and walked away loses nothing; a coach who has a wall of love embedded on their homepage has an immediate, visible problem if they cancel.
 
-Portable assets (downloaded cards, copied quotes) are lead magnets and consumption features — they demonstrate value but don't hold customers. Hosted assets (case study pages, wall of love, gallery widget) are the retention architecture.
+Portable assets (downloaded cards, copied quotes) are lead magnets and consumption features — they demonstrate value but don't hold customers. Hosted assets (case study pages, wall of love) are the retention architecture.
 
 ---
 
@@ -385,7 +383,7 @@ The product is organized around five primary entities:
 1. **Coach** — the paying user; owns a workspace with branding and a subscription
 2. **Client** — a person the coach coaches; owned by and visible only to the coach
 3. **Transformation** — a specific before/after result for a client, with metrics, photos, and optionally a testimonial
-4. **Asset** — a marketing output (card, case study page, quote, widget entry) derived from a transformation
+4. **Asset** — a marketing output (card, case study page, quote) derived from a transformation
 5. **Testimonial** — client-submitted qualitative content, processed by AI into structured quotes and narratives
 
 ### 8.2 Account & Workspace Requirements
@@ -399,7 +397,7 @@ The product is organized around five primary entities:
 - Each coach MUST be able to upload a logo (PNG, JPG; max 2MB)
 - Each coach MUST be able to set primary and secondary brand colors (hex codes)
 - Each coach MUST be able to enter their business name, display name, and coaching specialty (nutrition, personal training, strength, etc.)
-- Each coach MUST be able to set their website URL (used for CTA links on case study pages and widget)
+- Each coach MUST be able to set their website URL (used for CTA links on case study pages and wall of love)
 - Each coach MUST have a unique workspace URL slug (e.g., `sweatreceipts.com/coach/james-parker`) — auto-generated from business name, editable once
 
 **Account settings:**
@@ -435,7 +433,7 @@ An extension of coach-driven mode where the coach triggers a testimonial request
 - Client MUST be able to: add their written testimonial, optionally upload their own photos, confirm permission to display publicly
 - Client MUST be able to revise their testimonial until the coach approves it for publication
 - Coach MUST receive a notification email when the client submits their testimonial
-- Coach MUST approve the testimonial before it appears on any public-facing asset (case study page, widget)
+- Coach MUST approve the testimonial before it appears on any public-facing asset (case study page, wall of love)
 
 #### 8.3.3 Client-Driven Mode
 
@@ -598,16 +596,6 @@ SweatReceipts uses AI (Anthropic Claude / OpenAI / Gemini — provider choice TB
 - MUST be displayable in the coach dashboard with copy-to-clipboard functionality
 - MUST be editable by the coach (edits overwrite the AI version but preserve the original testimonial)
 
-**Gallery Widget (Hosted — Embedded on Coach's Domain):**
-- MUST be distributable as either:
-  - A Web Component: `<script>` tag + `<div data-sweatreceipts="[coach-id]">` (preferred for style-integrated placement)
-  - An iframe embed (preferred for simple placement where host page styling doesn't need to bleed through)
-- MUST use Shadow DOM (when Web Component) for style isolation
-- MUST load in under 50KB gzipped (initial script)
-- MUST make a single API call to fetch the coach's widget configuration and approved transformations
-- MUST respect client permissions and subscription status
-- MUST display aggregate stats (configurable in coach settings)
-
 ### 8.8 Coach Dashboard Requirements
 
 **Transformation List View:**
@@ -627,7 +615,7 @@ SweatReceipts uses AI (Anthropic Claude / OpenAI / Gemini — provider choice TB
 - Branding (logo, colors)
 - Business info (name, specialty, website)
 - Subscription management (upgrade/downgrade/cancel)
-- Widget configuration (which metrics to display, layout, colors)
+- Wall of Love configuration (layout, display order, which transformations to include, aggregate stats settings)
 
 ### 8.9 Client Submission Interface Requirements
 
@@ -672,7 +660,7 @@ Three realities inform how we're thinking about pricing, regardless of the final
 
 **If a coach cancels:**
 - Previously downloaded cards remain in the coach's possession (portable assets are permanent)
-- Hosted assets (case study pages, wall of love, gallery widget) stop serving — iframe embeds on the coach's site will show a minimal placeholder ("This content is temporarily unavailable")
+- Hosted assets (case study pages, wall of love) stop serving — iframe embeds on the coach's site will show a minimal placeholder ("This content is temporarily unavailable")
 - Direct SweatReceipts URLs to case study pages return a 404 or redirect to a coach-configurable URL
 - The coach's workspace data is retained for 90 days (grace period), then 12 months (read-only archived), then deleted per retention policy in Section 11.6
 - Resubscribing within the retention window restores all hosted content immediately
@@ -683,7 +671,7 @@ Three realities inform how we're thinking about pricing, regardless of the final
 
 - **Coach auth:** Email/password + Google OAuth via Clerk / Supabase Auth (TBD)
 - **Client auth:** Magic link only, no persistent sessions beyond submission
-- **Widget auth:** Public API endpoints scoped to the coach's `coach_id`; no auth required
+- **Wall of Love / embed auth:** Public API endpoints scoped to the coach's `coach_id`; no auth required
 - **Case study pages:** Public by default if approved; 404 if unapproved or deleted
 - **Supabase Row Level Security (RLS) MUST enforce coach data isolation at the database level**
 
@@ -715,7 +703,7 @@ This risk is amplified by the fact that the assets, once created, have independe
 The product architecture addresses this in three ways:
 
 **1. Portable vs. hosted asset split.**
-Downloaded cards and copied quotes are portable — they work independently of subscription. This is intentional; it makes the product feel generous and trustworthy. But hosted assets (case study pages, wall of love, gallery widget) are server-dependent — they only work while the subscription is active. Over time, coaches integrate these hosted assets into their own websites (wall of love at yourdomain.com/results, case studies linked from sales pages, gallery widget on homepages), creating a dependency that makes cancellation actively costly.
+Downloaded cards and copied quotes are portable — they work independently of subscription. This is intentional; it makes the product feel generous and trustworthy. But hosted assets (case study pages, wall of love) are server-dependent — they only work while the subscription is active. Over time, coaches integrate these hosted assets into their own websites (wall of love at yourdomain.com/results, case studies linked from sales pages), creating a dependency that makes cancellation actively costly.
 
 **2. Low monthly base to prevent dormancy churn.**
 The entry-priced plan needs to be low enough that a dormant coach has no real pressure to cancel — they're paying a small amount to keep their infrastructure alive. When they land their next client, they're already subscribed and can immediately add a new transformation. Specific price point and inclusions are TBD (see §8.10.1).
@@ -735,7 +723,6 @@ When a coach initiates cancellation, the flow MUST:
 1. **Show concrete impact.** Display a summary of what will stop working:
    - "You have 12 case study pages embedded on your website. These will stop displaying when your subscription ends."
    - "Your wall of love at yourdomain.com/results will no longer load."
-   - "Your gallery widget on 2 pages will break."
    - List the actual URLs and pages that will be affected.
 
 2. **Offer a pause option.** Let coaches pause their subscription for 1–3 months instead of canceling. During a paused subscription, hosted assets continue to serve (or show a "paused" state that's less jarring than cancellation), and no monthly fee is charged. At the end of the pause, the subscription resumes. This captures coaches experiencing a temporary slowdown rather than a permanent exit.
@@ -752,14 +739,13 @@ When a coach initiates cancellation, the flow MUST:
 |----------|---------|----------------|
 | Hosted case study pages (iframe-embedded on coach site) | Embed infrastructure on coach's own website | Yes |
 | Hosted wall of love | Primary conversion page for coach; breaks if canceled | Yes |
-| Hosted gallery widget | Secondary embed for homepages, sidebars | Yes |
 | Low-priced entry plan | Dormancy floor; prevents "I'll cancel and come back" churn | Yes |
 | Higher-priced plan for power users | Natural upgrade path | Yes |
 | Annual billing with a discount | Shifts decision frequency from monthly to yearly | Yes |
 | Pause subscription | Captures temporary slowdowns instead of full exits | Phase 2 |
 | Deactivation impact UX | Honest friction at cancellation moment | Yes |
 | Time-based credibility badge ("member since 2026") | Compounding status value | Deferred (not MVP) |
-| Living widget stats (updating counters) | Compounding performance value | Deferred (not MVP) |
+| Living aggregate stats (Wall of Love counters updating as transformations grow) | Compounding performance value | Deferred (not MVP) |
 | Coach directory / verified listing | Acquisition channel that also drives retention | Phase 3 |
 
 ---
@@ -803,7 +789,7 @@ When a coach initiates cancellation, the flow MUST:
    - Format toggle (Instagram, Stories, LinkedIn)
 7. **Step 6 — Action:** Choose next step
    - "Save as Draft"
-   - "Publish" (makes case study page and widget entry live)
+   - "Publish" (makes case study page and wall of love entry live)
    - "Request Client Testimonial" (sends magic link, transformation enters hybrid mode)
 8. Post-action: coach redirected to transformation detail view with asset library
 
@@ -860,7 +846,7 @@ When a coach initiates cancellation, the flow MUST:
    - Edit any field
    - Edit AI-generated quotes
    - Select template, adjust colors
-   - Approve & publish (makes case study page and widget entry public)
+   - Approve & publish (makes case study page and wall of love entry public)
    - Request client revisions (sends client a link to edit)
    - Save for later (remains in Pending state)
 
@@ -876,7 +862,7 @@ When a coach initiates cancellation, the flow MUST:
 
 ### 9.7 Flow: Embedding Hosted Assets on the Coach's Website
 
-Three hosted asset types can be embedded on the coach's site: individual case study pages, the wall of love, and the gallery widget. Each follows a similar flow with slight variations.
+Two hosted asset types can be embedded on the coach's site: individual case study pages and the wall of love. Each follows a similar flow with slight variations.
 
 **9.7.1 Embedding a Case Study Page**
 
@@ -925,24 +911,6 @@ Three hosted asset types can be embedded on the coach's site: individual case st
 6. Coach pastes into their website (typically at yourdomain.com/results or yourdomain.com/testimonials)
 7. Wall of love updates automatically as new transformations are approved — no re-embedding required
 
-**9.7.3 Embedding the Gallery Widget**
-
-1. Coach navigates to Widget settings in dashboard
-2. Configures widget: layout (grid, carousel, inline), colors, metrics displayed, number of recent transformations
-3. Real-time preview
-4. Embed code offered in two formats:
-   - **Web Component** (preferred, style-integrated):
-     ```html
-     <script src="https://sweatreceipts.com/widget.js" async></script>
-     <div data-sweatreceipts="[coach-id]"></div>
-     ```
-   - **Iframe** (alternative, simpler):
-     ```html
-     <iframe src="https://sweatreceipts.com/embed/coach/[slug]/widget" width="100%" height="600" frameborder="0"></iframe>
-     ```
-5. Coach chooses format based on their platform needs and pastes into site
-6. Widget loads and displays approved transformations + aggregate stats
-
 ### 9.8 Flow: Coach Upgrades / Downgrades Subscription
 
 1. Coach navigates to Settings → Subscription
@@ -961,7 +929,6 @@ Three hosted asset types can be embedded on the coach's site: individual case st
    - List of URLs on the coach's site that will show placeholder content:
      - yourdomain.com/results (wall of love)
      - yourdomain.com/success/sarah-k (case study)
-     - yourdomain.com/about (gallery widget)
      - (etc.)
    - "Your SweatReceipts-hosted pages will return 404 after cancellation."
 3. **Alternatives offered:**
@@ -983,7 +950,7 @@ Three hosted asset types can be embedded on the coach's site: individual case st
 1. Client contacts coach directly to request removal
 2. Coach opens the transformation in their dashboard
 3. Coach clicks "Unpublish" or "Delete"
-4. Case study page 404s; widget entry disappears; cards remain on coach's device if downloaded
+4. Case study page 404s; wall of love entry disappears; cards remain on coach's device if downloaded
 5. Transformation moves to archived state
 
 Note: A formal client-initiated data removal workflow is Phase 3+ per [OQ-02].
@@ -1129,18 +1096,6 @@ assets
   template_version    text
   UNIQUE(transformation_id, asset_type, template_version)
 
--- Widget configuration (small embedded widget)
-widget_configs
-  id                  uuid PRIMARY KEY
-  coach_id            uuid UNIQUE NOT NULL REFERENCES coaches(id) ON DELETE CASCADE
-  layout              text DEFAULT 'grid'  -- 'grid', 'carousel', 'list', 'inline'
-  max_transformations integer DEFAULT 6
-  show_aggregate_stats boolean DEFAULT true
-  colors_override     jsonb  -- optional overrides of coach's brand colors for widget only
-  metrics_displayed   text[] -- which aggregate metrics to show
-  created_at          timestamptz DEFAULT now()
-  updated_at          timestamptz DEFAULT now()
-
 -- Wall of Love configuration (full-page aggregated testimonial embed)
 wall_of_love_configs
   id                  uuid PRIMARY KEY
@@ -1175,11 +1130,11 @@ Supabase RLS MUST enforce:
 - **transformations:** Same pattern. Public read-only access to rows where `status = 'published'` AND permissions allow
 - **metrics, testimonials, quotes, assets:** Inherit permissions from the parent transformation
 - **magic_links:** No direct client read access; validated server-side only
-- **widget_configs:** Public read for `coach_id = [any]` (needed for widget to load); coach-only write
+- **wall_of_love_configs:** Public read for `coach_id = [any]` (needed for wall of love to load); coach-only write
 
-### 10.4 Public Data Exposure (Widget & Case Study)
+### 10.4 Public Data Exposure (Case Study & Wall of Love)
 
-The widget and case study pages need to access coach and transformation data without authentication. This is handled via:
+The case study pages and wall of love embeds need to access coach and transformation data without authentication. This is handled via:
 
 - Dedicated read-only API endpoints (`/api/public/coach/[slug]`, `/api/public/transformation/[coach-slug]/[transformation-slug]`)
 - Server-side functions that enforce publication status and permissions
@@ -1190,7 +1145,7 @@ The widget and case study pages need to access coach and transformation data wit
 Buckets:
 
 - `photos` — all client photos; RLS enforces coach ownership
-- `logos` — coach workspace logos; public read (referenced in cards/widgets)
+- `logos` — coach workspace logos; public read (referenced in cards and hosted pages)
 - `cards` — generated transformation card PNGs; public read with CDN caching
 
 ### 10.6 Example Data
@@ -1234,8 +1189,7 @@ A fully-specified example transformation:
 - Dashboard time-to-interactive MUST be under 2 seconds on a fast 3G connection
 - Card generation (Satori + Sharp) MUST complete in under 500ms p95
 - Case study pages MUST achieve Lighthouse Performance score ≥ 85
-- Widget initial script MUST be ≤ 50KB gzipped
-- Widget time-to-display first transformation MUST be under 1 second on a reasonable connection
+- Wall of Love embeds MUST reach first meaningful paint within 1.5 seconds on a reasonable connection
 
 ### 11.2 Availability
 
@@ -1279,11 +1233,11 @@ A fully-specified example transformation:
 
 - **Coach dashboard:** Latest 2 versions of Chrome, Firefox, Safari, Edge on desktop
 - **Client submission:** Mobile-first — iOS Safari 15+, Android Chrome (recent)
-- **Widget:** Backward-compatible to browsers used on coaches' websites (typically 2–3 years of Chrome/Safari/Firefox/Edge)
+- **Iframe embeds (case study, wall of love):** Backward-compatible to browsers used on coaches' websites (typically 2–3 years of Chrome/Safari/Firefox/Edge)
 
 ### 11.8 Scalability
 
-- MVP expected load: <500 coaches, <10,000 transformations, <1M widget impressions/month
+- MVP expected load: <500 coaches, <10,000 transformations, <1M embed impressions/month
 - Architecture MUST support 10,000 coaches without fundamental re-architecting
 - Card generation scales horizontally via Vercel Edge Functions
 - Database scale-up path: Supabase Pro → Team → Enterprise as needed
@@ -1304,8 +1258,8 @@ A fully-specified example transformation:
 ┌───────────────────────────────────────────────────────────────┐
 │                         Users                                 │
 │  ┌─────────────┐   ┌─────────────┐   ┌──────────────────┐     │
-│  │   Coaches   │   │   Clients   │   │  Widget viewers  │     │
-│  │ (dashboard) │   │(magic link) │   │  (embedded site) │     │
+│  │   Coaches   │   │   Clients   │   │ Embed viewers    │     │
+│  │ (dashboard) │   │(magic link) │   │ (coach websites) │     │
 │  └──────┬──────┘   └──────┬──────┘   └────────┬─────────┘     │
 └─────────┼─────────────────┼───────────────────┼───────────────┘
           │                 │                   │
@@ -1319,7 +1273,7 @@ A fully-specified example transformation:
 │  ┌──────────────────────────────────────────────────────┐   │
 │  │       API Routes + Edge Functions                    │   │
 │  │  - Card generation (Satori + Sharp)                  │   │
-│  │  - Public APIs (widget, case study)                  │   │
+│  │  - Public APIs (case study, wall of love)            │   │
 │  │  - Magic link creation / validation                  │   │
 │  │  - AI processing orchestration                       │   │
 │  └──────────────────────────────────────────────────────┘   │
@@ -1350,7 +1304,7 @@ A fully-specified example transformation:
 | Email | Resend | Modern API, great DX, 3K free emails/month, good deliverability |
 | Image generation | Satori + Sharp | 100× lighter than Puppeteer, fast enough for edge deployment, supports Tailwind |
 | AI | Anthropic Claude / OpenAI / Gemini (per-task TBD) | Each provider has strengths: Claude for long-form narrative and testimonial processing, OpenAI for structured extraction, Gemini for specific tasks where it outperforms or is cheaper. Architecture routes per task. |
-| Widget | Custom Web Component + Shadow DOM | Style isolation, small bundle, works on any host site |
+| Hosted embeds | iframe with postMessage auto-resize | Simple, well-supported, no host-page style bleed |
 | Code hosting | GitHub | Standard; enables Dependabot, Actions, issue tracking |
 | Monitoring (Phase 2) | Vercel Analytics + Sentry or similar | Performance and error tracking |
 
@@ -1385,7 +1339,7 @@ Total time p95: under 1.5 seconds for all three formats.
 
 ### 12.5 Embedded Asset Architecture
 
-Hosted assets (case study pages, wall of love, gallery widget) are served from SweatReceipts infrastructure but embedded on coach websites. Two serving mechanisms are used depending on the asset:
+Hosted assets (case study pages, wall of love) are served from SweatReceipts infrastructure but embedded on coach websites via iframe.
 
 #### 12.5.1 Iframe-Served Assets (Case Study Pages and Wall of Love)
 
@@ -1440,30 +1394,7 @@ window.addEventListener('message', (e) => {
 
 If the coach doesn't add the listener, the iframe uses a sensible default height (fixed px) that works for most content lengths.
 
-#### 12.5.2 Web Component Gallery Widget
-
-The gallery widget is a smaller, inline-friendly component that benefits from Shadow DOM style isolation and a lighter embed experience.
-
-```html
-<!-- On coach's website -->
-<script src="https://sweatreceipts.com/widget.js" async></script>
-<div data-sweatreceipts="coach-uuid"></div>
-```
-
-1. `widget.js` is a small loader (~25KB gzipped)
-2. On page load, it finds all `[data-sweatreceipts]` elements
-3. For each element, it creates a Web Component with Shadow DOM
-4. The component fetches `/api/public/widget/[coach-uuid]` which returns:
-   - Subscription status (so widget can gracefully degrade if inactive)
-   - Coach branding (logo, colors)
-   - Widget config (layout, metrics, max transformations)
-   - Approved transformations (with photos, metrics, quote, case study link)
-5. The component renders inside its shadow root (fully isolated from host page styles)
-6. An impression is logged via a non-blocking beacon
-
-The gallery widget is also available as an iframe for coaches on platforms where Web Components aren't well-supported or where they prefer the simpler embed.
-
-#### 12.5.3 Subscription-Aware Degradation
+#### 12.5.2 Subscription-Aware Degradation
 
 All hosted embed endpoints MUST respect the coach's current subscription status:
 
@@ -1580,7 +1511,7 @@ Card templates MUST:
 
 - Dashboard with no transformations: prominent "Create your first transformation" CTA with sample preview
 - Transformation with no testimonial: clear "Request from client" or "Add manually" options
-- Widget with no published transformations: placeholder text "Your transformations will appear here once approved"
+- Wall of Love with no published transformations: placeholder text "Your transformations will appear here once approved"
 
 ### 13.7 Error States
 
@@ -1606,7 +1537,7 @@ Phase 2: Adopt product analytics platform (PostHog, Mixpanel, or Amplitude). Pos
 - `coach_onboarding_completed` — finished workspace setup
 - `coach_first_transformation_created` — created first transformation
 - `coach_first_asset_downloaded` — downloaded first card
-- `coach_widget_embedded` — embed code copied (proxy for installation)
+- `coach_embed_code_copied` — embed code copied for any hosted asset (proxy for installation)
 - `coach_upgraded` — moved to paid tier
 - `coach_churned` — subscription cancelled
 
@@ -1620,10 +1551,10 @@ Phase 2: Adopt product analytics platform (PostHog, Mixpanel, or Amplitude). Pos
 - `case_study_link_copied` — case study URL copied
 - `quote_copied` — specific quote copied
 
-**Widget:**
-- `widget_loaded` — widget instance loaded on a host page
-- `widget_transformation_viewed` — a transformation card appeared in viewport
-- `widget_cta_clicked` — user clicked through to case study page
+**Hosted embeds:**
+- `embed_loaded` — hosted embed (case study or wall of love) loaded on a host page
+- `embed_transformation_viewed` — a transformation appeared in viewport within the embed
+- `embed_cta_clicked` — user clicked through from embed to coach's booking / contact URL
 
 **Client-side (on submission interface):**
 - `magic_link_opened` — client opened their link
@@ -1637,13 +1568,13 @@ Phase 2: Adopt product analytics platform (PostHog, Mixpanel, or Amplitude). Pos
 - **Testimonial request to submission:** % of magic links that result in a completed submission
 - **Signup to paid:** % of signups that convert to a paid plan
 - **First transformation to fifth:** % of coaches who reach 5 transformations (predictor of retention)
-- **Widget embed to impression:** % of coaches whose widget is actually installed and loading
+- **Embed install to impression:** % of coaches whose hosted assets (case study / wall of love) are actually installed and loading on external domains
 
 ### 14.4 Privacy-Respecting Analytics
 
 - No third-party cookies
 - Minimal fingerprinting
-- Widget impression tracking MUST NOT track individual visitors across sites
+- Embed impression tracking MUST NOT track individual visitors across sites
 - All analytics respect Do Not Track browser signal
 
 ---
@@ -1664,10 +1595,10 @@ Per Lance's preference, delivery is described in **phases** rather than time-bou
 - AI testimonial processing (Anthropic / OpenAI / Gemini, per-task TBD) → structured narrative + quote extraction
 - Two card templates (photo-focused + data-focused)
 - Card generation in three formats (Instagram, Stories, LinkedIn) — downloadable
+- Quote Card generation (Instagram square + Stories vertical) — downloadable
 - Case study pages: hosted on SweatReceipts + iframe-embeddable on coach's domain
 - Wall of Love: configurable, iframe-embeddable aggregated testimonial page
 - Quote extraction and display in dashboard
-- Gallery widget: Web Component + iframe options
 - Subscription management (specific plans, prices, and pricing model TBD — see §8.10.1)
 - Annual billing option with a discount
 - Subscription-aware degradation of hosted assets (active/grace → full content; cancelled/paused → placeholder)
@@ -1676,6 +1607,7 @@ Per Lance's preference, delivery is described in **phases** rather than time-bou
 - Transformation approval workflow
 
 **Explicitly deferred to Phase 2+:**
+- Transformation Gallery Widget — compact embeddable block; deferred because it requires multiple transformations to be credible, and the Wall of Love covers the hosted-aggregate role in MVP
 - Social media captions (AI-generated)
 - Video script generation
 - PDF case study export
@@ -1689,7 +1621,7 @@ Per Lance's preference, delivery is described in **phases** rather than time-bou
 **Exit criteria:**
 - All MUST requirements in Sections 8–11 implemented
 - End-to-end flows (9.1–9.10) functional, including deactivation flow
-- Hosted assets (case study, wall of love, gallery) all iframe-embeddable on coach's domain
+- Hosted assets (case study, wall of love) iframe-embeddable on coach's domain
 - Subscription-aware degradation verified for all hosted asset types
 - Payments processing successfully for at least one real customer (annual and monthly billing both tested)
 - Deployed to production domain sweatreceipts.com
@@ -1698,15 +1630,15 @@ Per Lance's preference, delivery is described in **phases** rather than time-bou
 ### 15.2 Phase 2 — Asset Library Expansion
 
 **Scope:**
+- Transformation Gallery Widget (Web Component + iframe options) — the deferred MVP asset
 - Social media captions (Instagram, LinkedIn, Facebook) — AI-generated
 - Video script / talking points generator
 - AI voice testimonial collection via Retell.ai or similar
 - Pause subscription feature (alternative to cancellation)
 - Additional card templates (expand from 2 to 5+)
-- Extended widget customization (colors, layout, metrics displayed)
 - Extended Wall of Love customization (filtering, advanced layouts)
 - "Transformation Tuesday" scheduler (queue cards for future publication reminders)
-- Basic analytics dashboard for coaches (widget impressions, card downloads, case study views, wall of love views)
+- Basic analytics dashboard for coaches (embed impressions, card downloads, case study views, wall of love views)
 - Client approval review flow (client can see AI-processed version before publishing)
 - Email reminder system for pending testimonials
 - CSV export of transformation data
@@ -1788,7 +1720,7 @@ Given the retention-architecture focus of this product, these metrics warrant sp
 **Hosted asset engagement (the retention mechanism):**
 - **Embed installation rate:** % of paid coaches whose hosted assets (case study, wall of love, gallery) are being loaded on external domains — proxy for real installation
 - **Unique referring domains per coach:** Distribution of how many of a coach's pages actually embed SweatReceipts content (higher = more retention dependency)
-- **Hosted asset load volume:** Total iframe/widget loads per month per coach (engagement indicator)
+- **Hosted asset load volume:** Total iframe loads per month per coach across case studies and wall of love (engagement indicator)
 - **Wall of love views:** Because this tends to be the coach's primary conversion page, tracking unique views is important
 
 **Usage-based indicators (tied to pricing model, if usage-based pricing is adopted):**
@@ -1808,7 +1740,7 @@ Given the retention-architecture focus of this product, these metrics warrant sp
 
 - **Card generation success rate:** Target > 99.5%
 - **AI processing success rate:** Target > 99%
-- **Widget load success rate:** Target > 99%
+- **Embed load success rate:** Target > 99%
 - **Error rate on public endpoints:** Target < 0.5%
 
 ### 16.6 Qualitative Metrics
@@ -1904,8 +1836,8 @@ Leverage Lance's position at Precision Nutrition to conduct pre-launch customer 
 | R10 | AI costs exceed revenue | Low | Low | Sonnet 4.6 is cost-effective. Per-transformation cost estimated at <$0.10. Not a constraint at current pricing. |
 | R11 | Solo developer burns out or faces blocker | Medium | High | Maintain a lean MVP. Cut aggressively. Use managed services (Supabase, Vercel, Clerk / Supabase Auth) to minimize DevOps burden. Document as you go. |
 | R12 | Competitive response from a well-funded entrant | Low | High | Speed to market. Niche depth. Community relationships (PN, anchor partners). Asset library compounds defensibility over time. |
-| R13 | "Got what I came for" churn — coaches batch-create assets for existing clients then cancel | High | High | Core retention architecture addresses this: (1) Hosted assets (case study pages, wall of love, gallery widget) embedded on coach's domain break if they cancel — cancellation is actively costly. (2) A low monthly entry plan removes the "why am I paying this?" friction during dormant months. (3) Higher-priced plan for power users avoids upgrade friction at scale. (4) Deactivation UX shows concrete impact and offers pause/downgrade alternatives. See Section 8.13 for full detail. Specific prices and pricing model TBD (see §8.10.1). |
-| R14 | Coaches refuse to embed iframes on their site (security concerns, platform restrictions) | Low | Medium | Iframe embedding is standard on Squarespace, Wix, Webflow, WordPress. Provide clear instructions for each major platform. Offer direct-link alternatives (share sweatreceipts.com URL) for coaches who can't embed. Web Component option also available. |
+| R13 | "Got what I came for" churn — coaches batch-create assets for existing clients then cancel | High | High | Core retention architecture addresses this: (1) Hosted assets (case study pages, wall of love) embedded on coach's domain break if they cancel — cancellation is actively costly. (2) A low monthly entry plan removes the "why am I paying this?" friction during dormant months. (3) Higher-priced plan for power users avoids upgrade friction at scale. (4) Deactivation UX shows concrete impact and offers pause/downgrade alternatives. See Section 8.13 for full detail. Specific prices and pricing model TBD (see §8.10.1). |
+| R14 | Coaches refuse to embed iframes on their site (security concerns, platform restrictions) | Low | Medium | Iframe embedding is standard on Squarespace, Wix, Webflow, WordPress. Provide clear instructions for each major platform. Offer direct-link alternatives (share sweatreceipts.com URL) for coaches who can't embed. |
 | R15 | Subscription-aware degradation breaks coach sites in visible, embarrassing ways | Medium | Medium | Graceful placeholder content (not blank, not broken) when subscription is inactive. 90-day grace period after cancellation before placeholders appear. Clear email warnings 7 and 3 days before grace period ends. Easy one-click resubscription. |
 
 ---
@@ -1964,8 +1896,8 @@ The PRD specifies "two templates at launch" but exact visual design is TBD. Need
 **[OQ-06] Brand voice and messaging**
 SweatReceipts the name is playful and fitness-culture-native. Does the product voice match that tone? More serious and professional? Needs a brand voice document before landing page copy is written.
 
-**[OQ-07] Default widget layout**
-Should the widget default to a grid (showcasing many transformations) or a featured single transformation? User testing with coaches will resolve.
+**[OQ-07] Default Wall of Love layout**
+Should the Wall of Love default to a masonry grid (showcasing many transformations), a list (editorial flow), or a carousel (limited visible at a time)? User testing with coaches will resolve.
 
 **[OQ-08] Case study page structure — AI-written vs. template-filled?**
 Current plan: AI generates structured narrative from raw testimonial + metrics. Alternative: template-based page with coach-configurable sections. AI approach is more magical but risks inauthenticity. Template approach is more controllable but more work for the coach. Needs prototype testing.
@@ -2009,7 +1941,7 @@ Option (a) is transparent but creates friction. Option (b) is smoother but could
 
 **Anchor Partner** — A YouTube or media creator with whom SweatReceipts has a deep revenue-share partnership (typically 30–40% recurring). Modeled on the TweetHunter / JK Molina relationship.
 
-**Asset** — Any marketing output generated from a transformation: transformation card, case study page, extracted quote, widget entry. Phase 2+ expands this to include social captions, video scripts, PDFs.
+**Asset** — Any marketing output generated from a transformation: transformation card, case study page, extracted quote, wall of love entry. Phase 2+ expands this to include the gallery widget, social captions, video scripts, PDFs.
 
 **Asset Library** — The collection of all assets generated across a coach's transformations. The core product concept.
 
@@ -2035,7 +1967,7 @@ Option (a) is transparent but creates friction. Option (b) is smoother but could
 
 **Testimonial** — Client-submitted narrative about their experience. Processed by AI into a structured case study narrative and extracted standalone quotes.
 
-**Widget** — The embeddable transformation gallery that coaches install on their own websites. Updates automatically as new transformations are added.
+**Widget** *(Phase 2+)* — The embeddable transformation gallery that coaches will install on their own websites. Deferred from MVP; planned for Phase 2. See §7.3.
 
 **Workspace** — A coach's account space in SweatReceipts. Includes branding, clients, transformations, and subscription.
 
