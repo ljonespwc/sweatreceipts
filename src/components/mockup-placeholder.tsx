@@ -1,4 +1,4 @@
-type BadgeColor = "coral" | "teal" | "amber" | "violet" | "sage";
+type BadgeColor = "coral" | "teal" | "amber" | "violet" | "sage" | "blue";
 
 const badgeColors: Record<BadgeColor, string> = {
   coral: "bg-[oklch(62%_0.2_25/0.2)] text-[oklch(62%_0.2_25)]",
@@ -6,6 +6,7 @@ const badgeColors: Record<BadgeColor, string> = {
   amber: "bg-[oklch(72%_0.15_75/0.2)] text-[oklch(72%_0.15_75)]",
   violet: "bg-[oklch(55%_0.18_290/0.2)] text-[oklch(55%_0.18_290)]",
   sage: "bg-[oklch(60%_0.1_145/0.2)] text-[oklch(60%_0.1_145)]",
+  blue: "bg-[oklch(62%_0.15_230/0.2)] text-[oklch(62%_0.15_230)]",
 };
 
 const darkBadgeColors: Record<BadgeColor, string> = {
@@ -13,7 +14,8 @@ const darkBadgeColors: Record<BadgeColor, string> = {
   teal: "bg-[oklch(62%_0.12_180/0.25)] text-[oklch(72%_0.08_180)]",
   amber: "bg-[oklch(72%_0.15_75/0.25)] text-[oklch(80%_0.1_75)]",
   violet: "bg-[oklch(55%_0.18_290/0.25)] text-[oklch(72%_0.12_290)]",
-  sage: "bg-[oklch(60%_0.1_145/0.25)] text-[oklch(72%_0.07_145)]",
+  sage: "bg-[oklch(60%_0.1_145/0.25)] text-[oklch(74%_0.1_150)]",
+  blue: "bg-[oklch(62%_0.15_230/0.25)] text-[oklch(76%_0.11_230)]",
 };
 
 export default function MockupPlaceholder({
@@ -21,6 +23,7 @@ export default function MockupPlaceholder({
   format,
   dimensions,
   description,
+  bullets,
   badgeColor = "coral",
   variant = "light",
   className = "",
@@ -29,7 +32,8 @@ export default function MockupPlaceholder({
   assetType: string;
   format?: string;
   dimensions?: string;
-  description: string;
+  description?: string;
+  bullets?: string[];
   badgeColor?: BadgeColor;
   variant?: "light" | "dark";
   className?: string;
@@ -68,43 +72,58 @@ export default function MockupPlaceholder({
 
       {/* Content */}
       <div className="relative flex h-full flex-col p-5">
-        {/* Badge row */}
-        <div className="flex items-center gap-2">
+        {/* Badge row — wide, centered pill acts as the card's title block */}
+        <div className="flex justify-center">
           <span
-            className={`inline-block rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm ${colors[badgeColor]}`}
+            className={`inline-block w-full rounded-full px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-wider backdrop-blur-sm ${colors[badgeColor]}`}
           >
             {assetType}
           </span>
-          {format && (
-            <span
-              className={`text-[10px] uppercase tracking-wider ${
-                isLight ? "text-text-muted/50" : "text-text-muted-on-dark/40"
-              }`}
-            >
-              {format}
-            </span>
-          )}
         </div>
 
-        {/* Dimensions */}
-        {dimensions && (
+        {/* Subtitle line — kept when provided. Used for dimensions OR
+            format. Callers pass exactly one on each card. */}
+        {(dimensions || format) && (
           <p
-            className={`mt-2 font-display text-sm font-bold ${
-              isLight ? "text-text/30" : "text-text-on-dark/30"
+            className={`mt-3 text-center font-display text-xs font-bold ${
+              isLight ? "text-text/65" : "text-text-on-dark/75"
             }`}
           >
-            {dimensions}
+            {dimensions ?? format}
           </p>
         )}
 
-        {/* Description */}
-        <p
-          className={`mt-auto pt-4 text-xs leading-relaxed ${
-            isLight ? "text-text-muted/50" : "text-text-muted-on-dark/40"
-          }`}
-        >
-          {description}
-        </p>
+        {/* Tagline — single line, sits right under dimensions */}
+        {description && (
+          <p
+            className={`mt-4 text-sm font-semibold leading-snug ${
+              isLight ? "text-text/85" : "text-text-on-dark/95"
+            }`}
+          >
+            {description}
+          </p>
+        )}
+
+        {/* Bulleted value list */}
+        {bullets && bullets.length > 0 && (
+          <ul
+            className={`mt-3 space-y-1.5 text-xs leading-relaxed ${
+              isLight ? "text-text-muted/80" : "text-text-muted-on-dark/90"
+            }`}
+          >
+            {bullets.map((b, i) => (
+              <li key={i} className="flex items-start gap-2">
+                <span
+                  aria-hidden
+                  className={`mt-[7px] inline-block h-1 w-1 shrink-0 rounded-full ${
+                    isLight ? "bg-primary/70" : "bg-primary/80"
+                  }`}
+                />
+                <span className="min-w-0">{b}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );

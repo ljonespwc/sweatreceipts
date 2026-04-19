@@ -419,35 +419,55 @@ export default function Home() {
               <MockupPlaceholder
                 assetType="Transformation Card"
                 format="Downloadable PNG · 3 aspect ratios"
-                dimensions="1080 × 1080 · 1080 × 1920 · 1200 × 627"
-                description="Editorial-headline transformation card with a before/after photo pair, hero metric (e.g. deadlift 95 → 205 lb), supporting metrics strip, and a pulled client quote. Coach-branded; post-ready for IG feed, Stories, and LinkedIn."
-                badgeColor="coral"
+                description="Proof that stops the scroll."
+                bullets={[
+                  "Before/after photos, hero metric, three supporting metrics, one pulled quote",
+                  "Platform-native sizes for IG feed, Stories and Reels, LinkedIn",
+                  "Coach-branded, editorial-quality — no Canva, no design work",
+                  "Downloaded once. Yours forever.",
+                ]}
+                badgeColor="blue"
                 variant="dark"
                 className="w-[300px] aspect-square lg:w-[340px]"
               />
               <MockupPlaceholder
                 assetType="Quote Card"
                 format="Downloadable PNG · 2 aspect ratios"
-                dimensions="1080 × 1080 · 1080 × 1920"
-                description="Standalone client quote as hero, in a white glass panel with a decorative quote mark. Attribution block: name, age, program. Small result-snapshot line below. AI-extracted from the full testimonial, coach-editable."
-                badgeColor="amber"
+                description="One client's words, share-ready in seconds."
+                bullets={[
+                  "AI extracts three quotes from each testimonial — results, process, emotional",
+                  "Coach reviews and edits before publishing",
+                  "Fills the feed between transformation posts without burning material",
+                  "Same design system as your cards — one coherent voice",
+                ]}
+                badgeColor="sage"
                 variant="dark"
                 className="w-[300px] aspect-square lg:w-[340px]"
               />
               <MockupPlaceholder
                 assetType="Case Study Page"
-                format="Hosted · iframe embed on coach's domain"
-                dimensions="Full web page"
-                description="Structured long-form page: hero headline + action photo, metrics dashboard, problem → approach → results narrative, pulled client quote, program details, CTA. Served from SweatReceipts, embedded at yourdomain.com/success/client-slug."
-                badgeColor="teal"
+                dimensions="Full web page on your domain"
+                description="The deep-dive URL for serious prospects."
+                bullets={[
+                  "Full narrative: problem, approach, results, client voice, program",
+                  "Lives at yourdomain.com/success/[client] — your brand, your URL",
+                  "Link from sales DMs, email, your booking page",
+                  "Auto-published the moment a transformation is approved",
+                ]}
+                badgeColor="amber"
                 variant="dark"
                 className="w-[300px] aspect-square lg:w-[340px]"
               />
               <MockupPlaceholder
                 assetType="Wall of Love"
-                format="Hosted · iframe embed on coach's domain"
-                dimensions="Full web page"
-                description="Aggregated testimonial page: headline + subhead, aggregate stats bar (clients / avg results / consistency), masonry grid of transformation cards. Works from day one with a single transformation; grows as the coach adds more."
+                dimensions="Full web page on your domain"
+                description="Your primary social-proof destination."
+                bullets={[
+                  "Aggregated results that updates itself as you approve new transformations",
+                  "Headline, stats bar, masonry grid linking into each case study",
+                  "Works on day one with one transformation — compounds with every win",
+                  "Embed once at yourdomain.com/results. Never touch it again.",
+                ]}
                 badgeColor="violet"
                 variant="dark"
                 className="w-[300px] aspect-square lg:w-[340px]"
@@ -637,9 +657,14 @@ const carouselModalContent = [
     key="modal-card"
     assetType="Transformation Card"
     format="Downloadable PNG · 3 aspect ratios"
-    dimensions="1080 × 1080 · 1080 × 1920 · 1200 × 627"
-    description="Editorial-headline transformation card with before/after photo pair, hero metric (deadlift 95 → 205 lb), supporting metrics strip, and a pulled client quote. Coach-branded; post-ready for IG feed, Stories, and LinkedIn."
-    badgeColor="coral"
+    description="Proof that stops the scroll."
+    bullets={[
+      "Before/after photos, hero metric, three supporting metrics, one pulled quote",
+      "Platform-native sizes for IG feed, Stories and Reels, LinkedIn",
+      "Coach-branded, editorial-quality — no Canva, no design work",
+      "Downloaded once. Yours forever.",
+    ]}
+    badgeColor="blue"
     variant="dark"
     className="aspect-square w-full max-w-lg mx-auto"
   />,
@@ -647,28 +672,43 @@ const carouselModalContent = [
     key="modal-quote"
     assetType="Quote Card"
     format="Downloadable PNG · 2 aspect ratios"
-    dimensions="1080 × 1080 · 1080 × 1920"
-    description="Standalone client quote as the hero, in a white glass panel with a decorative quote mark. Attribution block shows name, age, program. Small result-snapshot line below. AI-extracted from the full testimonial, coach-editable."
-    badgeColor="amber"
+    description="One client's words, share-ready in seconds."
+    bullets={[
+      "AI extracts three quotes from each testimonial — results, process, emotional",
+      "Coach reviews and edits before publishing",
+      "Fills the feed between transformation posts without burning material",
+      "Same design system as your cards — one coherent voice",
+    ]}
+    badgeColor="sage"
     variant="dark"
     className="aspect-square w-full max-w-lg mx-auto"
   />,
   <MockupPlaceholder
     key="modal-study"
     assetType="Case Study Page"
-    format="Hosted · iframe embed on coach's domain"
-    dimensions="Full web page"
-    description="Structured long-form page: hero headline + action photo, metrics dashboard, problem → approach → results narrative, pulled client quote, program details, CTA. Served from SweatReceipts, embedded at yourdomain.com/success/client-slug."
-    badgeColor="teal"
+    dimensions="Full web page on your domain"
+    description="The deep-dive URL for serious prospects."
+    bullets={[
+      "Full narrative: problem, approach, results, client voice, program",
+      "Lives at yourdomain.com/success/[client] — your brand, your URL",
+      "Link from sales DMs, email, your booking page",
+      "Auto-published the moment a transformation is approved",
+    ]}
+    badgeColor="amber"
     variant="dark"
     className="aspect-[3/4] w-full max-w-lg mx-auto"
   />,
   <MockupPlaceholder
     key="modal-wall"
     assetType="Wall of Love"
-    format="Hosted · iframe embed on coach's domain"
-    dimensions="Full web page"
-    description="Aggregated testimonial page: headline + subhead, aggregate stats bar (clients / avg results / consistency), masonry grid of transformation cards. Works from day one with a single transformation; value compounds as the coach adds more."
+    dimensions="Full web page on your domain"
+    description="Your primary social-proof destination."
+    bullets={[
+      "Aggregated results that updates itself as you approve new transformations",
+      "Headline, stats bar, masonry grid linking into each case study",
+      "Works on day one with one transformation — compounds with every win",
+      "Embed once at yourdomain.com/results. Never touch it again.",
+    ]}
     badgeColor="violet"
     variant="dark"
     className="aspect-[4/3] w-full max-w-2xl mx-auto"
