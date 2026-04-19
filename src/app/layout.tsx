@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     url: "/",
     images: [
       {
-        url: "/images/og-image.png",
+        url: "/images/sweatreceipts-turn-client-transformations-into-marketing.png",
         width: 1200,
         height: 630,
         alt: "SweatReceipts — Turn client transformations into marketing",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "SweatReceipts — Turn Client Transformations into Marketing",
     description:
       "Turn client transformation data into professional cards, case studies, and showcase pages. One entry. A full marketing library.",
-    images: ["/images/og-image.png"],
+    images: ["/images/sweatreceipts-turn-client-transformations-into-marketing.png"],
   },
 };
 
