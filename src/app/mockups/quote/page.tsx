@@ -23,7 +23,7 @@ export default function QuoteMockupPage() {
           ← All mockups
         </Link>
         <span className="sg-mockup-chrome">
-          Asset 3 of 5 · Quote Card · Instagram Square 1080 × 1080
+          Asset 2 of 4 · Quote Card · Instagram Square 1080 × 1080
         </span>
       </div>
 

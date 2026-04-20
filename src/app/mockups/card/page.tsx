@@ -25,7 +25,7 @@ export default function CardMockupPage() {
           ← All mockups
         </Link>
         <span className="sg-mockup-chrome">
-          Asset 1 of 5 · Transformation Card · Instagram Square 1080 × 1080
+          Asset 1 of 4 · Transformation Card · Instagram Square 1080 × 1080
         </span>
       </div>
 
