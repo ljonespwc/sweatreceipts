@@ -27,12 +27,12 @@ const caveat = Caveat({
 export const metadata: Metadata = {
   title: "SweatReceipts — Turn Client Transformations into Marketing",
   description:
-    "Fitness coaches spend 30-60 minutes per transformation post in Canva. SweatReceipts turns client results into a full marketing library—cards, case studies, showcase pages—in under 2 minutes.",
+    "Every client transformation becomes publish-ready proof in minutes. One link collects the story. Your data fills the rest. No DM chasing, no Canva, no camera-roll hunts.",
   metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://sweatreceipts.com"),
   openGraph: {
     title: "SweatReceipts — Turn Client Transformations into Marketing",
     description:
-      "Turn client transformation data into professional cards, case studies, and showcase pages. One entry. A full marketing library.",
+      "Every client transformation becomes publish-ready proof in minutes. One link collects the story. Your data fills the rest. No DM chasing, no Canva, no camera-roll hunts.",
     siteName: "SweatReceipts",
     type: "website",
     url: "/",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SweatReceipts — Turn Client Transformations into Marketing",
     description:
-      "Turn client transformation data into professional cards, case studies, and showcase pages. One entry. A full marketing library.",
+      "Every client transformation becomes publish-ready proof in minutes. One link collects the story. Your data fills the rest. No DM chasing, no Canva, no camera-roll hunts.",
     images: ["/images/og-image.png"],
   },
 };
