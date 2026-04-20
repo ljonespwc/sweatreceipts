@@ -61,6 +61,11 @@ export const jessFixture = {
   attributionMeta: "Age 38 · 16-Week Return to Strong Client",
   slug: "jess-m",
 
+  // Before/after photos — replaces the gray placeholder slots on the
+  // Transformation Card. Paths are served statically from /public.
+  beforePhoto: "/images/mockups/before-deadlift.png",
+  afterPhoto: "/images/mockups/after-deadlift.png",
+
   // Metrics — every before/after in one place
   metrics: {
     deadliftBefore: "95",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Coach } from "./fixtures";
 
 /* ============================================
@@ -53,6 +54,8 @@ export type TransformationCardClient = {
   programLong: string;
   cardEditorialHeadline: string;
   transformationCardQuote: string;
+  beforePhoto?: string;
+  afterPhoto?: string;
   metrics: {
     deadliftBefore: string;
     deadliftAfter: string;
@@ -173,15 +176,15 @@ export default function TransformationCard({
           gap: 10,
         }}
       >
-        <div
-          className="sg-photo-placeholder"
-          data-label={`${client.name}\n16 weeks earlier`}
-          style={{ flex: 1, borderRadius: 14 }}
+        <PhotoSlot
+          src={client.beforePhoto}
+          alt={`${client.name}, 16 weeks earlier`}
+          fallbackLabel={`${client.name}\n16 weeks earlier`}
         />
-        <div
-          className="sg-photo-placeholder"
-          data-label={`${client.name}\ntoday`}
-          style={{ flex: 1, borderRadius: 14 }}
+        <PhotoSlot
+          src={client.afterPhoto}
+          alt={`${client.name}, today`}
+          fallbackLabel={`${client.name}\ntoday`}
         />
       </div>
 
@@ -406,6 +409,70 @@ function SupportMetric({ label, value }: { label: string; value: string }) {
       >
         {value}
       </span>
+    </div>
+  );
+}
+
+/* ============================================
+   PhotoSlot
+   --------------------------------------------
+   One half of the before/after pair. Renders a
+   real image when a src is provided; falls back
+   to the gray placeholder (with label) when not.
+   The subtle inset outline keeps the photo's
+   edge crisp against the white glass mat.
+   ============================================ */
+function PhotoSlot({
+  src,
+  alt,
+  fallbackLabel,
+}: {
+  src?: string;
+  alt: string;
+  fallbackLabel: string;
+}) {
+  if (!src) {
+    return (
+      <div
+        className="sg-photo-placeholder"
+        data-label={fallbackLabel}
+        style={{ flex: 1, borderRadius: 14 }}
+      />
+    );
+  }
+
+  return (
+    <div
+      style={{
+        flex: 1,
+        position: "relative",
+        borderRadius: 14,
+        overflow: "hidden",
+        background: "oklch(88% 0.005 240)", // matches placeholder bg during load
+      }}
+    >
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes="(max-width: 600px) 220px, 470px"
+        style={{
+          objectFit: "cover",
+          objectPosition: "center",
+        }}
+        priority
+      />
+      {/* Inset outline — subtle edge against the glass mat */}
+      <div
+        aria-hidden
+        style={{
+          position: "absolute",
+          inset: 0,
+          borderRadius: 14,
+          boxShadow: "inset 0 0 0 1px oklch(100% 0 0 / 0.45), inset 0 1px 2px oklch(0% 0 0 / 0.04)",
+          pointerEvents: "none",
+        }}
+      />
     </div>
   );
 }
