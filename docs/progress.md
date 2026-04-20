@@ -14,6 +14,42 @@ Format:
 
 ---
 
+## 2026-04-20
+
+- **Section 2 close rewritten to stop introducing "receipts" prematurely.** Old line ("Fitness testimonials aren't reviews. They're receipts.") both restated the Hero's "fitness testimonials are different" and burned the word before Section 3's H2 could debut it. New line: **"In fitness, a testimonial has to show the work."** Abstract requirement in Section 2 → "You've got the receipts" idiomatic noun in Section 3 → "gone by Friday" pain. Three-step escalation.
+- **Section 3 opener — inclusive framing.** "You get a woman in tears..." → "You get a client in tears..." Keeps the wedding-dress specific example; drops the gendered generic characterization.
+- **Carousel tile upgrades.** Cards grew from `aspect-square` to `aspect-[4/5]`. Bullet copy bumped from `text-xs`/`space-y-1.5` to `text-sm`/`space-y-2` for readability. Dark-mode bullet color swapped from `text-text-muted-on-dark/90` to `text-text-on-dark/80` to close the contrast gap with the description line.
+- **Five em-dashes removed from carousel bullet copy** — replaced with periods, colons, and clean sentence breaks.
+- **Shipped as commit `4afa74f`** on `main`.
+
+### Carousel modal wiring — plan approved, Phase 1 complete
+
+Full plan at [`~/.claude/plans/federated-squishing-pinwheel.md`](~/.claude/plans/federated-squishing-pinwheel.md). The landing-page carousel modal currently renders a bigger version of the same dark bullet-list placeholder — not the real `/mockups/*` designs. Wiring it up requires two distinct UX patterns:
+
+- **Swatch picker** for portable cards (Transformation Card, Quote Card) — hero preview + color swatches.
+- **Browser frame** for hosted pages (Case Study Page, Wall of Love) — simulated browser chrome, page scrolls inside.
+
+Two scope calls confirmed up front:
+- Aspect-ratio chips deferred (only 1080×1080 exists today; building vertical/horizontal is its own design pass).
+- Case Study + Wall to be **made responsive in this pass** so the browser-frame modal works on phone.
+
+**Phase 1 shipped as commit `d005843`** — pure refactor, no visual change.
+- New `src/components/mockups/` directory: `fixtures.ts` (one source of truth for Rivera Strength Co. / Jess M. / roster / quotes / Butter-Champagne theme), `coach-site-chrome.tsx` (extracted from duplication between Case Study + Wall), and four presentational components (`transformation-card.tsx`, `quote-card.tsx`, `case-study-page.tsx`, `wall-of-love-page.tsx`).
+- The four `/mockups/*/page.tsx` routes are now thin consumers (~50–75 lines each).
+- Production build clean, TypeScript clean, lint clean. All four routes render identical to pre-refactor (DOM-asserted).
+
+### Next up — Phases 2–6
+
+- **Phase 2: responsive Case Study + Wall.** Both pages are currently fixed 1440px with hardcoded `80px` section padding and zero media queries. Need fluid breakpoints down through tablet (~768px) to phone (~375px). Horizontal sections (hero split, metric grid, featured+quote row, roster 3-col) stack vertically on mobile. Biggest chunk of remaining work.
+- **Phase 3: `<MockupModal>` variants.** Add `size` (`default` / `wide` / `fullscreen`) and `theme` (`dark` / `light`) props so the shell can hold a 1440px-wide browser frame without being locked to `max-w-4xl` + `bg-bg-dark`.
+- **Phase 4: `<CarouselCardPicker>`.** Hero preview + swatch row. No aspect-ratio chips this pass.
+- **Phase 5: `<CarouselBrowserFrame>`.** Simulated Mac-style browser chrome + locked URL bar + page scrolls inside frame. Label below: "Embedded on your domain via SweatReceipts" — doubles as an explainer for the hosted-asset retention story.
+- **Phase 6: wire `carouselModalContent` in `page.tsx`.** Move inside `Home` so entries can hold state; swap the four `MockupPlaceholder` entries for the new picker/frame components.
+
+### Minor cleanup item (flagging, not urgent)
+
+- `/mockups/card` chrome still says "Asset 1 of 5" and `/mockups/quote` says "Asset 3 of 5" — leftover from pre-MVP-scope-change when the gallery widget existed. Should become "of 4" in a future small sweep.
+
 ## 2026-04-19 (evening)
 
 - **Blocker section rewritten for parallel voice + tighter crystallization.** Headlines now chorus: "Asking is awkward." / "It takes forever." / "The best moments vanish." Bodies tightened, with Blocker 3's closer now explicitly paying off the "more clients" promise ("invisible to every prospect who'd sign up if they saw them").
