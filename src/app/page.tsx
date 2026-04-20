@@ -483,60 +483,8 @@ export default function Home() {
         </MockupModal>
       </section>
 
-      {/* ====== WHAT'S POSSIBLE ====== */}
+      {/* ====== LESS TIME IN CANVA (3-step workflow) ====== */}
       <section className="relative bg-bg mesh-blue px-6 py-16 lg:py-20">
-        <div className="mx-auto max-w-5xl">
-          <ScrollReveal>
-            <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
-              One transformation. Ten marketing assets.{" "}
-              <span className="text-primary">
-                Working for you around the clock.
-              </span>
-            </h2>
-          </ScrollReveal>
-
-          <div className="mt-8 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
-            <ScrollReveal delay={100}>
-              <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
-                <p>
-                  That client win you celebrated last week?{" "}
-                  <strong className="text-text font-semibold">It doesn&apos;t make one Instagram post. It makes ten.</strong>
-                </p>
-                <p>
-                  A LinkedIn carousel. An Instagram card. A Reel. A case study
-                  page on your website. Three extracted quotes for your email
-                  signature, your sales page, your DMs.
-                  A wall of love entry that
-                  updates your website automatically.{" "}
-                  <strong className="text-text font-semibold">All from one client&apos;s results.</strong>
-                </p>
-                <p>
-                  The coaches filling their rosters right now aren&apos;t working
-                  harder than you.
-                  They&apos;re turning every client result into
-                  marketing that runs without them.
-                  On their website. In their email.{" "}
-                  <strong className="text-text font-semibold">Across every platform. Twenty-four hours a day.</strong>
-                </p>
-              </div>
-            </ScrollReveal>
-
-            {/* Cards fan image */}
-            <ScrollReveal animation="slide-in-right" delay={200} className="mt-10 flex justify-center lg:mt-0 lg:items-center">
-              <Image
-                src="/images/cards-fan.png"
-                alt="Marketing cards fanned out"
-                width={480}
-                height={270}
-                className="select-none"
-              />
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ====== HOW IT WORKS + CTA ====== */}
-      <section id="waitlist" className="relative bg-bg mesh-green px-6 py-14 lg:py-20">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -599,9 +547,63 @@ export default function Home() {
             </div>
           </div>
         </div>
+      </section>
 
-        {/* CTA area — same section, no break */}
-        <div className="relative mx-auto mt-32 max-w-4xl">
+      {/* ====== ONE TRANSFORMATION. TEN MARKETING ASSETS. ====== */}
+      <section className="relative bg-bg mesh-green px-6 py-16 lg:py-20">
+        <div className="mx-auto max-w-5xl">
+          <ScrollReveal>
+            <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
+              One transformation. Ten marketing assets.{" "}
+              <span className="text-primary">
+                Working for you around the clock.
+              </span>
+            </h2>
+          </ScrollReveal>
+
+          <div className="mt-8 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
+            <ScrollReveal delay={100}>
+              <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
+                <p>
+                  That client win you celebrated last week?{" "}
+                  <strong className="text-text font-semibold">It doesn&apos;t make one Instagram post. It makes ten.</strong>
+                </p>
+                <p>
+                  A LinkedIn carousel. An Instagram card. A Reel. A case study
+                  page on your website. Three extracted quotes for your email
+                  signature, your sales page, your DMs.
+                  A wall of love entry that
+                  updates your website automatically.{" "}
+                  <strong className="text-text font-semibold">All from one client&apos;s results.</strong>
+                </p>
+                <p>
+                  The coaches filling their rosters right now aren&apos;t working
+                  harder than you.
+                  They&apos;re turning every client result into
+                  marketing that runs without them.
+                  On their website. In their email.{" "}
+                  <strong className="text-text font-semibold">Across every platform. Twenty-four hours a day.</strong>
+                </p>
+              </div>
+            </ScrollReveal>
+
+            {/* Cards fan image */}
+            <ScrollReveal animation="slide-in-right" delay={200} className="mt-10 flex justify-center lg:mt-0 lg:items-center">
+              <Image
+                src="/images/cards-fan.png"
+                alt="Marketing cards fanned out"
+                width={480}
+                height={270}
+                className="select-none"
+              />
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ====== FINAL CTA ====== */}
+      <section id="waitlist" className="relative bg-bg mesh-gold px-6 py-16 lg:py-24">
+        <div className="relative mx-auto max-w-4xl">
           {/* Fox mascot - welcoming (absolute on desktop, inline on mobile) */}
           <div className="pointer-events-none absolute right-8 bottom-4 hidden lg:block">
             <Image src="/images/fox-cta.png" alt="" width={110} height={160} className="h-[140px] w-auto select-none" />
