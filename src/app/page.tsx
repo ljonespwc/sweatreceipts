@@ -98,7 +98,7 @@ export default function Home() {
                   they started, with numbers that prove the story is real.
                 </p>
                 <p className="text-text font-semibold text-xl">
-                  Fitness testimonials aren&apos;t reviews. They&apos;re receipts.
+                  In fitness, a testimonial has to show the work.
                 </p>
                 </div>
               </ScrollReveal>
@@ -128,7 +128,7 @@ export default function Home() {
               <p className="text-xl">
                 Other industries get thank-you emails.{" "}
                 <strong className="text-text font-semibold">You get a
-                woman in tears because she finally fits into her
+                client in tears because she finally fits into her
                 wedding dress.</strong>
               </p>
               <p>
@@ -402,26 +402,26 @@ export default function Home() {
                 bullets={[
                   "Before/after photos, hero metric, three supporting metrics, one pulled quote",
                   "Platform-native sizes for IG feed, Stories and Reels, LinkedIn",
-                  "Coach-branded, editorial-quality — no Canva, no design work",
+                  "Coach-branded, editorial-quality. No Canva, no design work.",
                   "Downloaded once. Yours forever.",
                 ]}
                 badgeColor="blue"
                 variant="dark"
-                className="w-[300px] aspect-square lg:w-[340px]"
+                className="w-[300px] aspect-[4/5] lg:w-[340px]"
               />
               <MockupPlaceholder
                 assetType="Quote Card"
                 format="Downloadable PNG · 2 aspect ratios"
                 description="One client's words, share-ready in seconds."
                 bullets={[
-                  "AI extracts three quotes from each testimonial — results, process, emotional",
+                  "AI extracts three quotes per testimonial: results, process, emotional.",
                   "Coach reviews and edits before publishing",
                   "Fills the feed between transformation posts without burning material",
-                  "Same design system as your cards — one coherent voice",
+                  "Same design system as your cards. One coherent voice.",
                 ]}
                 badgeColor="sage"
                 variant="dark"
-                className="w-[300px] aspect-square lg:w-[340px]"
+                className="w-[300px] aspect-[4/5] lg:w-[340px]"
               />
               <MockupPlaceholder
                 assetType="Case Study Page"
@@ -429,13 +429,13 @@ export default function Home() {
                 description="The deep-dive URL for serious prospects."
                 bullets={[
                   "Full narrative: problem, approach, results, client voice, program",
-                  "Lives at yourdomain.com/success/[client] — your brand, your URL",
+                  "Lives at yourdomain.com/success/[client]. Your brand, your URL.",
                   "Link from sales DMs, email, your booking page",
                   "Auto-published the moment a transformation is approved",
                 ]}
                 badgeColor="amber"
                 variant="dark"
-                className="w-[300px] aspect-square lg:w-[340px]"
+                className="w-[300px] aspect-[4/5] lg:w-[340px]"
               />
               <MockupPlaceholder
                 assetType="Wall of Love"
@@ -444,12 +444,12 @@ export default function Home() {
                 bullets={[
                   "Aggregated results that updates itself as you approve new transformations",
                   "Headline, stats bar, masonry grid linking into each case study",
-                  "Works on day one with one transformation — compounds with every win",
+                  "Works on day one with one transformation. Compounds with every win.",
                   "Embed once at yourdomain.com/results. Never touch it again.",
                 ]}
                 badgeColor="violet"
                 variant="dark"
-                className="w-[300px] aspect-square lg:w-[340px]"
+                className="w-[300px] aspect-[4/5] lg:w-[340px]"
               />
             </Carousel>
           </div>

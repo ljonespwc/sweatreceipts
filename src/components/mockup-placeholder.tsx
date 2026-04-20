@@ -107,8 +107,8 @@ export default function MockupPlaceholder({
         {/* Bulleted value list */}
         {bullets && bullets.length > 0 && (
           <ul
-            className={`mt-3 space-y-1.5 text-xs leading-relaxed ${
-              isLight ? "text-text-muted/80" : "text-text-muted-on-dark/90"
+            className={`mt-3 space-y-2 text-sm leading-relaxed ${
+              isLight ? "text-text-muted/80" : "text-text-on-dark/80"
             }`}
           >
             {bullets.map((b, i) => (
