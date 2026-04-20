@@ -20,28 +20,28 @@ export type QuoteTheme = {
 export const quoteThemes: QuoteTheme[] = [
   {
     slug: "sage",
-    label: "Sage → Mist",
+    label: "Mist",
     start: "oklch(96% 0.018 160)",
     end: "oklch(92% 0.022 200)",
     quoteMark: "oklch(48% 0.12 160)", // emerald
   },
   {
     slug: "butter",
-    label: "Butter → Champagne",
+    label: "Champagne",
     start: "oklch(97% 0.025 95)",
     end: "oklch(93% 0.03 75)",
     quoteMark: "oklch(60% 0.14 80)", // rich gold
   },
   {
     slug: "ice",
-    label: "Ice → Sky",
+    label: "Sky",
     start: "oklch(97% 0.018 225)",
     end: "oklch(92% 0.028 245)",
     quoteMark: "oklch(45% 0.17 240)", // deep royal blue
   },
   {
     slug: "rose",
-    label: "Rose → Petal",
+    label: "Petal",
     start: "oklch(96% 0.022 350)",
     end: "oklch(93% 0.03 340)",
     quoteMark: "oklch(48% 0.18 345)", // deep berry-rose
