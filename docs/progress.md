@@ -75,17 +75,23 @@ The carousel modal now **does its job** — the differentiator-quality mockups a
 
 The `.sg-photo-placeholder` gray boxes are still placeholders across the modals. Lance will run Nano Banana Pro iterations to produce 2–3 real-looking before/after pairs for Jess M. (and possibly an action shot + roster faces). Once available, they drop into the mockup components and the modals immediately upgrade — no further code changes needed.
 
-### Pending design decisions
+### Active TODOs (consolidated)
 
-- **Transformation Card headline treatment — pick a lane.** Today, three of the four themes (Mist, Champagne, Sky) use the "editorial headline" layout where a big headline sits above the photo pair ("Gained 110 lb on her deadlift and lost 19 lb in 16 weeks."). The fourth theme (Petal) uses the photo-hero-only layout with no headline. That inconsistency is a leftover from early exploration — we need to decide: **(a)** headline on all four, **(b)** headline on none (photo-hero-only is the pattern), or **(c)** make it a user-level toggle per transformation. My lean is (a) — the headline is what makes the card scroll-stopping on a feed — but calling it out for Lance's call. See `src/components/mockups/transformation-card.tsx` where the `editorial` flag is derived from `theme.slug !== "rose"`.
+_This is the current running list, audited against everything above. Items marked **DONE** elsewhere in the log have been pruned from stale "Still outstanding" blocks in older entries._
 
-### Minor follow-ups (flagging, not urgent)
+- **Waitlist submission verification.** Confirm the email capture actually writes somewhere (Resend + anywhere else) and that the success state is a true reflection of a sent/stored entry — not just UI theatre. Highest-priority item on the list.
+- **Wall of Love mockup — depth pass.** Content / layout / section edits.
+- **Case Study Page mockup — depth pass.** Content / layout / section edits.
+- **Transformation Card headline treatment.** Three of four themes (Mist, Champagne, Sky) carry the editorial headline above the photo pair; Petal doesn't. Pick a lane: (a) headline on all four, (b) headline on none, (c) per-transformation toggle. Lance's call. See the `editorial` flag in `src/components/mockups/transformation-card.tsx`.
 
-- Screenshot tool times out on the carousel modal at desktop size (backdrop-blur heavy content). Not a product issue; tool-side limit. DOM-level verification was used throughout.
+### Deferred (future-session conversations, not near-term actions)
 
-### Minor cleanup item (flagging, not urgent)
+- **Template-filling system scoping.** How hard is it to build a system that fills gaps into case study / wall of love templates at coach scale? What's the complexity budget?
+- **Editing model scoping.** Who edits what? Coach-only? Client-editable portions? Where's the line? Lance flagged scope-creep concerns — stress-test against SLC standard before building.
 
-- `/mockups/card` chrome still says "Asset 1 of 5" and `/mockups/quote` says "Asset 3 of 5" — leftover from pre-MVP-scope-change when the gallery widget existed. Should become "of 4" in a future small sweep.
+### Known tool-side quirks (not product issues)
+
+- Screenshot tool times out on the carousel modal at desktop size (backdrop-blur heavy content). DOM-level verification used instead throughout this session.
 
 ## 2026-04-19 (evening)
 
@@ -97,12 +103,6 @@ The `.sg-photo-placeholder` gray boxes are still placeholders across the modals.
 - **Shipped as commit `a2cc021`** on `main`, pushed for Vercel auto-deploy.
 - **Em-dash preference saved to memory** — unspaced (`word—word`), not spaced.
 
-### Next session
-
-- **Wall of Love + Case Study Page depth work** — these are the two hosted MVP assets and need further design/content thought.
-- **Template-filling system scoping conversation** — how hard is it to build a system that fills gaps into case study / wall of love templates? What's the complexity budget?
-- **Editing model scoping** — who edits what? Coach-only? Client-editable portions? Where's the line? Possible scope-creep flag: "are we going too far?" — Lance wants to stress-test the plan against the SLC standard before building.
-
 ## 2026-04-19
 
 - **Pricing scrubbed across all product docs.** Removed Free/Active/Pro/Agency tier names and locked $15/$79/$149 numbers. Docs now reference a $29–$79/mo working range with pricing model TBD (see [prd.md](prd.md) §8.10.1).
@@ -112,10 +112,6 @@ The `.sg-photo-placeholder` gray boxes are still placeholders across the modals.
 - **Quote Card mockup shipped.** Same four gradient variants at 1080 × 1080. Quote body sits in a white glass panel with a large decorative quote mark hanging over the top-left corner. Live at [`src/app/mockups/quote/page.tsx`](../src/app/mockups/quote/page.tsx).
 - **Sage Glass accent system locked.** Coach monogram is graphite (neutral placeholder for future coach logos). Each theme carries one per-theme accent color (emerald / gold / royal blue / berry-rose), used on a single element per card: the "IN HER WORDS" eyebrow on the Transformation Card, and the decorative quote mark on the Quote Card. All other type stays graphite. "lb" standardized across both cards (editorial style).
 - **MVP scoped from five assets to four.** Gallery Widget moved to Phase 2 — the aggregate stats (e.g. "14 clients · avg +89 lb") read awkwardly with a single client, and the Wall of Love already covers the hosted-aggregate role in MVP. New MVP set: **Transformation Card** (portable PNG), **Quote Card** (portable PNG), **Case Study Page** (hosted iframe), **Wall of Love** (hosted iframe). PRD, context, asset briefs all updated. Parked gallery mockup at [`docs/deferred-mockups/gallery-widget.tsx.txt`](deferred-mockups/gallery-widget.tsx.txt). Landing-page carousel trimmed from 5 dark-placeholder slides to 4, and the carousel copy for each asset refreshed to describe what's actually on it.
-
-### Still outstanding
-
-- **Landing-page carousel mockup cards** — still the old dark placeholders. Need to decide what they should show now that real asset mockups are being built at `/mockups`. Options: embed a thumbnail of the real mockup, keep a stylized version, or rewrite the carousel entirely. Not urgent — flagging for later.
 
 ## 2026-04-18
 
@@ -128,10 +124,6 @@ The `.sg-photo-placeholder` gray boxes are still placeholders across the modals.
 - **Product name introduced in carousel heading.** "The testimonial, reimagined by SweatReceipts."
 - **OG image and meta tags wired up** for social sharing across iMessage, LinkedIn, Twitter/X, Slack.
 
-### Still outstanding
-
-- **Replace carousel placeholder mockups** with real/generated reimagined testimonial images — still the P0 from critique, single biggest remaining visual gap
-
 ## 2026-04-17 (evening)
 
 - **All 7 impeccable design skills completed** (colorize, animate, adapt, page-cro, critique, delight, polish). Each run as recommend-then-approve — no changes without explicit sign-off.
@@ -142,12 +134,6 @@ The `.sg-photo-placeholder` gray boxes are still placeholders across the modals.
 - **Accessibility fixes.** Carousel dot touch targets increased from 10px to 44px (with cursor-pointer). Nav mobile CTA got whitespace-nowrap to prevent text wrapping. Three JSX whitespace bugs fixed.
 - **Favicon added.** Fox face cropped from logo → favicon.ico (32×32), apple-touch-icon.png (180×180), icon-192.png. Scaffold SVGs deleted from public/.
 - **Page CRO and critique assessments delivered.** Heuristic score: 26/40. Key findings documented for future work.
-
-### Still outstanding
-
-- **Replace carousel placeholder mockups** with real/generated reimagined testimonial images — flagged as P0 in critique, single biggest visual gap
-- **Introduce product name earlier** in the page — "SweatReceipts" only appears in the nav logo, not in any heading or body copy
-- **Add founder credibility signal** and launch timeline near CTA
 
 ## 2026-04-17
 
@@ -161,14 +147,6 @@ The `.sg-photo-placeholder` gray boxes are still placeholders across the modals.
 - **Scroll-driven blocker/resolution fades** with rAF-throttled direct DOM mutation.
 - **How It Works + CTA merged** into one seamless gold section.
 - Live on Vercel production via CLI deploys. GitHub auto-deploys not yet connected.
-
-### Next up
-
-- Run remaining impeccable design skills (colorize, animate, adapt, page-cro, critique, delight, polish)
-- Replace carousel placeholder cards with real/generated reimagined testimonial mockups
-- Generate two more fox-related Pixar images if needed
-- Consider image optimization (PNGs are ~2MB total)
-- Connect GitHub auto-deploys to Vercel
 
 ## 2026-04-16 (late evening)
 
