@@ -43,7 +43,7 @@ export default function MockupModal({
       className="modal-backdrop fixed inset-0 m-0 h-dvh max-h-dvh w-dvw max-w-dvw bg-transparent p-0 backdrop:bg-black/70 backdrop:backdrop-blur-sm open:flex open:items-center open:justify-center"
     >
       <div
-        className={`modal-content mx-4 max-h-[90dvh] w-full overflow-y-auto rounded-2xl bg-bg p-6 lg:mx-0 lg:p-8 ${sizeClasses[size]}`}
+        className={`modal-content mx-4 max-h-[90dvh] w-full overflow-y-auto rounded-2xl bg-white p-6 lg:mx-0 lg:p-8 ${sizeClasses[size]}`}
       >
         {/* Close button */}
         <div className="mb-4 flex justify-end">

@@ -160,7 +160,11 @@ body {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding-bottom: var(--space-md);
+  /* Inline + top padding gives hover-scaled tiles clearance so their
+     expanded edges don't clip against the track's implicit overflow-y
+     (overflow-x: auto forces overflow-y to auto per spec). */
+  padding-block: 6px var(--space-md);
+  padding-inline: 6px;
 }
 
 .carousel-track::-webkit-scrollbar {
