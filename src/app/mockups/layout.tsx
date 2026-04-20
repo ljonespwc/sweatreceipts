@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
-import "./sage-glass.css";
+// sage-glass.css is loaded globally in the root layout so the mockup
+// components can also render inside the landing-page carousel modal.
 
 const geist = Geist({
   variable: "--font-geist",

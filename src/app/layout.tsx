@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Archivo, Caveat } from "next/font/google";
 import "./globals.css";
+import "./mockups/sage-glass.css";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",

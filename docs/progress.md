@@ -50,12 +50,35 @@ Two scope calls confirmed up front:
 - **Inline `border-left` on stats cells** gets cleanly overridden by `!important` CSS at stacking breakpoints so there are no orphan hairlines at tablet/phone.
 - **Verification** via DOM computed-style checks at 1260/768/375. All grids reflow correctly, no horizontal overflow at mobile, hairlines route correctly, chrome nav + footer stack cleanly. Screenshots timed out on these backdrop-blur-heavy pages (tool limit, not a regression).
 
-### Next up — Phases 3–6
+### Phase 3 complete — MockupModal goes light, adds size prop
 
-- **Phase 3: `<MockupModal>` variants.** Add `size` (`default` / `wide` / `fullscreen`) and `theme` (`dark` / `light`) props so the shell can hold a 1440px-wide browser frame without being locked to `max-w-4xl` + `bg-bg-dark`.
-- **Phase 4: `<CarouselCardPicker>`.** Hero preview + swatch row. No aspect-ratio chips this pass.
-- **Phase 5: `<CarouselBrowserFrame>`.** Simulated Mac-style browser chrome + locked URL bar + page scrolls inside frame. Label below: "Embedded on your domain via SweatReceipts" — doubles as an explainer for the hosted-asset retention story.
-- **Phase 6: wire `carouselModalContent` in `page.tsx`.** Move inside `Home` so entries can hold state; swap the four `MockupPlaceholder` entries for the new picker/frame components. Will also need to move or duplicate the `sage-glass.css` import so the mockup styles are available outside `/mockups`.
+- **Dropped the dark theme entirely** — all four mockups are light, so a dark shell was fighting the content. Shell is now `bg-bg` (the landing page's warm near-white at oklch 98.5% 0.005 25) so visitors transition tonally from tile → modal without a theme jolt.
+- **Close button re-themed** for light bg (`text-text-muted`, `hover:bg-black/5`, `hover:text-text`). Native `<dialog>` + close-on-X / Escape / backdrop behavior unchanged.
+- **Added `size` prop** (`default` → `max-w-4xl`; `wide` → `max-w-7xl`). Default value preserves current behavior. The planned `fullscreen` variant was dropped — YAGNI for this pass.
+- **Shipped as commit `fde6cfa`**.
+
+### Phases 4, 5, 6 complete — carousel modal is live
+
+- **New `<CarouselCardPicker>`** (`src/components/carousel-card-picker.tsx`) — hero preview at ~520px wide (the 1080px native card scaled via CSS transform), plus a row of four circular color swatches. Click a swatch and the mockup re-renders with the selected theme; caption below shows the active theme label + dimensions.
+- **New `<CarouselBrowserFrame>`** (`src/components/carousel-browser-frame.tsx`) — wraps a hosted-page mockup in simulated Mac-style browser chrome (traffic lights + tab with favicon + locked URL bar with 🔒 icon). Chrome is `position: sticky` so it stays pinned while the hosted page scrolls inside the modal. Caption below the frame: "Embedded on your domain via SweatReceipts" — doubles as an explainer for the hosted-asset retention story.
+- **`carouselModalContent` rewritten** in `src/app/page.tsx` — moved from module-scoped `const` into the `Home` component so each entry can hold its own React hooks. Index 0/1 use `<CarouselCardPicker>` with `TransformationCard` / `QuoteCard` and their theme arrays; index 2/3 use `<CarouselBrowserFrame>` wrapping `CaseStudyPage` / `WallOfLovePage` with the real fixtures. `<MockupModal>` invocation now dispatches `size="wide"` for indices 2/3, `size="default"` for 0/1.
+- **`sage-glass.css` moved to root layout** (`src/app/layout.tsx`). Previously loaded only on `/mockups` — now global so the mockup components can render inside the carousel modal on `/`. Import removed from `/mockups/layout.tsx` to avoid double-load. All `sg-*` class prefixes mean no collision with landing-page styles.
+- **Verified in preview** (desktop): all four modals open with the real mockups; swatch clicks swap theme + update the mockup's `--sg-gradient-start` custom property + caption label; browser-frame modals show the simulated chrome + full URL ("riverastrength.com/success/jess-m") + hosted page H1 ("From postpartum to personal best..."). `/mockups/*` routes still render 200 after the CSS import move.
+- **Desktop behavior:** default modal max-w-4xl (896px) for cards, wide max-w-7xl (1280px) for browser frames.
+- **Production build clean.** TypeScript clean.
+
+### What this unblocks
+
+The carousel modal now **does its job** — the differentiator-quality mockups are the reveal when a visitor clicks a tile, not a bigger bullet card. The browser-frame pattern visually explains the hosted-asset retention story (URL bar reads `riverastrength.com/...`) without needing any explainer copy.
+
+### Parallel track: AI photography
+
+The `.sg-photo-placeholder` gray boxes are still placeholders across the modals. Lance will run Nano Banana Pro iterations to produce 2–3 real-looking before/after pairs for Jess M. (and possibly an action shot + roster faces). Once available, they drop into the mockup components and the modals immediately upgrade — no further code changes needed.
+
+### Minor follow-ups (flagging, not urgent)
+
+- `/mockups/card` + `/mockups/quote` chrome still say "Asset N of 5" — leftover from pre-MVP-scope-change. Should become "of 4".
+- Screenshot tool times out on the carousel modal at desktop size (backdrop-blur heavy content). Not a product issue; tool-side limit. DOM-level verification was used throughout.
 
 ### Minor cleanup item (flagging, not urgent)
 
