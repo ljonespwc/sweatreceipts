@@ -14,6 +14,22 @@ Format:
 
 ---
 
+## 2026-04-19 (evening)
+
+- **Blocker section rewritten for parallel voice + tighter crystallization.** Headlines now chorus: "Asking is awkward." / "It takes forever." / "The best moments vanish." Bodies tightened, with Blocker 3's closer now explicitly paying off the "more clients" promise ("invisible to every prospect who'd sign up if they saw them").
+- **Solutions 2 and 3 rewritten to stop naming assets prematurely.** Solution 2 now starts after the form arrives ("Their words come in. AI extracts the quotes worth sharing...") — no overlap with Solution 1. Solution 3 pivots from "what gets made" to "nothing slips away," with a deliberate callback to Section 3's pain inventory ("Not lost in a camera roll. Not buried in a Voxer thread. Not forgotten by Friday.").
+- **Step 1 of "Less time in Canva" rewritten to lead with the magic-link flow.** Was "Enter your client's transformation" — contradicted Solution 1's "A link asks for you." Now reads "Send the link. Add the receipts." ("receipts" = callback to Section 3 framing.) Client provides the story/words; coach adds the body comp, photos, measurements.
+- **Minor copy fixes.** "Three things standing..." → "Three things stand..." (finite verb). "What if all three disappeared?" → "What if they all disappeared?"
+- **Stale `Still outstanding` items pruned** from the 2026-04-17 evening entry (mid-page CTA, dark carousel treatment, image optimization, GitHub auto-deploys, OG image) — none of those are being pursued or are already shipped.
+- **Shipped as commit `a2cc021`** on `main`, pushed for Vercel auto-deploy.
+- **Em-dash preference saved to memory** — unspaced (`word—word`), not spaced.
+
+### Next session
+
+- **Wall of Love + Case Study Page depth work** — these are the two hosted MVP assets and need further design/content thought.
+- **Template-filling system scoping conversation** — how hard is it to build a system that fills gaps into case study / wall of love templates? What's the complexity budget?
+- **Editing model scoping** — who edits what? Coach-only? Client-editable portions? Where's the line? Possible scope-creep flag: "are we going too far?" — Lance wants to stress-test the plan against the SLC standard before building.
+
 ## 2026-04-19
 
 - **Pricing scrubbed across all product docs.** Removed Free/Active/Pro/Agency tier names and locked $15/$79/$149 numbers. Docs now reference a $29–$79/mo working range with pricing model TBD (see [prd.md](prd.md) §8.10.1).
