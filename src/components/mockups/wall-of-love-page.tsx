@@ -8,12 +8,15 @@ import {
 /* ============================================
    WALL OF LOVE PAGE
    --------------------------------------------
-   Full desktop web page. Sits in an iframe on
-   the coach's site at yourdomain.com/results.
-   Butter/Champagne theme — matches the Case
-   Study Page so the two hosted assets feel
-   like a family.
+   Full desktop web page (up to 1440px). Sits in
+   an iframe on the coach's site at
+   yourdomain.com/results. Butter/Champagne theme
+   — matches the Case Study Page so the two
+   hosted assets feel like a family. Responsive
+   from desktop down through tablet to phone.
    ============================================ */
+
+const SECTION_PAD_X = "clamp(20px, 5vw, 80px)";
 
 export type WallFeaturedClient = {
   name: string;
@@ -66,7 +69,12 @@ export default function WallOfLovePage({
 
 function Hero() {
   return (
-    <section style={{ padding: "80px 80px 48px", textAlign: "center" }}>
+    <section
+      style={{
+        padding: `clamp(48px, 7vw, 80px) ${SECTION_PAD_X} clamp(36px, 5vw, 48px)`,
+        textAlign: "center",
+      }}
+    >
       <p
         style={{
           fontSize: 12,
@@ -82,7 +90,7 @@ function Hero() {
       </p>
       <h1
         style={{
-          fontSize: 64,
+          fontSize: "clamp(34px, 5.2vw, 64px)",
           fontWeight: 700,
           letterSpacing: "-0.03em",
           lineHeight: 1.05,
@@ -97,7 +105,7 @@ function Hero() {
       </h1>
       <p
         style={{
-          fontSize: 20,
+          fontSize: "clamp(15px, 1.8vw, 20px)",
           lineHeight: 1.5,
           color: "var(--sg-graphite-muted)",
           margin: 0,
@@ -114,14 +122,10 @@ function Hero() {
 
 function StatsBar() {
   return (
-    <section style={{ padding: "0 80px 40px" }}>
+    <section style={{ padding: `0 ${SECTION_PAD_X} clamp(28px, 4vw, 40px)` }}>
       <div
-        className="sg-glass sg-glass-lg"
-        style={{
-          padding: "32px 40px",
-          display: "grid",
-          gridTemplateColumns: "repeat(4, 1fr)",
-        }}
+        className="sg-glass sg-glass-lg sg-mp-stats-grid"
+        style={{ padding: "clamp(24px, 3.5vw, 32px) clamp(24px, 3.5vw, 40px)" }}
       >
         <Stat value="14" label="Clients" />
         <Stat value="+89 lb" label="Avg strength gain" borderLeft />
@@ -154,7 +158,7 @@ function Stat({
       <span
         className="sg-tnum"
         style={{
-          fontSize: 40,
+          fontSize: "clamp(28px, 3.2vw, 40px)",
           fontWeight: 700,
           letterSpacing: "-0.03em",
           lineHeight: 1,
@@ -187,7 +191,7 @@ function Filters() {
   ];
 
   return (
-    <section style={{ padding: "0 80px 40px" }}>
+    <section style={{ padding: `0 ${SECTION_PAD_X} clamp(28px, 4vw, 40px)` }}>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         {filters.map((f) => (
           <span
@@ -223,14 +227,8 @@ function FeaturedRow({
   smallQuote: PullQuoteType;
 }) {
   return (
-    <section style={{ padding: "0 80px 28px" }}>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "2fr 1fr",
-          gap: 28,
-        }}
-      >
+    <section style={{ padding: `0 ${SECTION_PAD_X} 28px` }}>
+      <div className="sg-mp-featured-grid">
         <FeaturedCard featured={featured} />
         <SmallQuote quote={smallQuote} />
       </div>
@@ -249,14 +247,8 @@ function FeaturedCard({ featured }: { featured: WallFeaturedClient }) {
       }}
     >
       <div
-        className="sg-glass sg-glass-lg"
-        style={{
-          padding: 16,
-          display: "grid",
-          gridTemplateColumns: "1.1fr 1fr",
-          gap: 20,
-          overflow: "hidden",
-        }}
+        className="sg-glass sg-glass-lg sg-mp-featured-card-grid"
+        style={{ padding: 16, overflow: "hidden" }}
       >
         <div
           className="sg-photo-placeholder"
@@ -288,7 +280,7 @@ function FeaturedCard({ featured }: { featured: WallFeaturedClient }) {
             </p>
             <h3
               style={{
-                fontSize: 30,
+                fontSize: "clamp(22px, 2.8vw, 30px)",
                 fontWeight: 700,
                 letterSpacing: "-0.025em",
                 lineHeight: 1.1,
@@ -314,7 +306,7 @@ function FeaturedCard({ featured }: { featured: WallFeaturedClient }) {
             <p
               className="sg-tnum"
               style={{
-                fontSize: 22,
+                fontSize: "clamp(18px, 2vw, 22px)",
                 fontWeight: 700,
                 letterSpacing: "-0.02em",
                 color: "var(--sg-graphite)",
@@ -374,7 +366,7 @@ function SmallQuote({ quote }: { quote: PullQuoteType }) {
     <div
       className="sg-glass sg-glass-lg"
       style={{
-        padding: "36px 32px",
+        padding: "clamp(28px, 4vw, 36px) clamp(24px, 3vw, 32px)",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -389,7 +381,7 @@ function SmallQuote({ quote }: { quote: PullQuoteType }) {
           top: -8,
           left: 16,
           fontFamily: "Georgia, 'Times New Roman', serif",
-          fontSize: 110,
+          fontSize: "clamp(70px, 8vw, 110px)",
           lineHeight: 0.75,
           color: "var(--sg-accent)",
           opacity: 0.22,
@@ -401,7 +393,7 @@ function SmallQuote({ quote }: { quote: PullQuoteType }) {
       </span>
       <p
         style={{
-          fontSize: 22,
+          fontSize: "clamp(18px, 2vw, 22px)",
           fontWeight: 500,
           fontStyle: "italic",
           lineHeight: 1.3,
@@ -442,14 +434,8 @@ function SmallQuote({ quote }: { quote: PullQuoteType }) {
 
 function GridRow({ clients }: { clients: Client[] }) {
   return (
-    <section style={{ padding: "0 80px 28px" }}>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
-          gap: 28,
-        }}
-      >
+    <section style={{ padding: `0 ${SECTION_PAD_X} 28px` }}>
+      <div className="sg-mp-roster-grid">
         {clients.map((c) => (
           <ClientCard key={c.slug} client={c} />
         ))}
@@ -550,14 +536,14 @@ function ClientCard({ client }: { client: Client }) {
 
 function FullWidthQuote({ quote }: { quote: PullQuoteType }) {
   return (
-    <section style={{ padding: "40px 80px 48px" }}>
+    <section style={{ padding: `clamp(32px, 4vw, 40px) ${SECTION_PAD_X} clamp(36px, 5vw, 48px)` }}>
       <div
         style={{
           maxWidth: 1040,
           margin: "0 auto",
           position: "relative",
           textAlign: "center",
-          padding: "0 40px",
+          padding: "0 clamp(16px, 3vw, 40px)",
         }}
       >
         <span
@@ -568,7 +554,7 @@ function FullWidthQuote({ quote }: { quote: PullQuoteType }) {
             left: "50%",
             transform: "translateX(-50%)",
             fontFamily: "Georgia, 'Times New Roman', serif",
-            fontSize: 140,
+            fontSize: "clamp(80px, 10vw, 140px)",
             lineHeight: 0.6,
             color: "var(--sg-accent)",
             opacity: 0.18,
@@ -580,7 +566,7 @@ function FullWidthQuote({ quote }: { quote: PullQuoteType }) {
         </span>
         <p
           style={{
-            fontSize: 42,
+            fontSize: "clamp(24px, 3.5vw, 42px)",
             fontWeight: 500,
             fontStyle: "italic",
             lineHeight: 1.18,
@@ -623,11 +609,11 @@ function FullWidthQuote({ quote }: { quote: PullQuoteType }) {
 
 function CTA({ program, coachName }: { program: string; coachName: string }) {
   return (
-    <section style={{ padding: "36px 80px 80px" }}>
+    <section style={{ padding: `36px ${SECTION_PAD_X} clamp(56px, 8vw, 80px)` }}>
       <div style={{ maxWidth: 720, margin: "0 auto", textAlign: "center" }}>
         <h3
           style={{
-            fontSize: 32,
+            fontSize: "clamp(24px, 3vw, 32px)",
             fontWeight: 700,
             letterSpacing: "-0.025em",
             color: "var(--sg-graphite)",
@@ -639,7 +625,7 @@ function CTA({ program, coachName }: { program: string; coachName: string }) {
         </h3>
         <p
           style={{
-            fontSize: 17,
+            fontSize: "clamp(14px, 1.5vw, 17px)",
             lineHeight: 1.5,
             color: "var(--sg-graphite-muted)",
             margin: 0,
@@ -673,12 +659,10 @@ function CTA({ program, coachName }: { program: string; coachName: string }) {
 function Attribution({ coach }: { coach: Coach }) {
   return (
     <footer
+      className="sg-mp-footer-split"
       style={{
-        padding: "20px 80px",
+        padding: `20px ${SECTION_PAD_X}`,
         borderTop: "1px solid oklch(100% 0 0 / 0.4)",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
       }}
     >
       <span

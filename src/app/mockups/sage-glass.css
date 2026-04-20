@@ -187,3 +187,182 @@
   padding: 48px 32px;
   gap: 32px;
 }
+
+/* ============================================
+   Responsive helpers — hosted mockup pages
+   Used by Case Study Page + Wall of Love so the
+   pages flow cleanly inside narrow viewports
+   (the carousel modal on phone, primarily).
+   Fluid padding is done inline with clamp();
+   grid reflows live here as breakpoint rules.
+   ============================================ */
+
+/* Hero — 2-col (copy left, photo right) → 1-col */
+.sg-mp-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 4vw, 56px);
+  align-items: center;
+}
+@media (max-width: 820px) {
+  .sg-mp-hero-grid { grid-template-columns: 1fr; }
+}
+
+/* Program details band — 4 facts across → 2 → 1 */
+.sg-mp-program-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .sg-mp-program-grid { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
+}
+@media (max-width: 440px) {
+  .sg-mp-program-grid { grid-template-columns: 1fr; }
+}
+
+/* Metrics dashboard — 3×2 at desktop, 2-col at tablet, 1-col at phone.
+   Hairlines are driven by CSS selectors so the grid can reflow without
+   the JSX needing to manage borderRight/borderBottom per cell. */
+.sg-mp-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  overflow: hidden;
+}
+.sg-mp-metric-cell {
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+/* 3-col grid hairlines (default, min-width 900px) */
+@media (min-width: 900px) {
+  .sg-mp-metric-cell:not(:nth-child(3n)) {
+    border-right: 1px solid oklch(85% 0.015 85);
+  }
+  .sg-mp-metric-cell:nth-child(-n+3) {
+    border-bottom: 1px solid oklch(85% 0.015 85);
+  }
+}
+/* 2-col */
+@media (min-width: 560px) and (max-width: 899px) {
+  .sg-mp-metrics-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+  .sg-mp-metric-cell:not(:nth-child(2n)) {
+    border-right: 1px solid oklch(85% 0.015 85);
+  }
+  .sg-mp-metric-cell:not(:nth-last-child(-n+2)) {
+    border-bottom: 1px solid oklch(85% 0.015 85);
+  }
+}
+/* 1-col */
+@media (max-width: 559px) {
+  .sg-mp-metrics-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .sg-mp-metric-cell { padding: 20px 24px; }
+  .sg-mp-metric-cell:not(:last-child) {
+    border-bottom: 1px solid oklch(85% 0.015 85);
+  }
+}
+
+/* Before/after photo pair */
+.sg-mp-before-after-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 560px) {
+  .sg-mp-before-after-grid { grid-template-columns: 1fr; gap: 20px; }
+}
+
+/* Wall — aggregate stats bar (4 values across → 2 → 1) */
+.sg-mp-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 800px) {
+  .sg-mp-stats-grid { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
+  /* When in 2-col, the 3rd child starts a new row — override inline left border/padding */
+  .sg-mp-stats-grid > :nth-child(3) { padding-left: 0 !important; border-left: none !important; }
+}
+@media (max-width: 480px) {
+  .sg-mp-stats-grid { grid-template-columns: 1fr; row-gap: 20px; }
+  .sg-mp-stats-grid > * { padding-left: 0 !important; border-left: none !important; }
+}
+
+/* Wall — featured row (big card + small quote) */
+.sg-mp-featured-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 28px;
+}
+@media (max-width: 820px) {
+  .sg-mp-featured-grid { grid-template-columns: 1fr; }
+}
+
+/* Wall — featured card internal (photo + detail) */
+.sg-mp-featured-card-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 560px) {
+  .sg-mp-featured-card-grid { grid-template-columns: 1fr; }
+}
+
+/* Wall — roster row (3 cards → 2 → 1) */
+.sg-mp-roster-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+@media (max-width: 900px) {
+  .sg-mp-roster-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .sg-mp-roster-grid { grid-template-columns: 1fr; }
+}
+
+/* Shared footer split (attribution line + powered-by) */
+.sg-mp-footer-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+@media (max-width: 560px) {
+  .sg-mp-footer-split { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+
+/* Coach site chrome — host nav + host footer (CoachSiteChrome) */
+.sg-host-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px clamp(16px, 3vw, 40px);
+  border-bottom: 1px solid oklch(90% 0.005 260);
+}
+.sg-host-tabs {
+  display: flex;
+  gap: 28px;
+  font-size: 14px;
+  color: oklch(45% 0.01 260);
+  font-weight: 500;
+}
+@media (max-width: 640px) {
+  .sg-host-nav { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 18px; }
+  .sg-host-tabs { gap: 14px; flex-wrap: wrap; font-size: 12px; }
+}
+
+.sg-host-footer {
+  padding: 24px clamp(16px, 3vw, 40px);
+  border-top: 1px solid oklch(90% 0.005 260);
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: oklch(48% 0.01 260);
+  gap: 12px;
+}
+@media (max-width: 560px) {
+  .sg-host-footer { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 12px; }
+}

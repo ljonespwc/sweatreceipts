@@ -3,11 +3,14 @@ import { butterChampagneTheme, type Coach } from "./fixtures";
 /* ============================================
    CASE STUDY PAGE
    --------------------------------------------
-   Full 1440px desktop web page. Sits in an
-   iframe on the coach's site at
+   Full desktop web page (up to 1440px). Sits in
+   an iframe on the coach's site at
    yourdomain.com/success/[client]. Single
-   Butter/Champagne theme.
+   Butter/Champagne theme. Responsive from
+   desktop down through tablet to phone.
    ============================================ */
+
+const SECTION_PAD_X = "clamp(20px, 5vw, 80px)";
 
 export type CaseStudyClient = {
   name: string;
@@ -83,7 +86,7 @@ function CoachBand() {
   return (
     <div
       style={{
-        padding: "20px 80px",
+        padding: `20px ${SECTION_PAD_X}`,
         borderBottom: "1px solid oklch(100% 0 0 / 0.4)",
       }}
     >
@@ -105,12 +108,9 @@ function CoachBand() {
 function Hero({ client }: { client: CaseStudyClient }) {
   return (
     <section
+      className="sg-mp-hero-grid"
       style={{
-        padding: "64px 80px 48px",
-        display: "grid",
-        gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 0.9fr)",
-        gap: 56,
-        alignItems: "center",
+        padding: `clamp(40px, 6vw, 64px) ${SECTION_PAD_X} clamp(36px, 5vw, 48px)`,
       }}
     >
       <div>
@@ -129,7 +129,7 @@ function Hero({ client }: { client: CaseStudyClient }) {
         </p>
         <h1
           style={{
-            fontSize: 54,
+            fontSize: "clamp(30px, 4.2vw, 54px)",
             fontWeight: 700,
             letterSpacing: "-0.025em",
             lineHeight: 1.08,
@@ -143,7 +143,7 @@ function Hero({ client }: { client: CaseStudyClient }) {
         </h1>
         <p
           style={{
-            fontSize: 19,
+            fontSize: "clamp(15px, 1.6vw, 19px)",
             lineHeight: 1.5,
             color: "var(--sg-graphite-muted)",
             margin: 0,
@@ -168,17 +168,11 @@ function Hero({ client }: { client: CaseStudyClient }) {
 
 function ProgramBand({ client }: { client: CaseStudyClient }) {
   return (
-    <section style={{ padding: "0 80px 48px" }}>
+    <section style={{ padding: `0 ${SECTION_PAD_X} clamp(36px, 5vw, 48px)` }}>
       <SectionHeader eyebrow="Program details" />
       <div
-        className="sg-glass"
-        style={{
-          padding: "20px 32px",
-          display: "grid",
-          gridTemplateColumns: "repeat(4, 1fr)",
-          gap: 24,
-          alignItems: "center",
-        }}
+        className="sg-glass sg-mp-program-grid"
+        style={{ padding: "20px clamp(20px, 3vw, 32px)" }}
       >
         <ProgramFact label="Program" value={client.program} />
         <ProgramFact label="Duration" value={client.programDuration} />
@@ -221,52 +215,15 @@ function ProgramFact({ label, value }: { label: string; value: string }) {
 function MetricsDashboard({ client }: { client: CaseStudyClient }) {
   const m = client.metrics;
   return (
-    <section style={{ padding: "0 80px 48px" }}>
+    <section style={{ padding: `0 ${SECTION_PAD_X} clamp(36px, 5vw, 48px)` }}>
       <SectionHeader eyebrow="The numbers" />
 
-      <div
-        className="sg-glass sg-glass-lg"
-        style={{
-          padding: 0,
-          display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
-          gridTemplateRows: "repeat(2, 1fr)",
-          gap: 0,
-          overflow: "hidden",
-        }}
-      >
-        <MetricCell
-          label="Deadlift"
-          before={m.deadliftBefore + " lb"}
-          after={m.deadliftAfter + " lb"}
-          borderRight
-          borderBottom
-        />
-        <MetricCell
-          label="Weight"
-          before={m.weightBefore}
-          after={m.weightAfter}
-          borderRight
-          borderBottom
-        />
-        <MetricCell
-          label="Body Fat"
-          before={m.bodyFatBefore}
-          after={m.bodyFatAfter}
-          borderBottom
-        />
-        <MetricCell
-          label="Waist"
-          before={m.waistBefore}
-          after={m.waistAfter}
-          borderRight
-        />
-        <MetricCell
-          label="Pull-ups"
-          before={m.pullUpsBefore}
-          after={m.pullUpsAfter}
-          borderRight
-        />
+      <div className="sg-glass sg-glass-lg sg-mp-metrics-grid" style={{ padding: 0 }}>
+        <MetricCell label="Deadlift" before={m.deadliftBefore + " lb"} after={m.deadliftAfter + " lb"} />
+        <MetricCell label="Weight" before={m.weightBefore} after={m.weightAfter} />
+        <MetricCell label="Body Fat" before={m.bodyFatBefore} after={m.bodyFatAfter} />
+        <MetricCell label="Waist" before={m.waistBefore} after={m.waistAfter} />
+        <MetricCell label="Pull-ups" before={m.pullUpsBefore} after={m.pullUpsAfter} />
         <MetricCell label="Consistency" after={m.consistency} />
       </div>
     </section>
@@ -277,29 +234,15 @@ function MetricCell({
   label,
   before,
   after,
-  borderRight = false,
-  borderBottom = false,
 }: {
   label: string;
   before?: string;
   after: string;
-  borderRight?: boolean;
-  borderBottom?: boolean;
 }) {
-  const hairline = "1px solid oklch(85% 0.015 85)";
   const hasBefore = Boolean(before);
 
   return (
-    <div
-      style={{
-        padding: "28px 32px",
-        borderRight: borderRight ? hairline : "none",
-        borderBottom: borderBottom ? hairline : "none",
-        display: "flex",
-        flexDirection: "column",
-        gap: 18,
-      }}
-    >
+    <div className="sg-mp-metric-cell">
       <span
         style={{
           fontSize: 10,
@@ -330,7 +273,7 @@ function MetricCell({
           <span
             className="sg-tnum"
             style={{
-              fontSize: 36,
+              fontSize: "clamp(28px, 3.2vw, 36px)",
               fontWeight: 700,
               letterSpacing: "-0.03em",
               color: "var(--sg-graphite)",
@@ -377,7 +320,7 @@ function MetricSide({
       <span
         className="sg-tnum"
         style={{
-          fontSize: 30,
+          fontSize: "clamp(22px, 2.7vw, 30px)",
           fontWeight: 700,
           letterSpacing: "-0.025em",
           lineHeight: 1,
@@ -392,17 +335,9 @@ function MetricSide({
 
 function BeforeAfter({ clientName }: { clientName: string }) {
   return (
-    <section style={{ padding: "0 80px 64px" }}>
+    <section style={{ padding: `0 ${SECTION_PAD_X} clamp(48px, 6vw, 64px)` }}>
       <SectionHeader eyebrow="Then and now" />
-      <div
-        className="sg-glass sg-glass-lg"
-        style={{
-          padding: 14,
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: 12,
-        }}
-      >
+      <div className="sg-glass sg-glass-lg sg-mp-before-after-grid" style={{ padding: 14 }}>
         <div>
           <div
             className="sg-photo-placeholder"
@@ -454,7 +389,7 @@ function Narrative({
   return (
     <section
       style={{
-        padding: "0 80px 64px",
+        padding: `0 ${SECTION_PAD_X} clamp(48px, 6vw, 64px)`,
         maxWidth: 920,
         margin: "0 auto",
       }}
@@ -481,7 +416,7 @@ function NarrativeSection({
     <div>
       <h3
         style={{
-          fontSize: 22,
+          fontSize: "clamp(18px, 2vw, 22px)",
           fontWeight: 700,
           letterSpacing: "-0.02em",
           color: "var(--sg-graphite)",
@@ -493,7 +428,7 @@ function NarrativeSection({
       </h3>
       <p
         style={{
-          fontSize: 17,
+          fontSize: "clamp(15px, 1.5vw, 17px)",
           lineHeight: 1.65,
           color: "var(--sg-graphite-muted)",
           margin: 0,
@@ -515,11 +450,11 @@ function PullQuote({
   meta: string;
 }) {
   return (
-    <section style={{ padding: "0 80px 64px" }}>
+    <section style={{ padding: `0 ${SECTION_PAD_X} clamp(48px, 6vw, 64px)` }}>
       <div
         className="sg-glass sg-glass-lg"
         style={{
-          padding: "56px 64px",
+          padding: "clamp(36px, 5vw, 56px) clamp(28px, 4vw, 64px)",
           maxWidth: 960,
           margin: "0 auto",
           position: "relative",
@@ -532,7 +467,7 @@ function PullQuote({
             top: 8,
             left: 16,
             fontFamily: "Georgia, 'Times New Roman', serif",
-            fontSize: 140,
+            fontSize: "clamp(80px, 10vw, 140px)",
             lineHeight: 0.75,
             color: "var(--sg-accent)",
             opacity: 0.18,
@@ -544,7 +479,7 @@ function PullQuote({
         </span>
         <p
           style={{
-            fontSize: 32,
+            fontSize: "clamp(20px, 2.8vw, 32px)",
             fontWeight: 500,
             fontStyle: "italic",
             lineHeight: 1.3,
@@ -578,7 +513,7 @@ function PullQuote({
 
 function CTA({ coachName, program }: { coachName: string; program: string }) {
   return (
-    <section style={{ padding: "0 80px 72px" }}>
+    <section style={{ padding: `0 ${SECTION_PAD_X} clamp(56px, 7vw, 72px)` }}>
       <div
         style={{
           maxWidth: 720,
@@ -588,7 +523,7 @@ function CTA({ coachName, program }: { coachName: string; program: string }) {
       >
         <h3
           style={{
-            fontSize: 28,
+            fontSize: "clamp(22px, 2.6vw, 28px)",
             fontWeight: 700,
             letterSpacing: "-0.02em",
             color: "var(--sg-graphite)",
@@ -600,7 +535,7 @@ function CTA({ coachName, program }: { coachName: string; program: string }) {
         </h3>
         <p
           style={{
-            fontSize: 16,
+            fontSize: "clamp(14px, 1.5vw, 16px)",
             color: "var(--sg-graphite-muted)",
             margin: 0,
             marginBottom: 28,
@@ -633,12 +568,10 @@ function CTA({ coachName, program }: { coachName: string; program: string }) {
 function Attribution({ coach, slug }: { coach: Coach; slug: string }) {
   return (
     <footer
+      className="sg-mp-footer-split"
       style={{
-        padding: "20px 80px",
+        padding: `20px ${SECTION_PAD_X}`,
         borderTop: "1px solid oklch(100% 0 0 / 0.4)",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
       }}
     >
       <span
@@ -688,7 +621,7 @@ function SectionHeader({
       {title && (
         <h2
           style={{
-            fontSize: 28,
+            fontSize: "clamp(22px, 2.6vw, 28px)",
             fontWeight: 700,
             letterSpacing: "-0.02em",
             lineHeight: 1.15,

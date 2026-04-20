@@ -38,13 +38,24 @@ Two scope calls confirmed up front:
 - The four `/mockups/*/page.tsx` routes are now thin consumers (~50–75 lines each).
 - Production build clean, TypeScript clean, lint clean. All four routes render identical to pre-refactor (DOM-asserted).
 
-### Next up — Phases 2–6
+### Phase 2 complete — Case Study + Wall now responsive
 
-- **Phase 2: responsive Case Study + Wall.** Both pages are currently fixed 1440px with hardcoded `80px` section padding and zero media queries. Need fluid breakpoints down through tablet (~768px) to phone (~375px). Horizontal sections (hero split, metric grid, featured+quote row, roster 3-col) stack vertically on mobile. Biggest chunk of remaining work.
+**Shipped:** fluid-responsive treatments for both hosted pages, down to 375px phone. Desktop behavior preserved.
+
+- **New responsive helpers in `sage-glass.css`** (appended, no existing rules modified): `.sg-mp-hero-grid`, `.sg-mp-program-grid`, `.sg-mp-metrics-grid` + `.sg-mp-metric-cell`, `.sg-mp-before-after-grid`, `.sg-mp-stats-grid`, `.sg-mp-featured-grid`, `.sg-mp-featured-card-grid`, `.sg-mp-roster-grid`, `.sg-mp-footer-split`, and `.sg-host-nav` / `.sg-host-tabs` / `.sg-host-footer` for the coach-site-chrome wrapper.
+- **Grid reflow at breakpoints.** 3×2 metrics → 2×3 → 1×6. 4-stat bar → 2×2 → 1×4. 3-card roster → 2 → 1. 2-col hero stacks at ≤820. 2fr/1fr featured row stacks at ≤820. Etc.
+- **Metric dashboard hairlines** now driven by CSS selectors (`:nth-child(3n)`, `:nth-last-child(-n+2)`) instead of JSX-passed `borderRight`/`borderBottom` props. `MetricCell` component simpler for it. Hairlines re-route automatically as the grid reflows.
+- **Fluid horizontal padding** via inline `clamp(20px, 5vw, 80px)` — 80px at desktop down to 20px at mobile.
+- **Fluid typography** via inline `clamp()` on every major size: H1 (34→64 on Wall, 30→54 on Case Study), pull quotes (24→42 / 20→32), stat values (28→40), metric values (22→30), narrative body (15→17), all section headings.
+- **Inline `border-left` on stats cells** gets cleanly overridden by `!important` CSS at stacking breakpoints so there are no orphan hairlines at tablet/phone.
+- **Verification** via DOM computed-style checks at 1260/768/375. All grids reflow correctly, no horizontal overflow at mobile, hairlines route correctly, chrome nav + footer stack cleanly. Screenshots timed out on these backdrop-blur-heavy pages (tool limit, not a regression).
+
+### Next up — Phases 3–6
+
 - **Phase 3: `<MockupModal>` variants.** Add `size` (`default` / `wide` / `fullscreen`) and `theme` (`dark` / `light`) props so the shell can hold a 1440px-wide browser frame without being locked to `max-w-4xl` + `bg-bg-dark`.
 - **Phase 4: `<CarouselCardPicker>`.** Hero preview + swatch row. No aspect-ratio chips this pass.
 - **Phase 5: `<CarouselBrowserFrame>`.** Simulated Mac-style browser chrome + locked URL bar + page scrolls inside frame. Label below: "Embedded on your domain via SweatReceipts" — doubles as an explainer for the hosted-asset retention story.
-- **Phase 6: wire `carouselModalContent` in `page.tsx`.** Move inside `Home` so entries can hold state; swap the four `MockupPlaceholder` entries for the new picker/frame components.
+- **Phase 6: wire `carouselModalContent` in `page.tsx`.** Move inside `Home` so entries can hold state; swap the four `MockupPlaceholder` entries for the new picker/frame components. Will also need to move or duplicate the `sage-glass.css` import so the mockup styles are available outside `/mockups`.
 
 ### Minor cleanup item (flagging, not urgent)
 

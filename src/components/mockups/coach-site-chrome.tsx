@@ -33,27 +33,11 @@ export default function CoachSiteChrome({
         color: "oklch(22% 0.01 260)",
       }}
     >
-      <nav
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          padding: "18px 40px",
-          borderBottom: "1px solid oklch(90% 0.005 260)",
-        }}
-      >
+      <nav className="sg-host-nav">
         <div style={{ fontSize: 18, fontWeight: 700, letterSpacing: "-0.01em" }}>
           {coach.brand}
         </div>
-        <div
-          style={{
-            display: "flex",
-            gap: 28,
-            fontSize: 14,
-            color: "oklch(45% 0.01 260)",
-            fontWeight: 500,
-          }}
-        >
+        <div className="sg-host-tabs">
           {tabs.map((t) => (
             <span
               key={t}
@@ -71,16 +55,7 @@ export default function CoachSiteChrome({
 
       <div>{children}</div>
 
-      <footer
-        style={{
-          padding: "24px 40px",
-          borderTop: "1px solid oklch(90% 0.005 260)",
-          display: "flex",
-          justifyContent: "space-between",
-          fontSize: 13,
-          color: "oklch(48% 0.01 260)",
-        }}
-      >
+      <footer className="sg-host-footer">
         <span>© 2026 {coach.brand}</span>
         <span>
           {coach.location} · {coach.email}
