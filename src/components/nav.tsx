@@ -17,7 +17,7 @@ const foxStates = [
   { image: "/images/fox-cringe.png", text: "This is it?", bubble: "bg-[oklch(85%_0.06_230/0.4)]" },
   { image: "/images/fox-frustrated.png", text: "Sound familiar?", bubble: "bg-[oklch(85%_0.06_150/0.4)]" },
   { image: "/images/fox-confident.png", text: "This is the new way.", bubble: "bg-[oklch(87%_0.06_80/0.4)]" },
-  { image: "/images/fox-excited.png", text: "Less Canva. More coaching.", bubble: "bg-[oklch(85%_0.06_230/0.4)]" },
+  { image: "/images/fox-excited.png", text: "It builds itself.", bubble: "bg-[oklch(85%_0.06_230/0.4)]" },
   { image: "/images/fox-cta.png", text: "Let's go!", bubble: "bg-[oklch(85%_0.06_150/0.4)]" },
 ];
 
