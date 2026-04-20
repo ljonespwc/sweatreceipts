@@ -57,13 +57,8 @@ Format:
 ### Still outstanding
 
 - **Replace carousel placeholder mockups** with real/generated reimagined testimonial images — flagged as P0 in critique, single biggest visual gap
-- **Add OG image** for social sharing (1200×630) — no image currently, link previews are text-only
-- **Add mid-page CTA** after carousel — page has only two conversion points (nav + bottom), long scroll between them
 - **Introduce product name earlier** in the page — "SweatReceipts" only appears in the nav logo, not in any heading or body copy
 - **Add founder credibility signal** and launch timeline near CTA
-- **Dark section treatment** on carousel per design spec (1-2 dark sections for drama)
-- **Image optimization** — PNGs are ~2MB total
-- **Connect GitHub auto-deploys** to Vercel
 
 ## 2026-04-17
 

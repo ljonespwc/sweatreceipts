@@ -253,7 +253,7 @@ export default function Home() {
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
-              Three things standing between you and{" "}
+              Three things stand between you and{" "}
               <span className="text-primary">more clients.</span>
             </h2>
           </ScrollReveal>
@@ -264,7 +264,7 @@ export default function Home() {
                 <div className="mt-14 flex items-center justify-center gap-4">
                   <Image src="/images/lock.png" alt="" width={48} height={48} className="h-[44px] w-auto select-none" />
                   <p className="text-center font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-bold leading-[1.15] tracking-tight text-text">
-                    What if all three disappeared?
+                    What if they all disappeared?
                   </p>
                   <Image src="/images/key.png" alt="" width={64} height={40} className="h-[36px] w-auto select-none" />
                 </div>
@@ -275,12 +275,12 @@ export default function Home() {
                 <ScrollReveal delay={100}>
                   <div className="blocker-item" data-blocker="0">
                     <p className="font-display text-2xl font-bold leading-snug text-text">
-                      &ldquo;You don&apos;t ask. Not the way you should.&rdquo;
+                      &ldquo;Asking is awkward.&rdquo;
                     </p>
                     <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-text-muted">
-                      83% of your satisfied clients will say yes to a testimonial if
-                      you ask. Only 29% ever do. Not because they don&apos;t want
-                      to. Because nobody made it easy to say yes.
+                      83% of happy clients would say yes. Only 29% ever get asked.
+                      Not because they&apos;d refuse — because there&apos;s no easy
+                      way to ask.
                     </p>
                   </div>
                 </ScrollReveal>
@@ -303,14 +303,14 @@ export default function Home() {
                 <ScrollReveal delay={300}>
                   <div className="blocker-item" data-blocker="2">
                     <p className="font-display text-2xl font-bold leading-snug text-text">
-                      &ldquo;Your best results have no home.&rdquo;
+                      &ldquo;The best moments vanish.&rdquo;
                     </p>
                     <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-text-muted">
-                      Your clients are hitting PRs, dropping dress sizes, getting
-                      bloodwork back that shocks their doctor. Those moments happen
-                      every week. But without a system to capture the photos, the
+                      A PR. A dress size. Bloodwork that shocks the doctor. You see
+                      it every week. Without a system to capture the photos, the
                       story, the numbers, they stay as memories. Great for your
-                      client. Invisible to every prospect who needs to see them.
+                      client. Invisible to every prospect who&apos;d sign up if
+                      they saw them.
                     </p>
                   </div>
                 </ScrollReveal>
@@ -348,10 +348,9 @@ export default function Home() {
                           Under two minutes, not sixty.
                         </p>
                         <p className="mt-2 text-base leading-relaxed text-text-muted">
-                          Enter the data once. Our AI extracts three specific
-                          client quotes (which close 61% more prospects than
-                          generic ones) and generates cards, case study pages,
-                          and your wall of love. Done.
+                          Their words come in. AI extracts the quotes worth
+                          sharing, pairs them with the numbers and photos, and
+                          you&apos;re done.
                         </p>
                       </div>
                     </div>
@@ -367,9 +366,9 @@ export default function Home() {
                           Nothing gets lost. Everything gets used.
                         </p>
                         <p className="mt-2 text-base leading-relaxed text-text-muted">
-                          The photos, the metrics, the story — they go straight into a
-                          case study, a card, and your wall of love. Every result
-                          accounted for. None forgotten.
+                          Every photo, every metric, every word—captured in one
+                          place and working for you. Not lost in a camera roll.
+                          Not buried in a Voxer thread. Not forgotten by Friday.
                         </p>
                       </div>
                     </div>
@@ -504,12 +503,12 @@ export default function Home() {
                     <StepIcon step={1} />
                   </div>
                   <p className="mt-4 text-lg font-semibold text-text">
-                    Enter your client&apos;s transformation.
+                    Send the link. Add the receipts.
                   </p>
                   <p className="mt-2 text-base leading-relaxed text-text-muted">
-                    Whatever you&apos;ve got—body comp, photos, measurements, a
-                    testimonial—add what you have. Skip what you don&apos;t. Two
-                    minutes.
+                    Your client tells their story in their own words. You add the
+                    body comp, photos, and measurements—whatever you&apos;ve got,
+                    skip what you don&apos;t. Two minutes.
                   </p>
                 </div>
               </ScrollReveal>
