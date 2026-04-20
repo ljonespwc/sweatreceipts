@@ -1,6 +1,12 @@
 "use client";
 
 import { useEffect, useState, useRef, useCallback } from "react";
+// Note: Nav re-queries document.querySelectorAll("section") on every
+// scroll update (rAF-throttled). We used to cache the node list, but
+// that caused stale references when sections were added or removed in
+// development (HMR preserved the cache) and created mismatched
+// fox-to-section mapping. Re-querying is cheap at this scale and
+// guarantees the mapping is always correct.
 import Image from "next/image";
 import WaitlistForm from "@/components/waitlist-form";
 
@@ -20,19 +26,23 @@ export default function Nav() {
   const [foxIndex, setFoxIndex] = useState(0);
   const [sheetOpen, setSheetOpen] = useState(false);
   const rafRef = useRef(0);
-  const sectionEls = useRef<HTMLElement[]>([]);
 
   const updateFox = useCallback(() => {
-    if (!sectionEls.current.length) {
-      sectionEls.current = Array.from(document.querySelectorAll("section"));
-    }
-
-    const sections = sectionEls.current;
+    const sections = document.querySelectorAll("section");
     let current = 0;
     for (let i = 0; i < sections.length; i++) {
       if (sections[i].getBoundingClientRect().top <= 90) {
         current = i;
       }
+    }
+
+    // When the user reaches the bottom of the page, force the last
+    // fox state. Short final sections can't scroll their top to 90px,
+    // so the loop above won't catch them.
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.body.scrollHeight - 80;
+    if (atBottom && sections.length > 0) {
+      current = sections.length - 1;
     }
 
     setFoxIndex((prev) => (prev !== current ? current : prev));
@@ -46,7 +56,9 @@ export default function Nav() {
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    updateFox();
+    // Defer the initial call to rAF to avoid the react-hooks/set-state-in-effect
+    // lint rule (and to stay consistent with how scroll updates are handled).
+    rafRef.current = requestAnimationFrame(updateFox);
     return () => {
       window.removeEventListener("scroll", handleScroll);
       cancelAnimationFrame(rafRef.current);

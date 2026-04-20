@@ -48,28 +48,22 @@ export default function Home() {
                 <strong className="text-text font-semibold">It&apos;s that there&apos;s no easy way to do it.</strong>
               </p>
               <p>
-                And the cost of ignoring it is steep.
-                Testimonials lift landing page conversion by 34%.
-                Before and after imagery lifts it 83%.{" "}
-                <strong className="text-text font-semibold">Testimonials with actual numbers win 61% more clients.</strong>
+                When do you ask? Mid-program feels pushy. At the end, your
+                client has already forgotten half of what happened. What do
+                you ask for: their words, their numbers, their photos?
               </p>
               <p>
-                92% of buyers read reviews before spending a dollar.{" "}
-                88% trust a stranger&apos;s review as much as a friend&apos;s
-                recommendation.
-              </p>
-              <p>
-                Most industries treat testimonials as decoration.{" "}
-                A nice logo wall. A quote in the footer.
+                And how do you turn any of it into something worth posting?
+                Most coaches don&apos;t get past the first question.
               </p>
               <p className="text-text font-semibold text-xl">
-                Fitness is different.
+                Fitness testimonials are different.
               </p>
             </div>
 
             {/* Right: coaching checklist */}
             <ScrollReveal animation="slide-in-right" delay={300} className="mt-12 flex justify-center lg:mt-0 lg:block">
-              <Image src="/images/checklist-notebook.png" alt="Coaching checklist with every item crossed off except Ask for testimonial" width={484} height={471} className="w-[290px] lg:w-[340px] select-none" />
+              <Image src="/images/checklist-notebook.png" alt="Coaching checklist with every item crossed off except Ask for testimonial" width={484} height={471} className="w-[260px] lg:w-[305px] select-none" />
             </ScrollReveal>
           </div>
         </div>
@@ -91,23 +85,20 @@ export default function Home() {
                 <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-text-muted">
                 <p>
                   <strong className="text-text font-semibold">Half of all new fitness revenue comes from word of mouth.</strong>{" "}
-                  Referred clients stay 37% longer and spend 16% more.
-                  But 82% of wellness buyers have moved past &ldquo;just trust me&rdquo;
-                  marketing.{" "}
-                  <strong className="text-text font-semibold">They want proof.</strong>
+                  But 97% of consumers read reviews before spending a dollar. 41% do it every single time.
                 </p>
                 <p>
-                  Your prospects have been burned before. Other coaches, other
-                  programs, other promises that didn&apos;t deliver. By the time
-                  they find you, they&apos;re skeptical of everyone—even the
-                  coaches who actually get results.
-                  The only thing that cuts
-                  through?{" "}
-                  <strong className="text-text font-semibold">Someone who looks like them, who started where they
-                  started, with numbers that tell the real story.</strong>
+                  And they&apos;re not just reading. They&apos;re filtering.
+                  75% only care about reviews from the last 90 days. Three
+                  months, and stale proof stops counting.
+                </p>
+                <p>
+                  What they&apos;re looking for isn&apos;t a five-star rating.
+                  It&apos;s someone who looks like them, who started where
+                  they started, with numbers that prove the story is real.
                 </p>
                 <p className="text-text font-semibold text-xl">
-                  That&apos;s a testimonial. That&apos;s a receipt.
+                  Fitness testimonials aren&apos;t reviews. They&apos;re receipts.
                 </p>
                 </div>
               </ScrollReveal>
@@ -115,31 +106,11 @@ export default function Home() {
 
             {/* Right: empty testimonials phone */}
             <ScrollReveal animation="slide-in-right" delay={200} className="mt-10 flex justify-center lg:mt-0">
-              <Image src="/images/empty-results-phone.png" alt="Coach's profile page with empty testimonials section showing No testimonials yet" width={220} height={403} className="w-[170px] lg:w-[180px] select-none" />
+              <Image src="/images/empty-results-phone.png" alt="Coach's profile page with empty testimonials section showing No testimonials yet" width={220} height={403} className="w-[155px] lg:w-[165px] select-none" />
             </ScrollReveal>
           </div>
         </div>
 
-        {/* Full-width blockquote with fox */}
-        <ScrollReveal delay={200}>
-          <div className="mx-auto mt-12 flex max-w-5xl items-center gap-4">
-            <Image src="/images/fox-whisper.png" alt="" width={100} height={100} className="hidden h-[100px] w-auto shrink-0 select-none lg:block" />
-          <blockquote className="flex-1 rounded-2xl border-l-4 border-[oklch(75%_0.12_80)] bg-[oklch(94%_0.04_80)] px-8 py-8">
-            <p className="text-lg leading-relaxed text-text">
-              Coaches who showcase structured proof convert at{" "}
-              <strong className="text-[oklch(45%_0.15_145)] font-bold">34–40%</strong>.
-              Coaches who don&apos;t?{" "}
-              <strong className="text-[oklch(45%_0.22_20)] font-bold">10–20%</strong>. Same leads. Same
-              effort. Two to three times the revenue.
-            </p>
-            <p className="mt-4 text-base text-text-muted">
-              The difference isn&apos;t your programming. It isn&apos;t your
-              prices. It&apos;s whether a prospect can{" "}
-              <em>see</em> what you actually do.
-            </p>
-          </blockquote>
-          </div>
-        </ScrollReveal>
       </section>
 
       {/* ====== YOU'VE GOT THE RECEIPTS (merged hero + material) ====== */}
@@ -148,7 +119,7 @@ export default function Home() {
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
               You&apos;ve got the receipts.{" "}
-              <span className="text-primary">Now show them off.</span>
+              <span className="text-primary">But they&apos;re gone by Friday.</span>
             </h2>
           </ScrollReveal>
 
@@ -192,12 +163,12 @@ export default function Home() {
 
             {/* Buried text phone */}
             <ScrollReveal animation="slide-in-right" delay={300} className="mt-10 flex justify-center lg:mt-0 lg:shrink-0">
-              <Image src="/images/buried-text-phone-v2.png" alt="Phone lock screen with a client celebration text buried under other notifications" width={713} height={579} className="w-[320px] lg:w-[440px] select-none" />
+              <Image src="/images/buried-text-phone-v2.png" alt="Phone lock screen with a client celebration text buried under other notifications" width={713} height={579} className="w-[300px] lg:w-[415px] select-none" />
             </ScrollReveal>
           </div>
 
           <ScrollReveal delay={300}>
-            <p className="mt-10 max-w-[65ch] text-lg leading-relaxed text-text-muted">
+            <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-text-muted">
               And where does it go? Camera roll. Voxer thread. Google Doc
               nobody opens. <strong className="text-text font-semibold">A text buried under nine newer ones by Friday.</strong>
             </p>
@@ -210,8 +181,8 @@ export default function Home() {
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text text-center">
-              This is what your best results{" "}
-              <span className="text-primary">look like right now.</span>
+              And when one does make it out?{" "}
+              <span className="text-primary">This is what it looks like.</span>
             </h2>
           </ScrollReveal>
 
@@ -267,6 +238,13 @@ export default function Home() {
               </div>
             </ScrollReveal>
           </div>
+
+          <ScrollReveal delay={400}>
+            <p className="mt-12 text-center text-lg leading-relaxed text-text">
+              One has no numbers. One has no story. One has no future.{" "}
+              <span className="font-semibold">None of them are doing the job.</span>
+            </p>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -370,8 +348,10 @@ export default function Home() {
                           Under two minutes, not sixty.
                         </p>
                         <p className="mt-2 text-base leading-relaxed text-text-muted">
-                          Enter the data once. Get cards, quote cards, case study
-                          pages, and a wall of love. Done.
+                          Enter the data once. Our AI extracts three specific
+                          client quotes (which close 61% more prospects than
+                          generic ones) and generates cards, case study pages,
+                          and your wall of love. Done.
                         </p>
                       </div>
                     </div>
@@ -406,7 +386,7 @@ export default function Home() {
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
               The testimonial,{" "}
-              <span className="text-primary">reimagined by SweatReceipts.</span>
+              <span className="text-primary">fully re-imagined by SweatReceipts.</span>
             </h2>
             <p className="mt-4 text-lg text-text-muted">
               Transformation cards. Quote cards. Case study pages. A wall of
@@ -474,6 +454,27 @@ export default function Home() {
               />
             </Carousel>
           </div>
+
+          {/* Full-width blockquote with fox — business-case math capstone */}
+          <ScrollReveal delay={200}>
+            <div className="mt-12 flex items-center gap-4">
+              <Image src="/images/fox-whisper.png" alt="" width={100} height={100} className="hidden h-[100px] w-auto shrink-0 select-none lg:block" />
+              <blockquote className="flex-1 rounded-2xl border-l-4 border-[oklch(75%_0.12_80)] bg-[oklch(94%_0.04_80)] px-8 py-8">
+                <p className="text-lg leading-relaxed text-text">
+                  Coaches who showcase structured proof convert at{" "}
+                  <strong className="text-[oklch(45%_0.15_145)] font-bold">34–40%</strong>.
+                  Those who don&apos;t?{" "}
+                  <strong className="text-[oklch(45%_0.22_20)] font-bold">10–20%</strong>. Same leads. Same
+                  effort. Two to three times the revenue.
+                </p>
+                <p className="mt-4 text-base text-text-muted">
+                  The difference isn&apos;t your programming. It isn&apos;t your
+                  prices. It&apos;s whether a prospect can{" "}
+                  <em>see</em> what you actually do.
+                </p>
+              </blockquote>
+            </div>
+          </ScrollReveal>
         </div>
 
         {/* Modal for expanded carousel items */}
