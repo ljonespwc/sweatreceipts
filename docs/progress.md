@@ -75,9 +75,12 @@ The carousel modal now **does its job** — the differentiator-quality mockups a
 
 The `.sg-photo-placeholder` gray boxes are still placeholders across the modals. Lance will run Nano Banana Pro iterations to produce 2–3 real-looking before/after pairs for Jess M. (and possibly an action shot + roster faces). Once available, they drop into the mockup components and the modals immediately upgrade — no further code changes needed.
 
+### Pending design decisions
+
+- **Transformation Card headline treatment — pick a lane.** Today, three of the four themes (Mist, Champagne, Sky) use the "editorial headline" layout where a big headline sits above the photo pair ("Gained 110 lb on her deadlift and lost 19 lb in 16 weeks."). The fourth theme (Petal) uses the photo-hero-only layout with no headline. That inconsistency is a leftover from early exploration — we need to decide: **(a)** headline on all four, **(b)** headline on none (photo-hero-only is the pattern), or **(c)** make it a user-level toggle per transformation. My lean is (a) — the headline is what makes the card scroll-stopping on a feed — but calling it out for Lance's call. See `src/components/mockups/transformation-card.tsx` where the `editorial` flag is derived from `theme.slug !== "rose"`.
+
 ### Minor follow-ups (flagging, not urgent)
 
-- `/mockups/card` + `/mockups/quote` chrome still say "Asset N of 5" — leftover from pre-MVP-scope-change. Should become "of 4".
 - Screenshot tool times out on the carousel modal at desktop size (backdrop-blur heavy content). Not a product issue; tool-side limit. DOM-level verification was used throughout.
 
 ### Minor cleanup item (flagging, not urgent)
