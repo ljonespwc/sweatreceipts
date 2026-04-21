@@ -22,6 +22,30 @@ Format:
 - **Five em-dashes removed from carousel bullet copy** — replaced with periods, colons, and clean sentence breaks.
 - **Shipped as commit `4afa74f`** on `main`.
 
+### Infrastructure — domain live, Resend wired, waitlist fully working
+
+**sweatreceipts.com pointed at Vercel.** Domain registered at GoDaddy. Added `sweatreceipts.com` and `www.sweatreceipts.com` to the Vercel project via CLI (`vercel domains add`). Kept GoDaddy as the DNS host (no nameserver swap) so future records — Resend email DNS, etc. — stay in one familiar place. Added two A records at GoDaddy: `@` → `76.76.21.21` and `www` → `76.76.21.21`. DNS propagated in under 2 minutes. SSL cert issued manually via `vercel certs issue` after the initial auto-issue didn't fire. Site now serving HTTPS 200 at both apex and www. **Redirect www → apex is set at Vercel's project level** (not in `next.config.ts`) — Vercel's domain settings handle it natively.
+
+**Resend set up from a fresh account.** Verified `send.sweatreceipts.com` as the sending subdomain (Resend recommends subdomain over apex for deliverability isolation — if transactional sending ever has reputation issues, it doesn't taint the apex). DNS records (MX, SPF, DKIM) added at GoDaddy; verified immediately. New API key created with full access, stored in `.env.local` and mirrored to Vercel's production + preview env. Old stale API key from a previous account deleted.
+
+**Waitlist handler rewritten** (`src/app/api/waitlist/route.ts`). Three operations per signup:
+- **Confirmation email** to the signup from `Lance <lance@send.sweatreceipts.com>`, reply-to `lancecj@gmail.com` so responses land in the founder's real inbox. Plaintext, warm, personal-voice, with an explicit "just reply" ask that doubles as customer research at waitlist scale.
+- **Founder notification** to `FOUNDER_NOTIFICATION_EMAIL` (env var, set to `lancecj@gmail.com`) from `SweatReceipts <notifications@send.sweatreceipts.com>` with the signup's email + timestamp.
+- **Resend Contact created** via `resend.contacts.create({ email })` — Audiences are deprecated in Resend's new model, so no `audienceId` needed. Contact lands in the default Audience → Contacts page. Segment assignment deferred until we need broadcast targeting.
+
+Two real bugs fixed along the way:
+1. **Silent sender rejection** — initial code sent FROM `lance@sweatreceipts.com` (apex, unverified) while only `send.sweatreceipts.com` is verified. Resend silently rejected every send and the SDK returned the error as a property (not a throw), so the try/catch never fired. Now we destructure `{ data, error }` on every Resend call and log both outcomes explicitly.
+2. **Missing `console.error` logging** — original route had empty `catch {}` that swallowed everything. Vercel function logs now capture full error detail for any failure.
+
+Verified end-to-end: localhost and production both successfully send confirmation + notification to `lancecj@gmail.com` with valid Resend message IDs, and contacts appear in the Resend dashboard. Corporate inbox at Precision Nutrition accepted SMTP but the message is not visible to the user — likely quarantined by corporate email security gateway, not a code issue. Flagged for future: corporate recipients at strict domains may need explicit `send.sweatreceipts.com` whitelisting.
+
+Env vars now set in both `.env.local` and Vercel (production + preview):
+- `RESEND_API_KEY` (updated to new account)
+- `FOUNDER_NOTIFICATION_EMAIL` = `lancecj@gmail.com` (new)
+- `RESEND_WEBHOOK_SECRET` (pre-existing, not yet used)
+
+Commits: `11a5683` (initial rewrite), `f1f30dc` (sender fix + error surfacing), `9b45a5d` (contact creation).
+
 ### Carousel modal wiring — plan approved, Phase 1 complete
 
 Full plan at [`~/.claude/plans/federated-squishing-pinwheel.md`](~/.claude/plans/federated-squishing-pinwheel.md). The landing-page carousel modal currently renders a bigger version of the same dark bullet-list placeholder — not the real `/mockups/*` designs. Wiring it up requires two distinct UX patterns:
@@ -79,7 +103,6 @@ The `.sg-photo-placeholder` gray boxes are still placeholders across the modals.
 
 _This is the current running list, audited against everything above. Items marked **DONE** elsewhere in the log have been pruned from stale "Still outstanding" blocks in older entries._
 
-- **Waitlist submission verification.** Confirm the email capture actually writes somewhere (Resend + anywhere else) and that the success state is a true reflection of a sent/stored entry — not just UI theatre. Highest-priority item on the list.
 - **Wall of Love mockup — depth pass.** Content / layout / section edits.
 - **Case Study Page mockup — depth pass.** Content / layout / section edits.
 - **Transformation Card headline treatment.** Three of four themes (Mist, Champagne, Sky) carry the editorial headline above the photo pair; Petal doesn't. Pick a lane: (a) headline on all four, (b) headline on none, (c) per-transformation toggle. Lance's call. See the `editorial` flag in `src/components/mockups/transformation-card.tsx`.
