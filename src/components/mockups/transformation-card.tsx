@@ -91,7 +91,10 @@ export default function TransformationCard({
           display: "flex",
           flexDirection: "column",
           overflow: "hidden",
-          boxShadow: "0 24px 80px oklch(30% 0.02 240 / 0.12)",
+          // Outer drop shadow for lift off the page; inset 1px hairline
+          // ring crisps the card edge against light backgrounds.
+          boxShadow:
+            "0 24px 80px oklch(30% 0.02 240 / 0.12), inset 0 0 0 1px oklch(78% 0.01 240 / 0.45)",
           ["--sg-gradient-start" as string]: theme.start,
           ["--sg-gradient-end" as string]: theme.end,
           ["--sg-accent" as string]: theme.accent,
