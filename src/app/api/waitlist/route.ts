@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const FROM_CONFIRMATION = "Lance <lance@sweatreceipts.com>";
-const FROM_NOTIFICATION = "SweatReceipts <notifications@sweatreceipts.com>";
+// Both "from" addresses use the verified subdomain send.sweatreceipts.com.
+// Replies to the confirmation are routed via reply-to to Lance's actual
+// inbox (FOUNDER_NOTIFICATION_EMAIL) so any response reaches him directly.
+const FROM_CONFIRMATION = "Lance <lance@send.sweatreceipts.com>";
+const FROM_NOTIFICATION = "SweatReceipts <notifications@send.sweatreceipts.com>";
 
 const CONFIRMATION_SUBJECT = "You're on the SweatReceipts list.";
 
@@ -33,30 +36,43 @@ export async function POST(request: Request) {
     const resend = new Resend(process.env.RESEND_API_KEY);
 
     // 1. Confirmation email to the signup — primary operation for the visitor.
+    // Reply-to routes to the founder's real inbox so replies actually land.
+    const replyTo =
+      process.env.FOUNDER_NOTIFICATION_EMAIL || "lance@send.sweatreceipts.com";
     try {
-      await resend.emails.send({
+      const { data, error } = await resend.emails.send({
         from: FROM_CONFIRMATION,
         to: email,
-        replyTo: "lance@sweatreceipts.com",
+        replyTo,
         subject: CONFIRMATION_SUBJECT,
         text: CONFIRMATION_BODY,
       });
+      if (error) {
+        console.error("[waitlist] confirmation Resend error:", error);
+      } else {
+        console.log("[waitlist] confirmation sent, id:", data?.id);
+      }
     } catch (err) {
-      console.error("[waitlist] confirmation send failed:", err);
+      console.error("[waitlist] confirmation send threw:", err);
     }
 
     // 2. Founder notification — only if FOUNDER_NOTIFICATION_EMAIL is set.
     const founderEmail = process.env.FOUNDER_NOTIFICATION_EMAIL;
     if (founderEmail) {
       try {
-        await resend.emails.send({
+        const { data, error } = await resend.emails.send({
           from: FROM_NOTIFICATION,
           to: founderEmail,
           subject: `New SweatReceipts signup: ${email}`,
           text: `${email} joined the waitlist.\nTime: ${new Date().toISOString()}`,
         });
+        if (error) {
+          console.error("[waitlist] notification Resend error:", error);
+        } else {
+          console.log("[waitlist] notification sent, id:", data?.id);
+        }
       } catch (err) {
-        console.error("[waitlist] founder notification failed:", err);
+        console.error("[waitlist] notification send threw:", err);
       }
     } else {
       console.warn(
