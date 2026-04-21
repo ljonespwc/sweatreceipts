@@ -49,6 +49,7 @@ export default function Home() {
       coach={coachFixture}
       client={jessFixture}
       caption="Instagram Square · 1080 × 1080"
+      labelSuffix="Demo photos"
     />,
     <CarouselCardPicker
       key="modal-quote"

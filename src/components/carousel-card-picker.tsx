@@ -47,6 +47,7 @@ export default function CarouselCardPicker<
   coach,
   client,
   caption,
+  labelSuffix,
 }: {
   mockup: ComponentType<MockupProps<TTheme, TClient>>;
   themes: TTheme[];
@@ -54,6 +55,9 @@ export default function CarouselCardPicker<
   coach: Coach;
   client: TClient;
   caption: string;
+  /** Optional text appended to the active theme label line,
+      e.g. "Demo photos" for the Transformation Card modal. */
+  labelSuffix?: string;
 }) {
   const [selectedSlug, setSelectedSlug] = useState(defaultSlug);
   const selected = themes.find((t) => t.slug === selectedSlug) ?? themes[0];
@@ -114,6 +118,9 @@ export default function CarouselCardPicker<
       <div className="text-center">
         <p className="font-display text-sm font-semibold text-text">
           {selected.label}
+          {labelSuffix ? (
+            <span className="text-text-muted font-normal"> · {labelSuffix}</span>
+          ) : null}
         </p>
         <p className="mt-1 text-xs text-text-muted">{caption}</p>
       </div>
