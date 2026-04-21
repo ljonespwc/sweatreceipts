@@ -1,6 +1,11 @@
 "use client";
 
-import { useState, type ComponentType } from "react";
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentType,
+} from "react";
 import type { Coach } from "./mockups/fixtures";
 
 /* ============================================
@@ -32,10 +37,9 @@ type MockupProps<TTheme extends ThemeShape, TClient> = {
 
 // The card's native render size (Instagram Square). Both cards use this.
 const NATIVE_SIZE = 1080;
-// Target preview size in the modal. Desktop gets 520; mobile shrinks naturally
-// via the outer container's `width: min(520px, 100%)`.
-const PREVIEW_SIZE = 520;
-const SCALE = PREVIEW_SIZE / NATIVE_SIZE;
+// Max preview size at desktop. Mobile shrinks below this via `min(…, 100%)`;
+// the scale factor is computed dynamically from the actual rendered width.
+const MAX_PREVIEW_SIZE = 520;
 
 export default function CarouselCardPicker<
   TTheme extends ThemeShape,
@@ -62,13 +66,34 @@ export default function CarouselCardPicker<
   const [selectedSlug, setSelectedSlug] = useState(defaultSlug);
   const selected = themes.find((t) => t.slug === selectedSlug) ?? themes[0];
 
+  // Scale is computed live from the wrapper's actual rendered width so the
+  // 1080px card always fits, whether the wrapper is ~327px on an iPhone or
+  // 520px on desktop. Fixes the mobile clipping where content on the right
+  // and bottom of the card got cut by the outer overflow-hidden.
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(MAX_PREVIEW_SIZE / NATIVE_SIZE);
+
+  useLayoutEffect(() => {
+    const el = wrapperRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const width = entry.contentRect.width;
+        if (width > 0) setScale(width / NATIVE_SIZE);
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="flex flex-col items-center gap-6">
-      {/* Preview frame — scales the 1080px card down to PREVIEW_SIZE */}
+      {/* Preview frame — scales the 1080px card down to fit the wrapper */}
       <div
+        ref={wrapperRef}
         className="relative overflow-hidden rounded-2xl shadow-[0_24px_80px_oklch(30%_0.02_240/0.12)]"
         style={{
-          width: `min(${PREVIEW_SIZE}px, 100%)`,
+          width: `min(${MAX_PREVIEW_SIZE}px, 100%)`,
           aspectRatio: "1 / 1",
         }}
       >
@@ -77,7 +102,7 @@ export default function CarouselCardPicker<
           style={{
             width: NATIVE_SIZE,
             height: NATIVE_SIZE,
-            transform: `scale(${SCALE})`,
+            transform: `scale(${scale})`,
           }}
         >
           <Mockup theme={selected} coach={coach} client={client} />
