@@ -56,7 +56,21 @@ export async function POST(request: Request) {
       console.error("[waitlist] confirmation send threw:", err);
     }
 
-    // 2. Founder notification — only if FOUNDER_NOTIFICATION_EMAIL is set.
+    // 2. Add to Resend contacts so the Audience page has a record of
+    // every waitlist signup. Best-effort — if the SDK complains about a
+    // missing audienceId we log and continue; emails are the primary job.
+    try {
+      const { data, error } = await resend.contacts.create({ email });
+      if (error) {
+        console.error("[waitlist] contacts.create Resend error:", error);
+      } else {
+        console.log("[waitlist] contact created, id:", data?.id);
+      }
+    } catch (err) {
+      console.error("[waitlist] contacts.create threw:", err);
+    }
+
+    // 3. Founder notification — only if FOUNDER_NOTIFICATION_EMAIL is set.
     const founderEmail = process.env.FOUNDER_NOTIFICATION_EMAIL;
     if (founderEmail) {
       try {
