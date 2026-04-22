@@ -105,6 +105,7 @@ _This is the current running list, audited against everything above. Items marke
 
 - **Wall of Love mockup — depth pass.** Content / layout / section edits.
 - **Case Study Page mockup — depth pass.** Content / layout / section edits.
+- **AI photos for Case Study + Wall of Love** (after the two depth passes). Replace the `.sg-photo-placeholder` gray boxes — Case Study hero action shot + Case Study before/after pair + Wall of Love featured action shot + 6 roster portraits. Claude will help draft Nano Banana prompts (matched pose / lighting / setting conventions like the existing before-deadlift / after-deadlift pair). Swap is a fixture-only change once photos exist; no component work needed.
 
 ### Deferred (future-session conversations, not near-term actions)
 
