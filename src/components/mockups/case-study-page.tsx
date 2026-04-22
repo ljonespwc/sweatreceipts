@@ -1,16 +1,24 @@
-import { butterChampagneTheme, type Coach } from "./fixtures";
+"use client";
+
+import { useState } from "react";
+import { type Coach } from "./fixtures";
+import { cardThemes } from "./transformation-card";
+import ThemePicker from "./theme-picker";
 
 /* ============================================
    CASE STUDY PAGE
    --------------------------------------------
    Full desktop web page (up to 1440px). Sits in
    an iframe on the coach's site at
-   yourdomain.com/success/[client]. Single
-   Butter/Champagne theme. Responsive from
-   desktop down through tablet to phone.
+   yourdomain.com/success/[client]. Responsive
+   from desktop down through tablet to phone.
+   Theme picker at the very bottom lets a viewer
+   try any of the four gradient themes (Mist /
+   Champagne / Sky / Petal).
    ============================================ */
 
 const SECTION_PAD_X = "clamp(20px, 5vw, 80px)";
+const DEFAULT_THEME_SLUG = "sage"; // Sage → Mist by default.
 
 export type CaseStudyClient = {
   name: string;
@@ -51,6 +59,10 @@ export default function CaseStudyPage({
   coach: Coach;
   client: CaseStudyClient;
 }) {
+  const [themeSlug, setThemeSlug] = useState(DEFAULT_THEME_SLUG);
+  const theme =
+    cardThemes.find((t) => t.slug === themeSlug) ?? cardThemes[0];
+
   return (
     <article
       className="sg-gradient sg-body"
@@ -59,9 +71,9 @@ export default function CaseStudyPage({
           width: "100%",
           padding: 0,
           position: "relative",
-          ["--sg-gradient-start" as string]: butterChampagneTheme.gradientStart,
-          ["--sg-gradient-end" as string]: butterChampagneTheme.gradientEnd,
-          ["--sg-accent" as string]: butterChampagneTheme.accent,
+          ["--sg-gradient-start" as string]: theme.start,
+          ["--sg-gradient-end" as string]: theme.end,
+          ["--sg-accent" as string]: theme.accent,
         } as React.CSSProperties
       }
     >
@@ -78,6 +90,13 @@ export default function CaseStudyPage({
       />
       <CTA coachName={coach.coachName} program={client.program} />
       <Attribution coach={coach} slug={client.slug} />
+      <ThemePicker
+        themes={cardThemes}
+        selectedSlug={themeSlug}
+        onSelect={setThemeSlug}
+        labelSuffix="Demo photos"
+        sectionPaddingX={SECTION_PAD_X}
+      />
     </article>
   );
 }
