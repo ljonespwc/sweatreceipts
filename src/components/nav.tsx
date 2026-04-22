@@ -28,7 +28,19 @@ export default function Nav() {
   const rafRef = useRef(0);
 
   const updateFox = useCallback(() => {
-    const sections = document.querySelectorAll("section");
+    // Only count sections that are actually visible to the user. The
+    // mockup modals keep their children mounted in a closed <dialog>
+    // (display: none) — and the hosted-page modals contain <section>
+    // tags of their own. A naive querySelectorAll("section") picks
+    // those up, their getBoundingClientRect().top is 0 (hidden), and
+    // the loop treats them as "already past" which pins the fox to
+    // whatever the last index in the list happens to be. offsetParent
+    // is null for elements inside display:none ancestors, which is
+    // the right filter here.
+    const sections = [...document.querySelectorAll("section")].filter(
+      (el) => (el as HTMLElement).offsetParent !== null
+    );
+
     let current = 0;
     for (let i = 0; i < sections.length; i++) {
       if (sections[i].getBoundingClientRect().top <= 90) {
