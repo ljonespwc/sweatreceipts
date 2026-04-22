@@ -83,7 +83,7 @@ export default function FounderLetter({
             </p>
 
             <p>
-              It applies copywriting craft to your client&apos;s raw testimonial. I&apos;ve spent two decades turning rambling client quotes into copy that converts—at Precision Nutrition, certifying coaches, writing sales pages. SweatReceipts does that work for you, in seconds instead of an afternoon.
+              It applies copywriting craft to your client&apos;s raw testimonial—doing in seconds what used to take an afternoon.
             </p>
 
             <p>
@@ -113,7 +113,7 @@ export default function FounderLetter({
               className="text-[clamp(2rem,4.5vw,2.75rem)] leading-none text-text"
               style={{ fontFamily: "var(--font-hand)" }}
             >
-              Lance Jones
+              Tina I.
             </p>
             <p className="mt-2 text-sm text-text-muted">
               Founder, SweatReceipts.com
@@ -123,10 +123,10 @@ export default function FounderLetter({
           {/* Fox-and-founder image below signature, centered */}
           <div className="mt-8 flex justify-center">
             <Image
-              src="/images/fox-and-founder.png"
-              alt="Lance and the SweatReceipts fox, arm in arm"
-              width={682}
-              height={961}
+              src="/images/fox-and-tina.png"
+              alt="Tina and the SweatReceipts fox, arm in arm"
+              width={539}
+              height={979}
               className="h-auto w-[140px] select-none sm:w-[160px]"
             />
           </div>
