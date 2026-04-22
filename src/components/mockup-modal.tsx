@@ -49,8 +49,9 @@ export default function MockupModal({
         <div className="mb-4 flex justify-end">
           <button
             onClick={onClose}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-black/5 hover:text-text"
             aria-label="Close"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-black/5 hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-text/25 focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+            style={{ WebkitTapHighlightColor: "transparent" }}
           >
             <svg
               width="20"
