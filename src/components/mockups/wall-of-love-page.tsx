@@ -1,9 +1,9 @@
+"use client";
+
 import Image from "next/image";
-import {
-  butterChampagneTheme,
-  type Client,
-  type Coach,
-} from "./fixtures";
+import { useState } from "react";
+import { cardThemes, type CardTheme } from "./transformation-card";
+import { type Client, type Coach } from "./fixtures";
 
 /* ============================================
    WALL OF LOVE PAGE
@@ -26,6 +26,8 @@ const SECTION_PAD_X = "clamp(20px, 5vw, 80px)";
 
 export type WallClient = Client;
 
+const DEFAULT_THEME_SLUG = "butter"; // Butter/Champagne by default.
+
 export default function WallOfLovePage({
   coach,
   clients,
@@ -35,6 +37,10 @@ export default function WallOfLovePage({
       [3..] fill the roster grid. Pass whatever the coach has. */
   clients: WallClient[];
 }) {
+  const [themeSlug, setThemeSlug] = useState(DEFAULT_THEME_SLUG);
+  const theme =
+    cardThemes.find((t) => t.slug === themeSlug) ?? cardThemes[0];
+
   const [featured, ...rest] = clients;
   const pair = rest.slice(0, 2);
   const roster = rest.slice(2);
@@ -47,9 +53,9 @@ export default function WallOfLovePage({
           width: "100%",
           padding: 0,
           position: "relative",
-          ["--sg-gradient-start" as string]: butterChampagneTheme.gradientStart,
-          ["--sg-gradient-end" as string]: butterChampagneTheme.gradientEnd,
-          ["--sg-accent" as string]: butterChampagneTheme.accent,
+          ["--sg-gradient-start" as string]: theme.start,
+          ["--sg-gradient-end" as string]: theme.end,
+          ["--sg-accent" as string]: theme.accent,
         } as React.CSSProperties
       }
     >
@@ -80,6 +86,11 @@ export default function WallOfLovePage({
       )}
       <CTA program="Return to Strong" coachName={coach.coachName} />
       <Attribution coach={coach} />
+      <ThemePicker
+        themes={cardThemes}
+        selectedSlug={themeSlug}
+        onSelect={setThemeSlug}
+      />
     </article>
   );
 }
@@ -255,35 +266,19 @@ function FeaturedHero({ client }: { client: WallClient }) {
           </p>
         </div>
 
-        <div>
-          <p
-            className="sg-tnum"
-            style={{
-              fontSize: "clamp(24px, 3vw, 34px)",
-              fontWeight: 700,
-              letterSpacing: "-0.025em",
-              lineHeight: 1.05,
-              color: "var(--sg-graphite)",
-              margin: 0,
-              marginBottom: client.secondary ? 6 : 0,
-            }}
-          >
-            {client.headline}
-          </p>
-          {client.secondary && (
-            <p
-              className="sg-tnum"
-              style={{
-                fontSize: "clamp(13px, 1.3vw, 15px)",
-                color: "var(--sg-graphite-muted)",
-                margin: 0,
-                letterSpacing: "0.01em",
-              }}
-            >
-              {client.secondary}
-            </p>
-          )}
-        </div>
+        <p
+          className="sg-tnum"
+          style={{
+            fontSize: "clamp(24px, 3vw, 34px)",
+            fontWeight: 700,
+            letterSpacing: "-0.025em",
+            lineHeight: 1.05,
+            color: "var(--sg-graphite)",
+            margin: 0,
+          }}
+        >
+          {client.headline}
+        </p>
 
         {client.supportingMetrics && client.supportingMetrics.length > 0 && (
           <div
@@ -625,7 +620,7 @@ function CTA({ program, coachName }: { program: string; coachName: string }) {
             marginBottom: 10,
           }}
         >
-          Want your own receipts?
+          Ready to start your transformation?
         </h3>
         <p
           style={{
@@ -687,5 +682,105 @@ function Attribution({ coach }: { coach: Coach }) {
         Powered by SweatReceipts
       </span>
     </footer>
+  );
+}
+
+/* ============================================
+   ThemePicker — mockup-only widget at the very
+   bottom that lets Lance (or a demo viewer) try
+   the Wall in each of the four gradient themes
+   from the Transformation + Quote Card family.
+   Drives the --sg-gradient-start / end / accent
+   CSS custom properties at the article root.
+   Not intended for real coach sites — the coach's
+   brand theme would be fixed server-side.
+   ============================================ */
+function ThemePicker({
+  themes,
+  selectedSlug,
+  onSelect,
+}: {
+  themes: CardTheme[];
+  selectedSlug: string;
+  onSelect: (slug: string) => void;
+}) {
+  const selected =
+    themes.find((t) => t.slug === selectedSlug) ?? themes[0];
+  return (
+    <div
+      style={{
+        padding: `clamp(24px, 3vw, 36px) ${SECTION_PAD_X}`,
+        borderTop: "1px dashed oklch(100% 0 0 / 0.5)",
+        background: "oklch(100% 0 0 / 0.35)",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 12,
+      }}
+    >
+      <span
+        style={{
+          fontSize: 10,
+          fontWeight: 600,
+          letterSpacing: "0.16em",
+          textTransform: "uppercase",
+          color: "var(--sg-graphite-subtle)",
+        }}
+      >
+        Theme preview
+      </span>
+      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        {themes.map((t) => {
+          const isActive = t.slug === selectedSlug;
+          return (
+            <button
+              key={t.slug}
+              type="button"
+              onClick={() => onSelect(t.slug)}
+              aria-label={t.label}
+              aria-pressed={isActive}
+              style={{
+                width: 36,
+                height: 36,
+                padding: 0,
+                border: "none",
+                background: "transparent",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                WebkitTapHighlightColor: "transparent",
+                transform: isActive ? "scale(1.12)" : undefined,
+                transition: "transform 180ms ease",
+              }}
+            >
+              <span
+                aria-hidden
+                style={{
+                  width: 28,
+                  height: 28,
+                  borderRadius: "50%",
+                  background: `linear-gradient(135deg, ${t.start} 0%, ${t.end} 100%)`,
+                  boxShadow: isActive
+                    ? "0 0 0 2px oklch(100% 0 0), 0 0 0 3px var(--sg-graphite) "
+                    : "inset 0 0 0 1px oklch(0% 0 0 / 0.08)",
+                  transition: "box-shadow 180ms ease",
+                }}
+              />
+            </button>
+          );
+        })}
+      </div>
+      <span
+        style={{
+          fontSize: 12,
+          fontWeight: 600,
+          color: "var(--sg-graphite)",
+          letterSpacing: "-0.005em",
+        }}
+      >
+        {selected.label}
+      </span>
+    </div>
   );
 }
