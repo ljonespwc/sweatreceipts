@@ -1,12 +1,23 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import CoachSiteChrome from "@/components/mockups/coach-site-chrome";
 import WallOfLovePage from "@/components/mockups/wall-of-love-page";
+import ThemePicker from "@/components/mockups/theme-picker";
+import { cardThemes } from "@/components/mockups/transformation-card";
 import {
   coachFixture,
   wallClientsFixture,
 } from "@/components/mockups/fixtures";
 
+const SECTION_PAD_X = "clamp(20px, 5vw, 80px)";
+
 export default function WallMockupPage() {
+  const [themeSlug, setThemeSlug] = useState("sage");
+  const theme =
+    cardThemes.find((t) => t.slug === themeSlug) ?? cardThemes[0];
+
   return (
     <main
       style={{
@@ -49,8 +60,24 @@ export default function WallMockupPage() {
       </span>
 
       <CoachSiteChrome coach={coachFixture}>
-        <WallOfLovePage coach={coachFixture} clients={wallClientsFixture} />
+        <WallOfLovePage
+          coach={coachFixture}
+          clients={wallClientsFixture}
+          theme={theme}
+        />
       </CoachSiteChrome>
+
+      {/* ThemePicker sits OUTSIDE the coach-site chrome so it's clearly
+          a demo-tool, not part of the simulated embed. */}
+      <div style={{ width: "100%", maxWidth: 1440 }}>
+        <ThemePicker
+          themes={cardThemes}
+          selectedSlug={themeSlug}
+          onSelect={setThemeSlug}
+          labelSuffix="Demo photo"
+          sectionPaddingX={SECTION_PAD_X}
+        />
+      </div>
     </main>
   );
 }

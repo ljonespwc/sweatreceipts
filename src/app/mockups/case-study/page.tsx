@@ -1,9 +1,23 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import CoachSiteChrome from "@/components/mockups/coach-site-chrome";
 import CaseStudyPage from "@/components/mockups/case-study-page";
-import { coachFixture, jessFixture } from "@/components/mockups/fixtures";
+import ThemePicker from "@/components/mockups/theme-picker";
+import { cardThemes } from "@/components/mockups/transformation-card";
+import {
+  coachFixture,
+  jessFixture,
+} from "@/components/mockups/fixtures";
+
+const SECTION_PAD_X = "clamp(20px, 5vw, 80px)";
 
 export default function CaseStudyMockupPage() {
+  const [themeSlug, setThemeSlug] = useState("sage");
+  const theme =
+    cardThemes.find((t) => t.slug === themeSlug) ?? cardThemes[0];
+
   return (
     <main
       style={{
@@ -49,8 +63,20 @@ export default function CaseStudyMockupPage() {
 
       {/* Simulated coach site chrome wrapping the iframe content */}
       <CoachSiteChrome coach={coachFixture}>
-        <CaseStudyPage coach={coachFixture} client={jessFixture} />
+        <CaseStudyPage coach={coachFixture} client={jessFixture} theme={theme} />
       </CoachSiteChrome>
+
+      {/* ThemePicker outside the coach-site chrome so it reads as a
+          demo-tool, not part of the simulated embed. */}
+      <div style={{ width: "100%", maxWidth: 1440 }}>
+        <ThemePicker
+          themes={cardThemes}
+          selectedSlug={themeSlug}
+          onSelect={setThemeSlug}
+          labelSuffix="Demo photos"
+          sectionPaddingX={SECTION_PAD_X}
+        />
+      </div>
     </main>
   );
 }

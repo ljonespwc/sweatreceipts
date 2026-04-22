@@ -19,6 +19,7 @@ import TransformationCard, {
 import QuoteCard, { quoteThemes } from "@/components/mockups/quote-card";
 import CaseStudyPage from "@/components/mockups/case-study-page";
 import WallOfLovePage from "@/components/mockups/wall-of-love-page";
+import ThemePicker from "@/components/mockups/theme-picker";
 import {
   coachFixture,
   jessFixture,
@@ -30,6 +31,16 @@ export default function Home() {
   const [modalIndex, setModalIndex] = useState(0);
   const [letterOpen, setLetterOpen] = useState(false);
 
+  // Independent theme state per hosted-page modal so the user's choice
+  // in one doesn't leak to the other.
+  const [caseStudyThemeSlug, setCaseStudyThemeSlug] = useState("sage");
+  const [wallThemeSlug, setWallThemeSlug] = useState("sage");
+  const caseStudyTheme =
+    cardThemes.find((t) => t.slug === caseStudyThemeSlug) ?? cardThemes[0];
+  const wallTheme =
+    cardThemes.find((t) => t.slug === wallThemeSlug) ?? cardThemes[0];
+  const MOCKUP_SECTION_PAD_X = "clamp(20px, 5vw, 80px)";
+
   function openModal(index: number) {
     setModalIndex(index);
     setModalOpen(true);
@@ -37,7 +48,9 @@ export default function Home() {
 
   /* Carousel modal expanded content — order matches the carousel tiles.
      Cards render in a swatch picker; hosted pages render inside a
-     simulated browser frame. Indices 2–3 use the wide modal size. */
+     simulated browser frame. The hosted-page modals place their
+     ThemePicker below the browser frame so it's the last thing on the
+     modal scroll, not wedged between the page and its footer. */
   const modalContent = [
     <CarouselCardPicker
       key="modal-card"
@@ -58,20 +71,48 @@ export default function Home() {
       client={jessFixture}
       caption="Instagram Square · 1080 × 1080"
     />,
-    <CarouselBrowserFrame
-      key="modal-study"
-      url="riverastrength.com/success/jess-m"
-      faviconText="R"
-    >
-      <CaseStudyPage coach={coachFixture} client={jessFixture} />
-    </CarouselBrowserFrame>,
-    <CarouselBrowserFrame
-      key="modal-wall"
-      url="riverastrength.com/results"
-      faviconText="R"
-    >
-      <WallOfLovePage coach={coachFixture} clients={wallClientsFixture} />
-    </CarouselBrowserFrame>,
+    <div key="modal-study">
+      <CarouselBrowserFrame
+        url="riverastrength.com/success/jess-m"
+        faviconText="R"
+      >
+        <CaseStudyPage
+          coach={coachFixture}
+          client={jessFixture}
+          theme={caseStudyTheme}
+        />
+      </CarouselBrowserFrame>
+      <div style={{ marginTop: 24 }}>
+        <ThemePicker
+          themes={cardThemes}
+          selectedSlug={caseStudyThemeSlug}
+          onSelect={setCaseStudyThemeSlug}
+          labelSuffix="Demo photos"
+          sectionPaddingX={MOCKUP_SECTION_PAD_X}
+        />
+      </div>
+    </div>,
+    <div key="modal-wall">
+      <CarouselBrowserFrame
+        url="riverastrength.com/results"
+        faviconText="R"
+      >
+        <WallOfLovePage
+          coach={coachFixture}
+          clients={wallClientsFixture}
+          theme={wallTheme}
+        />
+      </CarouselBrowserFrame>
+      <div style={{ marginTop: 24 }}>
+        <ThemePicker
+          themes={cardThemes}
+          selectedSlug={wallThemeSlug}
+          onSelect={setWallThemeSlug}
+          labelSuffix="Demo photo"
+          sectionPaddingX={MOCKUP_SECTION_PAD_X}
+        />
+      </div>
+    </div>,
   ];
 
   const modalSize = modalIndex >= 2 ? "wide" : "default";

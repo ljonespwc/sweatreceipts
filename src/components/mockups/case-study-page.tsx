@@ -1,9 +1,5 @@
-"use client";
-
-import { useState } from "react";
 import { type Coach } from "./fixtures";
-import { cardThemes } from "./transformation-card";
-import ThemePicker from "./theme-picker";
+import type { CardTheme } from "./transformation-card";
 
 /* ============================================
    CASE STUDY PAGE
@@ -12,13 +8,12 @@ import ThemePicker from "./theme-picker";
    an iframe on the coach's site at
    yourdomain.com/success/[client]. Responsive
    from desktop down through tablet to phone.
-   Theme picker at the very bottom lets a viewer
-   try any of the four gradient themes (Mist /
-   Champagne / Sky / Petal).
+   Accepts a controlled `theme` prop — the
+   ThemePicker lives at the consumer layer so it
+   can sit outside the simulated coach-site chrome.
    ============================================ */
 
 const SECTION_PAD_X = "clamp(20px, 5vw, 80px)";
-const DEFAULT_THEME_SLUG = "sage"; // Sage → Mist by default.
 
 export type CaseStudyClient = {
   name: string;
@@ -55,14 +50,13 @@ export type CaseStudyClient = {
 export default function CaseStudyPage({
   coach,
   client,
+  theme,
 }: {
   coach: Coach;
   client: CaseStudyClient;
+  /** Controlled gradient theme. Consumer manages state + picker. */
+  theme: CardTheme;
 }) {
-  const [themeSlug, setThemeSlug] = useState(DEFAULT_THEME_SLUG);
-  const theme =
-    cardThemes.find((t) => t.slug === themeSlug) ?? cardThemes[0];
-
   return (
     <article
       className="sg-gradient sg-body"
@@ -90,13 +84,6 @@ export default function CaseStudyPage({
       />
       <CTA coachName={coach.coachName} program={client.program} />
       <Attribution coach={coach} slug={client.slug} />
-      <ThemePicker
-        themes={cardThemes}
-        selectedSlug={themeSlug}
-        onSelect={setThemeSlug}
-        labelSuffix="Demo photos"
-        sectionPaddingX={SECTION_PAD_X}
-      />
     </article>
   );
 }

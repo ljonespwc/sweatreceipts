@@ -1,10 +1,6 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
-import { cardThemes } from "./transformation-card";
+import type { CardTheme } from "./transformation-card";
 import { type Client, type Coach } from "./fixtures";
-import ThemePicker from "./theme-picker";
 
 /* ============================================
    WALL OF LOVE PAGE
@@ -27,21 +23,18 @@ const SECTION_PAD_X = "clamp(20px, 5vw, 80px)";
 
 export type WallClient = Client;
 
-const DEFAULT_THEME_SLUG = "sage"; // Sage → Mist by default.
-
 export default function WallOfLovePage({
   coach,
   clients,
+  theme,
 }: {
   coach: Coach;
   /** Ordered list. [0] is featured hero; [1..2] are the featured pair;
       [3..] fill the roster grid. Pass whatever the coach has. */
   clients: WallClient[];
+  /** Controlled gradient theme. Consumer manages state + picker. */
+  theme: CardTheme;
 }) {
-  const [themeSlug, setThemeSlug] = useState(DEFAULT_THEME_SLUG);
-  const theme =
-    cardThemes.find((t) => t.slug === themeSlug) ?? cardThemes[0];
-
   const [featured, ...rest] = clients;
   const pair = rest.slice(0, 2);
   const roster = rest.slice(2);
@@ -87,13 +80,6 @@ export default function WallOfLovePage({
       )}
       <CTA program="Return to Strong" coachName={coach.coachName} />
       <Attribution coach={coach} />
-      <ThemePicker
-        themes={cardThemes}
-        selectedSlug={themeSlug}
-        onSelect={setThemeSlug}
-        labelSuffix="Demo photo"
-        sectionPaddingX={SECTION_PAD_X}
-      />
     </article>
   );
 }
