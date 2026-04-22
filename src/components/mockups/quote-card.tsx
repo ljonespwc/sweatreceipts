@@ -1,4 +1,5 @@
 import type { Coach } from "./fixtures";
+import { sagePalette, type SagePalette } from "./sg-palette";
 
 /* ============================================
    QUOTE CARD
@@ -90,42 +91,15 @@ export const quoteThemes: QuoteTheme[] = [
   },
 ];
 
-/* ============================================
-   Mode palettes. Light mode uses the existing
-   Sage Glass graphite tokens; dark mode uses
-   near-white variants so outside-panel copy
-   reads against the saturated gradient. Quote
-   text inside the glass panel stays graphite
-   in both modes — the panel is white glass, a
-   bright spotlight floating on the gradient.
-   ============================================ */
-type Palette = {
-  primary: string;
-  muted: string;
-  subtle: string;
-  subtleSoft: string;
-  quoteMarkOpacity: number;
-  edgeInset: string;
-};
+/* Quote Card extends the shared SagePalette with a quote-mark
+   opacity value — on dark themes the decorative open-quote glyph
+   needs to be more visible. Everything else comes from sagePalette. */
+type QuotePalette = SagePalette & { quoteMarkOpacity: number };
 
-function palette(mode: "light" | "dark"): Palette {
-  if (mode === "dark") {
-    return {
-      primary: "oklch(96% 0.005 270)",
-      muted: "oklch(75% 0.008 270)",
-      subtle: "oklch(65% 0.008 270)",
-      subtleSoft: "oklch(60% 0.008 270 / 0.7)",
-      quoteMarkOpacity: 0.35,
-      edgeInset: "inset 0 0 0 1px oklch(95% 0.005 240 / 0.2)",
-    };
-  }
+function quotePalette(mode: "light" | "dark"): QuotePalette {
   return {
-    primary: "var(--sg-graphite)",
-    muted: "var(--sg-graphite-muted)",
-    subtle: "var(--sg-graphite-subtle)",
-    subtleSoft: "oklch(55% 0.01 270 / 0.5)",
-    quoteMarkOpacity: 0.2,
-    edgeInset: "inset 0 0 0 1px oklch(78% 0.01 240 / 0.45)",
+    ...sagePalette(mode),
+    quoteMarkOpacity: mode === "dark" ? 0.35 : 0.2,
   };
 }
 
@@ -152,7 +126,7 @@ export default function QuoteCard({
   coach: Coach;
   client: QuoteCardClient;
 }) {
-  const p = palette(theme.mode);
+  const p = quotePalette(theme.mode);
 
   return (
     <div
@@ -197,7 +171,7 @@ export default function QuoteCard({
   );
 }
 
-function CoachHeader({ coach, p }: { coach: Coach; p: Palette }) {
+function CoachHeader({ coach, p }: { coach: Coach; p: QuotePalette }) {
   return (
     <header style={{ display: "flex", alignItems: "center", marginBottom: 0 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -302,7 +276,7 @@ function QuoteBlock({
   );
 }
 
-function Attribution({ client, p }: { client: QuoteCardClient; p: Palette }) {
+function Attribution({ client, p }: { client: QuoteCardClient; p: QuotePalette }) {
   return (
     <div style={{ marginTop: 32 }}>
       <div
@@ -341,7 +315,7 @@ function Attribution({ client, p }: { client: QuoteCardClient; p: Palette }) {
   );
 }
 
-function Footer({ domain, p }: { domain: string; p: Palette }) {
+function Footer({ domain, p }: { domain: string; p: QuotePalette }) {
   return (
     <footer
       style={{

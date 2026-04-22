@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CardTheme } from "./transformation-card";
 import { type Client, type Coach } from "./fixtures";
+import { sagePalette, type SagePalette } from "./sg-palette";
 
 /* ============================================
    WALL OF LOVE PAGE
@@ -38,6 +39,7 @@ export default function WallOfLovePage({
   const [featured, ...rest] = clients;
   const pair = rest.slice(0, 2);
   const roster = rest.slice(2);
+  const p = sagePalette(theme.mode);
 
   return (
     <article
@@ -53,7 +55,7 @@ export default function WallOfLovePage({
         } as React.CSSProperties
       }
     >
-      <Hero />
+      <Hero p={p} />
       <StatsBar />
       {featured && (
         <section style={{ padding: `0 ${SECTION_PAD_X} clamp(24px, 3vw, 32px)` }}>
@@ -78,8 +80,8 @@ export default function WallOfLovePage({
           </div>
         </section>
       )}
-      <CTA program="Return to Strong" coachName={coach.coachName} />
-      <Attribution coach={coach} />
+      <CTA program="Return to Strong" coachName={coach.coachName} p={p} />
+      <Attribution coach={coach} p={p} />
     </article>
   );
 }
@@ -87,7 +89,7 @@ export default function WallOfLovePage({
 /* ============================================
    Hero — H1 only, no subhead. Clean + confident.
    ============================================ */
-function Hero() {
+function Hero({ p }: { p: SagePalette }) {
   return (
     <section
       style={{
@@ -114,7 +116,7 @@ function Hero() {
           fontWeight: 700,
           letterSpacing: "-0.03em",
           lineHeight: 1.05,
-          color: "var(--sg-graphite)",
+          color: p.primary,
           margin: 0,
           maxWidth: 880,
           marginInline: "auto",
@@ -591,7 +593,15 @@ function VisualSlot({
   );
 }
 
-function CTA({ program, coachName }: { program: string; coachName: string }) {
+function CTA({
+  program,
+  coachName,
+  p,
+}: {
+  program: string;
+  coachName: string;
+  p: SagePalette;
+}) {
   return (
     <section
       style={{
@@ -604,7 +614,7 @@ function CTA({ program, coachName }: { program: string; coachName: string }) {
             fontSize: "clamp(24px, 3vw, 32px)",
             fontWeight: 700,
             letterSpacing: "-0.025em",
-            color: "var(--sg-graphite)",
+            color: p.primary,
             margin: 0,
             marginBottom: 10,
           }}
@@ -615,7 +625,7 @@ function CTA({ program, coachName }: { program: string; coachName: string }) {
           style={{
             fontSize: "clamp(14px, 1.5vw, 17px)",
             lineHeight: 1.5,
-            color: "var(--sg-graphite-muted)",
+            color: p.muted,
             margin: 0,
             marginBottom: 28,
           }}
@@ -642,7 +652,7 @@ function CTA({ program, coachName }: { program: string; coachName: string }) {
   );
 }
 
-function Attribution({ coach }: { coach: Coach }) {
+function Attribution({ coach, p }: { coach: Coach; p: SagePalette }) {
   return (
     <footer
       className="sg-mp-footer-split"
@@ -654,7 +664,7 @@ function Attribution({ coach }: { coach: Coach }) {
       <span
         style={{
           fontSize: 12,
-          color: "var(--sg-graphite-subtle)",
+          color: p.subtle,
           letterSpacing: "0.02em",
         }}
       >
@@ -663,7 +673,7 @@ function Attribution({ coach }: { coach: Coach }) {
       <span
         style={{
           fontSize: 11,
-          color: "oklch(55% 0.01 270 / 0.55)",
+          color: p.subtleSoft,
           letterSpacing: "0.04em",
         }}
       >

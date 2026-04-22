@@ -1,5 +1,6 @@
 import { type Coach } from "./fixtures";
 import type { CardTheme } from "./transformation-card";
+import { sagePalette, type SagePalette } from "./sg-palette";
 
 /* ============================================
    CASE STUDY PAGE
@@ -57,6 +58,8 @@ export default function CaseStudyPage({
   /** Controlled gradient theme. Consumer manages state + picker. */
   theme: CardTheme;
 }) {
+  const p = sagePalette(theme.mode);
+
   return (
     <article
       className="sg-gradient sg-body"
@@ -72,18 +75,18 @@ export default function CaseStudyPage({
       }
     >
       <CoachBand />
-      <Hero client={client} />
+      <Hero client={client} p={p} />
       <ProgramBand client={client} />
       <MetricsDashboard client={client} />
       <BeforeAfter clientName={client.name} />
-      <Narrative narrative={client.narrative} />
+      <Narrative narrative={client.narrative} p={p} />
       <PullQuote
         body={client.caseStudyPullQuote}
         clientName={client.name}
         meta={client.attributionMeta}
       />
-      <CTA coachName={coach.coachName} program={client.program} />
-      <Attribution coach={coach} slug={client.slug} />
+      <CTA coachName={coach.coachName} program={client.program} p={p} />
+      <Attribution coach={coach} slug={client.slug} p={p} />
     </article>
   );
 }
@@ -110,7 +113,7 @@ function CoachBand() {
   );
 }
 
-function Hero({ client }: { client: CaseStudyClient }) {
+function Hero({ client, p }: { client: CaseStudyClient; p: SagePalette }) {
   return (
     <section
       className="sg-mp-hero-grid"
@@ -138,7 +141,7 @@ function Hero({ client }: { client: CaseStudyClient }) {
             fontWeight: 700,
             letterSpacing: "-0.025em",
             lineHeight: 1.08,
-            color: "var(--sg-graphite)",
+            color: p.primary,
             margin: 0,
             marginBottom: 20,
             maxWidth: "95%",
@@ -150,7 +153,7 @@ function Hero({ client }: { client: CaseStudyClient }) {
           style={{
             fontSize: "clamp(15px, 1.6vw, 19px)",
             lineHeight: 1.5,
-            color: "var(--sg-graphite-muted)",
+            color: p.muted,
             margin: 0,
             maxWidth: "92%",
           }}
@@ -388,8 +391,10 @@ function BeforeAfter({ clientName }: { clientName: string }) {
 
 function Narrative({
   narrative,
+  p,
 }: {
   narrative: { startingPoint: string; approach: string; result: string };
+  p: SagePalette;
 }) {
   return (
     <section
@@ -399,12 +404,12 @@ function Narrative({
         margin: "0 auto",
       }}
     >
-      <SectionHeader eyebrow="The story" title="How it went." />
+      <SectionHeader eyebrow="The story" title="How it went." titleColor={p.primary} />
 
       <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
-        <NarrativeSection heading="The starting point" body={narrative.startingPoint} />
-        <NarrativeSection heading="The approach" body={narrative.approach} />
-        <NarrativeSection heading="The result" body={narrative.result} />
+        <NarrativeSection heading="The starting point" body={narrative.startingPoint} p={p} />
+        <NarrativeSection heading="The approach" body={narrative.approach} p={p} />
+        <NarrativeSection heading="The result" body={narrative.result} p={p} />
       </div>
     </section>
   );
@@ -413,9 +418,11 @@ function Narrative({
 function NarrativeSection({
   heading,
   body,
+  p,
 }: {
   heading: string;
   body: string;
+  p: SagePalette;
 }) {
   return (
     <div>
@@ -424,7 +431,7 @@ function NarrativeSection({
           fontSize: "clamp(18px, 2vw, 22px)",
           fontWeight: 700,
           letterSpacing: "-0.02em",
-          color: "var(--sg-graphite)",
+          color: p.primary,
           margin: 0,
           marginBottom: 10,
         }}
@@ -435,7 +442,7 @@ function NarrativeSection({
         style={{
           fontSize: "clamp(15px, 1.5vw, 17px)",
           lineHeight: 1.65,
-          color: "var(--sg-graphite-muted)",
+          color: p.muted,
           margin: 0,
         }}
       >
@@ -516,7 +523,15 @@ function PullQuote({
   );
 }
 
-function CTA({ coachName, program }: { coachName: string; program: string }) {
+function CTA({
+  coachName,
+  program,
+  p,
+}: {
+  coachName: string;
+  program: string;
+  p: SagePalette;
+}) {
   return (
     <section style={{ padding: `0 ${SECTION_PAD_X} clamp(56px, 7vw, 72px)` }}>
       <div
@@ -531,7 +546,7 @@ function CTA({ coachName, program }: { coachName: string; program: string }) {
             fontSize: "clamp(22px, 2.6vw, 28px)",
             fontWeight: 700,
             letterSpacing: "-0.02em",
-            color: "var(--sg-graphite)",
+            color: p.primary,
             margin: 0,
             marginBottom: 10,
           }}
@@ -541,7 +556,7 @@ function CTA({ coachName, program }: { coachName: string; program: string }) {
         <p
           style={{
             fontSize: "clamp(14px, 1.5vw, 16px)",
-            color: "var(--sg-graphite-muted)",
+            color: p.muted,
             margin: 0,
             marginBottom: 28,
           }}
@@ -568,7 +583,15 @@ function CTA({ coachName, program }: { coachName: string; program: string }) {
   );
 }
 
-function Attribution({ coach, slug }: { coach: Coach; slug: string }) {
+function Attribution({
+  coach,
+  slug,
+  p,
+}: {
+  coach: Coach;
+  slug: string;
+  p: SagePalette;
+}) {
   return (
     <footer
       className="sg-mp-footer-split"
@@ -580,7 +603,7 @@ function Attribution({ coach, slug }: { coach: Coach; slug: string }) {
       <span
         style={{
           fontSize: 12,
-          color: "var(--sg-graphite-subtle)",
+          color: p.subtle,
           letterSpacing: "0.02em",
         }}
       >
@@ -589,7 +612,7 @@ function Attribution({ coach, slug }: { coach: Coach; slug: string }) {
       <span
         style={{
           fontSize: 11,
-          color: "oklch(55% 0.01 270 / 0.55)",
+          color: p.subtleSoft,
           letterSpacing: "0.04em",
         }}
       >
@@ -602,9 +625,13 @@ function Attribution({ coach, slug }: { coach: Coach; slug: string }) {
 function SectionHeader({
   eyebrow,
   title,
+  titleColor,
 }: {
   eyebrow: string;
   title?: string;
+  /** Optional title color override for palette-driven Narrative
+      header. Other consumers keep the default graphite. */
+  titleColor?: string;
 }) {
   return (
     <div style={{ marginBottom: title ? 24 : 16 }}>
@@ -628,7 +655,7 @@ function SectionHeader({
             fontWeight: 700,
             letterSpacing: "-0.02em",
             lineHeight: 1.15,
-            color: "var(--sg-graphite)",
+            color: titleColor ?? "var(--sg-graphite)",
             margin: 0,
           }}
         >

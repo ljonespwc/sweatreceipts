@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Coach } from "./fixtures";
+import { sagePalette, type SagePalette } from "./sg-palette";
 
 /* ============================================
    TRANSFORMATION CARD
@@ -92,43 +93,6 @@ export const cardThemes: CardTheme[] = [
   },
 ];
 
-/* ============================================
-   Mode palettes — mirror Quote Card's approach.
-   Light mode uses the existing Sage Glass graphite
-   tokens; dark mode uses near-white variants so
-   outside-glass copy (editorial headline, coach
-   header, name + program, hero metric, pull quote,
-   footer) reads against the saturated gradient.
-   Content inside the white glass panels (photo
-   frame, supporting-metrics strip) stays graphite
-   in both modes — those panels are bright islands.
-   ============================================ */
-type Palette = {
-  primary: string;
-  muted: string;
-  subtle: string;
-  subtleSoft: string;
-  edgeInset: string;
-};
-
-function palette(mode: "light" | "dark"): Palette {
-  if (mode === "dark") {
-    return {
-      primary: "oklch(96% 0.005 270)",
-      muted: "oklch(75% 0.008 270)",
-      subtle: "oklch(65% 0.008 270)",
-      subtleSoft: "oklch(60% 0.008 270 / 0.7)",
-      edgeInset: "inset 0 0 0 1px oklch(95% 0.005 240 / 0.2)",
-    };
-  }
-  return {
-    primary: "var(--sg-graphite)",
-    muted: "var(--sg-graphite-muted)",
-    subtle: "var(--sg-graphite-subtle)",
-    subtleSoft: "oklch(55% 0.01 270 / 0.5)",
-    edgeInset: "inset 0 0 0 1px oklch(78% 0.01 240 / 0.45)",
-  };
-}
 
 export type TransformationCardClient = {
   name: string;
@@ -156,7 +120,7 @@ export default function TransformationCard({
   coach: Coach;
   client: TransformationCardClient;
 }) {
-  const p = palette(theme.mode);
+  const p = sagePalette(theme.mode);
 
   return (
     <div
@@ -377,7 +341,7 @@ function NameProgram({
 }: {
   name: string;
   program: string;
-  p: Palette;
+  p: SagePalette;
 }) {
   return (
     <div>
@@ -413,7 +377,7 @@ function HeroMetric({
   before: string;
   after: string;
   unit: string;
-  p: Palette;
+  p: SagePalette;
 }) {
   return (
     <div style={{ marginTop: 14 }}>
