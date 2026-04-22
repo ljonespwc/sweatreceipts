@@ -15,15 +15,21 @@ export type QuoteTheme = {
   start: string;
   end: string;
   quoteMark: string;
+  /** light = pastel gradient with dark graphite typography.
+      dark  = saturated dark gradient with near-white typography.
+      The white glass quote panel stays the same in both modes. */
+  mode: "light" | "dark";
 };
 
 export const quoteThemes: QuoteTheme[] = [
+  // Light / pastel set — original
   {
     slug: "sage",
     label: "Mist",
     start: "oklch(96% 0.018 160)",
     end: "oklch(92% 0.022 200)",
     quoteMark: "oklch(48% 0.12 160)", // emerald
+    mode: "light",
   },
   {
     slug: "butter",
@@ -31,6 +37,7 @@ export const quoteThemes: QuoteTheme[] = [
     start: "oklch(97% 0.025 95)",
     end: "oklch(93% 0.03 75)",
     quoteMark: "oklch(60% 0.14 80)", // rich gold
+    mode: "light",
   },
   {
     slug: "ice",
@@ -38,6 +45,7 @@ export const quoteThemes: QuoteTheme[] = [
     start: "oklch(97% 0.018 225)",
     end: "oklch(92% 0.028 245)",
     quoteMark: "oklch(45% 0.17 240)", // deep royal blue
+    mode: "light",
   },
   {
     slug: "rose",
@@ -45,8 +53,81 @@ export const quoteThemes: QuoteTheme[] = [
     start: "oklch(96% 0.022 350)",
     end: "oklch(93% 0.03 340)",
     quoteMark: "oklch(48% 0.18 345)", // deep berry-rose
+    mode: "light",
+  },
+  // Dark / saturated set — Zoom-card aesthetic
+  {
+    slug: "emerald",
+    label: "Emerald",
+    start: "oklch(38% 0.08 165)",
+    end: "oklch(30% 0.10 180)",
+    quoteMark: "oklch(78% 0.12 155)", // bright sage-mint, visible on dark green
+    mode: "dark",
+  },
+  {
+    slug: "mustard",
+    label: "Mustard",
+    start: "oklch(45% 0.09 85)",
+    end: "oklch(38% 0.11 70)",
+    quoteMark: "oklch(82% 0.14 85)", // bright gold, visible on mustard
+    mode: "dark",
+  },
+  {
+    slug: "royal",
+    label: "Royal",
+    start: "oklch(32% 0.09 250)",
+    end: "oklch(26% 0.12 265)",
+    quoteMark: "oklch(78% 0.14 240)", // bright cornflower, visible on navy
+    mode: "dark",
+  },
+  {
+    slug: "berry",
+    label: "Berry",
+    start: "oklch(42% 0.13 350)",
+    end: "oklch(34% 0.15 340)",
+    quoteMark: "oklch(82% 0.14 345)", // bright rose, visible on dark berry
+    mode: "dark",
   },
 ];
+
+/* ============================================
+   Mode palettes. Light mode uses the existing
+   Sage Glass graphite tokens; dark mode uses
+   near-white variants so outside-panel copy
+   reads against the saturated gradient. Quote
+   text inside the glass panel stays graphite
+   in both modes — the panel is white glass, a
+   bright spotlight floating on the gradient.
+   ============================================ */
+type Palette = {
+  primary: string;
+  muted: string;
+  subtle: string;
+  subtleSoft: string;
+  quoteMarkOpacity: number;
+  edgeInset: string;
+};
+
+function palette(mode: "light" | "dark"): Palette {
+  if (mode === "dark") {
+    return {
+      primary: "oklch(96% 0.005 270)",
+      muted: "oklch(75% 0.008 270)",
+      subtle: "oklch(65% 0.008 270)",
+      subtleSoft: "oklch(60% 0.008 270 / 0.7)",
+      quoteMarkOpacity: 0.35,
+      edgeInset: "inset 0 0 0 1px oklch(95% 0.005 240 / 0.2)",
+    };
+  }
+  return {
+    primary: "var(--sg-graphite)",
+    muted: "var(--sg-graphite-muted)",
+    subtle: "var(--sg-graphite-subtle)",
+    subtleSoft: "oklch(55% 0.01 270 / 0.5)",
+    quoteMarkOpacity: 0.2,
+    edgeInset: "inset 0 0 0 1px oklch(78% 0.01 240 / 0.45)",
+  };
+}
 
 export type QuoteCardClient = {
   name: string;
@@ -71,6 +152,8 @@ export default function QuoteCard({
   coach: Coach;
   client: QuoteCardClient;
 }) {
+  const p = palette(theme.mode);
+
   return (
     <div
       className="sg-gradient sg-body"
@@ -83,17 +166,14 @@ export default function QuoteCard({
           display: "flex",
           flexDirection: "column",
           overflow: "hidden",
-          // Outer drop shadow for lift off the page; inset 1px hairline
-          // ring crisps the card edge against light backgrounds.
-          boxShadow:
-            "0 24px 80px oklch(30% 0.02 240 / 0.12), inset 0 0 0 1px oklch(78% 0.01 240 / 0.45)",
+          boxShadow: `0 24px 80px oklch(30% 0.02 240 / 0.12), ${p.edgeInset}`,
           ["--sg-gradient-start" as string]: theme.start,
           ["--sg-gradient-end" as string]: theme.end,
           ["--sg-quote-mark" as string]: theme.quoteMark,
         } as React.CSSProperties
       }
     >
-      <CoachHeader coach={coach} />
+      <CoachHeader coach={coach} p={p} />
 
       {/* Quote region — fills remaining vertical space, centers quote block */}
       <div
@@ -107,16 +187,17 @@ export default function QuoteCard({
         <QuoteBlock
           before={client.quoteCardBefore}
           emphasis={client.quoteCardEmphasis}
+          quoteMarkOpacity={p.quoteMarkOpacity}
         />
       </div>
 
-      <Attribution client={client} />
-      <Footer domain={coach.domain} />
+      <Attribution client={client} p={p} />
+      <Footer domain={coach.domain} p={p} />
     </div>
   );
 }
 
-function CoachHeader({ coach }: { coach: Coach }) {
+function CoachHeader({ coach, p }: { coach: Coach; p: Palette }) {
   return (
     <header style={{ display: "flex", alignItems: "center", marginBottom: 0 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -143,7 +224,7 @@ function CoachHeader({ coach }: { coach: Coach }) {
               fontSize: 16,
               fontWeight: 600,
               letterSpacing: "-0.01em",
-              color: "var(--sg-graphite)",
+              color: p.primary,
             }}
           >
             {coach.brand}
@@ -151,7 +232,7 @@ function CoachHeader({ coach }: { coach: Coach }) {
           <div
             style={{
               fontSize: 12,
-              color: "var(--sg-graphite-subtle)",
+              color: p.subtle,
               marginTop: 1,
             }}
           >
@@ -166,9 +247,11 @@ function CoachHeader({ coach }: { coach: Coach }) {
 function QuoteBlock({
   before,
   emphasis,
+  quoteMarkOpacity,
 }: {
   before: string;
   emphasis: string;
+  quoteMarkOpacity: number;
 }) {
   return (
     <div style={{ position: "relative", paddingTop: 40 }}>
@@ -184,7 +267,7 @@ function QuoteBlock({
           fontSize: 180,
           lineHeight: 0.65,
           color: "var(--sg-quote-mark)",
-          opacity: 0.2,
+          opacity: quoteMarkOpacity,
           pointerEvents: "none",
           userSelect: "none",
           display: "block",
@@ -197,6 +280,9 @@ function QuoteBlock({
         className="sg-glass sg-glass-lg"
         style={{ padding: "52px 48px 44px", position: "relative" }}
       >
+        {/* Quote text stays graphite regardless of theme mode — it
+            lives inside the white glass panel, which is the focal
+            "bright spot" on the dark gradient backdrop. */}
         <p
           style={{
             fontSize: 50,
@@ -216,7 +302,7 @@ function QuoteBlock({
   );
 }
 
-function Attribution({ client }: { client: QuoteCardClient }) {
+function Attribution({ client, p }: { client: QuoteCardClient; p: Palette }) {
   return (
     <div style={{ marginTop: 32 }}>
       <div
@@ -224,7 +310,7 @@ function Attribution({ client }: { client: QuoteCardClient }) {
           fontSize: 22,
           fontWeight: 700,
           letterSpacing: "-0.02em",
-          color: "var(--sg-graphite)",
+          color: p.primary,
         }}
       >
         {client.name}
@@ -232,7 +318,7 @@ function Attribution({ client }: { client: QuoteCardClient }) {
       <div
         style={{
           fontSize: 14,
-          color: "var(--sg-graphite-muted)",
+          color: p.muted,
           marginTop: 2,
         }}
       >
@@ -242,7 +328,7 @@ function Attribution({ client }: { client: QuoteCardClient }) {
         className="sg-tnum"
         style={{
           fontSize: 14,
-          color: "var(--sg-graphite-subtle)",
+          color: p.subtle,
           marginTop: 12,
           letterSpacing: "0.01em",
         }}
@@ -255,7 +341,7 @@ function Attribution({ client }: { client: QuoteCardClient }) {
   );
 }
 
-function Footer({ domain }: { domain: string }) {
+function Footer({ domain, p }: { domain: string; p: Palette }) {
   return (
     <footer
       style={{
@@ -269,7 +355,7 @@ function Footer({ domain }: { domain: string }) {
       <span
         style={{
           fontSize: 11,
-          color: "var(--sg-graphite-subtle)",
+          color: p.subtle,
           letterSpacing: "0.04em",
         }}
       >
@@ -278,7 +364,7 @@ function Footer({ domain }: { domain: string }) {
       <span
         style={{
           fontSize: 10,
-          color: "oklch(55% 0.01 270 / 0.5)",
+          color: p.subtleSoft,
           letterSpacing: "0.04em",
         }}
       >

@@ -58,7 +58,15 @@ export default function ThemePicker({
       >
         Theme preview
       </span>
-      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(4, auto)",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: 12,
+        }}
+      >
         {themes.map((t) => {
           const isActive = t.slug === selectedSlug;
           return (
