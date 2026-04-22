@@ -5,9 +5,8 @@ import type { Coach } from "./fixtures";
    TRANSFORMATION CARD
    --------------------------------------------
    1080 × 1080 portable asset. Four gradient
-   variants. Three of them (sage/butter/ice)
-   use the editorial headline treatment; rose
-   keeps the full-size photo pair.
+   variants (Mist / Champagne / Sky / Petal);
+   all four use the editorial headline treatment.
    ============================================ */
 
 export type CardTheme = {
@@ -75,10 +74,8 @@ export default function TransformationCard({
   coach: Coach;
   client: TransformationCardClient;
 }) {
-  // Rose keeps the full-size photo pair and no headline.
-  // Sage, Butter, Ice get the editorial treatment.
-  const editorial = theme.slug !== "rose";
-
+  // All four themes use the editorial headline treatment — consistent
+  // scroll-stopping design across Mist / Champagne / Sky / Petal.
   return (
     <div
       className="sg-gradient sg-body"
@@ -106,7 +103,7 @@ export default function TransformationCard({
         style={{
           display: "flex",
           alignItems: "center",
-          marginBottom: editorial ? 22 : 28,
+          marginBottom: 22,
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -151,29 +148,27 @@ export default function TransformationCard({
         </div>
       </header>
 
-      {/* Editorial headline — sage/butter/ice variants only */}
-      {editorial && (
-        <h1
-          style={{
-            fontSize: 44,
-            fontWeight: 700,
-            letterSpacing: "-0.025em",
-            lineHeight: 1.08,
-            color: "var(--sg-graphite)",
-            margin: 0,
-            marginBottom: 22,
-            maxWidth: "96%",
-          }}
-        >
-          {client.cardEditorialHeadline}
-        </h1>
-      )}
+      {/* Editorial headline — rendered on every theme */}
+      <h1
+        style={{
+          fontSize: 44,
+          fontWeight: 700,
+          letterSpacing: "-0.025em",
+          lineHeight: 1.08,
+          color: "var(--sg-graphite)",
+          margin: 0,
+          marginBottom: 22,
+          maxWidth: "96%",
+        }}
+      >
+        {client.cardEditorialHeadline}
+      </h1>
 
       {/* Photo pair — white glass frame */}
       <div
         className="sg-glass sg-glass-lg"
         style={{
-          flex: `0 0 ${editorial ? 420 : 540}px`,
+          flex: "0 0 420px",
           padding: 12,
           display: "flex",
           gap: 10,
@@ -194,7 +189,7 @@ export default function TransformationCard({
       {/* Two-column: name + hero metric (left) · pull quote (right) */}
       <div
         style={{
-          marginTop: editorial ? 20 : 24,
+          marginTop: 20,
           display: "grid",
           gridTemplateColumns: "1.1fr 0.9fr",
           gap: 40,
@@ -248,7 +243,7 @@ export default function TransformationCard({
       <div
         className="sg-glass"
         style={{
-          marginTop: editorial ? 20 : 26,
+          marginTop: 20,
           padding: "18px 24px",
           display: "flex",
           justifyContent: "space-between",

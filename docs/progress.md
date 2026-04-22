@@ -105,7 +105,6 @@ _This is the current running list, audited against everything above. Items marke
 
 - **Wall of Love mockup — depth pass.** Content / layout / section edits.
 - **Case Study Page mockup — depth pass.** Content / layout / section edits.
-- **Transformation Card headline treatment.** Three of four themes (Mist, Champagne, Sky) carry the editorial headline above the photo pair; Petal doesn't. Pick a lane: (a) headline on all four, (b) headline on none, (c) per-transformation toggle. Lance's call. See the `editorial` flag in `src/components/mockups/transformation-card.tsx`.
 
 ### Deferred (future-session conversations, not near-term actions)
 
