@@ -14,6 +14,50 @@ Format:
 
 ---
 
+## 2026-04-21
+
+### Wall of Love + Case Study depth passes — done
+
+Both hosted-page mockups went through full audit + rebuild cycles with a two-lens review: aesthetic quality AND programmatic reliability (no human editing required once built for real).
+
+**Shared audit frame.** For both pages the question was: what's brittle when this has to generate for any coach across niches? We resolved this in stages — first on the Wall, then the same lens applied to Case Study, then Lance confirmed he trusts AI to handle the prose-generation side (headlines, subheads, narrative paragraphs from client form responses), which collapsed the Case Study audit significantly. The remaining brittle bits are structural, not generative.
+
+**Wall of Love — rebuilt composition.**
+- Stats bar pivoted from aggregate-outcome claims ("avg strength gain +89 lb" — niche-locked) to portfolio-credibility stats: Transformations documented / In coaching practice / Goal-met rate / Format. Niche-agnostic, always computable, doesn't invite statistical nitpicking.
+- Filter pills removed entirely (non-functional promise in a mockup = feature debt).
+- Handpicked pull quotes (SmallQuote + FullWidthQuote) removed — no curation rule survives programmatic generation.
+- New composition: 1 featured hero tile (full-width) + 2 featured pair tiles (slightly larger 2-up) + roster rows of 3. All tiles use `.sg-photo-placeholder` gray blocks when no photo is set; when photos arrive they drop in without component changes.
+- Featured hero fills its right column with identity + hero stat + 3-metric supporting strip + longer pull quote + story link.
+- Metadata lines dropped age; now `program · duration` only.
+- Subhead dropped from Hero — "Results, on the record." stands alone.
+- Two new roster fixture entries (Naomi R., Marcus H.) to demonstrate 2 full rows of 3.
+
+**Case Study — audit outcomes.**
+- Most of the page (hero headline, subhead, 3-section narrative, pull quote) was flagged as hand-crafted writing in the first-pass audit. After Lance confirmed AI-generation from client form responses is a solved problem, these collapsed into "product-layer concerns, not mockup concerns" — the mockup's current prose quality represents the target end-state.
+- Structural brittleness that remained: metrics dashboard niche-lock (same issue as Wall's stats bar — flagged as product-build config work, no mockup change); CTA body copy was program-specific and time-bound ("8 new clients per cohort / later this month").
+
+**CTA unification across both hosted pages.**
+- Body copy on both: `Book a consult to see if {program} is the right fit for you.` Evergreen, no cohort numbers, no dates, program name still template-filled from coach profile.
+- Heading unified on both: **"Ready to start your transformation?"** One coach-profile field drives both hosted assets.
+
+**Theme picker shipped across all themed hosted assets.**
+- Extracted to shared `src/components/mockups/theme-picker.tsx`. Row of 4 swatches (Mist / Champagne / Sky / Petal) + "Theme preview" eyebrow + selected-label caption with optional "Demo photos" disclosure suffix.
+- Drives `--sg-gradient-start / end / accent` CSS custom properties at the asset's outer container. Default slug is `sage` (Mist) across all three places (Transformation Card, Quote Card, hosted pages) for cross-asset consistency.
+- Theme state lifted out of Wall/CaseStudyPage components — they're pure presentational now, accepting a controlled `theme: CardTheme` prop. Each consumer (`/mockups/wall`, `/mockups/case-study`, and the landing-page carousel modal) holds state locally and renders `ThemePicker` as a sibling below whatever chrome wraps the asset. This places the picker *outside* the simulated coach-site chrome on the mockup routes so it doesn't get sandwiched between the asset and the host footer.
+
+**Product / SaaS considerations surfaced during the audit (not action items):**
+- Metrics grids (Wall stats bar + Case Study dashboard) need to be coach-configurable by niche at profile setup. Bank of metrics, coach picks which 3–6 are meaningful for their practice.
+- Quality of AI-generated prose depends on client-form capture quality. A lean intake form will produce lean narrative; a rich intake produces rich output. Form design is the hidden lever.
+- Program-cohort specifics (capacity, timing, next-cohort dates) are coach-profile configurable if wanted, but the default CTA copy is now fully evergreen so zero setup still ships a working page.
+
+**Session commits, top to bottom:** `e348e14` → `8f51ddb` → `1b83eaf` → `517f81b` → `97657b2` → `02bc580` → `4ec1914`.
+
+### Updated Active TODOs
+
+- ~~Wall of Love mockup — depth pass~~ ✓ done
+- ~~Case Study Page mockup — depth pass~~ ✓ done
+- **AI photos for Case Study + Wall of Love** — up next. Draft Nano Banana prompts for: Case Study hero action shot, Case Study before/after pair, Wall of Love featured action shot (Jess), 2 featured-pair portraits (Priya, Theo), 6 roster tile portraits. Photo-matching convention should follow the existing deadlift before/after pair (same pose family, consistent lighting, real-gym environment).
+
 ## 2026-04-20
 
 - **Section 2 close rewritten to stop introducing "receipts" prematurely.** Old line ("Fitness testimonials aren't reviews. They're receipts.") both restated the Hero's "fitness testimonials are different" and burned the word before Section 3's H2 could debut it. New line: **"In fitness, a testimonial has to show the work."** Abstract requirement in Section 2 → "You've got the receipts" idiomatic noun in Section 3 → "gone by Friday" pain. Three-step escalation.
@@ -103,9 +147,7 @@ The `.sg-photo-placeholder` gray boxes are still placeholders across the modals.
 
 _This is the current running list, audited against everything above. Items marked **DONE** elsewhere in the log have been pruned from stale "Still outstanding" blocks in older entries._
 
-- **Wall of Love mockup — depth pass.** Content / layout / section edits.
-- **Case Study Page mockup — depth pass.** Content / layout / section edits.
-- **AI photos for Case Study + Wall of Love** (after the two depth passes). Replace the `.sg-photo-placeholder` gray boxes — Case Study hero action shot + Case Study before/after pair + Wall of Love featured action shot + 6 roster portraits. Claude will help draft Nano Banana prompts (matched pose / lighting / setting conventions like the existing before-deadlift / after-deadlift pair). Swap is a fixture-only change once photos exist; no component work needed.
+- **AI photos for Case Study + Wall of Love.** Draft Nano Banana prompts for the remaining `.sg-photo-placeholder` slots: Case Study hero action shot + Case Study before/after pair + Wall of Love featured (Jess) + featured pair (Priya, Theo) + 6 roster portraits. Match the existing deadlift before/after pair's pose family / lighting / real-gym environment. See the 2026-04-21 entry for context.
 
 ### Deferred (future-session conversations, not near-term actions)
 
