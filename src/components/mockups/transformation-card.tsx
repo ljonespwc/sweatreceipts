@@ -15,15 +15,23 @@ export type CardTheme = {
   start: string;
   end: string;
   accent: string;
+  /** light = pastel gradient with dark graphite typography.
+      dark  = saturated dark gradient with near-white typography.
+      White glass frames (photo pair, supporting-metrics strip)
+      stay the same in both modes — the glass islands preserve
+      their interior contrast regardless of backdrop. */
+  mode: "light" | "dark";
 };
 
 export const cardThemes: CardTheme[] = [
+  // Light / pastel set — original
   {
     slug: "sage",
     label: "Mist",
     start: "oklch(96% 0.018 160)",
     end: "oklch(92% 0.022 200)",
     accent: "oklch(48% 0.12 160)", // emerald
+    mode: "light",
   },
   {
     slug: "butter",
@@ -31,6 +39,7 @@ export const cardThemes: CardTheme[] = [
     start: "oklch(97% 0.025 95)",
     end: "oklch(93% 0.03 75)",
     accent: "oklch(60% 0.14 80)", // rich gold
+    mode: "light",
   },
   {
     slug: "ice",
@@ -38,6 +47,7 @@ export const cardThemes: CardTheme[] = [
     start: "oklch(97% 0.018 225)",
     end: "oklch(92% 0.028 245)",
     accent: "oklch(45% 0.17 240)", // deep royal blue
+    mode: "light",
   },
   {
     slug: "rose",
@@ -45,8 +55,80 @@ export const cardThemes: CardTheme[] = [
     start: "oklch(96% 0.022 350)",
     end: "oklch(93% 0.03 340)",
     accent: "oklch(48% 0.18 345)", // deep berry-rose
+    mode: "light",
+  },
+  // Dark / saturated set — matches Quote Card's dark family
+  {
+    slug: "emerald",
+    label: "Emerald",
+    start: "oklch(38% 0.08 165)",
+    end: "oklch(30% 0.10 180)",
+    accent: "oklch(78% 0.12 155)", // bright sage-mint
+    mode: "dark",
+  },
+  {
+    slug: "mustard",
+    label: "Mustard",
+    start: "oklch(45% 0.09 85)",
+    end: "oklch(38% 0.11 70)",
+    accent: "oklch(82% 0.14 85)", // bright gold
+    mode: "dark",
+  },
+  {
+    slug: "royal",
+    label: "Royal",
+    start: "oklch(32% 0.09 250)",
+    end: "oklch(26% 0.12 265)",
+    accent: "oklch(78% 0.14 240)", // bright cornflower
+    mode: "dark",
+  },
+  {
+    slug: "berry",
+    label: "Berry",
+    start: "oklch(42% 0.13 350)",
+    end: "oklch(34% 0.15 340)",
+    accent: "oklch(82% 0.14 345)", // bright rose
+    mode: "dark",
   },
 ];
+
+/* ============================================
+   Mode palettes — mirror Quote Card's approach.
+   Light mode uses the existing Sage Glass graphite
+   tokens; dark mode uses near-white variants so
+   outside-glass copy (editorial headline, coach
+   header, name + program, hero metric, pull quote,
+   footer) reads against the saturated gradient.
+   Content inside the white glass panels (photo
+   frame, supporting-metrics strip) stays graphite
+   in both modes — those panels are bright islands.
+   ============================================ */
+type Palette = {
+  primary: string;
+  muted: string;
+  subtle: string;
+  subtleSoft: string;
+  edgeInset: string;
+};
+
+function palette(mode: "light" | "dark"): Palette {
+  if (mode === "dark") {
+    return {
+      primary: "oklch(96% 0.005 270)",
+      muted: "oklch(75% 0.008 270)",
+      subtle: "oklch(65% 0.008 270)",
+      subtleSoft: "oklch(60% 0.008 270 / 0.7)",
+      edgeInset: "inset 0 0 0 1px oklch(95% 0.005 240 / 0.2)",
+    };
+  }
+  return {
+    primary: "var(--sg-graphite)",
+    muted: "var(--sg-graphite-muted)",
+    subtle: "var(--sg-graphite-subtle)",
+    subtleSoft: "oklch(55% 0.01 270 / 0.5)",
+    edgeInset: "inset 0 0 0 1px oklch(78% 0.01 240 / 0.45)",
+  };
+}
 
 export type TransformationCardClient = {
   name: string;
@@ -74,8 +156,8 @@ export default function TransformationCard({
   coach: Coach;
   client: TransformationCardClient;
 }) {
-  // All four themes use the editorial headline treatment — consistent
-  // scroll-stopping design across Mist / Champagne / Sky / Petal.
+  const p = palette(theme.mode);
+
   return (
     <div
       className="sg-gradient sg-body"
@@ -88,10 +170,7 @@ export default function TransformationCard({
           display: "flex",
           flexDirection: "column",
           overflow: "hidden",
-          // Outer drop shadow for lift off the page; inset 1px hairline
-          // ring crisps the card edge against light backgrounds.
-          boxShadow:
-            "0 24px 80px oklch(30% 0.02 240 / 0.12), inset 0 0 0 1px oklch(78% 0.01 240 / 0.45)",
+          boxShadow: `0 24px 80px oklch(30% 0.02 240 / 0.12), ${p.edgeInset}`,
           ["--sg-gradient-start" as string]: theme.start,
           ["--sg-gradient-end" as string]: theme.end,
           ["--sg-accent" as string]: theme.accent,
@@ -130,7 +209,7 @@ export default function TransformationCard({
                 fontSize: 16,
                 fontWeight: 600,
                 letterSpacing: "-0.01em",
-                color: "var(--sg-graphite)",
+                color: p.primary,
               }}
             >
               {coach.brand}
@@ -138,7 +217,7 @@ export default function TransformationCard({
             <div
               style={{
                 fontSize: 12,
-                color: "var(--sg-graphite-subtle)",
+                color: p.subtle,
                 marginTop: 1,
               }}
             >
@@ -155,7 +234,7 @@ export default function TransformationCard({
           fontWeight: 700,
           letterSpacing: "-0.025em",
           lineHeight: 1.08,
-          color: "var(--sg-graphite)",
+          color: p.primary,
           margin: 0,
           marginBottom: 22,
           maxWidth: "96%",
@@ -197,11 +276,12 @@ export default function TransformationCard({
         }}
       >
         <div>
-          <NameProgram name={client.name} program={client.programLong} />
+          <NameProgram name={client.name} program={client.programLong} p={p} />
           <HeroMetric
             before={client.metrics.deadliftBefore}
             after={client.metrics.deadliftAfter}
             unit={client.metrics.deadliftUnit}
+            p={p}
           />
         </div>
         <div
@@ -227,7 +307,7 @@ export default function TransformationCard({
             style={{
               fontSize: 20,
               fontStyle: "italic",
-              color: "var(--sg-graphite)",
+              color: p.primary,
               lineHeight: 1.4,
               fontWeight: 400,
               margin: 0,
@@ -270,7 +350,7 @@ export default function TransformationCard({
         <span
           style={{
             fontSize: 11,
-            color: "var(--sg-graphite-subtle)",
+            color: p.subtle,
             letterSpacing: "0.04em",
           }}
         >
@@ -279,7 +359,7 @@ export default function TransformationCard({
         <span
           style={{
             fontSize: 10,
-            color: "oklch(55% 0.01 270 / 0.5)",
+            color: p.subtleSoft,
             letterSpacing: "0.04em",
           }}
         >
@@ -290,7 +370,15 @@ export default function TransformationCard({
   );
 }
 
-function NameProgram({ name, program }: { name: string; program: string }) {
+function NameProgram({
+  name,
+  program,
+  p,
+}: {
+  name: string;
+  program: string;
+  p: Palette;
+}) {
   return (
     <div>
       <div
@@ -298,7 +386,7 @@ function NameProgram({ name, program }: { name: string; program: string }) {
           fontSize: 24,
           fontWeight: 700,
           letterSpacing: "-0.02em",
-          color: "var(--sg-graphite)",
+          color: p.primary,
         }}
       >
         {name}
@@ -306,7 +394,7 @@ function NameProgram({ name, program }: { name: string; program: string }) {
       <div
         style={{
           fontSize: 14,
-          color: "var(--sg-graphite-muted)",
+          color: p.muted,
           marginTop: 2,
         }}
       >
@@ -320,10 +408,12 @@ function HeroMetric({
   before,
   after,
   unit,
+  p,
 }: {
   before: string;
   after: string;
   unit: string;
+  p: Palette;
 }) {
   return (
     <div style={{ marginTop: 14 }}>
@@ -333,7 +423,7 @@ function HeroMetric({
           fontWeight: 600,
           letterSpacing: "0.12em",
           textTransform: "uppercase",
-          color: "var(--sg-graphite-subtle)",
+          color: p.subtle,
           marginBottom: 6,
         }}
       >
@@ -354,7 +444,7 @@ function HeroMetric({
             fontWeight: 700,
             letterSpacing: "-0.04em",
             lineHeight: 0.95,
-            color: "var(--sg-graphite)",
+            color: p.primary,
           }}
         >
           {before} → {after}
@@ -363,7 +453,7 @@ function HeroMetric({
           style={{
             fontSize: 20,
             fontWeight: 500,
-            color: "var(--sg-graphite-muted)",
+            color: p.muted,
             letterSpacing: "-0.01em",
           }}
         >
