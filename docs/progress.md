@@ -52,10 +52,16 @@ Both hosted-page mockups went through full audit + rebuild cycles with a two-len
 
 **Session commits, top to bottom:** `e348e14` → `8f51ddb` → `1b83eaf` → `517f81b` → `97657b2` → `02bc580` → `4ec1914`.
 
-### Updated Active TODOs
+### Quick follow-ups shipped same day (high-level)
 
-- ~~Wall of Love mockup — depth pass~~ ✓ done
-- ~~Case Study Page mockup — depth pass~~ ✓ done
+- **Founder letter → Tina I. persona.** Signature changed from "Lance Jones" to "Tina I." (Founder, SweatReceipts.com title unchanged). Swapped the fox-and-founder image for a new fox-and-tina image from Lance's personal folder; old asset deleted. Dropped the Lance-specific "two decades at Precision Nutrition" credentials sentence from the copywriting-craft paragraph and tightened the remainder to one line: "It applies copywriting craft to your client's raw testimonial—doing in seconds what used to take an afternoon." Commit `ecb8fac`.
+- **Carousel reorder: Wall → Transformation → Case Study → Quote.** Tile list + `modalContent` array + `modalSize` (wide for indices 0 and 2) all updated in lockstep. Commit `f75baf3`.
+- **Nav fox regression from the reorder, fixed.** Moving Wall of Love to index 0 exposed a latent bug: `updateFox` queries `document.querySelectorAll("section")`, and the closed hosted-page modals keep their children mounted in a `display:none` dialog. Those hidden `<section>` elements reported `top: 0`, so the loop kept overwriting `current` to the last section and pinning the fox to "Let's go!". Fix: filter by `offsetParent !== null` to skip hidden sections. Commit `02184f5`.
+- **8 themes on Quote Card + Transformation Card.** 4 new dark saturated gradients (Emerald / Mustard / Royal / Berry, with bright accents tuned for visibility on dark bg) added alongside the original 4 pastels. Each theme now carries a `mode: "light" | "dark"` flag. ThemePicker reflows to a 4-column grid (1 row at 4 themes, 2 rows at 8). Commits `49bb8a2` (Quote Card), `e3a4274` (Transformation Card).
+- **Shared palette module + Wall/Case Study dark-theme contrast fix.** Extracted `src/components/mockups/sg-palette.ts` exporting `sagePalette(mode)` with typography + edge tokens. Four asset components now import it instead of duplicating the helper. Wall + Case Study outside-glass text (Hero / Narrative / CTA / Attribution) was still hardcoded to graphite and read as low-contrast gray on the dark themes — fixed by threading palette through their sub-components. Content inside `.sg-glass` panels (stats bar, metrics dashboard, tile interiors, pull quote) stays graphite in both modes since those panels are bright spotlights. Commit `dfd6d5b`.
+
+### Remaining Active TODO
+
 - **AI photos for Case Study + Wall of Love** — up next. Draft Nano Banana prompts for: Case Study hero action shot, Case Study before/after pair, Wall of Love featured action shot (Jess), 2 featured-pair portraits (Priya, Theo), 6 roster tile portraits. Photo-matching convention should follow the existing deadlift before/after pair (same pose family, consistent lighting, real-gym environment).
 
 ## 2026-04-20
