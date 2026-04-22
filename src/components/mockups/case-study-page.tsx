@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { type Coach } from "./fixtures";
 import type { CardTheme } from "./transformation-card";
 import { sagePalette, type SagePalette } from "./sg-palette";
@@ -46,6 +47,9 @@ export type CaseStudyClient = {
     result: string;
   };
   slug: string;
+  caseStudyHeroPhoto?: string;
+  caseStudyBeforePhoto?: string;
+  caseStudyAfterPhoto?: string;
 };
 
 export default function CaseStudyPage({
@@ -78,7 +82,11 @@ export default function CaseStudyPage({
       <Hero client={client} p={p} />
       <ProgramBand client={client} />
       <MetricsDashboard client={client} />
-      <BeforeAfter clientName={client.name} />
+      <BeforeAfter
+        clientName={client.name}
+        beforeSrc={client.caseStudyBeforePhoto}
+        afterSrc={client.caseStudyAfterPhoto}
+      />
       <Narrative narrative={client.narrative} p={p} />
       <PullQuote
         body={client.caseStudyPullQuote}
@@ -161,14 +169,12 @@ function Hero({ client, p }: { client: CaseStudyClient; p: SagePalette }) {
           {client.caseStudySubhead}
         </p>
       </div>
-      <div
-        className="sg-photo-placeholder"
-        data-label={`${client.name}\nMid-deadlift action shot, post-program`}
-        style={{
-          aspectRatio: "4/5",
-          borderRadius: 20,
-          width: "100%",
-        }}
+      <CaseStudyPhoto
+        src={client.caseStudyHeroPhoto}
+        alt={`${client.name}, mid-deadlift action shot, post-program`}
+        fallbackLabel={`${client.name}\nMid-deadlift action shot, post-program`}
+        radius={20}
+        sizes="(max-width: 820px) 92vw, 44vw"
       />
     </section>
   );
@@ -341,16 +347,26 @@ function MetricSide({
   );
 }
 
-function BeforeAfter({ clientName }: { clientName: string }) {
+function BeforeAfter({
+  clientName,
+  beforeSrc,
+  afterSrc,
+}: {
+  clientName: string;
+  beforeSrc?: string;
+  afterSrc?: string;
+}) {
   return (
     <section style={{ padding: `0 ${SECTION_PAD_X} clamp(48px, 6vw, 64px)` }}>
       <SectionHeader eyebrow="Then and now" />
       <div className="sg-glass sg-glass-lg sg-mp-before-after-grid" style={{ padding: 14 }}>
         <div>
-          <div
-            className="sg-photo-placeholder"
-            data-label={`${clientName}\n16 weeks earlier`}
-            style={{ aspectRatio: "4/5", borderRadius: 14 }}
+          <CaseStudyPhoto
+            src={beforeSrc}
+            alt={`${clientName}, 16 weeks earlier`}
+            fallbackLabel={`${clientName}\n16 weeks earlier`}
+            radius={14}
+            sizes="(max-width: 820px) 92vw, 44vw"
           />
           <p
             style={{
@@ -366,10 +382,12 @@ function BeforeAfter({ clientName }: { clientName: string }) {
           </p>
         </div>
         <div>
-          <div
-            className="sg-photo-placeholder"
-            data-label={`${clientName}\ntoday`}
-            style={{ aspectRatio: "4/5", borderRadius: 14 }}
+          <CaseStudyPhoto
+            src={afterSrc}
+            alt={`${clientName}, today`}
+            fallbackLabel={`${clientName}\ntoday`}
+            radius={14}
+            sizes="(max-width: 820px) 92vw, 44vw"
           />
           <p
             style={{
@@ -386,6 +404,61 @@ function BeforeAfter({ clientName }: { clientName: string }) {
         </div>
       </div>
     </section>
+  );
+}
+
+function CaseStudyPhoto({
+  src,
+  alt,
+  fallbackLabel,
+  radius,
+  sizes,
+}: {
+  src?: string;
+  alt: string;
+  fallbackLabel: string;
+  radius: number;
+  sizes: string;
+}) {
+  if (!src) {
+    return (
+      <div
+        className="sg-photo-placeholder"
+        data-label={fallbackLabel}
+        style={{ aspectRatio: "4/5", borderRadius: radius, width: "100%" }}
+      />
+    );
+  }
+  return (
+    <div
+      style={{
+        position: "relative",
+        width: "100%",
+        aspectRatio: "4/5",
+        borderRadius: radius,
+        overflow: "hidden",
+        background: "oklch(88% 0.005 240)",
+      }}
+    >
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes={sizes}
+        style={{ objectFit: "cover", objectPosition: "center" }}
+      />
+      <div
+        aria-hidden
+        style={{
+          position: "absolute",
+          inset: 0,
+          borderRadius: radius,
+          boxShadow:
+            "inset 0 0 0 1px oklch(100% 0 0 / 0.45), inset 0 1px 2px oklch(0% 0 0 / 0.04)",
+          pointerEvents: "none",
+        }}
+      />
+    </div>
   );
 }
 

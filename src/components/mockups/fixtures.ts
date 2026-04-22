@@ -69,6 +69,11 @@ export const jessFixture = {
   beforePhoto: "/images/mockups/before-deadlift.png",
   afterPhoto: "/images/mockups/after-deadlift.png",
 
+  // Case Study page photos — hero action shot + then-and-now pair.
+  caseStudyHeroPhoto: "/images/mockups/case-study-hero-jess.png",
+  caseStudyBeforePhoto: "/images/mockups/case-study-before-jess.png",
+  caseStudyAfterPhoto: "/images/mockups/case-study-after-jess.png",
+
   // Metrics — every before/after in one place
   metrics: {
     deadliftBefore: "95",
