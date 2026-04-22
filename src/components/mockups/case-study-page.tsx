@@ -549,7 +549,7 @@ function CTA({ coachName, program }: { coachName: string; program: string }) {
             marginBottom: 10,
           }}
         >
-          Ready to build your own story?
+          Ready to start your transformation?
         </h3>
         <p
           style={{
@@ -559,8 +559,7 @@ function CTA({ coachName, program }: { coachName: string; program: string }) {
             marginBottom: 28,
           }}
         >
-          {program} takes 8 new clients per cohort. The next one opens for
-          applications later this month.
+          Book a consult to see if {program} is the right fit for you.
         </p>
         <a
           style={{

@@ -634,8 +634,7 @@ function CTA({ program, coachName }: { program: string; coachName: string }) {
             marginBottom: 28,
           }}
         >
-          {program} takes 8 new clients per cohort. Applications for the next
-          cohort open later this month.
+          Book a consult to see if {program} is the right fit for you.
         </p>
         <a
           style={{
