@@ -50,17 +50,35 @@ export default function Nav() {
   }, []);
 
   useEffect(() => {
-    function handleScroll() {
+    function scheduleUpdate() {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = requestAnimationFrame(updateFox);
     }
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    // Defer the initial call to rAF to avoid the react-hooks/set-state-in-effect
-    // lint rule (and to stay consistent with how scroll updates are handled).
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+
+    // Initial update (deferred to rAF to keep set-state out of the effect).
     rafRef.current = requestAnimationFrame(updateFox);
+
+    // Images / fonts / late assets finishing load can reflow the page
+    // without emitting a scroll event. That used to leave the fox stuck
+    // on whichever pose matched the half-loaded layout until the user
+    // scrolled or reloaded. ResizeObserver on document.body catches any
+    // body-height change (which is what image loads actually do) and
+    // retriggers updateFox.
+    const resizeObserver = new ResizeObserver(scheduleUpdate);
+    resizeObserver.observe(document.body);
+
+    // Belt-and-suspenders: fire once more after the window has fully
+    // loaded, in case an asset finishes without changing body height.
+    if (document.readyState !== "complete") {
+      window.addEventListener("load", scheduleUpdate, { once: true });
+    }
+
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("load", scheduleUpdate);
+      resizeObserver.disconnect();
       cancelAnimationFrame(rafRef.current);
     };
   }, [updateFox]);
