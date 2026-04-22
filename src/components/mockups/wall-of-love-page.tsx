@@ -26,7 +26,7 @@ const SECTION_PAD_X = "clamp(20px, 5vw, 80px)";
 
 export type WallClient = Client;
 
-const DEFAULT_THEME_SLUG = "butter"; // Butter/Champagne by default.
+const DEFAULT_THEME_SLUG = "sage"; // Sage → Mist by default.
 
 export default function WallOfLovePage({
   coach,
@@ -780,6 +780,14 @@ function ThemePicker({
         }}
       >
         {selected.label}
+        <span
+          style={{
+            fontWeight: 400,
+            color: "var(--sg-graphite-subtle)",
+          }}
+        >
+          {" · Demo photo"}
+        </span>
       </span>
     </div>
   );
