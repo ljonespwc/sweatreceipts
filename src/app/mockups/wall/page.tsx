@@ -2,11 +2,8 @@ import Link from "next/link";
 import CoachSiteChrome from "@/components/mockups/coach-site-chrome";
 import WallOfLovePage from "@/components/mockups/wall-of-love-page";
 import {
-  bigQuoteFixture,
   coachFixture,
-  jessFixture,
-  rosterFixture,
-  smallQuoteFixture,
+  wallClientsFixture,
 } from "@/components/mockups/fixtures";
 
 export default function WallMockupPage() {
@@ -52,13 +49,7 @@ export default function WallMockupPage() {
       </span>
 
       <CoachSiteChrome coach={coachFixture}>
-        <WallOfLovePage
-          coach={coachFixture}
-          featured={jessFixture}
-          roster={rosterFixture}
-          smallQuote={smallQuoteFixture}
-          bigQuote={bigQuoteFixture}
-        />
+        <WallOfLovePage coach={coachFixture} clients={wallClientsFixture} />
       </CoachSiteChrome>
     </main>
   );

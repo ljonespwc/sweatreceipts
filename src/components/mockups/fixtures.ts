@@ -26,12 +26,9 @@ export type Client = {
   secondary?: string;
   quote?: string;
   slug: string;
-};
-
-export type PullQuote = {
-  body: string;
-  client: string;
-  meta: string;
+  /** Optional 1:1 photo URL. When absent, Wall of Love tiles render
+      the text-only variant with the gradient panel + hero stat. */
+  photo?: string;
 };
 
 export const coachFixture: Coach = {
@@ -57,7 +54,7 @@ export const jessFixture = {
   programDuration: "16 weeks",
   programFrequency: "3 sessions / week",
   programFormat: "Hybrid in-person + remote",
-  meta: "Age 38 · Return to Strong · 16 weeks",
+  meta: "Return to Strong · 16 weeks",
   attributionMeta: "Age 38 · 16-Week Return to Strong Client",
   slug: "jess-m",
 
@@ -119,66 +116,96 @@ export const jessFixture = {
 };
 
 /* ============================================
-   Roster — six additional clients shown in the
-   Wall of Love grid beside Jess's featured card.
+   Roster — eight additional clients shown in
+   the Wall of Love grid beside Jess's featured
+   hero card. Composed as:
+     1 featured hero (Jess — full width)
+     2 featured pair (next 2 — larger tiles)
+     6 roster (remaining — rows of 3)
+   Two clients carry quotes (Priya, Theo) so the
+   featured-pair tiles get a quote block; the
+   rest use the compact text-only variant.
    ============================================ */
 export const rosterFixture: Client[] = [
   {
     name: "Priya S.",
-    meta: "Age 42 · Perimenopause Strength · 20 weeks",
+    meta: "Perimenopause Strength · 20 weeks",
     headline: "Deadlift +135 lb",
     secondary: "First rep over bodyweight.",
+    quote: "I stopped flinching at the word \u201Cheavy.\u201D",
     slug: "priya-s",
   },
   {
+    name: "Theo B.",
+    meta: "New-dad Strength Reset · 12 weeks",
+    headline: "Deadlift 315 lb",
+    secondary: "−15 lb, back to pre-kid strength.",
+    quote: "I felt like myself again. Just stronger.",
+    slug: "theo-b",
+  },
+  {
     name: "Kenji T.",
-    meta: "Age 29 · Recomp + Pull-up Project · 14 weeks",
+    meta: "Recomp + Pull-up Project · 14 weeks",
     headline: "0 → 6 pull-ups",
     secondary: "−27 lb body weight.",
     slug: "kenji-t",
   },
   {
     name: "Allison R.",
-    meta: "Age 35 · Post-ACL Return · 18 weeks",
+    meta: "Post-ACL Return · 18 weeks",
     headline: "Full squat symmetry",
     secondary: "Both sides equal under load.",
     slug: "allison-r",
   },
   {
     name: "Dana L.",
-    meta: "Age 45 · Recomp + Habits · 24 weeks",
+    meta: "Recomp + Habits · 24 weeks",
     headline: "−4% body fat",
     secondary: "+3 lb of lean mass.",
     slug: "dana-l",
   },
   {
     name: "Rosa M.",
-    meta: "Age 50 · Bone Density Protocol · 16 weeks",
+    meta: "Bone Density Protocol · 16 weeks",
     headline: "Back squat +80 lb",
     secondary: "DEXA score moved up.",
     slug: "rosa-m",
   },
   {
-    name: "Theo B.",
-    meta: "Age 31 · New-dad Strength Reset · 12 weeks",
-    headline: "Deadlift 315 lb",
-    secondary: "−15 lb, back to pre-kid strength.",
-    slug: "theo-b",
+    name: "Naomi R.",
+    meta: "Perimenopause Lifter · 18 weeks",
+    headline: "Deadlift 0 → 155 lb",
+    secondary: "First barbell cycle at 48.",
+    slug: "naomi-r",
+  },
+  {
+    name: "Marcus H.",
+    meta: "Core Strength Rebuild · 12 weeks",
+    headline: "Deadlift +150 lb",
+    secondary: "First full cycle post-injury.",
+    slug: "marcus-h",
   },
 ];
 
-/* Wall of Love pull quotes — two additional voices woven through the grid. */
-export const smallQuoteFixture: PullQuote = {
-  body: "I stopped flinching at the word \u201Cheavy.\u201D",
-  client: "Priya S.",
-  meta: "Perimenopause Strength · 20 weeks",
-};
-
-export const bigQuoteFixture: PullQuote = {
-  body: "I felt like myself again. Just stronger.",
-  client: "Theo B.",
-  meta: "New-dad Strength Reset · 12 weeks",
-};
+/* ============================================
+   Wall clients — assembled from jessFixture +
+   rosterFixture. Jess is the featured hero (with
+   her after-photo as her tile photo); the roster
+   follows in order. Consumers just need to render
+   the resulting Client[] with WallOfLovePage.
+   ============================================ */
+export const wallClientsFixture: Client[] = [
+  {
+    name: jessFixture.name,
+    meta: jessFixture.meta,
+    headline: jessFixture.wallHeadline,
+    secondary: jessFixture.wallSecondary,
+    quote: jessFixture.wallQuote,
+    slug: jessFixture.slug,
+    photo: jessFixture.afterPhoto,
+  },
+  ...rosterFixture,
+];
 
 /* ============================================
    Butter/Champagne theme values — shared by the

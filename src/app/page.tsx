@@ -20,11 +20,9 @@ import QuoteCard, { quoteThemes } from "@/components/mockups/quote-card";
 import CaseStudyPage from "@/components/mockups/case-study-page";
 import WallOfLovePage from "@/components/mockups/wall-of-love-page";
 import {
-  bigQuoteFixture,
   coachFixture,
   jessFixture,
-  rosterFixture,
-  smallQuoteFixture,
+  wallClientsFixture,
 } from "@/components/mockups/fixtures";
 
 export default function Home() {
@@ -72,13 +70,7 @@ export default function Home() {
       url="riverastrength.com/results"
       faviconText="R"
     >
-      <WallOfLovePage
-        coach={coachFixture}
-        featured={jessFixture}
-        roster={rosterFixture}
-        smallQuote={smallQuoteFixture}
-        bigQuote={bigQuoteFixture}
-      />
+      <WallOfLovePage coach={coachFixture} clients={wallClientsFixture} />
     </CarouselBrowserFrame>,
   ];
 
