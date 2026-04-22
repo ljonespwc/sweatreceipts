@@ -91,7 +91,6 @@ function CoachBand() {
       }}
     >
       <a
-        href="#"
         style={{
           fontSize: 13,
           fontWeight: 600,
@@ -545,7 +544,6 @@ function CTA({ coachName, program }: { coachName: string; program: string }) {
           applications later this month.
         </p>
         <a
-          href="#"
           style={{
             display: "inline-block",
             background: "var(--sg-graphite)",

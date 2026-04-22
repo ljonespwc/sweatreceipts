@@ -239,7 +239,6 @@ function FeaturedRow({
 function FeaturedCard({ featured }: { featured: WallFeaturedClient }) {
   return (
     <a
-      href="#"
       style={{
         textDecoration: "none",
         color: "inherit",
@@ -447,7 +446,6 @@ function GridRow({ clients }: { clients: Client[] }) {
 function ClientCard({ client }: { client: Client }) {
   return (
     <a
-      href="#"
       style={{
         textDecoration: "none",
         color: "inherit",
@@ -636,7 +634,6 @@ function CTA({ program, coachName }: { program: string; coachName: string }) {
           cohort open later this month.
         </p>
         <a
-          href="#"
           style={{
             display: "inline-block",
             background: "var(--sg-graphite)",
