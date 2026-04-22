@@ -46,12 +46,33 @@ export default function Home() {
     setModalOpen(true);
   }
 
-  /* Carousel modal expanded content — order matches the carousel tiles.
-     Cards render in a swatch picker; hosted pages render inside a
-     simulated browser frame. The hosted-page modals place their
-     ThemePicker below the browser frame so it's the last thing on the
-     modal scroll, not wedged between the page and its footer. */
+  /* Carousel modal expanded content — order matches the carousel
+     tile order: Wall → Transformation → Case Study → Quote. Cards
+     render in a swatch picker; hosted pages render inside a simulated
+     browser frame with the ThemePicker below so it's the last thing
+     the user scrolls to. */
   const modalContent = [
+    <div key="modal-wall">
+      <CarouselBrowserFrame
+        url="riverastrength.com/results"
+        faviconText="R"
+      >
+        <WallOfLovePage
+          coach={coachFixture}
+          clients={wallClientsFixture}
+          theme={wallTheme}
+        />
+      </CarouselBrowserFrame>
+      <div style={{ marginTop: 24 }}>
+        <ThemePicker
+          themes={cardThemes}
+          selectedSlug={wallThemeSlug}
+          onSelect={setWallThemeSlug}
+          labelSuffix="Demo photo"
+          sectionPaddingX={MOCKUP_SECTION_PAD_X}
+        />
+      </div>
+    </div>,
     <CarouselCardPicker
       key="modal-card"
       mockup={TransformationCard}
@@ -61,15 +82,6 @@ export default function Home() {
       client={jessFixture}
       caption="Instagram Square · 1080 × 1080"
       labelSuffix="Demo photos"
-    />,
-    <CarouselCardPicker
-      key="modal-quote"
-      mockup={QuoteCard}
-      themes={quoteThemes}
-      defaultSlug="sage"
-      coach={coachFixture}
-      client={jessFixture}
-      caption="Instagram Square · 1080 × 1080"
     />,
     <div key="modal-study">
       <CarouselBrowserFrame
@@ -92,30 +104,21 @@ export default function Home() {
         />
       </div>
     </div>,
-    <div key="modal-wall">
-      <CarouselBrowserFrame
-        url="riverastrength.com/results"
-        faviconText="R"
-      >
-        <WallOfLovePage
-          coach={coachFixture}
-          clients={wallClientsFixture}
-          theme={wallTheme}
-        />
-      </CarouselBrowserFrame>
-      <div style={{ marginTop: 24 }}>
-        <ThemePicker
-          themes={cardThemes}
-          selectedSlug={wallThemeSlug}
-          onSelect={setWallThemeSlug}
-          labelSuffix="Demo photo"
-          sectionPaddingX={MOCKUP_SECTION_PAD_X}
-        />
-      </div>
-    </div>,
+    <CarouselCardPicker
+      key="modal-quote"
+      mockup={QuoteCard}
+      themes={quoteThemes}
+      defaultSlug="sage"
+      coach={coachFixture}
+      client={jessFixture}
+      caption="Instagram Square · 1080 × 1080"
+    />,
   ];
 
-  const modalSize = modalIndex >= 2 ? "wide" : "default";
+  // Hosted-page modals (Wall, Case Study) need the wider shell.
+  // In the current order those sit at indices 0 and 2.
+  const modalSize =
+    modalIndex === 0 || modalIndex === 2 ? "wide" : "default";
 
   return (
     <>
@@ -491,6 +494,20 @@ export default function Home() {
           <div className="mt-12">
             <Carousel onItemClick={openModal} variant="light">
               <MockupPlaceholder
+                assetType="Wall of Love"
+                dimensions="Full web page on your domain"
+                description="Your primary social-proof destination."
+                bullets={[
+                  "Aggregated results that updates itself as you approve new transformations",
+                  "Headline, stats bar, masonry grid linking into each case study",
+                  "Works on day one with one transformation. Compounds with every win.",
+                  "Embed once at yourdomain.com/results. Never touch it again.",
+                ]}
+                badgeColor="violet"
+                variant="dark"
+                className="w-[300px] aspect-[4/5] lg:w-[340px]"
+              />
+              <MockupPlaceholder
                 assetType="Transformation Card"
                 format="Downloadable PNG · 3 aspect ratios"
                 description="Proof that stops the scroll."
@@ -501,20 +518,6 @@ export default function Home() {
                   "Downloaded once. Yours forever.",
                 ]}
                 badgeColor="blue"
-                variant="dark"
-                className="w-[300px] aspect-[4/5] lg:w-[340px]"
-              />
-              <MockupPlaceholder
-                assetType="Quote Card"
-                format="Downloadable PNG · 2 aspect ratios"
-                description="One client's words, share-ready in seconds."
-                bullets={[
-                  "AI extracts three quotes per testimonial: results, process, emotional.",
-                  "Coach reviews and edits before publishing",
-                  "Fills the feed between transformation posts without burning material",
-                  "Same design system as your cards. One coherent voice.",
-                ]}
-                badgeColor="sage"
                 variant="dark"
                 className="w-[300px] aspect-[4/5] lg:w-[340px]"
               />
@@ -533,16 +536,16 @@ export default function Home() {
                 className="w-[300px] aspect-[4/5] lg:w-[340px]"
               />
               <MockupPlaceholder
-                assetType="Wall of Love"
-                dimensions="Full web page on your domain"
-                description="Your primary social-proof destination."
+                assetType="Quote Card"
+                format="Downloadable PNG · 2 aspect ratios"
+                description="One client's words, share-ready in seconds."
                 bullets={[
-                  "Aggregated results that updates itself as you approve new transformations",
-                  "Headline, stats bar, masonry grid linking into each case study",
-                  "Works on day one with one transformation. Compounds with every win.",
-                  "Embed once at yourdomain.com/results. Never touch it again.",
+                  "AI extracts three quotes per testimonial: results, process, emotional.",
+                  "Coach reviews and edits before publishing",
+                  "Fills the feed between transformation posts without burning material",
+                  "Same design system as your cards. One coherent voice.",
                 ]}
-                badgeColor="violet"
+                badgeColor="sage"
                 variant="dark"
                 className="w-[300px] aspect-[4/5] lg:w-[340px]"
               />
