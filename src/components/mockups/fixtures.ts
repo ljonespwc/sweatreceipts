@@ -26,9 +26,15 @@ export type Client = {
   secondary?: string;
   quote?: string;
   slug: string;
-  /** Optional 1:1 photo URL. When absent, Wall of Love tiles render
-      the text-only variant with the gradient panel + hero stat. */
+  /** Optional photo URL for the client's tile. When absent, tiles
+      fall back to the gray .sg-photo-placeholder block. */
   photo?: string;
+  /** Extra metrics shown beside the headline on the featured hero tile.
+      Ignored by smaller tiles. */
+  supportingMetrics?: { label: string; value: string }[];
+  /** Longer quote displayed on the featured hero tile. Overrides `quote`
+      when both are present. Ignored by smaller tiles. */
+  fullQuote?: string;
 };
 
 export const coachFixture: Coach = {
@@ -203,6 +209,14 @@ export const wallClientsFixture: Client[] = [
     quote: jessFixture.wallQuote,
     slug: jessFixture.slug,
     photo: jessFixture.afterPhoto,
+    // Hero-only extras — supporting metrics strip + a longer pull quote
+    // that actually fills the right column of the full-width tile.
+    supportingMetrics: [
+      { label: "Weight", value: jessFixture.metrics.weightChange },
+      { label: "Body fat", value: jessFixture.metrics.bodyFatRange },
+      { label: "Consistency", value: jessFixture.metrics.consistency },
+    ],
+    fullQuote: jessFixture.caseStudyPullQuote,
   },
   ...rosterFixture,
 ];

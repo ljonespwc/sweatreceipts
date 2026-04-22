@@ -15,11 +15,11 @@ import {
      1 featured hero tile (full width)
      2 featured pair tiles (slightly larger, 2-up)
      N roster tiles (3-up grid, rows of three)
-   Each tile renders one of two variants:
-     • Photo variant when the client has a photo
-     • Text-only variant (gradient panel + hero
-       stat) when they don't — a sibling design,
-       not a fallback.
+   Visual slot: real photo when client.photo is
+   set; gray placeholder otherwise. Every tile's
+   text block carries name · meta · headline ·
+   secondary, so the placeholder and the text
+   never repeat a piece of information.
    ============================================ */
 
 const SECTION_PAD_X = "clamp(20px, 5vw, 80px)";
@@ -193,16 +193,20 @@ function Stat({
 
 /* ============================================
    FeaturedHero — top tile, full-width.
-   Two-column internal layout: photo/panel on one
-   side, rich content on the other.
+   Two-column internal layout: photo on one side,
+   rich editorial content on the other. Uses the
+   client's supporting metrics strip + full quote
+   to earn its space when both are present.
    ============================================ */
 function FeaturedHero({ client }: { client: WallClient }) {
+  const quote = client.fullQuote ?? client.quote;
+
   return (
     <div
       className="sg-glass sg-glass-lg sg-mp-featured-hero-grid"
       style={{ padding: "clamp(16px, 1.8vw, 20px)", overflow: "hidden" }}
     >
-      <VisualSlot client={client} aspectRatio="4/5" emphasis="hero" />
+      <VisualSlot client={client} aspectRatio="4/5" radius={14} />
       <div
         style={{
           padding:
@@ -210,7 +214,7 @@ function FeaturedHero({ client }: { client: WallClient }) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          gap: 16,
+          gap: 18,
         }}
       >
         <div>
@@ -255,12 +259,13 @@ function FeaturedHero({ client }: { client: WallClient }) {
           <p
             className="sg-tnum"
             style={{
-              fontSize: "clamp(22px, 2.8vw, 30px)",
+              fontSize: "clamp(24px, 3vw, 34px)",
               fontWeight: 700,
-              letterSpacing: "-0.02em",
+              letterSpacing: "-0.025em",
+              lineHeight: 1.05,
               color: "var(--sg-graphite)",
               margin: 0,
-              marginBottom: 6,
+              marginBottom: client.secondary ? 6 : 0,
             }}
           >
             {client.headline}
@@ -280,19 +285,69 @@ function FeaturedHero({ client }: { client: WallClient }) {
           )}
         </div>
 
-        {client.quote && (
+        {client.supportingMetrics && client.supportingMetrics.length > 0 && (
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: `repeat(${client.supportingMetrics.length}, minmax(0, 1fr))`,
+              borderTop: "1px solid oklch(85% 0.015 85)",
+              borderBottom: "1px solid oklch(85% 0.015 85)",
+              padding: "14px 0",
+              gap: 12,
+            }}
+          >
+            {client.supportingMetrics.map((m, i) => (
+              <div
+                key={m.label}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 4,
+                  borderLeft:
+                    i > 0 ? "1px solid oklch(85% 0.015 85)" : "none",
+                  paddingLeft: i > 0 ? 16 : 0,
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: 10,
+                    fontWeight: 600,
+                    letterSpacing: "0.1em",
+                    textTransform: "uppercase",
+                    color: "var(--sg-graphite-subtle)",
+                  }}
+                >
+                  {m.label}
+                </span>
+                <span
+                  className="sg-tnum"
+                  style={{
+                    fontSize: "clamp(15px, 1.6vw, 18px)",
+                    fontWeight: 700,
+                    letterSpacing: "-0.015em",
+                    color: "var(--sg-graphite)",
+                  }}
+                >
+                  {m.value}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {quote && (
           <p
             style={{
-              fontSize: "clamp(16px, 1.8vw, 19px)",
+              fontSize: "clamp(15px, 1.5vw, 18px)",
               fontStyle: "italic",
-              lineHeight: 1.4,
+              lineHeight: 1.45,
               color: "var(--sg-graphite)",
               margin: 0,
               paddingLeft: 16,
               borderLeft: "2px solid var(--sg-accent)",
             }}
           >
-            &ldquo;{client.quote}&rdquo;
+            &ldquo;{quote}&rdquo;
           </p>
         )}
 
@@ -314,7 +369,7 @@ function FeaturedHero({ client }: { client: WallClient }) {
 /* ============================================
    FeaturedTile — one of the 2-up pair below the
    hero. Slightly larger than roster tiles, with
-   more content visible (quote if present).
+   quote visible when the client has one.
    ============================================ */
 function FeaturedTile({ client }: { client: WallClient }) {
   return (
@@ -322,7 +377,7 @@ function FeaturedTile({ client }: { client: WallClient }) {
       className="sg-glass sg-glass-lg sg-mp-featured-tile-inner"
       style={{ padding: 14, overflow: "hidden" }}
     >
-      <VisualSlot client={client} aspectRatio="4/5" emphasis="featured" />
+      <VisualSlot client={client} aspectRatio="4/5" radius={12} />
       <div
         style={{
           padding: "8px 10px 10px 0",
@@ -407,8 +462,8 @@ function FeaturedTile({ client }: { client: WallClient }) {
 
 /* ============================================
    RosterTile — compact 3-up tile. Photo or
-   gradient-with-stat on top, name + meta +
-   (conditional) hero stat below.
+   placeholder on top, name + meta + headline +
+   secondary below. Stat only appears once.
    ============================================ */
 function RosterTile({ client }: { client: WallClient }) {
   return (
@@ -423,7 +478,7 @@ function RosterTile({ client }: { client: WallClient }) {
         transition: "transform 120ms ease",
       }}
     >
-      <VisualSlot client={client} aspectRatio="1/1" emphasis="compact" />
+      <VisualSlot client={client} aspectRatio="1/1" radius={12} />
       <div
         style={{
           padding: "0 6px 8px",
@@ -456,38 +511,21 @@ function RosterTile({ client }: { client: WallClient }) {
             {client.meta}
           </p>
         </div>
-        {/* With photo: the stat goes here (under name). Without photo:
-            the stat already lives in the gradient panel above, so we
-            only show the secondary line to avoid repeating the number. */}
-        {client.photo ? (
-          <div>
-            <p
-              className="sg-tnum"
-              style={{
-                fontSize: 16,
-                fontWeight: 700,
-                letterSpacing: "-0.015em",
-                color: "var(--sg-graphite)",
-                margin: 0,
-                marginBottom: 2,
-              }}
-            >
-              {client.headline}
-            </p>
-            {client.secondary && (
-              <p
-                style={{
-                  fontSize: 12,
-                  color: "var(--sg-graphite-muted)",
-                  margin: 0,
-                }}
-              >
-                {client.secondary}
-              </p>
-            )}
-          </div>
-        ) : (
-          client.secondary && (
+        <div>
+          <p
+            className="sg-tnum"
+            style={{
+              fontSize: 16,
+              fontWeight: 700,
+              letterSpacing: "-0.015em",
+              color: "var(--sg-graphite)",
+              margin: 0,
+              marginBottom: 2,
+            }}
+          >
+            {client.headline}
+          </p>
+          {client.secondary && (
             <p
               style={{
                 fontSize: 12,
@@ -497,71 +535,45 @@ function RosterTile({ client }: { client: WallClient }) {
             >
               {client.secondary}
             </p>
-          )
-        )}
+          )}
+        </div>
       </div>
     </div>
   );
 }
 
 /* ============================================
-   VisualSlot — photo-or-gradient region at the
-   top of every tile. Photo variant renders a
-   real image; text-only variant renders a
-   gradient panel with the hero stat as focal
-   point, sized by the tile's emphasis level.
+   VisualSlot — photo-or-placeholder region at
+   the top of every tile. Renders the real image
+   when client.photo is set; otherwise falls back
+   to the sg-photo-placeholder gray block (same
+   block used by the Case Study and Transformation
+   Card mockups for unfilled photo slots).
+   The stat never lives here — it goes in the
+   text block below so no info is repeated.
    ============================================ */
 function VisualSlot({
   client,
   aspectRatio,
-  emphasis,
+  radius,
 }: {
   client: WallClient;
   aspectRatio: "1/1" | "4/5";
-  emphasis: "hero" | "featured" | "compact";
+  radius: number;
 }) {
-  const radius = emphasis === "hero" ? 14 : 12;
-
-  if (client.photo) {
+  if (!client.photo) {
     return (
       <div
+        className="sg-photo-placeholder"
+        data-label={`${client.name}\npost-program shot`}
         style={{
-          position: "relative",
           aspectRatio,
           borderRadius: radius,
-          overflow: "hidden",
-          background: "oklch(88% 0.005 240)",
+          width: "100%",
         }}
-      >
-        <Image
-          src={client.photo}
-          alt={client.name}
-          fill
-          sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 520px"
-          style={{ objectFit: "cover", objectPosition: "center" }}
-        />
-        <div
-          aria-hidden
-          style={{
-            position: "absolute",
-            inset: 0,
-            borderRadius: radius,
-            boxShadow:
-              "inset 0 0 0 1px oklch(100% 0 0 / 0.45), inset 0 1px 2px oklch(0% 0 0 / 0.04)",
-            pointerEvents: "none",
-          }}
-        />
-      </div>
+      />
     );
   }
-
-  // Text-only variant: gradient wash + hero stat as focal point.
-  const statFontSize =
-    emphasis === "hero"
-      ? "clamp(32px, 4.5vw, 56px)"
-      : emphasis === "featured"
-        ? "clamp(24px, 3vw, 34px)"
-        : "clamp(22px, 2.8vw, 28px)";
 
   return (
     <div
@@ -570,52 +582,16 @@ function VisualSlot({
         aspectRatio,
         borderRadius: radius,
         overflow: "hidden",
-        background:
-          "linear-gradient(135deg, var(--sg-gradient-start) 0%, var(--sg-gradient-end) 100%)",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        padding: emphasis === "compact" ? 20 : "clamp(18px, 2.5vw, 32px)",
+        background: "oklch(88% 0.005 240)",
       }}
     >
-      <span
-        style={{
-          fontSize: 10,
-          fontWeight: 600,
-          letterSpacing: "0.16em",
-          textTransform: "uppercase",
-          color: "var(--sg-accent)",
-          marginBottom: 10,
-          opacity: 0.85,
-        }}
-      >
-        Result
-      </span>
-      <p
-        className="sg-tnum"
-        style={{
-          fontSize: statFontSize,
-          fontWeight: 700,
-          letterSpacing: "-0.03em",
-          lineHeight: 1.02,
-          color: "var(--sg-graphite)",
-          margin: 0,
-        }}
-      >
-        {client.headline}
-      </p>
-      {client.secondary && emphasis !== "compact" && (
-        <p
-          style={{
-            fontSize: "clamp(12px, 1.2vw, 14px)",
-            color: "var(--sg-graphite-muted)",
-            margin: 0,
-            marginTop: 8,
-          }}
-        >
-          {client.secondary}
-        </p>
-      )}
+      <Image
+        src={client.photo}
+        alt={client.name}
+        fill
+        sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 520px"
+        style={{ objectFit: "cover", objectPosition: "center" }}
+      />
       <div
         aria-hidden
         style={{
@@ -623,7 +599,7 @@ function VisualSlot({
           inset: 0,
           borderRadius: radius,
           boxShadow:
-            "inset 0 0 0 1px oklch(100% 0 0 / 0.5), inset 0 1px 2px oklch(0% 0 0 / 0.03)",
+            "inset 0 0 0 1px oklch(100% 0 0 / 0.45), inset 0 1px 2px oklch(0% 0 0 / 0.04)",
           pointerEvents: "none",
         }}
       />
