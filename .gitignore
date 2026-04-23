@@ -43,3 +43,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .claude/worktrees/
+
+# Playwright MCP — scratch snapshots & console dumps
+.playwright-mcp/
+
+# Scraper data — raw scraped rows, SQLite databases, CSV exports
+scripts/scrapers/**/data/
