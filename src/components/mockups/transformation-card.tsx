@@ -138,6 +138,12 @@ export default function TransformationCard({
           ["--sg-gradient-start" as string]: theme.start,
           ["--sg-gradient-end" as string]: theme.end,
           ["--sg-accent" as string]: theme.accent,
+          // Dark themes: bump glass fill to near-opaque white so panels
+          // stay a bright spotlight and graphite body text keeps contrast.
+          // See wall-of-love-page.tsx for matching fix.
+          ...(theme.mode === "dark"
+            ? { ["--sg-glass-fill" as string]: "oklch(100% 0 0 / 0.9)" }
+            : {}),
         } as React.CSSProperties
       }
     >

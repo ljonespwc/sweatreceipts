@@ -38,7 +38,7 @@ export function sagePalette(mode: "light" | "dark"): SagePalette {
     return {
       primary: "oklch(96% 0.005 270)",
       muted: "oklch(75% 0.008 270)",
-      subtle: "oklch(65% 0.008 270)",
+      subtle: "oklch(72% 0.008 270)",
       subtleSoft: "oklch(60% 0.008 270 / 0.7)",
       edgeInset: "inset 0 0 0 1px oklch(95% 0.005 240 / 0.2)",
     };
