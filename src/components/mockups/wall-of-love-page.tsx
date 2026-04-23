@@ -52,6 +52,13 @@ export default function WallOfLovePage({
           ["--sg-gradient-start" as string]: theme.start,
           ["--sg-gradient-end" as string]: theme.end,
           ["--sg-accent" as string]: theme.accent,
+          // On dark themes the default 55% white glass fill reads as a
+          // muddy blue-gray panel — graphite body text inside loses
+          // contrast. Bump the fill to near-opaque white so glass panels
+          // stay a true bright spotlight regardless of gradient backdrop.
+          ...(theme.mode === "dark"
+            ? { ["--sg-glass-fill" as string]: "oklch(100% 0 0 / 0.9)" }
+            : {}),
         } as React.CSSProperties
       }
     >
@@ -390,7 +397,7 @@ function FeaturedTile({ client }: { client: WallClient }) {
           <p
             style={{
               fontSize: 12,
-              color: "var(--sg-graphite-subtle)",
+              color: "var(--sg-graphite-muted)",
               margin: 0,
               letterSpacing: "0.01em",
             }}
@@ -489,7 +496,7 @@ function RosterTile({ client }: { client: WallClient }) {
           <p
             style={{
               fontSize: 12,
-              color: "var(--sg-graphite-subtle)",
+              color: "var(--sg-graphite-muted)",
               margin: 0,
               letterSpacing: "0.01em",
             }}

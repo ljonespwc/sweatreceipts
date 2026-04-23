@@ -145,6 +145,7 @@ export const rosterFixture: Client[] = [
     secondary: "First rep over bodyweight.",
     quote: "I stopped flinching at the word \u201Cheavy.\u201D",
     slug: "priya-s",
+    photo: "/images/mockups/wall-priya.png",
   },
   {
     name: "Theo B.",
@@ -153,6 +154,7 @@ export const rosterFixture: Client[] = [
     secondary: "−15 lb, back to pre-kid strength.",
     quote: "I felt like myself again. Just stronger.",
     slug: "theo-b",
+    photo: "/images/mockups/wall-theo.png",
   },
   {
     name: "Kenji T.",
@@ -160,6 +162,7 @@ export const rosterFixture: Client[] = [
     headline: "0 → 6 pull-ups",
     secondary: "−27 lb body weight.",
     slug: "kenji-t",
+    photo: "/images/mockups/wall-kenji.png",
   },
   {
     name: "Allison R.",
@@ -167,6 +170,7 @@ export const rosterFixture: Client[] = [
     headline: "Full squat symmetry",
     secondary: "Both sides equal under load.",
     slug: "allison-r",
+    photo: "/images/mockups/wall-allison.png",
   },
   {
     name: "Dana L.",
@@ -174,6 +178,7 @@ export const rosterFixture: Client[] = [
     headline: "−4% body fat",
     secondary: "+3 lb of lean mass.",
     slug: "dana-l",
+    photo: "/images/mockups/wall-dana.png",
   },
   {
     name: "Rosa M.",
@@ -181,6 +186,7 @@ export const rosterFixture: Client[] = [
     headline: "Back squat +80 lb",
     secondary: "DEXA score moved up.",
     slug: "rosa-m",
+    photo: "/images/mockups/wall-rosa.png",
   },
   {
     name: "Naomi R.",
@@ -188,6 +194,7 @@ export const rosterFixture: Client[] = [
     headline: "Deadlift 0 → 155 lb",
     secondary: "First barbell cycle at 48.",
     slug: "naomi-r",
+    photo: "/images/mockups/wall-naomi.png",
   },
   {
     name: "Marcus H.",
@@ -195,6 +202,7 @@ export const rosterFixture: Client[] = [
     headline: "Deadlift +150 lb",
     secondary: "First full cycle post-injury.",
     slug: "marcus-h",
+    photo: "/images/mockups/wall-marcus.png",
   },
 ];
 
@@ -213,7 +221,7 @@ export const wallClientsFixture: Client[] = [
     secondary: jessFixture.wallSecondary,
     quote: jessFixture.wallQuote,
     slug: jessFixture.slug,
-    photo: jessFixture.afterPhoto,
+    photo: "/images/mockups/wall-featured-jess.png",
     // Hero-only extras — supporting metrics strip + a longer pull quote
     // that actually fills the right column of the full-width tile.
     supportingMetrics: [
