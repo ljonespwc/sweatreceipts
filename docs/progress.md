@@ -14,6 +14,41 @@ Format:
 
 ---
 
+## 2026-04-22
+
+### AI photos wired into Case Study + Wall of Love
+
+The sole remaining active TODO from 2026-04-21 is closed. All twelve `.sg-photo-placeholder` slots now carry real Nano Banana Pro–generated photos.
+
+**Prompt pass.** Wrote per-slot Nano Banana prompts grounded in a shared "documentary, real-gym, natural light, slight skin texture, NOT stock photography" preamble, so the eleven subjects read like one roster at one facility (matte rubber floor, Rogue plates, chalk bucket, wood-beam ceiling, warm window light). Lance generated and curated each one; the iterate-and-replace loop needed only one reshoot (Jess's after-photo — first pass had a closed-lip smile, second pass with visible teeth reads more confident and matches the hero's expression).
+
+**Case Study (3 slots).** `case-study-hero-jess.png` (mid-deadlift action, 4:5 portrait), `case-study-before-jess.png` + `case-study-after-jess.png` (honest same-framing then-and-now). Wired via a new `CaseStudyPhoto` helper that mirrors the Transformation Card's `PhotoSlot` — `next/image` fill when a src is present, falls back to the gray `.sg-photo-placeholder` block when not. Three new optional fields on `CaseStudyClient`: `caseStudyHeroPhoto`, `caseStudyBeforePhoto`, `caseStudyAfterPhoto`.
+
+**Wall of Love (9 slots).** `wall-featured-jess.png` (Jess chalking at the platform — different frame from her Case Study hero so the two assets don't duplicate the same image), `wall-priya.png` + `wall-theo.png` (featured pair), and `wall-kenji.png` / `wall-allison.png` / `wall-dana.png` / `wall-rosa.png` / `wall-naomi.png` / `wall-marcus.png` (roster). Each roster entry now carries a `photo` field on the `Client` fixture; the existing `VisualSlot` already handled the swap without component changes. Jess's wall tile was previously re-using her Transformation Card after-deadlift; swapped to the dedicated wall hero for visual variety across assets.
+
+**Next-image optimizer cache gotcha.** Dropping a new file into `/public` with the same path as an existing one doesn't invalidate the Next dev server's image optimizer cache — it kept serving the old bytes even after the filesystem was correct. Fix was `rm -rf .next && restart dev`. Worth remembering for future drop-in image swaps where the filename stays the same.
+
+### Unplanned: two Wall/Case Study contrast fixes caught in review
+
+While reviewing real photos against the gradient themes, two contrast bugs surfaced that weren't visible with the gray placeholders.
+
+**Pair + roster meta lines washed out on Sky / Petal pastels.** The featured hero's "Return to Strong · 16 weeks" meta line used `--sg-graphite-muted` (42% L) and read fine across all four pastels. The featured-pair and roster tiles' meta lines used `--sg-graphite-subtle` (55% L) and went invisible against Sky (light blue) and Petal (light pink). Aligned all three meta-line usages to `--sg-graphite-muted` — consistency fix as much as a contrast fix.
+
+**Dark-theme glass panels read as muddy slate, not bright spotlights.** `--sg-glass-fill` is `oklch(100% 0 0 / 0.55)`. On a pastel (96% L) backdrop, 55% white composites to near-white and the glass reads as intended. On saturated dark gradients (Emerald/Mustard/Royal/Berry at 30-45% L), 55% white composites to a blue-gray slate panel — and the graphite body text inside (stats subtitles, roster meta, metrics-dashboard labels) lost all contrast against it. Fix: on `theme.mode === "dark"`, the Wall + Case Study article roots now set `--sg-glass-fill: oklch(100% 0 0 / 0.9)` inline, bumping glass to near-opaque white. Light themes unaffected. The `sg-palette.ts` comment that said "white glass panels always stay graphite because those panels are bright spotlights" was *aspirationally* true but only *architecturally* true after this fix.
+
+**Tried and reverted: per-photo `objectPosition` override.** Marcus's roster shot clips his head slightly at `object-position: center`. Added an optional `photoObjectPosition` field and a `"center top"` override on his fixture entry. Lance called it — he doesn't want per-photo exceptions in the code, wants every tile uniformly `center center`. Reverted both the fixture field and the `??` fallback in `VisualSlot`. Option for later: regenerate Marcus with more headroom in the prompt so centered crop keeps his head.
+
+### What's next
+
+The "Remaining active TODO" block in the 2026-04-21 entry is now empty — no near-term items outside the deferred conversations below. Natural next moves (Lance's call):
+
+- Template-filling system scoping (deferred).
+- Editing-model scoping (deferred).
+- Run the landing-page carousel modal with real photos and see if any asset-level polish surfaces now that the mockups aren't placeholder-gated.
+- Mobile check on Case Study + Wall of Love at 375px with the new photos (they added weight — watch load / image density).
+
+**Session commits, top to bottom:** `910a0bd` (Case Study photos wired) → `5d211e7` (Jess after-photo reshoot) → `fa0bdf6` (Wall of Love photos + dark-theme glass fix + meta-line contrast fix).
+
 ## 2026-04-21
 
 ### Wall of Love + Case Study depth passes — done
@@ -60,9 +95,7 @@ Both hosted-page mockups went through full audit + rebuild cycles with a two-len
 - **8 themes on Quote Card + Transformation Card.** 4 new dark saturated gradients (Emerald / Mustard / Royal / Berry, with bright accents tuned for visibility on dark bg) added alongside the original 4 pastels. Each theme now carries a `mode: "light" | "dark"` flag. ThemePicker reflows to a 4-column grid (1 row at 4 themes, 2 rows at 8). Commits `49bb8a2` (Quote Card), `e3a4274` (Transformation Card).
 - **Shared palette module + Wall/Case Study dark-theme contrast fix.** Extracted `src/components/mockups/sg-palette.ts` exporting `sagePalette(mode)` with typography + edge tokens. Four asset components now import it instead of duplicating the helper. Wall + Case Study outside-glass text (Hero / Narrative / CTA / Attribution) was still hardcoded to graphite and read as low-contrast gray on the dark themes — fixed by threading palette through their sub-components. Content inside `.sg-glass` panels (stats bar, metrics dashboard, tile interiors, pull quote) stays graphite in both modes since those panels are bright spotlights. Commit `dfd6d5b`.
 
-### Remaining Active TODO
-
-- **AI photos for Case Study + Wall of Love** — up next. Draft Nano Banana prompts for: Case Study hero action shot, Case Study before/after pair, Wall of Love featured action shot (Jess), 2 featured-pair portraits (Priya, Theo), 6 roster tile portraits. Photo-matching convention should follow the existing deadlift before/after pair (same pose family, consistent lighting, real-gym environment).
+_(AI-photos TODO that lived here has been closed — see 2026-04-22 entry.)_
 
 ## 2026-04-20
 
@@ -153,7 +186,7 @@ The `.sg-photo-placeholder` gray boxes are still placeholders across the modals.
 
 _This is the current running list, audited against everything above. Items marked **DONE** elsewhere in the log have been pruned from stale "Still outstanding" blocks in older entries._
 
-- **AI photos for Case Study + Wall of Love.** Draft Nano Banana prompts for the remaining `.sg-photo-placeholder` slots: Case Study hero action shot + Case Study before/after pair + Wall of Love featured (Jess) + featured pair (Priya, Theo) + 6 roster portraits. Match the existing deadlift before/after pair's pose family / lighting / real-gym environment. See the 2026-04-21 entry for context.
+_(AI-photos TODO that lived here has been closed — see 2026-04-22 entry.)_
 
 ### Deferred (future-session conversations, not near-term actions)
 
