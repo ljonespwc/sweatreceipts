@@ -49,6 +49,45 @@ The "Remaining active TODO" block in the 2026-04-21 entry is now empty — no ne
 
 **Session commits, top to bottom:** `910a0bd` (Case Study photos wired) → `5d211e7` (Jess after-photo reshoot) → `fa0bdf6` (Wall of Love photos + dark-theme glass fix + meta-line contrast fix).
 
+### Pivot: from polish to alpha-coach discovery — PN directory scraper shipped
+
+With the landing page in a shape Lance is genuinely happy with, the conversation pivoted to GTM. Core question: "Where do I focus now that the page is up?" — and within that, "I need 10-12 coaches to talk to about whether we're building the right thing before I start building." The strategy doc says Channel Zero is Precision Nutrition, but PN's public [certified-coach-directory](https://www.precisionnutrition.com/certified-coach-directory) is designed for consumers finding a coach, not for bulk outreach list-building. First question: is it actually usable as an ICP source?
+
+**First investigation was sloppy.** Initial pass with WebFetch returned summary-level "here's what the page does" responses, not the actual coach cards, and I reported back that the directory was "not a scraping target" and that emails were "sparse and inconsistent." Lance called it — he'd searched California in his own browser and seen ~20 coaches per page with emails on almost every one. Second-pass investigation with Playwright confirmed: California alone returns **1,120 coaches**, paginated 20 per page, and virtually every card has an email. Emails are Cloudflare-obfuscated in raw HTML (`<span class="__cf_email__" data-cfemail="...">`) but trivially decodable — first byte is the XOR key, rest XORs back to ASCII. Cloudflare's client-side JS rewrites the same markup into plain `mailto:` links on page load, so the dataset is identical whether you scrape raw HTML + decode, or drive a real browser. Raw-HTTP + decode is 10× faster.
+
+**Scraper at [scripts/scrapers/pn-directory/scrape.mjs](../scripts/scrapers/pn-directory/scrape.mjs).** Node, SQLite (better-sqlite3), 8 parallel workers with 0-200ms jitter, upserts on `(name, scrape_state, scrape_country)`. `scrape_log` table makes `--resume` cheap. Per-coach fields: name, cert level, specialties free-text, business name, city/state parsed from location string, `location_raw` preserved whole (some coaches stuff street addresses in the location field — data quality issue at PN's end, not a parser bug), website URL, decoded email, directory `data-id`. Also added `.playwright-mcp/` and `scripts/scrapers/**/data/` to `.gitignore` so the local DB never lands in the repo. README at [scripts/scrapers/pn-directory/README.md](../scripts/scrapers/pn-directory/README.md) has ready-to-run SQL for the filtering views Lance will actually want.
+
+**Full US scrape ran in 99.3s.** Results:
+
+| Metric | Count |
+|---|---|
+| Total US coaches | 10,192 |
+| With email | 10,169 (99.8%) |
+| With website | 4,524 (44.4%) |
+| With both | 4,509 |
+
+By cert level: Level 1 NC 8,743 · ProCoach 741 · Level 2 381 · Level 1 SSRC 327. Top states: CA 1,112 · TX 774 · NY 696 · FL 655 · MA 365. Canada and international scraping work the same way — not run yet because US is enough for the first validation cohort.
+
+**Filter priorities for the 10-12 validation conversations** (Lance's decision on which to pull first):
+
+1. **Level 2 + has website + online-coaching specialty** → ~150-250 rows, highest-ICP, self-selected for "serious about business."
+2. **Level 2 OR ProCoach + has email** → ~1,100 rows, quality-filtered but wider net.
+3. **Level 1 NC with "online" / "strength" in specialties + has website** → bigger pool for follow-up rounds.
+
+**Meta-note for future sessions.** The WebFetch → "not a scraping target" mistake was a real blunder — I bailed on investigation when the first tool returned summary-level output, instead of cross-checking against what Lance could obviously see in his browser. Lance's frustration was warranted. The fix is to never trust a single fetch when the user is asserting something different from their own screen. Playwright (via MCP) for real-browser verification should be the default when investigating live rendered sites, not the tool of last resort.
+
+**Session commits (scraper addition):** `18db023` (scraper + README + gitignores + better-sqlite3 devDep).
+
+### What's next — revised
+
+Original "What's next" list above is now partially stale. Updated priorities:
+
+- **Pull the Level 2 + website shortlist** from the scraped DB, scan it by hand, pick 30-50 coaches whose specialties + business name match the ICP. This is a Lance-judgment task.
+- **Draft the outreach email** — not a sales pitch, a validation ask: "I'm a PN insider building a tool for coaches like you. 30 minutes of your brain, not your money. In exchange I'll run one of your best transformations through the tool and send you the output." That last line is the hook.
+- **Decide outreach mechanics** — personal Gmail + hand-merge (looks warm, slow) vs. Mailchimp / Instantly (faster, looks cold). Strong lean toward hand-merge for the first 30-50.
+- **Instagram enrichment pass** — optional second script that visits each coach's website, regexes `instagram.com/[handle]` out of the contact/about pages, adds it to the DB. Lets Lance follow coaches before emailing, which warms the outreach. Not built yet; trivial to add when needed.
+- **Still deferred:** template-filling system scoping, editing-model scoping, mobile polish on Case Study + Wall at 375px with the real photos.
+
 ## 2026-04-21
 
 ### Wall of Love + Case Study depth passes — done
