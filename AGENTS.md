@@ -14,6 +14,8 @@ Strategy, PRD, product context, mindset, and research briefs live in `docs/`. St
 
 When Lance asks you to log progress (daily notes, recap, "add to progress"), append a dated entry to [`docs/progress.md`](docs/progress.md) — newest on top, using the format shown in that file.
 
+When working on PN directory scraping, website enrichment, outreach batches, CSV exports, or the local `/outreach` dashboard, read [`docs/outreach.md`](docs/outreach.md) first.
+
 # Design context
 
 @.impeccable.md

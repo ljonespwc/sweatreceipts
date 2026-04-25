@@ -14,6 +14,15 @@ Format:
 
 ---
 
+## 2026-04-25
+
+### PN outreach dashboard + docs
+
+- Shipped the local `/outreach` workbench for reviewing PN coach leads, filtering enriched candidates, editing outreach status/priority/notes, running shallow homepage enrichment, queueing daily batches, and exporting CSVs. No Resend sending is wired into this dashboard.
+- Added the local outreach data layer around the PN SQLite scrape: `coach_enrichment`, `outreach_state`, `clean_coaches`, and `outreach_candidates`, plus shared Next-side helpers under `src/lib/pn-outreach/`.
+- Added [`docs/outreach.md`](outreach.md) as the source-of-truth guide for PN scraping, enrichment, dashboard workflow, daily batches, known gotchas, and future Resend considerations. `AGENTS.md` and the docs index now point future agents there.
+- Verified lint and production build. Build needed network access for Google Fonts. Browser-tested `/outreach`, status persistence, single-coach enrichment, filtered live-site view, and CSV export.
+
 ## 2026-04-22
 
 ### AI photos wired into Case Study + Wall of Love

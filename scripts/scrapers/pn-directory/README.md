@@ -23,6 +23,35 @@ node scripts/scrapers/pn-directory/scrape.mjs --resume
 
 Output: `scripts/scrapers/pn-directory/data/pn-coaches.db` (gitignored).
 
+## Outreach workflow
+
+The scraper stores the raw PN directory data. The outreach scripts add a clean
+working layer without deleting the raw scrape.
+
+```bash
+# Add enrichment/outreach tables + clean views
+node scripts/scrapers/pn-directory/setup-outreach.mjs
+
+# Check a small number of websites first
+node scripts/scrapers/pn-directory/enrich-websites.mjs --limit 50
+
+# Export today's reviewable outreach batch
+node scripts/scrapers/pn-directory/daily-batch.mjs --limit 50
+```
+
+`setup-outreach.mjs` adds:
+
+- `coach_enrichment` — homepage status, title/meta, hero/services text,
+  simple keyword signals, social links, booking links.
+- `outreach_state` — priority, status, batch date, contact notes.
+- `clean_coaches` — raw coach data without messy city/address fields.
+- `outreach_candidates` — one row per email, joined to enrichment + outreach
+  state.
+
+The enrichment script only checks the homepage. It does not crawl full sites or
+send email. The daily batch script marks selected rows as `queued` and writes a
+CSV to `scripts/scrapers/pn-directory/data/batches/`.
+
 ## Schema
 
 ```sql

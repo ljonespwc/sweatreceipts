@@ -1,0 +1,570 @@
+import Database from "better-sqlite3";
+import { join } from "node:path";
+import type { WebsiteEnrichment } from "./enrichment";
+
+const DB_PATH = join(process.cwd(), "scripts", "scrapers", "pn-directory", "data", "pn-coaches.db");
+
+export const STATUSES = ["new", "queued", "sent", "replied", "skip"] as const;
+export const CERT_LEVELS = ["Level 2", "ProCoach", "Level 1 SSRC", "Level 1 NC"] as const;
+export const WEBSITE_STATUSES = ["live", "dead", "timeout", "parked", "invalid"] as const;
+export const SIGNALS = ["online_coaching", "nutrition", "strength", "weight_loss", "body_recomp", "transformation", "booking"] as const;
+
+export type OutreachStatus = (typeof STATUSES)[number];
+
+export type OutreachCandidate = {
+  id: number;
+  name: string;
+  cert_level: string | null;
+  specialties: string | null;
+  business_name: string | null;
+  state: string | null;
+  country: string | null;
+  website: string | null;
+  email: string;
+  website_status: string | null;
+  http_status: number | null;
+  final_url: string | null;
+  page_title: string | null;
+  meta_description: string | null;
+  hero_text: string | null;
+  services_text: string | null;
+  homepage_focus: string | null;
+  detected_signals: string | null;
+  social_links: string | null;
+  booking_links: string | null;
+  checked_at: string | null;
+  priority: number;
+  outreach_status: OutreachStatus;
+  priority_reason: string | null;
+  batch_date: string | null;
+  last_contacted_at: string | null;
+  notes: string | null;
+  skip_reason: string | null;
+};
+
+export type OutreachFilters = {
+  status?: string;
+  cert?: string;
+  websiteStatus?: string;
+  state?: string;
+  country?: string;
+  signal?: string;
+  minPriority?: number;
+  limit: number;
+};
+
+export type DashboardCounts = {
+  total: number;
+  enriched: number;
+  live: number;
+  queued: number;
+  sent: number;
+  replied: number;
+  skipped: number;
+};
+
+type CountRow = Record<string, number>;
+
+export function isLocalOutreachEnabled() {
+  return process.env.NODE_ENV === "development" || process.env.ENABLE_LOCAL_OUTREACH === "true";
+}
+
+export function assertLocalOutreach() {
+  if (!isLocalOutreachEnabled()) {
+    throw new Error("Outreach dashboard is local-only.");
+  }
+}
+
+export function openOutreachDb() {
+  const db = new Database(DB_PATH);
+  db.pragma("journal_mode = WAL");
+  return db;
+}
+
+export function ensureOutreachSchema(db = openOutreachDb()) {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS coach_enrichment (
+      coach_id INTEGER PRIMARY KEY REFERENCES coaches(id) ON DELETE CASCADE,
+      raw_website TEXT,
+      normalized_website TEXT,
+      website_status TEXT,
+      http_status INTEGER,
+      final_url TEXT,
+      page_title TEXT,
+      meta_description TEXT,
+      detected_signals TEXT,
+      social_links TEXT,
+      booking_links TEXT,
+      response_ms INTEGER,
+      checked_at TEXT,
+      error TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS outreach_state (
+      coach_id INTEGER PRIMARY KEY REFERENCES coaches(id) ON DELETE CASCADE,
+      priority INTEGER NOT NULL DEFAULT 0,
+      priority_reason TEXT,
+      status TEXT NOT NULL DEFAULT 'new'
+        CHECK (status IN ('new', 'queued', 'sent', 'replied', 'skip')),
+      batch_date TEXT,
+      last_contacted_at TEXT,
+      notes TEXT,
+      skip_reason TEXT,
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_enrichment_status ON coach_enrichment(website_status);
+    CREATE INDEX IF NOT EXISTS idx_enrichment_checked ON coach_enrichment(checked_at);
+    CREATE INDEX IF NOT EXISTS idx_outreach_status ON outreach_state(status);
+    CREATE INDEX IF NOT EXISTS idx_outreach_priority ON outreach_state(priority DESC);
+
+    CREATE VIEW IF NOT EXISTS clean_coaches AS
+      SELECT
+        id,
+        name,
+        cert_level,
+        specialties,
+        business_name,
+        scrape_state AS state,
+        scrape_country AS country,
+        website,
+        email,
+        directory_data_id,
+        scraped_at
+      FROM coaches;
+  `);
+
+  for (const [column, type] of [
+    ["hero_text", "TEXT"],
+    ["services_text", "TEXT"],
+    ["homepage_focus", "TEXT"],
+  ]) {
+    const columns = db.prepare<{ name: string }>("PRAGMA table_info(coach_enrichment)").all();
+    if (!columns.some((row) => row.name === column)) {
+      db.exec(`ALTER TABLE coach_enrichment ADD COLUMN ${column} ${type}`);
+    }
+  }
+
+  db.exec(`
+    DROP VIEW IF EXISTS outreach_candidates;
+    CREATE VIEW outreach_candidates AS
+      WITH ranked AS (
+        SELECT
+          c.id,
+          c.name,
+          c.cert_level,
+          c.specialties,
+          c.business_name,
+          c.state,
+          c.country,
+          c.website,
+          lower(trim(c.email)) AS email,
+          e.website_status,
+          e.http_status,
+          e.final_url,
+          e.page_title,
+          e.meta_description,
+          e.hero_text,
+          e.services_text,
+          e.homepage_focus,
+          e.detected_signals,
+          e.social_links,
+          e.booking_links,
+          e.checked_at,
+          COALESCE(o.priority, 0) AS priority,
+          COALESCE(o.status, 'new') AS outreach_status,
+          o.priority_reason,
+          o.batch_date,
+          o.last_contacted_at,
+          o.notes,
+          o.skip_reason,
+          ROW_NUMBER() OVER (
+            PARTITION BY lower(trim(c.email))
+            ORDER BY
+              CASE c.cert_level
+                WHEN 'Level 2' THEN 1
+                WHEN 'ProCoach' THEN 2
+                WHEN 'Level 1 SSRC' THEN 3
+                WHEN 'Level 1 NC' THEN 4
+                ELSE 5
+              END,
+              CASE WHEN c.website IS NOT NULL THEN 0 ELSE 1 END,
+              c.id
+          ) AS email_rank
+        FROM clean_coaches c
+        LEFT JOIN coach_enrichment e ON e.coach_id = c.id
+        LEFT JOIN outreach_state o ON o.coach_id = c.id
+        WHERE c.email IS NOT NULL
+          AND trim(c.email) != ''
+          AND c.country IN ('United States', 'Canada')
+      )
+      SELECT *
+      FROM ranked
+      WHERE email_rank = 1;
+  `);
+
+  return db;
+}
+
+export function parseArray(value: string | null | undefined) {
+  try {
+    const parsed = JSON.parse(value ?? "[]");
+    return Array.isArray(parsed) ? parsed.map(String) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function scoreCandidate(row: OutreachCandidate) {
+  const signals = parseArray(row.detected_signals);
+  const socialLinks = parseArray(row.social_links);
+  const bookingLinks = parseArray(row.booking_links);
+  let score = row.cert_level === "Level 2"
+    ? 40
+    : row.cert_level === "ProCoach"
+      ? 32
+      : row.cert_level === "Level 1 SSRC"
+        ? 20
+        : row.cert_level === "Level 1 NC"
+          ? 16
+          : 0;
+  const reasons = [row.cert_level].filter(Boolean) as string[];
+
+  if (row.website_status === "live") {
+    score += 25;
+    reasons.push("live website");
+  }
+  if (bookingLinks.length) {
+    score += 18;
+    reasons.push("booking link");
+  }
+  if (socialLinks.length) {
+    score += 10;
+    reasons.push("social link");
+  }
+
+  const matched = signals.filter((signal) =>
+    ["online_coaching", "strength", "body_recomp", "transformation"].includes(signal),
+  );
+  score += matched.length * 8;
+  if (matched.length) reasons.push(`signals: ${matched.join(", ")}`);
+
+  if (/@(gmail|icloud|me|outlook|hotmail|yahoo)\./i.test(row.email)) {
+    score += 4;
+    reasons.push("personal email");
+  }
+
+  return { score, reasons: reasons.join("; ") };
+}
+
+export function readFilters(searchParams: Record<string, string | string[] | undefined>): OutreachFilters {
+  const value = (key: string) => {
+    const raw = searchParams[key];
+    return Array.isArray(raw) ? raw[0] : raw;
+  };
+  const limit = Math.min(Math.max(Number(value("limit") ?? 100), 25), 250);
+  const minPriority = value("minPriority") ? Number(value("minPriority")) : undefined;
+
+  return {
+    status: value("status") || undefined,
+    cert: value("cert") || undefined,
+    websiteStatus: value("websiteStatus") || undefined,
+    state: value("state") || undefined,
+    country: value("country") || undefined,
+    signal: value("signal") || undefined,
+    minPriority: Number.isFinite(minPriority) ? minPriority : undefined,
+    limit,
+  };
+}
+
+function filteredWhere(filters: OutreachFilters) {
+  const clauses: string[] = [];
+  const params: Record<string, string | number> = {};
+
+  if (filters.status) {
+    clauses.push("outreach_status = @status");
+    params.status = filters.status;
+  }
+  if (filters.cert) {
+    clauses.push("cert_level = @cert");
+    params.cert = filters.cert;
+  }
+  if (filters.websiteStatus) {
+    clauses.push("website_status = @websiteStatus");
+    params.websiteStatus = filters.websiteStatus;
+  }
+  if (filters.state) {
+    clauses.push("state = @state");
+    params.state = filters.state;
+  }
+  if (filters.country) {
+    clauses.push("country = @country");
+    params.country = filters.country;
+  }
+  if (filters.signal) {
+    clauses.push("detected_signals LIKE @signal");
+    params.signal = `%"${filters.signal}"%`;
+  }
+  if (filters.minPriority) {
+    clauses.push("priority >= @minPriority");
+    params.minPriority = filters.minPriority;
+  }
+
+  return {
+    where: clauses.length ? `WHERE ${clauses.join(" AND ")}` : "",
+    params,
+  };
+}
+
+export function getDashboardData(filters: OutreachFilters) {
+  assertLocalOutreach();
+  const db = ensureOutreachSchema();
+  try {
+    const counts = db.prepare<DashboardCounts>(`
+      SELECT
+        COUNT(*) AS total,
+        SUM(CASE WHEN checked_at IS NOT NULL THEN 1 ELSE 0 END) AS enriched,
+        SUM(CASE WHEN website_status = 'live' THEN 1 ELSE 0 END) AS live,
+        SUM(CASE WHEN outreach_status = 'queued' THEN 1 ELSE 0 END) AS queued,
+        SUM(CASE WHEN outreach_status = 'sent' THEN 1 ELSE 0 END) AS sent,
+        SUM(CASE WHEN outreach_status = 'replied' THEN 1 ELSE 0 END) AS replied,
+        SUM(CASE WHEN outreach_status = 'skip' THEN 1 ELSE 0 END) AS skipped
+      FROM outreach_candidates
+    `).get() ?? { total: 0, enriched: 0, live: 0, queued: 0, sent: 0, replied: 0, skipped: 0 };
+
+    const states = db.prepare<{ state: string }>(`
+      SELECT DISTINCT state
+      FROM outreach_candidates
+      WHERE state IS NOT NULL AND state != ''
+      ORDER BY state
+    `).all().map((row) => row.state);
+
+    const countries = db.prepare<{ country: string }>(`
+      SELECT DISTINCT country
+      FROM outreach_candidates
+      WHERE country IS NOT NULL AND country != ''
+      ORDER BY country
+    `).all().map((row) => row.country);
+
+    const { where, params } = filteredWhere(filters);
+    const candidates = db.prepare<OutreachCandidate>(`
+      SELECT *
+      FROM outreach_candidates
+      ${where}
+      ORDER BY
+        priority DESC,
+        CASE cert_level
+          WHEN 'Level 2' THEN 1
+          WHEN 'ProCoach' THEN 2
+          WHEN 'Level 1 SSRC' THEN 3
+          WHEN 'Level 1 NC' THEN 4
+          ELSE 5
+        END,
+        id
+      LIMIT @limit
+    `).all({ ...params, limit: filters.limit });
+
+    const filteredCount = db.prepare<CountRow>(`
+      SELECT COUNT(*) AS count
+      FROM outreach_candidates
+      ${where}
+    `).get(params)?.count ?? 0;
+
+    return { counts, states, countries, candidates, filteredCount };
+  } finally {
+    db.close();
+  }
+}
+
+export function getCandidatesForExport(filters: OutreachFilters) {
+  assertLocalOutreach();
+  const db = ensureOutreachSchema();
+  try {
+    const { where, params } = filteredWhere({ ...filters, limit: 250 });
+    return db.prepare<OutreachCandidate>(`
+      SELECT *
+      FROM outreach_candidates
+      ${where}
+      ORDER BY priority DESC, id
+      LIMIT 1000
+    `).all(params);
+  } finally {
+    db.close();
+  }
+}
+
+export function upsertEnrichment(coachId: number, result: WebsiteEnrichment) {
+  assertLocalOutreach();
+  const db = ensureOutreachSchema();
+  try {
+    db.prepare(`
+      INSERT INTO coach_enrichment (
+        coach_id, raw_website, normalized_website, website_status, http_status,
+        final_url, page_title, meta_description, hero_text, services_text,
+        homepage_focus, detected_signals, social_links, booking_links,
+        response_ms, checked_at, error
+      )
+      VALUES (
+        @coach_id, @raw_website, @normalized_website, @website_status, @http_status,
+        @final_url, @page_title, @meta_description, @hero_text, @services_text,
+        @homepage_focus, @detected_signals, @social_links, @booking_links,
+        @response_ms, datetime('now'), @error
+      )
+      ON CONFLICT(coach_id) DO UPDATE SET
+        raw_website = excluded.raw_website,
+        normalized_website = excluded.normalized_website,
+        website_status = excluded.website_status,
+        http_status = excluded.http_status,
+        final_url = excluded.final_url,
+        page_title = excluded.page_title,
+        meta_description = excluded.meta_description,
+        hero_text = excluded.hero_text,
+        services_text = excluded.services_text,
+        homepage_focus = excluded.homepage_focus,
+        detected_signals = excluded.detected_signals,
+        social_links = excluded.social_links,
+        booking_links = excluded.booking_links,
+        response_ms = excluded.response_ms,
+        checked_at = datetime('now'),
+        error = excluded.error
+    `).run({ coach_id: coachId, ...result });
+  } finally {
+    db.close();
+  }
+}
+
+export function getCoachWebsite(coachId: number) {
+  assertLocalOutreach();
+  const db = ensureOutreachSchema();
+  try {
+    return db.prepare<{ website: string | null }>(`
+      SELECT website FROM coaches WHERE id = ?
+    `).get(coachId)?.website ?? null;
+  } finally {
+    db.close();
+  }
+}
+
+export function getNextUnenriched(limit: number) {
+  assertLocalOutreach();
+  const db = ensureOutreachSchema();
+  try {
+    return db.prepare<{ id: number; website: string | null }>(`
+      SELECT c.id, c.website
+      FROM coaches c
+      LEFT JOIN coach_enrichment e ON e.coach_id = c.id
+      WHERE c.email IS NOT NULL
+        AND c.website IS NOT NULL
+        AND c.scrape_country IN ('United States', 'Canada')
+        AND e.checked_at IS NULL
+      ORDER BY
+        CASE c.cert_level
+          WHEN 'Level 2' THEN 1
+          WHEN 'ProCoach' THEN 2
+          WHEN 'Level 1 SSRC' THEN 3
+          WHEN 'Level 1 NC' THEN 4
+          ELSE 5
+        END,
+        c.id
+      LIMIT ?
+    `).all(limit);
+  } finally {
+    db.close();
+  }
+}
+
+export function updateOutreachState({
+  coachId,
+  status,
+  priority,
+  notes,
+  skipReason,
+}: {
+  coachId: number;
+  status: OutreachStatus;
+  priority: number;
+  notes: string;
+  skipReason: string;
+}) {
+  assertLocalOutreach();
+  const db = ensureOutreachSchema();
+  try {
+    db.prepare(`
+      INSERT INTO outreach_state (
+        coach_id, priority, status, notes, skip_reason, last_contacted_at, updated_at
+      )
+      VALUES (
+        @coachId, @priority, @status, @notes, @skipReason,
+        CASE WHEN @status = 'sent' THEN datetime('now') ELSE NULL END,
+        datetime('now')
+      )
+      ON CONFLICT(coach_id) DO UPDATE SET
+        priority = excluded.priority,
+        status = excluded.status,
+        notes = excluded.notes,
+        skip_reason = excluded.skip_reason,
+        last_contacted_at = CASE
+          WHEN excluded.status = 'sent' AND outreach_state.last_contacted_at IS NULL
+          THEN datetime('now')
+          ELSE outreach_state.last_contacted_at
+        END,
+        updated_at = datetime('now')
+    `).run({ coachId, priority, status, notes, skipReason });
+  } finally {
+    db.close();
+  }
+}
+
+export function createDailyBatch(limit = 50, date = new Date().toISOString().slice(0, 10)) {
+  assertLocalOutreach();
+  const db = ensureOutreachSchema();
+  try {
+    db.prepare(`
+      UPDATE outreach_state
+      SET status = 'new', batch_date = NULL, updated_at = datetime('now')
+      WHERE status = 'queued' AND batch_date = ?
+    `).run(date);
+
+    const rows = db.prepare<OutreachCandidate>(`
+      SELECT *
+      FROM outreach_candidates
+      WHERE outreach_status = 'new'
+        AND email IS NOT NULL
+        AND website IS NOT NULL
+        AND website_status = 'live'
+      ORDER BY
+        CASE cert_level
+          WHEN 'Level 2' THEN 1
+          WHEN 'ProCoach' THEN 2
+          WHEN 'Level 1 SSRC' THEN 3
+          WHEN 'Level 1 NC' THEN 4
+          ELSE 5
+        END,
+        id
+    `).all();
+
+    const selected = rows
+      .map((row) => ({ row, ...scoreCandidate(row) }))
+      .sort((a, b) => b.score - a.score || a.row.id - b.row.id)
+      .slice(0, limit);
+
+    const queue = db.prepare(`
+      INSERT INTO outreach_state (coach_id, priority, priority_reason, status, batch_date, updated_at)
+      VALUES (?, ?, ?, 'queued', ?, datetime('now'))
+      ON CONFLICT(coach_id) DO UPDATE SET
+        priority = excluded.priority,
+        priority_reason = excluded.priority_reason,
+        status = 'queued',
+        batch_date = excluded.batch_date,
+        updated_at = datetime('now')
+      WHERE outreach_state.status = 'new'
+    `);
+    const tx = db.transaction(() => {
+      for (const item of selected) queue.run(item.row.id, item.score, item.reasons, date);
+    });
+    tx();
+    return selected.length;
+  } finally {
+    db.close();
+  }
+}
