@@ -16,6 +16,12 @@ When Lance asks you to log progress (daily notes, recap, "add to progress"), app
 
 When working on PN directory scraping, website enrichment, outreach batches, CSV exports, or the local `/outreach` dashboard, read [`docs/outreach.md`](docs/outreach.md) first.
 
+# Optional GStack Skills
+
+GStack is installed globally for Codex as an optional skill pack, with namespaced skills such as `gstack-qa`, `gstack-ship`, and `gstack-land-and-deploy`.
+
+Use these skills when Lance explicitly asks for them or when they clearly fit the task. They are helpers, not project requirements. Do not enable GStack team mode, auto-upgrade hooks, or repo-required workflow changes without Lance asking first.
+
 # Design context
 
 @.impeccable.md
