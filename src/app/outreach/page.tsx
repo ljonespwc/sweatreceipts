@@ -7,6 +7,7 @@ import {
   readFilters,
   type OutreachFilters,
 } from "@/lib/pn-outreach/db";
+import { isGmailConnected } from "@/lib/pn-outreach/gmail";
 import { enrichNextBatch } from "./actions";
 import { OutreachTable } from "./outreach-table";
 
@@ -40,6 +41,36 @@ function returnToFrom(filters: OutreachFilters) {
   }
   const query = params.toString();
   return query ? `/outreach?${query}` : "/outreach";
+}
+
+function searchParam(params: Record<string, string | string[] | undefined>, key: string) {
+  const value = params[key];
+  return Array.isArray(value) ? value[0] : value;
+}
+
+function gmailNotice(params: Record<string, string | string[] | undefined>) {
+  const gmail = searchParam(params, "gmail");
+  const drafts = searchParam(params, "gmailDrafts");
+  const draftCount = Number(searchParam(params, "gmailDraftCount") ?? 0);
+  const sync = searchParam(params, "gmailSync");
+  const syncChecked = Number(searchParam(params, "gmailSyncChecked") ?? 0);
+  const syncSent = Number(searchParam(params, "gmailSyncSent") ?? 0);
+  const syncReplied = Number(searchParam(params, "gmailSyncReplied") ?? 0);
+  const error = searchParam(params, "gmailError");
+
+  if (gmail === "connected") return { tone: "good" as const, text: "Gmail connected" };
+  if (gmail === "needs_auth") return { tone: "warn" as const, text: "Connect Gmail first" };
+  if (drafts === "created") {
+    const noun = draftCount === 1 ? "draft" : "drafts";
+    return { tone: "good" as const, text: `Created ${draftCount} Gmail ${noun}` };
+  }
+  if (sync === "done") {
+    return { tone: "good" as const, text: `Synced ${syncChecked}: ${syncSent} sent, ${syncReplied} replied` };
+  }
+  if (error === "missing_config") return { tone: "bad" as const, text: "Gmail env is missing" };
+  if (error === "sync_failed") return { tone: "bad" as const, text: "Gmail sync failed" };
+  if (error) return { tone: "bad" as const, text: "Gmail draft setup failed" };
+  return undefined;
 }
 
 function Select({
@@ -134,6 +165,7 @@ export default async function OutreachPage({ searchParams }: PageProps) {
   const data = getDashboardData(filters);
   const returnTo = returnToFrom(filters);
   const uncheckedCount = Math.max(0, data.counts.total - data.counts.enriched);
+  const gmailConnected = await isGmailConnected();
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#f6f8fb] text-slate-950">
@@ -162,7 +194,15 @@ export default async function OutreachPage({ searchParams }: PageProps) {
 
           <div className="grid h-[calc(100vh-72px)] min-h-[680px] grid-cols-[220px_minmax(900px,1fr)] overflow-hidden">
             <FilterRail filters={filters} data={data} />
-            <OutreachTable candidates={data.candidates} filters={filters} counts={data.counts} filteredCount={data.filteredCount} />
+            <OutreachTable
+              candidates={data.candidates}
+              filters={filters}
+              counts={data.counts}
+              filteredCount={data.filteredCount}
+              returnTo={returnTo}
+              isGmailConnected={gmailConnected}
+              gmailNotice={gmailNotice(params)}
+            />
           </div>
       </section>
     </main>

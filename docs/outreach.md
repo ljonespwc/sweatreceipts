@@ -14,7 +14,7 @@ It is not a production SaaS feature. It is not an automated email sender yet. It
 - Check whether their websites are live.
 - Capture shallow homepage evidence when useful, without making that the main review job.
 - Track outreach state.
-- Select filtered rows for future Gmail draft creation.
+- Select filtered rows for Gmail draft creation.
 
 ## Current State
 
@@ -51,6 +51,7 @@ The outreach setup adds:
 
 - `coach_enrichment` — one row per coach with website/homepage findings.
 - `outreach_state` — one row per coach with status, priority, notes, skip reason, and batch/contact fields.
+- `gmail_outreach` — one row per coach once a Gmail draft is created, storing the Gmail draft/thread IDs and sent/replied sync timestamps.
 - `clean_coaches` — a simplified view that hides messy city/address fields.
 - `outreach_candidates` — a deduped-by-email view joined to enrichment and outreach state.
 
@@ -79,6 +80,17 @@ Key `outreach_state` fields:
 - `last_contacted_at`
 - `notes`
 - `skip_reason`
+
+Key `gmail_outreach` fields:
+
+- `draft_id`
+- `thread_id`
+- `to_email`
+- `subject`
+- `draft_created_at`
+- `sent_at`
+- `replied_at`
+- `last_synced_at`
 
 ## Scripts
 
@@ -135,7 +147,9 @@ The dashboard shows:
   - None in the normal scan flow.
 - Batch actions:
   - Enrich next 100.
-  - Select rows for future Gmail draft creation. The Gmail action is visible but disabled until Gmail is wired up.
+  - Connect Gmail locally.
+  - Create Gmail drafts from selected rows after Lance confirms the action.
+  - Sync tracked Gmail threads after Lance confirms the action.
 
 Dashboard implementation:
 
@@ -196,8 +210,8 @@ Suggested workflow:
 3. Use the website filter to separate `Unchecked`, `Live`, and `Dead/Failed`.
 4. Scan the center list for coach name, email, certification, location, website, and status.
 5. Select visible rows with the checkboxes.
-6. Later, when Gmail drafts are connected, use the selected rows to bulk-create reviewed Gmail drafts from the standard outreach message.
-7. Mark rows `sent` or `replied` manually as the real outreach progresses.
+6. Click `Create Gmail drafts`, confirm the browser prompt, then review the drafts in Gmail before sending.
+7. Click `Sync Gmail` after sending/replies happen to update tracked `Sent` and `Replied` statuses.
 
 Do not turn on automated sending until the manual workflow has produced a few good batches.
 
@@ -221,13 +235,46 @@ Keep it safe:
 - Slow down if bounces, delivery warnings, or spam signals appear.
 - Mark `sent` or `replied` manually in the dashboard after the real action happens.
 
+## Gmail Drafts
+
+The outreach dashboard can create Gmail drafts directly from selected rows. It does not send email.
+
+Local env vars:
+
+```text
+GOOGLE_GMAIL_CLIENT_ID=
+GOOGLE_GMAIL_CLIENT_SECRET=
+GOOGLE_GMAIL_REDIRECT_URI=http://localhost:3000/outreach/gmail/callback
+```
+
+Add this authorized redirect URI to the Google OAuth client:
+
+```text
+http://localhost:3000/outreach/gmail/callback
+```
+
+The token is stored locally in this gitignored file:
+
+```text
+scripts/scrapers/pn-directory/data/gmail-token.json
+```
+
+Use the `Connect Gmail` button once, then select rows and click `Create Gmail drafts`. The button creates drafts only after a browser confirmation. It does not send messages automatically.
+
+Draft creation stores Gmail tracking IDs in `gmail_outreach`, including the Gmail `draft_id` and `thread_id`. `Sync Gmail` reads only those tracked threads and updates local `sent_at` / `replied_at` timestamps. The dashboard then shows `Drafted`, `Sent`, or `Replied` in the row status.
+
+The Gmail OAuth scopes are intentionally narrow:
+
+- `gmail.compose` to create drafts.
+- `gmail.readonly` to read tracked threads for sent/replied status.
+
+If the token was created before `gmail.readonly` was added, reconnect Gmail so the consent screen grants the updated scope.
+
 ## Resend Status
 
 Resend is already configured for the waitlist, but the outreach dashboard does not send email.
 
 That is intentional.
-
-The outreach dashboard also does not create Gmail drafts yet. For now, the checkbox workflow only tracks local browser selection state. Future Gmail draft creation should use explicit selected rows or current filters, with review before anything is sent.
 
 Future Resend work should add:
 

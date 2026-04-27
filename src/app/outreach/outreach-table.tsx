@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import type { DashboardCounts, OutreachCandidate, OutreachFilters } from "@/lib/pn-outreach/db";
+import { createGmailDrafts, syncGmail } from "./actions";
 
 const statusLabels: Record<string, string> = {
   new: "New",
@@ -47,7 +48,9 @@ function initials(name: string) {
     .join("");
 }
 
-function statusTone(status: OutreachCandidate["outreach_status"]) {
+type PillTone = "neutral" | "good" | "warn" | "dark" | "bad";
+
+function statusTone(status: OutreachCandidate["outreach_status"]): PillTone {
   return status === "replied"
     ? "good"
     : status === "queued"
@@ -55,6 +58,13 @@ function statusTone(status: OutreachCandidate["outreach_status"]) {
       : status === "new"
         ? "dark"
         : "neutral";
+}
+
+function displayStatus(candidate: OutreachCandidate) {
+  if (candidate.gmail_replied_at) return { label: "Replied", tone: "good" as const };
+  if (candidate.gmail_sent_at) return { label: "Sent", tone: "good" as const };
+  if (candidate.gmail_draft_created_at) return { label: "Drafted", tone: "warn" as const };
+  return { label: statusLabels[candidate.outreach_status], tone: statusTone(candidate.outreach_status) };
 }
 
 function websiteLabel(candidate: OutreachCandidate) {
@@ -113,14 +123,21 @@ export function OutreachTable({
   filters,
   counts,
   filteredCount,
+  returnTo,
+  isGmailConnected,
+  gmailNotice,
 }: {
   candidates: OutreachCandidate[];
   filters: OutreachFilters;
   counts: DashboardCounts;
   filteredCount: number;
+  returnTo: string;
+  isGmailConnected: boolean;
+  gmailNotice?: { tone: "good" | "warn" | "bad"; text: string };
 }) {
   const [selectedIds, setSelectedIds] = useState<Set<number>>(() => new Set());
   const visibleIds = useMemo(() => candidates.map((candidate) => candidate.id), [candidates]);
+  const selectedIdList = useMemo(() => [...selectedIds], [selectedIds]);
   const visibleSelectedCount = visibleIds.filter((id) => selectedIds.has(id)).length;
   const allVisibleSelected = visibleIds.length > 0 && visibleSelectedCount === visibleIds.length;
 
@@ -148,25 +165,75 @@ export function OutreachTable({
     });
   }
 
+  function confirmDraftCreation(event: FormEvent<HTMLFormElement>) {
+    if (!selectedIdList.length) {
+      event.preventDefault();
+      return;
+    }
+
+    const noun = selectedIdList.length === 1 ? "coach" : "coaches";
+    const ok = window.confirm(`Create Gmail drafts for ${selectedIdList.length} selected ${noun}? Nothing will be sent.`);
+    if (!ok) event.preventDefault();
+  }
+
+  function confirmGmailSync(event: FormEvent<HTMLFormElement>) {
+    const ok = window.confirm("Read tracked Gmail threads to update Sent and Replied status? This only checks threads created from this dashboard.");
+    if (!ok) event.preventDefault();
+  }
+
   return (
     <section className="min-w-0">
       <div className="flex h-14 items-center justify-between border-b border-slate-200 bg-white">
         <StatusTabs filters={filters} counts={counts} />
         <div className="flex items-center gap-3 px-4 text-sm text-slate-500">
+          {gmailNotice ? (
+            <span className={`rounded-full border px-2.5 py-1 text-xs font-bold ${
+              gmailNotice.tone === "good"
+                ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                : gmailNotice.tone === "bad"
+                  ? "border-red-200 bg-red-50 text-red-700"
+                  : "border-amber-200 bg-amber-50 text-amber-800"
+            }`}>
+              {gmailNotice.text}
+            </span>
+          ) : null}
           <span>
             Showing <strong className="text-slate-800">{candidates.length}</strong> of <strong className="text-slate-800">{filteredCount}</strong>
           </span>
           <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">
             {visibleSelectedCount} selected
           </span>
-          <button
-            type="button"
-            disabled
-            title="Gmail drafts are not wired up yet."
-            className="h-9 rounded-md border border-slate-300 bg-slate-100 px-3 text-xs font-bold text-slate-400"
-          >
-            Create Gmail drafts
-          </button>
+          {isGmailConnected ? (
+            <>
+              <form action={syncGmail} onSubmit={confirmGmailSync}>
+                <input type="hidden" name="returnTo" value={returnTo} />
+                <button
+                  title="Read tracked Gmail threads and update sent/replied status."
+                  className="h-9 rounded-md border border-slate-300 bg-white px-3 text-xs font-bold text-slate-800 transition hover:border-blue-500 hover:text-blue-700"
+                >
+                  Sync Gmail
+                </button>
+              </form>
+              <form action={createGmailDrafts} onSubmit={confirmDraftCreation}>
+                <input type="hidden" name="returnTo" value={returnTo} />
+                <input type="hidden" name="selectedIds" value={JSON.stringify(selectedIdList)} />
+                <button
+                  disabled={!selectedIdList.length}
+                  title={selectedIdList.length ? "Create Gmail drafts for selected rows. Nothing will be sent." : "Select rows first."}
+                  className="h-9 rounded-md border border-slate-300 bg-white px-3 text-xs font-bold text-slate-800 transition hover:border-blue-500 hover:text-blue-700 disabled:bg-slate-100 disabled:text-slate-400 disabled:hover:border-slate-300"
+                >
+                  Create Gmail drafts
+                </button>
+              </form>
+            </>
+          ) : (
+            <a
+              href="/outreach/gmail/start"
+              className="inline-flex h-9 items-center rounded-md border border-slate-300 bg-white px-3 text-xs font-bold text-slate-800 transition hover:border-blue-500 hover:text-blue-700"
+            >
+              Connect Gmail
+            </a>
+          )}
         </div>
       </div>
 
@@ -193,6 +260,7 @@ export function OutreachTable({
             {candidates.map((candidate) => {
               const selected = selectedIds.has(candidate.id);
               const website = candidate.final_url ?? candidate.website;
+              const status = displayStatus(candidate);
               return (
                 <div
                   id={`coach-${candidate.id}`}
@@ -232,7 +300,7 @@ export function OutreachTable({
                       <span className="truncate">No website</span>
                     )}
                   </span>
-                  <span><Pill tone={statusTone(candidate.outreach_status)}>{statusLabels[candidate.outreach_status]}</Pill></span>
+                  <span><Pill tone={status.tone}>{status.label}</Pill></span>
                 </div>
               );
             })}

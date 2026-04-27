@@ -40,6 +40,14 @@ export type OutreachCandidate = {
   last_contacted_at: string | null;
   notes: string | null;
   skip_reason: string | null;
+  gmail_draft_id: string | null;
+  gmail_thread_id: string | null;
+  gmail_to_email: string | null;
+  gmail_subject: string | null;
+  gmail_draft_created_at: string | null;
+  gmail_sent_at: string | null;
+  gmail_replied_at: string | null;
+  gmail_last_synced_at: string | null;
 };
 
 export type OutreachFilters = {
@@ -65,6 +73,28 @@ export type DashboardCounts = {
 };
 
 type CountRow = Record<string, number>;
+
+export type GmailDraftRecord = {
+  coachId: number;
+  draftId: string;
+  threadId: string;
+  toEmail: string;
+  subject: string;
+};
+
+export type GmailTrackedThread = {
+  coach_id: number;
+  thread_id: string;
+  to_email: string;
+  sent_at: string | null;
+  replied_at: string | null;
+};
+
+export type GmailSyncRecord = {
+  coachId: number;
+  sentAt: string | null;
+  repliedAt: string | null;
+};
 
 export function isLocalOutreachEnabled() {
   return process.env.NODE_ENV === "development" || process.env.ENABLE_LOCAL_OUTREACH === "true";
@@ -114,10 +144,23 @@ export function ensureOutreachSchema(db = openOutreachDb()) {
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
+    CREATE TABLE IF NOT EXISTS gmail_outreach (
+      coach_id INTEGER PRIMARY KEY REFERENCES coaches(id) ON DELETE CASCADE,
+      draft_id TEXT,
+      thread_id TEXT NOT NULL,
+      to_email TEXT NOT NULL,
+      subject TEXT NOT NULL,
+      draft_created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      sent_at TEXT,
+      replied_at TEXT,
+      last_synced_at TEXT
+    );
+
     CREATE INDEX IF NOT EXISTS idx_enrichment_status ON coach_enrichment(website_status);
     CREATE INDEX IF NOT EXISTS idx_enrichment_checked ON coach_enrichment(checked_at);
     CREATE INDEX IF NOT EXISTS idx_outreach_status ON outreach_state(status);
     CREATE INDEX IF NOT EXISTS idx_outreach_priority ON outreach_state(priority DESC);
+    CREATE INDEX IF NOT EXISTS idx_gmail_outreach_thread ON gmail_outreach(thread_id);
 
     CREATE VIEW IF NOT EXISTS clean_coaches AS
       SELECT
@@ -179,6 +222,14 @@ export function ensureOutreachSchema(db = openOutreachDb()) {
           o.last_contacted_at,
           o.notes,
           o.skip_reason,
+          g.draft_id AS gmail_draft_id,
+          g.thread_id AS gmail_thread_id,
+          g.to_email AS gmail_to_email,
+          g.subject AS gmail_subject,
+          g.draft_created_at AS gmail_draft_created_at,
+          g.sent_at AS gmail_sent_at,
+          g.replied_at AS gmail_replied_at,
+          g.last_synced_at AS gmail_last_synced_at,
           ROW_NUMBER() OVER (
             PARTITION BY lower(trim(c.email))
             ORDER BY
@@ -195,6 +246,7 @@ export function ensureOutreachSchema(db = openOutreachDb()) {
         FROM clean_coaches c
         LEFT JOIN coach_enrichment e ON e.coach_id = c.id
         LEFT JOIN outreach_state o ON o.coach_id = c.id
+        LEFT JOIN gmail_outreach g ON g.coach_id = c.id
         WHERE c.email IS NOT NULL
           AND trim(c.email) != ''
           AND c.country IN ('United States', 'Canada')
@@ -474,6 +526,115 @@ export function getNextUnenriched(limit: number) {
         c.id
       LIMIT ?
     `).all(limit);
+  } finally {
+    db.close();
+  }
+}
+
+export function getOutreachCandidatesByIds(ids: number[]) {
+  assertLocalOutreach();
+  if (!ids.length) return [];
+
+  const db = ensureOutreachSchema();
+  try {
+    const placeholders = ids.map(() => "?").join(", ");
+    return db.prepare<OutreachCandidate>(`
+      SELECT *
+      FROM outreach_candidates
+      WHERE id IN (${placeholders})
+    `).all(...ids);
+  } finally {
+    db.close();
+  }
+}
+
+export function upsertGmailDrafts(records: GmailDraftRecord[]) {
+  assertLocalOutreach();
+  if (!records.length) return;
+
+  const db = ensureOutreachSchema();
+  try {
+    const upsert = db.prepare(`
+      INSERT INTO gmail_outreach (
+        coach_id, draft_id, thread_id, to_email, subject, draft_created_at
+      )
+      VALUES (
+        @coachId, @draftId, @threadId, @toEmail, @subject, datetime('now')
+      )
+      ON CONFLICT(coach_id) DO UPDATE SET
+        draft_id = excluded.draft_id,
+        thread_id = excluded.thread_id,
+        to_email = excluded.to_email,
+        subject = excluded.subject,
+        draft_created_at = datetime('now'),
+        last_synced_at = NULL
+    `);
+    const tx = db.transaction(() => {
+      for (const record of records) upsert.run(record);
+    });
+    tx();
+  } finally {
+    db.close();
+  }
+}
+
+export function getTrackedGmailThreads(limit = 500) {
+  assertLocalOutreach();
+  const db = ensureOutreachSchema();
+  try {
+    return db.prepare<GmailTrackedThread>(`
+      SELECT coach_id, thread_id, to_email, sent_at, replied_at
+      FROM gmail_outreach
+      WHERE thread_id IS NOT NULL AND thread_id != ''
+      ORDER BY COALESCE(last_synced_at, '1970-01-01'), draft_created_at DESC
+      LIMIT ?
+    `).all(limit);
+  } finally {
+    db.close();
+  }
+}
+
+export function updateGmailSync(records: GmailSyncRecord[]) {
+  assertLocalOutreach();
+  if (!records.length) return;
+
+  const db = ensureOutreachSchema();
+  try {
+    const updateGmail = db.prepare(`
+      UPDATE gmail_outreach
+      SET
+        sent_at = COALESCE(@sentAt, sent_at),
+        replied_at = COALESCE(@repliedAt, replied_at),
+        last_synced_at = datetime('now')
+      WHERE coach_id = @coachId
+    `);
+    const updateState = db.prepare(`
+      INSERT INTO outreach_state (coach_id, status, last_contacted_at, updated_at)
+      VALUES (
+        @coachId,
+        CASE WHEN @repliedAt IS NOT NULL THEN 'replied' ELSE 'sent' END,
+        @sentAt,
+        datetime('now')
+      )
+      ON CONFLICT(coach_id) DO UPDATE SET
+        status = CASE
+          WHEN @repliedAt IS NOT NULL THEN 'replied'
+          WHEN outreach_state.status != 'replied' AND @sentAt IS NOT NULL THEN 'sent'
+          ELSE outreach_state.status
+        END,
+        last_contacted_at = CASE
+          WHEN @sentAt IS NOT NULL AND outreach_state.last_contacted_at IS NULL THEN @sentAt
+          ELSE outreach_state.last_contacted_at
+        END,
+        updated_at = datetime('now')
+    `);
+    const tx = db.transaction(() => {
+      for (const record of records) {
+        updateGmail.run(record);
+        if (record.sentAt || record.repliedAt) updateState.run(record);
+      }
+    });
+    tx();
   } finally {
     db.close();
   }
