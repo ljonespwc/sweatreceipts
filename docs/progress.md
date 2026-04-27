@@ -14,6 +14,31 @@ Format:
 
 ---
 
+## 2026-04-26
+
+### Outreach dashboard slim-down + Gmail draft tracking
+
+- Refactored `/outreach` from a research-heavy detail dashboard into a simpler local prospecting workbench: left filters, one main row table, working checkboxes, no right pane, no per-row skip/draft editing, no visible CSV workflow.
+- Changed website enrichment to `Enrich next 100`, with clearer `Live`, `Unchecked`, and red `Dead/Failed` states. The intended workflow is now: enrich batches, filter for useful rows, select coaches, then create Gmail drafts.
+- Wired local Gmail OAuth directly into the app. No Supabase and no Codex Gmail plugin handoff. Env vars now expected in `.env.local`: `GOOGLE_GMAIL_CLIENT_ID`, `GOOGLE_GMAIL_CLIENT_SECRET`, `GOOGLE_GMAIL_REDIRECT_URI=http://localhost:3000/outreach/gmail/callback`.
+- Added Gmail OAuth routes at `/outreach/gmail/start` and `/outreach/gmail/callback`. Token storage is local and gitignored at `scripts/scrapers/pn-directory/data/gmail-token.json`.
+- Added Gmail draft creation from selected rows. It uses Gmail API drafts only; it does not send email. The UI asks for browser confirmation before creating drafts.
+- Added local `gmail_outreach` tracking to SQLite with `draft_id`, `thread_id`, `to_email`, `subject`, `draft_created_at`, `sent_at`, `replied_at`, and `last_synced_at`.
+- Added `Sync Gmail`, which reads only tracked Gmail threads and updates local `Sent` / `Replied` state. It uses `gmail.readonly`; draft creation uses `gmail.compose`.
+- Updated [`docs/outreach.md`](outreach.md) with the new dashboard workflow, Gmail setup, scopes, token location, and tracking behavior.
+- Verified with `npm run lint`, `npm run build`, and an in-app browser check that the old `Prepare Gmail drafts` / `draftRequest` UI no longer appears.
+- Pushed commits: `d651a68` (dashboard simplification) and `059895d` (Gmail OAuth/drafts/sync tracking).
+
+### Still needed to get Gmail fully working
+
+- In Google Cloud, add this Authorized Redirect URI to the OAuth client: `http://localhost:3000/outreach/gmail/callback`.
+- Restart the local Next dev server after the env changes if it was already running.
+- Click `Connect Gmail` in `/outreach` and approve the updated scopes. If an old token exists from before `gmail.readonly`, reconnect so the token has both scopes.
+- Select 1 safe test coach and click `Create Gmail drafts`; confirm that exactly one draft appears in Gmail and the dashboard row shows `Drafted`.
+- Manually send that draft from Gmail, then click `Sync Gmail`; confirm the row changes to `Sent`.
+- Reply to that thread from another inbox, then click `Sync Gmail`; confirm the row changes to `Replied`.
+- After that single-row test works, try a small live batch of 5-10 before doing larger outreach batches.
+
 ## 2026-04-25
 
 ### PN outreach dashboard + docs
