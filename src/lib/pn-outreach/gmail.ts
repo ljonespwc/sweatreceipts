@@ -178,9 +178,17 @@ function firstName(name: string) {
 function draftBody(candidate: OutreachCandidate) {
   return `Hi ${firstName(candidate.name)},
 
-I found you through Precision Nutrition and wanted to ask: are you still actively growing your coaching business?
+I'm reaching out from my personal email because this is a real founder research note, not an automated campaign.
 
-I'm working on SweatReceipts, a simple way for coaches to turn client wins into proof they can use in marketing. If that is something you are thinking about, I'd love to ask you a couple quick questions.
+I'm trying to learn from health and fitness coaches who already have client wins.
+
+Do you have a client result you've been meaning to turn into a post, testimonial, or short case study, but just haven't gotten around to yet?
+
+If you do, I'd be happy to turn one into a polished piece you can use.
+
+In return, I'd love 15 minutes to ask how you currently collect testimonials, get client permission, and decide what results are worth sharing.
+
+Would that be useful?
 
 Lance`;
 }
@@ -198,7 +206,7 @@ function base64Url(value: string) {
 }
 
 function rawDraft(candidate: OutreachCandidate) {
-  const subject = "Quick question about your coaching business";
+  const subject = "Quick question about a client win";
   const message = [
     `To: ${encodeHeader(candidate.email)}`,
     `Subject: ${encodeHeader(subject)}`,
@@ -261,7 +269,7 @@ export async function createGmailDraftsForCoachIds(ids: number[]) {
       draftId: payload.id,
       threadId: payload.message.threadId,
       toEmail: candidate.email,
-      subject: "Quick question about your coaching business",
+      subject: "Quick question about a client win",
     });
     created += 1;
   }

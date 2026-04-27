@@ -39,6 +39,35 @@ Format:
 - Reply to that thread from another inbox, then click `Sync Gmail`; confirm the row changes to `Replied`.
 - After that single-row test works, try a small live batch of 5-10 before doing larger outreach batches.
 
+### Possible post-PN coach directories to audit next
+
+- Promising next sources after PN: Health Coachery, NBHWC coach finder, Health Mindset Certified Coach Directory, AIP Certified Coach Directory, FIT Coach directory, Gymless personal trainer directory, and CoachDigger.
+- Strongest first bets are Health Coachery and NBHWC if they expose public profiles with usable contact/profile links. They look more likely to contain independent coaches who own their marketing.
+- Use a quick scrapeability audit before building anything: profile count, US/Canada filtering, independent coach vs clinic/club/platform, visible email/contact/website/social links, login requirements, pagination/API shape, and whether polite scraping is realistic.
+- Deprioritize broad chain/club-employed coach directories unless the research goal changes. The cleaner validation ICP is independent coaches responsible for their own client acquisition and marketing.
+
+### Outreach email draft selected at 2026-04-26 23:55 PDT
+
+Subject: `Quick question about a client win`
+
+```text
+Hi {firstName},
+
+I'm reaching out from my personal email because this is a real founder research note, not an automated campaign.
+
+I'm trying to learn from health and fitness coaches who already have client wins.
+
+Do you have a client result you've been meaning to turn into a post, testimonial, or short case study, but just haven't gotten around to yet?
+
+If you do, I'd be happy to turn one into a polished piece you can use.
+
+In return, I'd love 15 minutes to ask how you currently collect testimonials, get client permission, and decide what results are worth sharing.
+
+Would that be useful?
+
+Lance
+```
+
 ## 2026-04-25
 
 ### PN outreach dashboard + docs
