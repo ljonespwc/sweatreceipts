@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import type { DashboardCounts, OutreachCandidate, OutreachFilters } from "@/lib/pn-outreach/db";
+import { DEFAULT_OUTREACH_EMAIL_TEMPLATE, OUTREACH_EMAIL_TEMPLATES } from "@/lib/pn-outreach/email-templates";
 import { createGmailDrafts, syncGmail } from "./actions";
 
 const statusLabels: Record<string, string> = {
@@ -136,8 +137,10 @@ export function OutreachTable({
   gmailNotice?: { tone: "good" | "warn" | "bad"; text: string };
 }) {
   const [selectedIds, setSelectedIds] = useState<Set<number>>(() => new Set());
+  const [templateKey, setTemplateKey] = useState(DEFAULT_OUTREACH_EMAIL_TEMPLATE);
   const visibleIds = useMemo(() => candidates.map((candidate) => candidate.id), [candidates]);
   const selectedIdList = useMemo(() => [...selectedIds], [selectedIds]);
+  const selectedTemplate = OUTREACH_EMAIL_TEMPLATES.find((template) => template.key === templateKey) ?? OUTREACH_EMAIL_TEMPLATES[0];
   const visibleSelectedCount = visibleIds.filter((id) => selectedIds.has(id)).length;
   const allVisibleSelected = visibleIds.length > 0 && visibleSelectedCount === visibleIds.length;
 
@@ -172,7 +175,7 @@ export function OutreachTable({
     }
 
     const noun = selectedIdList.length === 1 ? "coach" : "coaches";
-    const ok = window.confirm(`Create Gmail drafts for ${selectedIdList.length} selected ${noun}? Nothing will be sent.`);
+    const ok = window.confirm(`Create ${selectedTemplate.label} Gmail drafts for ${selectedIdList.length} selected ${noun}? Nothing will be sent.`);
     if (!ok) event.preventDefault();
   }
 
@@ -217,6 +220,19 @@ export function OutreachTable({
               <form action={createGmailDrafts} onSubmit={confirmDraftCreation}>
                 <input type="hidden" name="returnTo" value={returnTo} />
                 <input type="hidden" name="selectedIds" value={JSON.stringify(selectedIdList)} />
+                <label className="sr-only" htmlFor="outreach-template">Email version</label>
+                <select
+                  id="outreach-template"
+                  name="templateKey"
+                  value={templateKey}
+                  onChange={(event) => setTemplateKey(event.target.value as typeof templateKey)}
+                  title={selectedTemplate.description}
+                  className="h-9 rounded-md border border-slate-300 bg-white px-2 text-xs font-bold text-slate-800 outline-none transition hover:border-blue-500 focus:border-blue-500"
+                >
+                  {OUTREACH_EMAIL_TEMPLATES.map((template) => (
+                    <option key={template.key} value={template.key}>{template.label}</option>
+                  ))}
+                </select>
                 <button
                   disabled={!selectedIdList.length}
                   title={selectedIdList.length ? "Create Gmail drafts for selected rows. Nothing will be sent." : "Select rows first."}

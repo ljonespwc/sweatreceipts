@@ -86,7 +86,9 @@ Key `gmail_outreach` fields:
 - `draft_id`
 - `thread_id`
 - `to_email`
+- `template_key`
 - `subject`
+- `body`
 - `draft_created_at`
 - `sent_at`
 - `replied_at`
@@ -148,6 +150,7 @@ The dashboard shows:
 - Batch actions:
   - Enrich next 100.
   - Connect Gmail locally.
+  - Choose one of four outreach email versions.
   - Create Gmail drafts from selected rows after Lance confirms the action.
   - Sync tracked Gmail threads after Lance confirms the action.
 
@@ -210,8 +213,9 @@ Suggested workflow:
 3. Use the website filter to separate `Unchecked`, `Live`, and `Dead/Failed`.
 4. Scan the center list for coach name, email, certification, location, website, and status.
 5. Select visible rows with the checkboxes.
-6. Click `Create Gmail drafts`, confirm the browser prompt, then review the drafts in Gmail before sending.
-7. Click `Sync Gmail` after sending/replies happen to update tracked `Sent` and `Replied` statuses.
+6. Choose the email version for that batch.
+7. Click `Create Gmail drafts`, confirm the browser prompt, then review the drafts in Gmail before sending.
+8. Click `Sync Gmail` after sending/replies happen to update tracked `Sent` and `Replied` statuses.
 
 Do not turn on automated sending until the manual workflow has produced a few good batches.
 
@@ -261,7 +265,20 @@ scripts/scrapers/pn-directory/data/gmail-token.json
 
 Use the `Connect Gmail` button once, then select rows and click `Create Gmail drafts`. The button creates drafts only after a browser confirmation. It does not send messages automatically.
 
-Draft creation stores Gmail tracking IDs in `gmail_outreach`, including the Gmail `draft_id` and `thread_id`. `Sync Gmail` reads only those tracked threads and updates local `sent_at` / `replied_at` timestamps. The dashboard then shows `Drafted`, `Sent`, or `Replied` in the row status.
+Draft creation stores Gmail tracking IDs in `gmail_outreach`, including the Gmail `draft_id`, `thread_id`, selected `template_key`, and the exact `subject` / `body` snapshot used. `Sync Gmail` reads only those tracked threads and updates local `sent_at` / `replied_at` timestamps. The dashboard then shows `Drafted`, `Sent`, or `Replied` in the row status.
+
+Outreach email versions live in:
+
+```text
+src/lib/pn-outreach/email-templates.ts
+```
+
+Current versions:
+
+- `founder_research` — transparent founder note.
+- `free_asset` — leads with the done-for-you marketing piece.
+- `unused_proof` — points at underused client proof.
+- `coach_process` — research-forward, asks about how good coaches collect/share results.
 
 The Gmail OAuth scopes are intentionally narrow:
 

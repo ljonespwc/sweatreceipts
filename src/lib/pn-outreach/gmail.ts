@@ -8,6 +8,7 @@ import {
   type GmailSyncRecord,
   type OutreachCandidate,
 } from "./db";
+import { DEFAULT_OUTREACH_EMAIL_TEMPLATE, renderOutreachEmail } from "./email-templates";
 
 export const GMAIL_SCOPES = [
   "https://www.googleapis.com/auth/gmail.compose",
@@ -171,28 +172,6 @@ async function getAccessToken() {
   return refreshAccessToken(token);
 }
 
-function firstName(name: string) {
-  return name.trim().split(/\s+/)[0] || "there";
-}
-
-function draftBody(candidate: OutreachCandidate) {
-  return `Hi ${firstName(candidate.name)},
-
-I'm reaching out from my personal email because this is a real founder research note, not an automated campaign.
-
-I'm trying to learn from health and fitness coaches who already have client wins.
-
-Do you have a client result you've been meaning to turn into a post, testimonial, or short case study, but just haven't gotten around to yet?
-
-If you do, I'd be happy to turn one into a polished piece you can use.
-
-In return, I'd love 15 minutes to ask how you currently collect testimonials, get client permission, and decide what results are worth sharing.
-
-Would that be useful?
-
-Lance`;
-}
-
 function encodeHeader(value: string) {
   return value.replace(/[\r\n]/g, " ").trim();
 }
@@ -205,18 +184,18 @@ function base64Url(value: string) {
     .replace(/=+$/g, "");
 }
 
-function rawDraft(candidate: OutreachCandidate) {
-  const subject = "Quick question about a client win";
+function rawDraft(candidate: OutreachCandidate, templateKey: string) {
+  const email = renderOutreachEmail(templateKey, candidate.name);
   const message = [
     `To: ${encodeHeader(candidate.email)}`,
-    `Subject: ${encodeHeader(subject)}`,
+    `Subject: ${encodeHeader(email.subject)}`,
     'Content-Type: text/plain; charset="UTF-8"',
     "Content-Transfer-Encoding: 7bit",
     "",
-    draftBody(candidate),
+    email.body,
   ].join("\r\n");
 
-  return base64Url(message);
+  return { raw: base64Url(message), email };
 }
 
 function headerValue(message: NonNullable<GmailThread["messages"]>[number], name: string) {
@@ -235,7 +214,7 @@ function emailMatches(header: string, email: string) {
   return header.toLowerCase().includes(email.toLowerCase());
 }
 
-export async function createGmailDraftsForCoachIds(ids: number[]) {
+export async function createGmailDraftsForCoachIds(ids: number[], templateKey = DEFAULT_OUTREACH_EMAIL_TEMPLATE) {
   if (!ids.length) return { created: 0, skipped: 0 };
 
   const selectedOrder = new Map(ids.map((id, index) => [id, index]));
@@ -247,13 +226,14 @@ export async function createGmailDraftsForCoachIds(ids: number[]) {
   const records = [];
 
   for (const candidate of candidates) {
+    const draft = rawDraft(candidate, templateKey);
     const response = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/drafts", {
       method: "POST",
       headers: {
         authorization: `Bearer ${accessToken}`,
         "content-type": "application/json",
       },
-      body: JSON.stringify({ message: { raw: rawDraft(candidate) } }),
+      body: JSON.stringify({ message: { raw: draft.raw } }),
     });
 
     if (!response.ok) {
@@ -269,7 +249,9 @@ export async function createGmailDraftsForCoachIds(ids: number[]) {
       draftId: payload.id,
       threadId: payload.message.threadId,
       toEmail: candidate.email,
-      subject: "Quick question about a client win",
+      templateKey: draft.email.key,
+      subject: draft.email.subject,
+      body: draft.email.body,
     });
     created += 1;
   }

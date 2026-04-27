@@ -8,6 +8,7 @@ import {
   upsertEnrichment,
 } from "@/lib/pn-outreach/db";
 import { checkWebsite } from "@/lib/pn-outreach/enrichment";
+import { DEFAULT_OUTREACH_EMAIL_TEMPLATE, getOutreachEmailTemplate } from "@/lib/pn-outreach/email-templates";
 import { createGmailDraftsForCoachIds, isGmailConnected, syncTrackedGmailThreads } from "@/lib/pn-outreach/gmail";
 
 function formString(formData: FormData, key: string) {
@@ -41,6 +42,10 @@ function parseSelectedIds(formData: FormData) {
   }
 }
 
+function selectedTemplateKey(formData: FormData) {
+  return getOutreachEmailTemplate(formString(formData, "templateKey") || DEFAULT_OUTREACH_EMAIL_TEMPLATE).key;
+}
+
 export async function enrichNextBatch(formData: FormData) {
   assertLocalOutreach();
   const limit = Math.min(Math.max(Number(formString(formData, "limit") || 100), 1), 250);
@@ -57,6 +62,7 @@ export async function createGmailDrafts(formData: FormData) {
   assertLocalOutreach();
   const returnTo = safeReturnTo(formData);
   const selectedIds = parseSelectedIds(formData).slice(0, 50);
+  const templateKey = selectedTemplateKey(formData);
   if (!selectedIds.length) {
     redirect(withGmailResult(returnTo, { gmailDrafts: "created", gmailDraftCount: "0" }));
   }
@@ -67,7 +73,7 @@ export async function createGmailDrafts(formData: FormData) {
 
   let result: Awaited<ReturnType<typeof createGmailDraftsForCoachIds>>;
   try {
-    result = await createGmailDraftsForCoachIds(selectedIds);
+    result = await createGmailDraftsForCoachIds(selectedIds, templateKey);
   } catch (error) {
     console.error(error);
     redirect(withGmailResult(returnTo, { gmailError: "draft_failed" }));

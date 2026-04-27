@@ -43,7 +43,9 @@ export type OutreachCandidate = {
   gmail_draft_id: string | null;
   gmail_thread_id: string | null;
   gmail_to_email: string | null;
+  gmail_template_key: string | null;
   gmail_subject: string | null;
+  gmail_body: string | null;
   gmail_draft_created_at: string | null;
   gmail_sent_at: string | null;
   gmail_replied_at: string | null;
@@ -79,7 +81,9 @@ export type GmailDraftRecord = {
   draftId: string;
   threadId: string;
   toEmail: string;
+  templateKey: string;
   subject: string;
+  body: string;
 };
 
 export type GmailTrackedThread = {
@@ -149,7 +153,9 @@ export function ensureOutreachSchema(db = openOutreachDb()) {
       draft_id TEXT,
       thread_id TEXT NOT NULL,
       to_email TEXT NOT NULL,
+      template_key TEXT,
       subject TEXT NOT NULL,
+      body TEXT,
       draft_created_at TEXT NOT NULL DEFAULT (datetime('now')),
       sent_at TEXT,
       replied_at TEXT,
@@ -189,6 +195,16 @@ export function ensureOutreachSchema(db = openOutreachDb()) {
     }
   }
 
+  for (const [column, type] of [
+    ["template_key", "TEXT"],
+    ["body", "TEXT"],
+  ]) {
+    const columns = db.prepare<{ name: string }>("PRAGMA table_info(gmail_outreach)").all();
+    if (!columns.some((row) => row.name === column)) {
+      db.exec(`ALTER TABLE gmail_outreach ADD COLUMN ${column} ${type}`);
+    }
+  }
+
   db.exec(`
     DROP VIEW IF EXISTS outreach_candidates;
     CREATE VIEW outreach_candidates AS
@@ -225,7 +241,9 @@ export function ensureOutreachSchema(db = openOutreachDb()) {
           g.draft_id AS gmail_draft_id,
           g.thread_id AS gmail_thread_id,
           g.to_email AS gmail_to_email,
+          g.template_key AS gmail_template_key,
           g.subject AS gmail_subject,
+          g.body AS gmail_body,
           g.draft_created_at AS gmail_draft_created_at,
           g.sent_at AS gmail_sent_at,
           g.replied_at AS gmail_replied_at,
@@ -556,16 +574,18 @@ export function upsertGmailDrafts(records: GmailDraftRecord[]) {
   try {
     const upsert = db.prepare(`
       INSERT INTO gmail_outreach (
-        coach_id, draft_id, thread_id, to_email, subject, draft_created_at
+        coach_id, draft_id, thread_id, to_email, template_key, subject, body, draft_created_at
       )
       VALUES (
-        @coachId, @draftId, @threadId, @toEmail, @subject, datetime('now')
+        @coachId, @draftId, @threadId, @toEmail, @templateKey, @subject, @body, datetime('now')
       )
       ON CONFLICT(coach_id) DO UPDATE SET
         draft_id = excluded.draft_id,
         thread_id = excluded.thread_id,
         to_email = excluded.to_email,
+        template_key = excluded.template_key,
         subject = excluded.subject,
+        body = excluded.body,
         draft_created_at = datetime('now'),
         last_synced_at = NULL
     `);

@@ -14,6 +14,21 @@ Format:
 
 ---
 
+## 2026-04-27
+
+### Outreach email variants for batch testing
+
+- Added four named outreach email versions for Gmail draft creation: `Founder Research`, `Free Asset`, `Unused Proof`, and `Coach Process`.
+- Each version has a meaningfully different subject line and body angle, but keeps the same CTA: Lance offers to turn one client result into a usable testimonial/post/case study in exchange for a 15-minute learning call about testimonial collection, permission, and marketing use.
+- Added an `Email version` selector beside `Create Gmail drafts` in `/outreach`. No randomization: Lance chooses the version per batch.
+- Added `src/lib/pn-outreach/email-templates.ts` as the simple source of truth for the four templates.
+- Extended local `gmail_outreach` tracking with `template_key` and `body`, while continuing to store the subject snapshot. This lets future reply-rate queries compare drafted/sent/replied counts by version.
+- Current subjects:
+  - Founder Research: `Quick question about a client win`
+  - Free Asset: `Want me to turn one client win into a case study?`
+  - Unused Proof: `Are your best client wins easy to share?`
+  - Coach Process: `How do you collect client testimonials?`
+
 ## 2026-04-26
 
 ### Outreach dashboard slim-down + Gmail draft tracking
