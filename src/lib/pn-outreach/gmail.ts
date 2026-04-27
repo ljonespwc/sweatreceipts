@@ -249,7 +249,8 @@ export async function createGmailDraftsForCoachIds(ids: number[]) {
     });
 
     if (!response.ok) {
-      throw new Error(`Gmail draft creation failed for coach ${candidate.id}.`);
+      const detail = await response.text();
+      throw new Error(`Gmail draft creation failed for coach ${candidate.id}: ${response.status} ${detail}`);
     }
     const payload = (await response.json()) as DraftResponse;
     if (!payload.id || !payload.message?.threadId) {
@@ -288,8 +289,13 @@ export async function syncTrackedGmailThreads() {
     const response = await fetch(url, {
       headers: { authorization: `Bearer ${accessToken}` },
     });
+    if (response.status === 404) {
+      updates.push({ coachId: item.coach_id, sentAt: item.sent_at, repliedAt: item.replied_at });
+      continue;
+    }
     if (!response.ok) {
-      throw new Error(`Gmail thread sync failed for coach ${item.coach_id}.`);
+      const detail = await response.text();
+      throw new Error(`Gmail thread sync failed for coach ${item.coach_id}: ${response.status} ${detail}`);
     }
 
     const thread = (await response.json()) as GmailThread;
