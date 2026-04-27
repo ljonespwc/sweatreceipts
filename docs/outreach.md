@@ -12,10 +12,9 @@ It is not a production SaaS feature. It is not an automated email sender yet. It
 
 - Review PN-certified coach leads.
 - Check whether their websites are live.
-- Capture shallow homepage evidence about what they offer.
+- Capture shallow homepage evidence when useful, without making that the main review job.
 - Track outreach state.
-- Queue daily batches.
-- Export CSVs for review or manual sending.
+- Select filtered rows for future Gmail draft creation.
 
 ## Current State
 
@@ -98,11 +97,11 @@ node scripts/scrapers/pn-directory/scrape.mjs
 # Add or refresh outreach tables/views
 node scripts/scrapers/pn-directory/setup-outreach.mjs
 
-# Enrich the next 50 website+email coaches
-node scripts/scrapers/pn-directory/enrich-websites.mjs --limit 50
+# Enrich the next 100 website+email coaches
+node scripts/scrapers/pn-directory/enrich-websites.mjs --limit 100
 
 # Re-check already enriched rows from the top of the priority order
-node scripts/scrapers/pn-directory/enrich-websites.mjs --limit 50 --refresh
+node scripts/scrapers/pn-directory/enrich-websites.mjs --limit 100 --refresh
 
 # Queue a daily CSV batch
 node scripts/scrapers/pn-directory/daily-batch.mjs --limit 50
@@ -128,17 +127,15 @@ It is local-only by default. It loads only in development unless `ENABLE_LOCAL_O
 
 The dashboard shows:
 
-- Summary counts for candidates, enriched rows, live sites, queued, sent, replied, skipped.
-- Filters for outreach status, cert level, website status, country, state, detected signal, priority, and visible limit.
-- Candidate cards with coach identity, email, website, state/country, cert level, status, priority, homepage read, specialties, signals, social links, and booking links.
+- Summary counts for shown candidates, unchecked websites, live sites, and failed/dead sites.
+- Filters for outreach status, cert level, website status, state, and visible limit.
+- Candidate rows with coach identity, email, cert level, location, website status, and outreach status.
+- Working checkboxes for selecting visible rows.
 - Per-coach actions:
-  - Save status / priority / notes / skip reason.
-  - Quick-mark queued, sent, replied, or skip.
-  - Run single-coach website enrichment.
+  - None in the normal scan flow.
 - Batch actions:
-  - Enrich next 10.
-  - Queue today's 50.
-  - Export current filtered list to CSV.
+  - Enrich next 100.
+  - Select rows for future Gmail draft creation. The Gmail action is visible but disabled until Gmail is wired up.
 
 Dashboard implementation:
 
@@ -188,28 +185,49 @@ Current scoring favors:
 - Signals for online coaching, strength, body recomposition, and transformation/results.
 - Personal-looking email addresses.
 
-The dashboard allows manual priority edits. Manual judgment wins.
+The dashboard no longer asks Lance to tune priority during normal review. Priority can still exist in the data as a sorting aid, but the working decision is to filter the list, select the rows that should eventually get drafts, and keep moving.
 
 ## Daily Workflow
 
 Suggested workflow:
 
 1. Open `/outreach`.
-2. Enrich a small batch, usually 10-50.
-3. Filter to `websiteStatus=live`.
-4. Review homepage focus, services text, specialties, and links.
-5. Mark strong candidates as `queued`.
-6. Export CSV.
-7. Send manually or via a separate reviewed process.
-8. Mark rows `sent`, `replied`, or `skip` as the real outreach progresses.
+2. Enrich the next 100 unchecked website+email coaches.
+3. Use the website filter to separate `Unchecked`, `Live`, and `Dead/Failed`.
+4. Scan the center list for coach name, email, certification, location, website, and status.
+5. Select visible rows with the checkboxes.
+6. Later, when Gmail drafts are connected, use the selected rows to bulk-create reviewed Gmail drafts from the standard outreach message.
+7. Mark rows `sent` or `replied` manually as the real outreach progresses.
 
 Do not turn on automated sending until the manual workflow has produced a few good batches.
+
+## Manual Gmail Outreach Notes
+
+For early validation outreach, personal Gmail is fine. The goal is a real founder-to-coach conversation, not a campaign.
+
+Reasonable volume:
+
+- Start with 10-15 emails on day one.
+- Move to 20-30/day if delivery looks normal.
+- Treat 40-50/day as the upper end for hand-reviewed outreach.
+
+Keep it safe:
+
+- Send individually, not as BCC batches.
+- Personalize the first 1-2 lines.
+- Avoid links in the first email when possible.
+- Do not attach files in the first touch.
+- Keep the ask conversational and specific.
+- Slow down if bounces, delivery warnings, or spam signals appear.
+- Mark `sent` or `replied` manually in the dashboard after the real action happens.
 
 ## Resend Status
 
 Resend is already configured for the waitlist, but the outreach dashboard does not send email.
 
 That is intentional.
+
+The outreach dashboard also does not create Gmail drafts yet. For now, the checkbox workflow only tracks local browser selection state. Future Gmail draft creation should use explicit selected rows or current filters, with review before anything is sent.
 
 Future Resend work should add:
 

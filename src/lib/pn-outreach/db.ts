@@ -57,6 +57,7 @@ export type DashboardCounts = {
   total: number;
   enriched: number;
   live: number;
+  failed: number;
   queued: number;
   sent: number;
   replied: number;
@@ -289,7 +290,11 @@ function filteredWhere(filters: OutreachFilters) {
     clauses.push("cert_level = @cert");
     params.cert = filters.cert;
   }
-  if (filters.websiteStatus) {
+  if (filters.websiteStatus === "unchecked") {
+    clauses.push("checked_at IS NULL");
+  } else if (filters.websiteStatus === "failed") {
+    clauses.push("checked_at IS NOT NULL AND (website_status IS NULL OR website_status != 'live')");
+  } else if (filters.websiteStatus) {
     clauses.push("website_status = @websiteStatus");
     params.websiteStatus = filters.websiteStatus;
   }
@@ -323,14 +328,15 @@ export function getDashboardData(filters: OutreachFilters) {
     const counts = db.prepare<DashboardCounts>(`
       SELECT
         COUNT(*) AS total,
-        SUM(CASE WHEN checked_at IS NOT NULL THEN 1 ELSE 0 END) AS enriched,
-        SUM(CASE WHEN website_status = 'live' THEN 1 ELSE 0 END) AS live,
-        SUM(CASE WHEN outreach_status = 'queued' THEN 1 ELSE 0 END) AS queued,
-        SUM(CASE WHEN outreach_status = 'sent' THEN 1 ELSE 0 END) AS sent,
-        SUM(CASE WHEN outreach_status = 'replied' THEN 1 ELSE 0 END) AS replied,
-        SUM(CASE WHEN outreach_status = 'skip' THEN 1 ELSE 0 END) AS skipped
+        COALESCE(SUM(CASE WHEN checked_at IS NOT NULL THEN 1 ELSE 0 END), 0) AS enriched,
+        COALESCE(SUM(CASE WHEN website_status = 'live' THEN 1 ELSE 0 END), 0) AS live,
+        COALESCE(SUM(CASE WHEN checked_at IS NOT NULL AND (website_status IS NULL OR website_status != 'live') THEN 1 ELSE 0 END), 0) AS failed,
+        COALESCE(SUM(CASE WHEN outreach_status = 'queued' THEN 1 ELSE 0 END), 0) AS queued,
+        COALESCE(SUM(CASE WHEN outreach_status = 'sent' THEN 1 ELSE 0 END), 0) AS sent,
+        COALESCE(SUM(CASE WHEN outreach_status = 'replied' THEN 1 ELSE 0 END), 0) AS replied,
+        COALESCE(SUM(CASE WHEN outreach_status = 'skip' THEN 1 ELSE 0 END), 0) AS skipped
       FROM outreach_candidates
-    `).get() ?? { total: 0, enriched: 0, live: 0, queued: 0, sent: 0, replied: 0, skipped: 0 };
+    `).get() ?? { total: 0, enriched: 0, live: 0, failed: 0, queued: 0, sent: 0, replied: 0, skipped: 0 };
 
     const states = db.prepare<{ state: string }>(`
       SELECT DISTINCT state
