@@ -118,6 +118,9 @@ export default function FounderLetter({
             <p className="mt-2 text-sm text-text-muted">
               Founder, SweatReceipts.com
             </p>
+            <p className="mt-1 text-sm text-text-muted">
+              PN-certified nutrition coach
+            </p>
           </div>
 
           {/* Fox-and-founder image below signature, centered */}
