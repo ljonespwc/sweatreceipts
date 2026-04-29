@@ -40,73 +40,66 @@ function firstName(name: string) {
 export function renderOutreachEmail(templateKey: string | null | undefined, name: string) {
   const template = getOutreachEmailTemplate(templateKey);
   const greeting = `Hi ${firstName(name)},`;
+  const personalIntro = "Quick note from my personal email. This isn't an automated campaign.";
 
   const bodies: Record<OutreachEmailTemplateKey, string> = {
     founder_research: `${greeting}
 
-I'm reaching out from my personal email because this is a real founder research note, not an automated campaign.
+${personalIntro}
 
-I'm a software developer, and my wife is a certified nutrition coach, so I'm close enough to this world to know client wins matter but often don't get turned into useful marketing proof.
+I'm a software developer, and my wife is a PN-certified nutrition coach, so I'm close enough to this world to know client wins matter.
 
-I'm trying to learn from health and fitness coaches who already have client wins.
+I'm looking for coaches who either already share client wins or have a few they haven't turned into useful proof yet.
 
-Whether you already share client wins or have a few sitting around untouched, I'm trying to understand how coaches turn real results into marketing proof that actually helps people take the next step.
+If you have one client result in mind, I'd be happy to use an early version of my software to turn it into a downloadable testimonial card you can use on your website or in social posts.
 
-Do you have a client result you've been meaning to turn into a post, testimonial, or short case study, but just haven't gotten around to yet?
-
-If you do, I'd be happy to turn one into a polished piece you can use.
-
-In return, I'd love 15 minutes to ask how you currently collect testimonials, get client permission, and decide what results are worth sharing.
+In return, I'd love 15 minutes to ask how you collect testimonials, get permission, and decide what's worth sharing.
 
 Would that be useful?
 
 Lance`,
     free_asset: `${greeting}
 
-I have a small offer that might be useful.
+${personalIntro}
 
-If you have a client result sitting in your notes, photos, texts, or memory somewhere, I'd be happy to turn it into a polished testimonial or short case study you can use in your marketing.
+I have a small offer that might be useful: if you have one client win in mind, I'll use an early version of my software to turn it into a downloadable testimonial card you can use on your website or in social posts.
 
-I'm building SweatReceipts for health and fitness coaches, and I'm trying to understand how coaches turn real results into marketing proof that actually helps people take the next step.
+That could mean leveling up something you're already sharing, or finally using a result that's been sitting in your notes, photos, texts, or memory.
 
-That could mean leveling up testimonials you're already sharing, or finally using a client win that's been sitting around untouched.
+All I'd ask in return is 15 minutes to hear how you collect testimonials, ask for permission, and decide which client results are worth posting.
 
-All I'd ask in return is 15 minutes to hear how you currently collect testimonials, ask for permission, and decide which client results are worth posting.
-
-Do you have one client win you'd want me to turn into something usable?
+Want me to make one for you?
 
 Lance
 SweatReceipts.com`,
     unused_proof: `${greeting}
 
+${personalIntro}
+
 One thing I'm trying to understand: most good coaches seem to have better client proof than their marketing actually shows.
 
-The wins happen, but turning them into a post, testimonial, or case study takes time and usually gets pushed aside.
+The wins happen, but turning them into a post, testimonial, or case study takes time and often gets pushed aside.
 
-Whether you already share client wins or have a few sitting around untouched, I'm trying to understand how coaches turn real results into marketing proof that actually helps people take the next step.
+If you have one result that deserves to be easier to share, I'd be happy to use an early version of my software to turn it into a downloadable testimonial card you can use on your website or in social posts.
 
-I'm working on SweatReceipts to help coaches turn those client wins into usable marketing proof without making it a whole project.
-
-If you have a client result you've been meaning to share, I'd be happy to turn one into a polished piece you can use.
-
-In return, I'd love 15 minutes to ask how you currently collect testimonials, get client permission, and decide what results are worth sharing.
+In return, I'd love 15 minutes to ask how you collect testimonials, get permission, and decide what's worth sharing.
 
 Would that be useful?
 
 Lance`,
     coach_process: `${greeting}
 
-I'm trying to learn from health and fitness coaches who already have client wins and a real process behind those results.
+${personalIntro}
 
-I'm a software developer, and my wife is a certified nutrition coach, so I'm close enough to this world to know client wins matter but often don't get turned into useful marketing proof.
+I'm trying to learn from coaches who already have client wins and a real process behind those results.
 
-I'm especially interested in how coaches collect testimonials, ask clients for permission, and decide which outcomes are worth sharing publicly.
+I'm a software developer, and my wife is a PN-certified nutrition coach, so I'm close enough to this world to know client wins matter.
 
-Whether you already share client wins or have a few sitting around untouched, I'm trying to understand how coaches turn real results into marketing proof that actually helps people take the next step.
+I'm especially interested in how you collect testimonials, ask for permission, and decide which outcomes are worth sharing publicly.
 
-If you have a client result you've been meaning to turn into a post, testimonial, or short case study, I'd be happy to produce one for you that you can use.
+If you have one client result you'd be open to sharing, I'd be happy to use an early version of my software to turn it into a downloadable testimonial card you can use on your website or in social posts.
 
-In return, I'd love 15 minutes to hear how you normally handle client results and what makes that process easy or annoying.
+In return, I'd love 15 minutes to hear what makes that process easy or annoying.
 
 Would you be open to that?
 
