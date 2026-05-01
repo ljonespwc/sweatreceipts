@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import {
   getOutreachCandidatesByIds,
+  getNextUnsentGmailDrafts,
   getTrackedGmailThreads,
   updateGmailSync,
   upsertGmailDrafts,
@@ -48,6 +49,11 @@ type DraftResponse = {
   message?: {
     threadId?: string;
   };
+};
+
+type SendDraftResponse = {
+  id?: string;
+  threadId?: string;
 };
 
 type GmailThread = {
@@ -214,10 +220,12 @@ function emailMatches(header: string, email: string) {
   return header.toLowerCase().includes(email.toLowerCase());
 }
 
-export async function createGmailDraftsForCoachIds(ids: number[], templateKey = DEFAULT_OUTREACH_EMAIL_TEMPLATE) {
+export async function createGmailDraftsForAssignments(assignments: { coachId: number; templateKey: string }[]) {
+  const ids = assignments.map((assignment) => assignment.coachId);
   if (!ids.length) return { created: 0, skipped: 0 };
 
   const selectedOrder = new Map(ids.map((id, index) => [id, index]));
+  const templateByCoachId = new Map(assignments.map((assignment) => [assignment.coachId, assignment.templateKey]));
   const candidates = getOutreachCandidatesByIds(ids)
     .filter((candidate) => candidate.email)
     .sort((a, b) => (selectedOrder.get(a.id) ?? 0) - (selectedOrder.get(b.id) ?? 0));
@@ -226,7 +234,7 @@ export async function createGmailDraftsForCoachIds(ids: number[], templateKey = 
   const records = [];
 
   for (const candidate of candidates) {
-    const draft = rawDraft(candidate, templateKey);
+    const draft = rawDraft(candidate, templateByCoachId.get(candidate.id) ?? DEFAULT_OUTREACH_EMAIL_TEMPLATE);
     const response = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/drafts", {
       method: "POST",
       headers: {
@@ -258,6 +266,45 @@ export async function createGmailDraftsForCoachIds(ids: number[], templateKey = 
 
   upsertGmailDrafts(records);
   return { created, skipped: ids.length - candidates.length };
+}
+
+export async function sendNextGmailDrafts(limit = 15) {
+  const drafts = getNextUnsentGmailDrafts(limit);
+  if (!drafts.length) return { sent: 0 };
+
+  const accessToken = await getAccessToken();
+  const updates: GmailSyncRecord[] = [];
+
+  for (const draft of drafts) {
+    const response = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/drafts/send", {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${accessToken}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({ id: draft.draft_id }),
+    });
+
+    if (!response.ok) {
+      if (updates.length) updateGmailSync(updates);
+      const detail = await response.text();
+      throw new Error(`Gmail draft send failed for coach ${draft.coach_id}: ${response.status} ${detail}`);
+    }
+
+    const payload = (await response.json()) as SendDraftResponse;
+    updates.push({
+      coachId: draft.coach_id,
+      sentAt: new Date().toISOString(),
+      repliedAt: null,
+    });
+
+    if (payload.threadId && payload.threadId !== draft.thread_id) {
+      console.warn(`Gmail sent draft ${draft.draft_id} with a different thread id: ${payload.threadId}`);
+    }
+  }
+
+  updateGmailSync(updates);
+  return { sent: updates.length };
 }
 
 export async function syncTrackedGmailThreads() {

@@ -150,8 +150,8 @@ The dashboard shows:
 - Batch actions:
   - Enrich next 100.
   - Connect Gmail locally.
-  - Choose one of four outreach email versions.
-  - Create Gmail drafts from selected rows after Lance confirms the action.
+  - Create today's 60 drafts from the next `New + Live` coaches, split evenly across the four email versions.
+  - Send the next 15 existing Gmail drafts after Lance confirms the action.
   - Sync tracked Gmail threads after Lance confirms the action.
 
 Dashboard implementation:
@@ -212,12 +212,12 @@ Suggested workflow:
 2. Enrich the next 100 unchecked website+email coaches.
 3. Use the website filter to separate `Unchecked`, `Live`, and `Dead/Failed`.
 4. Scan the center list for coach name, email, certification, location, website, and status.
-5. Select visible rows with the checkboxes.
-6. Choose the email version for that batch.
-7. Click `Create Gmail drafts`, confirm the browser prompt, then review the drafts in Gmail before sending.
-8. Click `Sync Gmail` after sending/replies happen to update tracked `Sent` and `Replied` statuses.
+5. Click `Create today's 60 drafts` to create up to 60 drafts from the next `New + Live` coaches. This assigns 15 drafts to each of the four email versions.
+6. Click `Send next 15 drafts` when ready to send from Gmail. The browser confirmation is required because this actually sends email.
+7. Repeat `Send next 15 drafts` through the day if sending the full daily batch.
+8. Click `Sync Gmail` later to update tracked `Sent` and `Replied` statuses.
 
-Do not turn on automated sending until the manual workflow has produced a few good batches.
+The selected-row manual draft controls were removed from the visible dashboard after adding the daily batch workflow.
 
 ## Manual Gmail Outreach Notes
 
@@ -263,9 +263,13 @@ The token is stored locally in this gitignored file:
 scripts/scrapers/pn-directory/data/gmail-token.json
 ```
 
-Use the `Connect Gmail` button once, then select rows and click `Create Gmail drafts`. The button creates drafts only after a browser confirmation. It does not send messages automatically.
+Use the `Connect Gmail` button once. From there:
 
-Draft creation stores Gmail tracking IDs in `gmail_outreach`, including the Gmail `draft_id`, `thread_id`, selected `template_key`, and the exact `subject` / `body` snapshot used. `Sync Gmail` reads only those tracked threads and updates local `sent_at` / `replied_at` timestamps. The dashboard then shows `Drafted`, `Sent`, or `Replied` in the row status.
+- `Create today's 60 drafts` creates up to 60 drafts from the next eligible `New + Live` coaches. It cycles through the four template versions so each version gets 15 drafts in a full batch.
+- `Send next 15 drafts` sends existing Gmail drafts from Lance's Gmail account after a browser confirmation. This is the only dashboard action that transmits email. The button disables when no unsent tracked drafts are waiting.
+- `Sync Gmail` reads tracked threads and updates local `Sent` / `Replied` state.
+
+Draft creation stores Gmail tracking IDs in `gmail_outreach`, including the Gmail `draft_id`, `thread_id`, selected `template_key`, and the exact `subject` / `body` snapshot used. Sending and sync update local `sent_at` / `replied_at` timestamps. The dashboard then shows `Drafted`, `Sent`, or `Replied` in the row status.
 
 Outreach email versions live in:
 

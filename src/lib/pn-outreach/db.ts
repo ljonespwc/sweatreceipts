@@ -68,6 +68,7 @@ export type DashboardCounts = {
   enriched: number;
   live: number;
   failed: number;
+  unsentDrafts: number;
   queued: number;
   sent: number;
   replied: number;
@@ -92,6 +93,13 @@ export type GmailTrackedThread = {
   to_email: string;
   sent_at: string | null;
   replied_at: string | null;
+};
+
+export type GmailDraftToSend = {
+  coach_id: number;
+  draft_id: string;
+  thread_id: string;
+  to_email: string;
 };
 
 export type GmailSyncRecord = {
@@ -401,12 +409,13 @@ export function getDashboardData(filters: OutreachFilters) {
         COALESCE(SUM(CASE WHEN checked_at IS NOT NULL THEN 1 ELSE 0 END), 0) AS enriched,
         COALESCE(SUM(CASE WHEN website_status = 'live' THEN 1 ELSE 0 END), 0) AS live,
         COALESCE(SUM(CASE WHEN checked_at IS NOT NULL AND (website_status IS NULL OR website_status != 'live') THEN 1 ELSE 0 END), 0) AS failed,
+        COALESCE(SUM(CASE WHEN gmail_draft_created_at IS NOT NULL AND gmail_sent_at IS NULL AND gmail_replied_at IS NULL THEN 1 ELSE 0 END), 0) AS unsentDrafts,
         COALESCE(SUM(CASE WHEN outreach_status = 'queued' THEN 1 ELSE 0 END), 0) AS queued,
         COALESCE(SUM(CASE WHEN outreach_status = 'sent' THEN 1 ELSE 0 END), 0) AS sent,
         COALESCE(SUM(CASE WHEN outreach_status = 'replied' THEN 1 ELSE 0 END), 0) AS replied,
         COALESCE(SUM(CASE WHEN outreach_status = 'skip' THEN 1 ELSE 0 END), 0) AS skipped
       FROM outreach_candidates
-    `).get() ?? { total: 0, enriched: 0, live: 0, failed: 0, queued: 0, sent: 0, replied: 0, skipped: 0 };
+    `).get() ?? { total: 0, enriched: 0, live: 0, failed: 0, unsentDrafts: 0, queued: 0, sent: 0, replied: 0, skipped: 0 };
 
     const states = db.prepare<{ state: string }>(`
       SELECT DISTINCT state
@@ -566,6 +575,33 @@ export function getOutreachCandidatesByIds(ids: number[]) {
   }
 }
 
+export function getNextLiveNewCandidateIds(limit: number) {
+  assertLocalOutreach();
+  const db = ensureOutreachSchema();
+  try {
+    return db.prepare<{ id: number }>(`
+      SELECT id
+      FROM outreach_candidates
+      WHERE outreach_status = 'new'
+        AND email IS NOT NULL
+        AND website_status = 'live'
+        AND gmail_draft_created_at IS NULL
+      ORDER BY
+        CASE cert_level
+          WHEN 'Level 2' THEN 1
+          WHEN 'ProCoach' THEN 2
+          WHEN 'Level 1 SSRC' THEN 3
+          WHEN 'Level 1 NC' THEN 4
+          ELSE 5
+        END,
+        id
+      LIMIT ?
+    `).all(limit).map((row) => row.id);
+  } finally {
+    db.close();
+  }
+}
+
 export function upsertGmailDrafts(records: GmailDraftRecord[]) {
   assertLocalOutreach();
   if (!records.length) return;
@@ -593,6 +629,25 @@ export function upsertGmailDrafts(records: GmailDraftRecord[]) {
       for (const record of records) upsert.run(record);
     });
     tx();
+  } finally {
+    db.close();
+  }
+}
+
+export function getNextUnsentGmailDrafts(limit: number) {
+  assertLocalOutreach();
+  const db = ensureOutreachSchema();
+  try {
+    return db.prepare<GmailDraftToSend>(`
+      SELECT coach_id, draft_id, thread_id, to_email
+      FROM gmail_outreach
+      WHERE draft_id IS NOT NULL
+        AND draft_id != ''
+        AND sent_at IS NULL
+        AND replied_at IS NULL
+      ORDER BY draft_created_at, coach_id
+      LIMIT ?
+    `).all(limit);
   } finally {
     db.close();
   }

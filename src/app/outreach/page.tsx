@@ -52,6 +52,8 @@ function gmailNotice(params: Record<string, string | string[] | undefined>) {
   const gmail = searchParam(params, "gmail");
   const drafts = searchParam(params, "gmailDrafts");
   const draftCount = Number(searchParam(params, "gmailDraftCount") ?? 0);
+  const sent = searchParam(params, "gmailSent");
+  const sentCount = Number(searchParam(params, "gmailSentCount") ?? 0);
   const sync = searchParam(params, "gmailSync");
   const syncChecked = Number(searchParam(params, "gmailSyncChecked") ?? 0);
   const syncSent = Number(searchParam(params, "gmailSyncSent") ?? 0);
@@ -64,11 +66,16 @@ function gmailNotice(params: Record<string, string | string[] | undefined>) {
     const noun = draftCount === 1 ? "draft" : "drafts";
     return { tone: "good" as const, text: `Created ${draftCount} Gmail ${noun}` };
   }
+  if (sent === "done") {
+    const noun = sentCount === 1 ? "draft" : "drafts";
+    return { tone: "good" as const, text: `Sent ${sentCount} Gmail ${noun}` };
+  }
   if (sync === "done") {
     return { tone: "good" as const, text: `Synced ${syncChecked}: ${syncSent} sent, ${syncReplied} replied` };
   }
   if (error === "missing_config") return { tone: "bad" as const, text: "Gmail env is missing" };
   if (error === "sync_failed") return { tone: "bad" as const, text: "Gmail sync failed" };
+  if (error === "send_failed") return { tone: "bad" as const, text: "Gmail send failed" };
   if (error) return { tone: "bad" as const, text: "Gmail draft setup failed" };
   return undefined;
 }

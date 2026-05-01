@@ -14,6 +14,24 @@ Format:
 
 ---
 
+## 2026-05-01
+
+### Gmail daily draft/send batching
+
+- Added a two-step Gmail batch workflow to `/outreach`: `Create today's 60 drafts` and `Send next 15 drafts`.
+- `Create today's 60 drafts` selects the next eligible `New + Live` coaches with no existing draft and splits the batch evenly across the four outreach email versions.
+- `Send next 15 drafts` sends existing Gmail drafts from Lance's Gmail account only after a browser confirmation. `Sync Gmail` remains separate and unchanged for later sent/replied checks.
+- Updated [`docs/outreach.md`](outreach.md) with the new workflow and safety boundary.
+
+## 2026-04-29
+
+### Post-PN coach directory source audit
+
+- Audited seven possible coach directory sources after PN: Health Mindset, Health Coachery, AIP Certified, NBHWC, CoachDigger, FIT Coach, and Gymless.
+- Decided the practical outreach path is not directory-owned buttons like `Send Message`, `Contact Coach`, or reveal controls. The useful path is directory profile -> coach website/socials -> website enrichment for public contact email/contact page -> Gmail drafts for Lance to review and send.
+- Added detailed working notes in [`docs/coach-directory-sources.md`](coach-directory-sources.md).
+- Current recommended order: Health Mindset first, Health Coachery second, AIP third, NBHWC as careful personal research, then CoachDigger/FIT/Gymless later if needed.
+
 ## 2026-04-27
 
 ### Outreach email variants for batch testing

@@ -2,8 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import type { DashboardCounts, OutreachCandidate, OutreachFilters } from "@/lib/pn-outreach/db";
-import { DEFAULT_OUTREACH_EMAIL_TEMPLATE, OUTREACH_EMAIL_TEMPLATES } from "@/lib/pn-outreach/email-templates";
-import { createGmailDrafts, syncGmail } from "./actions";
+import { createTodaysGmailDrafts, sendNextDrafts, syncGmail } from "./actions";
 
 const statusLabels: Record<string, string> = {
   new: "New",
@@ -137,10 +136,7 @@ export function OutreachTable({
   gmailNotice?: { tone: "good" | "warn" | "bad"; text: string };
 }) {
   const [selectedIds, setSelectedIds] = useState<Set<number>>(() => new Set());
-  const [templateKey, setTemplateKey] = useState(DEFAULT_OUTREACH_EMAIL_TEMPLATE);
   const visibleIds = useMemo(() => candidates.map((candidate) => candidate.id), [candidates]);
-  const selectedIdList = useMemo(() => [...selectedIds], [selectedIds]);
-  const selectedTemplate = OUTREACH_EMAIL_TEMPLATES.find((template) => template.key === templateKey) ?? OUTREACH_EMAIL_TEMPLATES[0];
   const visibleSelectedCount = visibleIds.filter((id) => selectedIds.has(id)).length;
   const allVisibleSelected = visibleIds.length > 0 && visibleSelectedCount === visibleIds.length;
 
@@ -168,19 +164,24 @@ export function OutreachTable({
     });
   }
 
-  function confirmDraftCreation(event: FormEvent<HTMLFormElement>) {
-    if (!selectedIdList.length) {
+  function confirmGmailSync(event: FormEvent<HTMLFormElement>) {
+    const ok = window.confirm("Read tracked Gmail threads to update Sent and Replied status? This only checks threads created from this dashboard.");
+    if (!ok) event.preventDefault();
+  }
+
+  function confirmTodaysDrafts(event: FormEvent<HTMLFormElement>) {
+    const ok = window.confirm("Create up to 60 Gmail drafts for the next New + Live coaches? This will split the batch evenly across the four email versions. Nothing will be sent.");
+    if (!ok) event.preventDefault();
+  }
+
+  function confirmSendNextDrafts(event: FormEvent<HTMLFormElement>) {
+    if (counts.unsentDrafts <= 0) {
       event.preventDefault();
       return;
     }
 
-    const noun = selectedIdList.length === 1 ? "coach" : "coaches";
-    const ok = window.confirm(`Create ${selectedTemplate.label} Gmail drafts for ${selectedIdList.length} selected ${noun}? Nothing will be sent.`);
-    if (!ok) event.preventDefault();
-  }
-
-  function confirmGmailSync(event: FormEvent<HTMLFormElement>) {
-    const ok = window.confirm("Read tracked Gmail threads to update Sent and Replied status? This only checks threads created from this dashboard.");
+    const sendCount = Math.min(15, counts.unsentDrafts);
+    const ok = window.confirm(`Send the next ${sendCount} unsent Gmail drafts from your Gmail account? This will actually email those coaches.`);
     if (!ok) event.preventDefault();
   }
 
@@ -208,37 +209,32 @@ export function OutreachTable({
           </span>
           {isGmailConnected ? (
             <>
+              <form action={createTodaysGmailDrafts} onSubmit={confirmTodaysDrafts}>
+                <input type="hidden" name="returnTo" value={returnTo} />
+                <button
+                  title="Create up to 60 drafts for the next New + Live coaches, split evenly across the four templates. Nothing will be sent."
+                  className="h-9 rounded-md border border-amber-500 bg-amber-50 px-3 text-xs font-bold text-amber-900 transition hover:border-amber-600 hover:bg-amber-100"
+                >
+                  Create today&apos;s 60 drafts
+                </button>
+              </form>
+              <form action={sendNextDrafts} onSubmit={confirmSendNextDrafts}>
+                <input type="hidden" name="returnTo" value={returnTo} />
+                <button
+                  disabled={counts.unsentDrafts <= 0}
+                  title={counts.unsentDrafts > 0 ? `${counts.unsentDrafts} unsent drafts are waiting. Requires confirmation before sending.` : "No unsent Gmail drafts are waiting."}
+                  className="h-9 rounded-md border border-blue-600 bg-blue-600 px-3 text-xs font-bold text-white transition hover:border-blue-700 hover:bg-blue-700 disabled:border-slate-300 disabled:bg-slate-100 disabled:text-slate-400"
+                >
+                  Send next {Math.min(15, counts.unsentDrafts)} drafts
+                </button>
+              </form>
               <form action={syncGmail} onSubmit={confirmGmailSync}>
                 <input type="hidden" name="returnTo" value={returnTo} />
                 <button
                   title="Read tracked Gmail threads and update sent/replied status."
-                  className="h-9 rounded-md border border-slate-300 bg-white px-3 text-xs font-bold text-slate-800 transition hover:border-blue-500 hover:text-blue-700"
+                  className="h-9 rounded-md border border-teal-500 bg-teal-50 px-3 text-xs font-bold text-teal-900 transition hover:border-teal-600 hover:bg-teal-100"
                 >
                   Sync Gmail
-                </button>
-              </form>
-              <form action={createGmailDrafts} onSubmit={confirmDraftCreation}>
-                <input type="hidden" name="returnTo" value={returnTo} />
-                <input type="hidden" name="selectedIds" value={JSON.stringify(selectedIdList)} />
-                <label className="sr-only" htmlFor="outreach-template">Email version</label>
-                <select
-                  id="outreach-template"
-                  name="templateKey"
-                  value={templateKey}
-                  onChange={(event) => setTemplateKey(event.target.value as typeof templateKey)}
-                  title={selectedTemplate.description}
-                  className="h-9 rounded-md border border-slate-300 bg-white px-2 text-xs font-bold text-slate-800 outline-none transition hover:border-blue-500 focus:border-blue-500"
-                >
-                  {OUTREACH_EMAIL_TEMPLATES.map((template) => (
-                    <option key={template.key} value={template.key}>{template.label}</option>
-                  ))}
-                </select>
-                <button
-                  disabled={!selectedIdList.length}
-                  title={selectedIdList.length ? "Create Gmail drafts for selected rows. Nothing will be sent." : "Select rows first."}
-                  className="h-9 rounded-md border border-slate-300 bg-white px-3 text-xs font-bold text-slate-800 transition hover:border-blue-500 hover:text-blue-700 disabled:bg-slate-100 disabled:text-slate-400 disabled:hover:border-slate-300"
-                >
-                  Create Gmail drafts
                 </button>
               </form>
             </>

@@ -47,5 +47,8 @@ next-env.d.ts
 # Playwright MCP — scratch snapshots & console dumps
 .playwright-mcp/
 
+# GStack local workspace output
+.gstack/
+
 # Scraper data — raw scraped rows, SQLite databases, CSV exports
 scripts/scrapers/**/data/

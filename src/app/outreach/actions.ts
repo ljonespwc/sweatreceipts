@@ -4,12 +4,13 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import {
   assertLocalOutreach,
+  getNextLiveNewCandidateIds,
   getNextUnenriched,
   upsertEnrichment,
 } from "@/lib/pn-outreach/db";
 import { checkWebsite } from "@/lib/pn-outreach/enrichment";
-import { DEFAULT_OUTREACH_EMAIL_TEMPLATE, getOutreachEmailTemplate } from "@/lib/pn-outreach/email-templates";
-import { createGmailDraftsForCoachIds, isGmailConnected, syncTrackedGmailThreads } from "@/lib/pn-outreach/gmail";
+import { DEFAULT_OUTREACH_EMAIL_TEMPLATE, OUTREACH_EMAIL_TEMPLATES } from "@/lib/pn-outreach/email-templates";
+import { createGmailDraftsForAssignments, isGmailConnected, sendNextGmailDrafts, syncTrackedGmailThreads } from "@/lib/pn-outreach/gmail";
 
 function formString(formData: FormData, key: string) {
   const value = formData.get(key);
@@ -23,27 +24,13 @@ function safeReturnTo(formData: FormData) {
 
 function withGmailResult(returnTo: string, params: Record<string, string>) {
   const url = new URL(returnTo, "http://localhost");
-  for (const key of ["gmail", "gmailDrafts", "gmailDraftCount", "gmailSync", "gmailSyncChecked", "gmailSyncSent", "gmailSyncReplied", "gmailError"]) {
+  for (const key of ["gmail", "gmailDrafts", "gmailDraftCount", "gmailSent", "gmailSentCount", "gmailSync", "gmailSyncChecked", "gmailSyncSent", "gmailSyncReplied", "gmailError"]) {
     url.searchParams.delete(key);
   }
   for (const [key, value] of Object.entries(params)) {
     url.searchParams.set(key, value);
   }
   return `${url.pathname}?${url.searchParams.toString()}`;
-}
-
-function parseSelectedIds(formData: FormData) {
-  try {
-    const parsed = JSON.parse(formString(formData, "selectedIds") || "[]");
-    if (!Array.isArray(parsed)) return [];
-    return [...new Set(parsed.map(Number).filter((id) => Number.isInteger(id) && id > 0))].slice(0, 250);
-  } catch {
-    return [];
-  }
-}
-
-function selectedTemplateKey(formData: FormData) {
-  return getOutreachEmailTemplate(formString(formData, "templateKey") || DEFAULT_OUTREACH_EMAIL_TEMPLATE).key;
 }
 
 export async function enrichNextBatch(formData: FormData) {
@@ -58,28 +45,49 @@ export async function enrichNextBatch(formData: FormData) {
   redirect(safeReturnTo(formData));
 }
 
-export async function createGmailDrafts(formData: FormData) {
+export async function createTodaysGmailDrafts(formData: FormData) {
   assertLocalOutreach();
   const returnTo = safeReturnTo(formData);
-  const selectedIds = parseSelectedIds(formData).slice(0, 50);
-  const templateKey = selectedTemplateKey(formData);
-  if (!selectedIds.length) {
-    redirect(withGmailResult(returnTo, { gmailDrafts: "created", gmailDraftCount: "0" }));
-  }
 
   if (!(await isGmailConnected())) {
     redirect(withGmailResult(returnTo, { gmail: "needs_auth" }));
   }
 
-  let result: Awaited<ReturnType<typeof createGmailDraftsForCoachIds>>;
+  const ids = getNextLiveNewCandidateIds(60);
+  const assignments = ids.map((coachId, index) => ({
+    coachId,
+    templateKey: OUTREACH_EMAIL_TEMPLATES[index % OUTREACH_EMAIL_TEMPLATES.length]?.key ?? DEFAULT_OUTREACH_EMAIL_TEMPLATE,
+  }));
+
+  let result: Awaited<ReturnType<typeof createGmailDraftsForAssignments>>;
   try {
-    result = await createGmailDraftsForCoachIds(selectedIds, templateKey);
+    result = await createGmailDraftsForAssignments(assignments);
   } catch (error) {
     console.error(error);
     redirect(withGmailResult(returnTo, { gmailError: "draft_failed" }));
   }
 
   redirect(withGmailResult(returnTo, { gmailDrafts: "created", gmailDraftCount: String(result.created) }));
+}
+
+export async function sendNextDrafts(formData: FormData) {
+  assertLocalOutreach();
+  const returnTo = safeReturnTo(formData);
+
+  if (!(await isGmailConnected())) {
+    redirect(withGmailResult(returnTo, { gmail: "needs_auth" }));
+  }
+
+  let result: Awaited<ReturnType<typeof sendNextGmailDrafts>>;
+  try {
+    result = await sendNextGmailDrafts(15);
+  } catch (error) {
+    console.error(error);
+    redirect(withGmailResult(returnTo, { gmailError: "send_failed" }));
+  }
+
+  revalidatePath("/outreach");
+  redirect(withGmailResult(returnTo, { gmailSent: "done", gmailSentCount: String(result.sent) }));
 }
 
 export async function syncGmail(formData: FormData) {
