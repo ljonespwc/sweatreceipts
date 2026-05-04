@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Archivo, Caveat } from "next/font/google";
+import { AuthProvider } from "@/contexts/AuthContext";
 import "./globals.css";
 import "./mockups/sage-glass.css";
 
@@ -65,7 +66,9 @@ export default function RootLayout({
       lang="en"
       className={`${bricolage.variable} ${archivo.variable} ${caveat.variable} antialiased`}
     >
-      <body className="min-h-screen flex flex-col overflow-x-hidden">{children}</body>
+      <body className="min-h-screen flex flex-col overflow-x-hidden">
+        <AuthProvider>{children}</AuthProvider>
+      </body>
     </html>
   );
 }

@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Supabase local link metadata
+supabase/.temp/
+
 # claude code (keep project config like launch.json; ignore local settings)
 .claude/settings.local.json
 

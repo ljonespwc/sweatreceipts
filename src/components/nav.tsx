@@ -8,6 +8,8 @@ import { useEffect, useState, useRef, useCallback } from "react";
 // fox-to-section mapping. Re-querying is cheap at this scale and
 // guarantees the mapping is always correct.
 import Image from "next/image";
+import Link from "next/link";
+import { BookOpen } from "lucide-react";
 import WaitlistForm from "@/components/waitlist-form";
 
 const foxStates = [
@@ -125,15 +127,30 @@ export default function Nav() {
 
           <div className="hidden flex-1 md:block" />
 
+          <Link
+            href="/articles"
+            className="mr-4 hidden rounded-full px-4 py-2 text-sm font-semibold text-text transition-colors hover:bg-primary-light md:inline-flex"
+          >
+            Must Reads
+          </Link>
+
           {/* Desktop: inline email form */}
           <div className="hidden md:block">
             <WaitlistForm variant="light" compact />
           </div>
 
           {/* Mobile: open bottom sheet */}
+          <Link
+            href="/articles"
+            className="ml-auto inline-flex h-10 w-10 items-center justify-center rounded-full text-text transition-colors hover:bg-primary-light md:hidden"
+            aria-label="Must Reads"
+            title="Must Reads"
+          >
+            <BookOpen className="h-5 w-5" />
+          </Link>
           <button
             onClick={() => setSheetOpen(true)}
-            className="ml-auto whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover md:hidden"
+            className="ml-2 whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover md:hidden"
           >
             Get Early Access
           </button>
