@@ -58,6 +58,9 @@ function gmailNotice(params: Record<string, string | string[] | undefined>) {
   const syncChecked = Number(searchParam(params, "gmailSyncChecked") ?? 0);
   const syncSent = Number(searchParam(params, "gmailSyncSent") ?? 0);
   const syncReplied = Number(searchParam(params, "gmailSyncReplied") ?? 0);
+  const syncTotalSent = searchParam(params, "gmailSyncTotalSent");
+  const syncTotalReplied = searchParam(params, "gmailSyncTotalReplied");
+  const syncDraftsLeft = searchParam(params, "gmailSyncDraftsLeft");
   const error = searchParam(params, "gmailError");
 
   if (gmail === "connected") return { tone: "good" as const, text: "Gmail connected" };
@@ -71,6 +74,12 @@ function gmailNotice(params: Record<string, string | string[] | undefined>) {
     return { tone: "good" as const, text: `Sent ${sentCount} Gmail ${noun}` };
   }
   if (sync === "done") {
+    if (syncTotalSent && syncTotalReplied && syncDraftsLeft) {
+      return {
+        tone: "good" as const,
+        text: `${syncChecked} checked, ${syncTotalSent} sent, ${syncTotalReplied} replied, ${syncDraftsLeft} drafts`,
+      };
+    }
     return { tone: "good" as const, text: `Synced ${syncChecked}: ${syncSent} sent, ${syncReplied} replied` };
   }
   if (error === "missing_config") return { tone: "bad" as const, text: "Gmail env is missing" };

@@ -23,6 +23,13 @@ Format:
 - `Send next 15 drafts` sends existing Gmail drafts from Lance's Gmail account only after a browser confirmation. `Sync Gmail` remains separate and unchanged for later sent/replied checks.
 - Updated [`docs/outreach.md`](outreach.md) with the new workflow and safety boundary.
 
+### Next GTM conversations to revisit
+
+- Look for YouTube influencers.
+- Explore an ad platform test.
+- Connect with Erin/Tim.
+- Consider a lead magnet on the landing page.
+
 ## 2026-04-29
 
 ### Post-PN coach directory source audit

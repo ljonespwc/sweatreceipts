@@ -16,6 +16,10 @@ When Lance asks you to log progress (daily notes, recap, "add to progress"), app
 
 When working on PN directory scraping, website enrichment, outreach batches, CSV exports, or the local `/outreach` dashboard, read [`docs/outreach.md`](docs/outreach.md) first.
 
+# Deployment workflow
+
+Do not deploy directly to Vercel from this repo unless Lance explicitly asks for a direct Vercel deploy. The normal workflow is: commit locally, push to GitHub, and let Vercel deploy from GitHub automatically.
+
 # Optional GStack Skills
 
 GStack is installed globally for Codex as an optional skill pack, with namespaced skills such as `gstack-qa`, `gstack-ship`, and `gstack-land-and-deploy`.

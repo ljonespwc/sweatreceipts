@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import {
   assertLocalOutreach,
+  getGmailTotals,
   getNextLiveNewCandidateIds,
   getNextUnenriched,
   upsertEnrichment,
@@ -24,7 +25,7 @@ function safeReturnTo(formData: FormData) {
 
 function withGmailResult(returnTo: string, params: Record<string, string>) {
   const url = new URL(returnTo, "http://localhost");
-  for (const key of ["gmail", "gmailDrafts", "gmailDraftCount", "gmailSent", "gmailSentCount", "gmailSync", "gmailSyncChecked", "gmailSyncSent", "gmailSyncReplied", "gmailError"]) {
+  for (const key of ["gmail", "gmailDrafts", "gmailDraftCount", "gmailSent", "gmailSentCount", "gmailSync", "gmailSyncChecked", "gmailSyncSent", "gmailSyncReplied", "gmailSyncTotalSent", "gmailSyncTotalReplied", "gmailSyncDraftsLeft", "gmailError"]) {
     url.searchParams.delete(key);
   }
   for (const [key, value] of Object.entries(params)) {
@@ -106,11 +107,15 @@ export async function syncGmail(formData: FormData) {
     redirect(withGmailResult(returnTo, { gmailError: "sync_failed" }));
   }
 
+  const totals = getGmailTotals();
   revalidatePath("/outreach");
   redirect(withGmailResult(returnTo, {
     gmailSync: "done",
     gmailSyncChecked: String(result.checked),
     gmailSyncSent: String(result.sent),
     gmailSyncReplied: String(result.replied),
+    gmailSyncTotalSent: String(totals.sent),
+    gmailSyncTotalReplied: String(totals.replied),
+    gmailSyncDraftsLeft: String(totals.unsentDrafts),
   }));
 }

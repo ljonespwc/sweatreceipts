@@ -75,6 +75,13 @@ export type DashboardCounts = {
   skipped: number;
 };
 
+export type GmailTotals = {
+  tracked: number;
+  sent: number;
+  replied: number;
+  unsentDrafts: number;
+};
+
 type CountRow = Record<string, number>;
 
 export type GmailDraftRecord = {
@@ -648,6 +655,23 @@ export function getNextUnsentGmailDrafts(limit: number) {
       ORDER BY draft_created_at, coach_id
       LIMIT ?
     `).all(limit);
+  } finally {
+    db.close();
+  }
+}
+
+export function getGmailTotals() {
+  assertLocalOutreach();
+  const db = ensureOutreachSchema();
+  try {
+    return db.prepare<GmailTotals>(`
+      SELECT
+        COUNT(*) AS tracked,
+        COALESCE(SUM(CASE WHEN sent_at IS NOT NULL THEN 1 ELSE 0 END), 0) AS sent,
+        COALESCE(SUM(CASE WHEN replied_at IS NOT NULL THEN 1 ELSE 0 END), 0) AS replied,
+        COALESCE(SUM(CASE WHEN draft_created_at IS NOT NULL AND sent_at IS NULL AND replied_at IS NULL THEN 1 ELSE 0 END), 0) AS unsentDrafts
+      FROM gmail_outreach
+    `).get() ?? { tracked: 0, sent: 0, replied: 0, unsentDrafts: 0 };
   } finally {
     db.close();
   }
