@@ -7,20 +7,20 @@ import PlaybookSignupForm from "@/components/playbook/playbook-signup-form";
 export const metadata: Metadata = {
   title: "The Fitness Coach's Testimonial Playbook | SweatReceipts",
   description:
-    "Get the free SweatReceipts playbook for collecting stronger fitness testimonials and turning client wins into proof.",
+    "Get the free SweatReceipts playbook for asking at the right moment and turning real client wins into proof that carries weight.",
   openGraph: {
     title: "The Fitness Coach's Testimonial Playbook",
     description:
-      "A practical free guide for asking better testimonial questions and turning client results into marketing proof.",
+      "A practical free guide for catching client wins while they are fresh and turning them into testimonials that feel specific, credible, and worth sharing.",
     url: "/playbook",
     siteName: "SweatReceipts",
   },
 };
 
 const takeaways = [
-  "The exact testimonial moments coaches miss",
-  "Better questions for stronger client stories",
-  "A simple proof workflow you can use this week",
+  "Ask while the client win is still fresh",
+  "Pull out the numbers, photos, and words that make it believable",
+  "Turn one result into proof for your site, feed, and sales calls",
 ];
 
 function PlaybookCover() {
@@ -63,7 +63,7 @@ function PlaybookCover() {
 export default function PlaybookPage() {
   return (
     <main className="min-h-screen bg-bg text-text">
-      <section className="relative overflow-hidden bg-[linear-gradient(135deg,oklch(92%_0.04_25),oklch(85%_0.06_230)_52%,oklch(92%_0.03_145))] px-6 pb-16 pt-8 lg:pb-24">
+      <section className="relative overflow-hidden bg-bg mesh-blue px-6 pb-16 pt-8 lg:pb-24">
         <div className="mx-auto max-w-6xl">
           <Link
             href="/"
@@ -79,12 +79,13 @@ export default function PlaybookPage() {
                 Free guide for fitness coaches
               </p>
               <h1 className="mt-4 max-w-3xl font-display text-[clamp(3rem,8vw,6.7rem)] font-black leading-[0.9] text-text">
-                Get better client testimonials without the awkward ask.
+                Turn client wins into proof before they disappear.
               </h1>
               <p className="mt-6 max-w-2xl text-xl leading-relaxed text-text-muted">
-                The Fitness Coach&apos;s Testimonial Playbook shows you when to
-                ask, what to ask, and how to turn client wins into social proof
-                that feels specific, credible, and worth sharing.
+                The PR text. The week-12 photo. The message that says a client
+                finally feels like herself again. This playbook shows you when
+                to ask, what to ask, and how to turn those moments into
+                testimonials that actually carry weight.
               </p>
               <div className="mt-8 grid gap-3 sm:max-w-xl">
                 {takeaways.map((takeaway) => (
@@ -104,16 +105,18 @@ export default function PlaybookPage() {
         </div>
       </section>
 
-      <section className="px-6 py-14 lg:py-20">
+      <section className="bg-bg mesh-green px-6 py-14 lg:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           <div className="lg:sticky lg:top-24">
             <p className="font-display text-4xl font-black leading-tight text-text">
-              Tell me where testimonial collection breaks for you.
+              Most coaches already have the proof. They just need a cleaner way
+              to catch it.
             </p>
             <p className="mt-4 text-lg leading-relaxed text-text-muted">
-              Four quick answers help me understand who is most hungry for this
-              and what SweatReceipts should solve first. Then the playbook lands
-              in your inbox.
+              Answer a few quick questions about where your testimonials live
+              now, then I&apos;ll send the playbook to your inbox. No generic
+              advice. Just a practical guide for turning the proof you already
+              have into something prospects can actually see.
             </p>
           </div>
 
