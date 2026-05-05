@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 const DEFAULT_HEADING = "Turn your next client win into proof.";
 const DEFAULT_SUBTITLE =
-  "SweatReceipts turns transformation data, photos, and testimonials into polished marketing assets.";
+  "Get the free SweatReceipts playbook for asking better testimonial questions and turning client results into marketing proof.";
 
 export default function BlogCTA({
   ctaText,
@@ -30,10 +30,10 @@ export default function BlogCTA({
           {DEFAULT_SUBTITLE}
         </p>
         <Link
-          href="/#waitlist"
+          href="/playbook"
           className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
         >
-          Get early access
+          Get the free playbook
           <ArrowRight className="h-4 w-4" />
         </Link>
       </div>

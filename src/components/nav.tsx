@@ -9,8 +9,6 @@ import { useEffect, useState, useRef, useCallback } from "react";
 // guarantees the mapping is always correct.
 import Image from "next/image";
 import Link from "next/link";
-import { BookOpen } from "lucide-react";
-import WaitlistForm from "@/components/waitlist-form";
 
 const foxStates = [
   { image: "/images/fox-overwhelmed.png", text: "Most coaches don't ask...", bubble: "bg-[oklch(85%_0.06_230/0.4)]" },
@@ -26,7 +24,6 @@ const foxStates = [
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [foxIndex, setFoxIndex] = useState(0);
-  const [sheetOpen, setSheetOpen] = useState(false);
   const rafRef = useRef(0);
 
   const updateFox = useCallback(() => {
@@ -101,7 +98,7 @@ export default function Nav() {
   const currentIdx = Math.min(foxIndex, foxStates.length - 1);
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50">
+    <div className="fixed left-0 right-0 top-0 z-50">
       {/* Nav background — flat bar */}
       <div
         className={`absolute inset-x-0 top-0 h-[64px] transition-all duration-300 ${
@@ -122,38 +119,28 @@ export default function Nav() {
 
       {/* Nav content row */}
       <nav className="relative">
-        <div className="mx-auto flex h-[64px] max-w-6xl items-center px-6">
-          <Image src="/images/logo.png" alt="SweatReceipts" width={200} height={50} className="h-[48px] w-auto select-none" />
-
-          <div className="hidden flex-1 md:block" />
+        <div className="mx-auto flex h-[64px] max-w-6xl items-center gap-2 px-4 pr-20 sm:px-6 sm:pr-24">
+          <Image
+            src="/images/logo.png"
+            alt="SweatReceipts"
+            width={200}
+            height={50}
+            className="h-[42px] w-auto shrink-0 select-none sm:h-[48px]"
+          />
 
           <Link
             href="/articles"
-            className="mr-4 hidden rounded-full px-4 py-2 text-sm font-semibold text-text transition-colors hover:bg-primary-light md:inline-flex"
+            className="ml-auto inline-flex shrink-0 rounded-full px-2.5 py-2 text-xs font-semibold text-text transition-colors hover:bg-primary-light sm:px-4 sm:text-sm"
           >
             Must Reads
           </Link>
 
-          {/* Desktop: inline email form */}
-          <div className="hidden md:block">
-            <WaitlistForm variant="light" compact />
-          </div>
-
-          {/* Mobile: open bottom sheet */}
           <Link
-            href="/articles"
-            className="ml-auto inline-flex h-10 w-10 items-center justify-center rounded-full text-text transition-colors hover:bg-primary-light md:hidden"
-            aria-label="Must Reads"
-            title="Must Reads"
+            href="/playbook"
+            className="inline-flex shrink-0 whitespace-nowrap rounded-full bg-primary px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-hover sm:px-4 sm:py-2.5 sm:text-sm"
           >
-            <BookOpen className="h-5 w-5" />
+            Playbook
           </Link>
-          <button
-            onClick={() => setSheetOpen(true)}
-            className="ml-2 whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover md:hidden"
-          >
-            Get Early Access
-          </button>
         </div>
 
         {/* Fox + caption in the tab — desktop only, side by side */}
@@ -184,30 +171,6 @@ export default function Nav() {
           </span>
         </div>
       </nav>
-
-      {/* Mobile bottom sheet */}
-      {sheetOpen && (
-        <div className="fixed inset-0 z-[60] md:hidden">
-          {/* Backdrop */}
-          <div
-            className="absolute inset-0 bg-black/50 animate-[modalFadeIn_200ms_ease-out]"
-            onClick={() => setSheetOpen(false)}
-          />
-          {/* Sheet */}
-          <div className="absolute inset-x-0 bottom-0 animate-[sheetSlideUp_300ms_var(--ease-out-expo)] rounded-t-2xl bg-bg px-6 pb-8 pt-6 shadow-[0_-8px_32px_rgba(0,0,0,0.12)]">
-            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-border" />
-            <p className="text-center font-display text-lg font-bold text-text">
-              Get early access
-            </p>
-            <p className="mt-1 text-center text-sm text-text-muted">
-              We&apos;ll let you know the moment we launch.
-            </p>
-            <div className="mt-5">
-              <WaitlistForm variant="light" />
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

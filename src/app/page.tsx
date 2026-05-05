@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Nav from "@/components/nav";
-import WaitlistForm from "@/components/waitlist-form";
 import ScrollReveal from "@/components/scroll-reveal";
 import Carousel from "@/components/carousel";
 import WipeSection from "@/components/wipe-section";
@@ -703,7 +703,7 @@ export default function Home() {
       </section>
 
       {/* ====== FINAL CTA ====== */}
-      <section id="waitlist" className="relative bg-bg mesh-gold px-6 py-16 lg:py-24">
+      <section id="playbook-cta" className="relative bg-bg mesh-gold px-6 py-16 lg:py-24">
         <div className="relative mx-auto max-w-4xl">
           {/* Fox mascot - welcoming (absolute on desktop, inline on mobile) */}
           <div className="pointer-events-none absolute right-8 bottom-4 hidden lg:block">
@@ -717,10 +717,12 @@ export default function Home() {
                 Start showing yours.
               </p>
               <div className="mx-auto mt-8 max-w-md">
-                <WaitlistForm variant="light" />
-                <p className="mt-3 text-sm text-text-muted">
-                  We&apos;ll let you know the moment we launch.
-                </p>
+                <Link
+                  href="/playbook"
+                  className="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3 text-base font-semibold text-white transition-all hover:bg-primary-hover active:scale-[0.98]"
+                >
+                  Get the Free Testimonial Playbook
+                </Link>
                 <button
                   type="button"
                   onClick={() => setLetterOpen(true)}
@@ -752,4 +754,3 @@ export default function Home() {
     </>
   );
 }
-
