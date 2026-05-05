@@ -14,6 +14,16 @@ Format:
 
 ---
 
+## 2026-05-05
+
+### Must Reads blog port
+
+- Ported the Retire-style article system into SweatReceipts as `Must Reads`, with public `/articles` and `/articles/[slug]` pages plus a hidden `/admin/login` -> `/admin/articles` publishing flow.
+- Added Supabase-backed `articles` and `article_likes` tables, RLS policies for public published reads + admin-only article management, and a public `article-images` storage bucket for featured images.
+- Admin access is currently limited to `lance.jones@precisionnutrition.com` and `lancecj@gmail.com` via Supabase Auth email/password. No starter articles were seeded; content is created through the admin UI.
+- Added a project workflow note in `AGENTS.md`: do not deploy directly to Vercel unless Lance explicitly asks; commit and push to GitHub so Vercel deploys from GitHub.
+- Verified with `npm run lint`, `npm run build`, local `/articles` + `/admin/login` checks, and Supabase migration/bucket sanity checks. Pushed commits `6b4ff16` (`Add Must Reads blog`) and `9224239` (`Track outreach Gmail totals`).
+
 ## 2026-05-01
 
 ### Gmail daily draft/send batching
