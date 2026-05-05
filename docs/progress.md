@@ -16,6 +16,13 @@ Format:
 
 ## 2026-05-05
 
+### Testimonial playbook funnel
+
+- Added a standalone `/playbook` landing page for the free Fitness Coach's Testimonial Playbook, intended as a direct funnel for homepage CTAs, blog CTAs, and future paid traffic.
+- Replaced the old email-only waitlist capture with one native playbook signup flow: email, four validation questions, Supabase storage, Resend contact creation, playbook delivery email, and founder notification.
+- Added `playbook_signups` with tight RLS: public insert only, admin email access for reads/management. The PDF delivery link expects `public/downloads/testimonial-playbook.pdf` before traffic is sent.
+- Updated nav, homepage final CTA, and blog CTA links to point to `/playbook`; pushed commit `4087e3d` (`Add testimonial playbook funnel`).
+
 ### Must Reads blog port
 
 - Ported the Retire-style article system into SweatReceipts as `Must Reads`, with public `/articles` and `/articles/[slug]` pages plus a hidden `/admin/login` -> `/admin/articles` publishing flow.
