@@ -158,7 +158,7 @@ Use mesh backgrounds for section identity, not decoration. When a mesh section t
 
 ### Blog Hero Images
 
-Use [docs/blog-image-design-system.md](docs/blog-image-design-system.md) for the creative system, house styles, and prompt questions. Use [docs/blog-article-images.md](docs/blog-article-images.md) for dimensions, storage, upload, and CMS workflow.
+Use [docs/blog-image-design-system.md](docs/blog-image-design-system.md) as the single source of truth for blog hero-image art direction, one-prompt generation, dimensions, storage, upload, and CMS workflow.
 
 ## Do's and Don'ts
 

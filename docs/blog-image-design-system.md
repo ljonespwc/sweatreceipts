@@ -1,6 +1,10 @@
 # SweatReceipts Blog Hero Image System
 
-A reusable visual language and prompt framework for creating consistent, premium blog hero images for SweatReceipts.
+A reusable visual language, one-prompt framework, and publishing reference for creating consistent, premium blog hero images for SweatReceipts.
+
+This is the **single source of truth** for Must Reads images. Use this doc to choose the style, write the final generation prompt, confirm production requirements, and upload the finished image.
+
+The goal is **one complete prompt in, one usable final image out**. Do not plan on generating an image, then re-running that image through another prompt to fix basic requirements. That can change the image and lose the winning composition.
 
 ---
 
@@ -35,9 +39,67 @@ Avoid anything that feels like:
 
 ---
 
-## 2. Visual Language Pillars
+## 2. Production Requirements
 
-### 2.1 Proof, Not Inspiration
+Include these requirements in the **same final prompt** used to generate the image.
+
+### Canonical Size
+
+Use **1200 x 630 px** for blog article featured images.
+
+Why:
+
+- Article cards render featured images at `aspect-[1200/630]`.
+- Article detail pages render the same image full-width with natural height.
+- Open Graph metadata declares article images as `1200 x 630`.
+- The same asset works cleanly for website cards, article heroes, LinkedIn, X/Twitter large cards, and most social previews.
+
+Avoid placing important visual details within roughly 60 px of the edge. Cards crop with `object-cover`, and social platforms may add rounded corners or overlays.
+
+### Default Prompt Footer
+
+Append this to most final prompts:
+
+```text
+Create the image at 1200x630px, landscape blog hero format. Keep the main visual subject centered with comfortable safe margins so it works in article cards, article hero layouts, and social preview crops. Do not include the article title as large readable text. Use only short, realistic fragments such as labels, notes, message snippets, numbers, dates, or handwritten marks. Keep the composition visually rich but not cluttered.
+```
+
+### CMS And Storage
+
+Articles are stored in Supabase:
+
+- Table: `articles`
+- Image field: `featured_image_url`
+- Public article route: `/articles/[slug]`
+- Admin publishing route: `/admin/articles`
+
+Article images are stored in Supabase Storage:
+
+- Bucket: `article-images`
+- Public: yes
+- File size limit: 5 MB
+- Allowed MIME types: `image/jpeg`, `image/jpg`, `image/png`, `image/webp`, `image/gif`
+
+The admin upload API is already wired:
+
+- Route: `src/app/api/admin/articles/upload-image/route.ts`
+- Bucket target: `article-images`
+- Stored path shape today: `article-images/{timestamp}-{random}.{ext}` inside the `article-images` bucket
+- Returned value: public URL saved into `articles.featured_image_url`
+
+### Publishing Checklist
+
+1. Generate the source image from one complete prompt at `1200 x 630`.
+2. Export as PNG for crisp illustration, WebP for smaller final files, or JPEG for photographic assets.
+3. Keep the final upload under 5 MB.
+4. Upload through `/admin/articles` so the CMS saves the public URL in `featured_image_url`.
+5. Confirm the article card and article detail page both look right before publishing.
+
+---
+
+## 3. Visual Language Pillars
+
+### 3.1 Proof, Not Inspiration
 
 The images should show **evidence** rather than vague motivation.
 
@@ -60,7 +122,7 @@ The viewer should feel like they are looking at something real being documented.
 
 ---
 
-### 2.2 Fitness Outcomes Without Fitness Clichés
+### 3.2 Fitness Outcomes Without Fitness Clichés
 
 The images can include fitness details, but avoid obvious gym-marketing clichés.
 
@@ -89,7 +151,7 @@ Avoid:
 
 ---
 
-### 2.3 The Coach as Strategist
+### 3.3 The Coach as Strategist
 
 SweatReceipts is not just about fitness results. It is about helping coaches **notice, capture, organize, and reuse proof**.
 
@@ -105,7 +167,7 @@ This gives the brand a sharper business angle.
 
 ---
 
-### 2.4 Tactile Editorial Realism
+### 3.4 Tactile Editorial Realism
 
 The best visual world is tactile and real.
 
@@ -130,7 +192,7 @@ The image should feel like a premium editorial photograph, not a synthetic digit
 
 ---
 
-## 3. Recommended Brand Palette
+## 4. Recommended Brand Palette
 
 Use warm, grounded colours.
 
@@ -163,7 +225,7 @@ Use warm, grounded colours.
 
 ---
 
-## 4. Reusable Hero Image Styles
+## 5. Reusable Hero Image Styles
 
 Use these as repeatable house styles across the blog.
 
@@ -228,7 +290,7 @@ Avoid abstract glowing shapes, generic corporate icons, glossy fitness models, o
 
 Keep it visually rich but not cluttered, and suitable as a premium blog hero image.
 
-Aspect ratio: [ASPECT RATIO]
+Create the image at 1200x630px, landscape blog hero format. Keep the main visual subject centered with comfortable safe margins so it works in article cards, article hero layouts, and social preview crops. Do not include the article title as large readable text. Use only short, realistic fragments such as labels, notes, message snippets, numbers, dates, or handwritten marks. Keep the composition visually rich but not cluttered.
 ```
 
 ---
@@ -287,7 +349,7 @@ Avoid bodybuilder aesthetics, stock-photo smiles, neon colours, fake transformat
 
 The result should feel honest, practical, and evidence-driven.
 
-Aspect ratio: [ASPECT RATIO]
+Create the image at 1200x630px, landscape blog hero format. Keep the main visual subject centered with comfortable safe margins so it works in article cards, article hero layouts, and social preview crops. Do not include the article title as large readable text. Use only short, realistic fragments such as labels, notes, message snippets, numbers, dates, or handwritten marks. Keep the composition visually rich but not cluttered.
 ```
 
 ---
@@ -346,7 +408,7 @@ Avoid long readable text, fake app UI clutter, exaggerated success imagery, stoc
 
 The image should feel specific, modern, real, and proof-driven.
 
-Aspect ratio: [ASPECT RATIO]
+Create the image at 1200x630px, landscape blog hero format. Keep the main visual subject centered with comfortable safe margins so it works in article cards, article hero layouts, and social preview crops. Do not include the article title as large readable text. Use only short, realistic fragments such as labels, notes, message snippets, numbers, dates, or handwritten marks. Keep the composition visually rich but not cluttered.
 ```
 
 ---
@@ -407,7 +469,7 @@ Avoid abstract AI art, childish illustration, generic corporate visuals, glossy 
 
 The result should feel like a sharp niche publication with a distinct visual point of view.
 
-Aspect ratio: [ASPECT RATIO]
+Create the image at 1200x630px, landscape blog hero format. Keep the main visual subject centered with comfortable safe margins so it works in article cards, article hero layouts, and social preview crops. Do not include the article title as large readable text. Use only short, realistic fragments such as labels, notes, message snippets, numbers, dates, or handwritten marks. Keep the composition visually rich but not cluttered.
 ```
 
 ---
@@ -467,7 +529,7 @@ Avoid abstract business imagery, cheesy symbolism, excessive text, glossy stock-
 
 The final image should feel smart and understated while still clearly connected to coaching, client outcomes, and proof.
 
-Aspect ratio: [ASPECT RATIO]
+Create the image at 1200x630px, landscape blog hero format. Keep the main visual subject centered with comfortable safe margins so it works in article cards, article hero layouts, and social preview crops. Do not include the article title as large readable text. Use only short, realistic fragments such as labels, notes, message snippets, numbers, dates, or handwritten marks. Keep the composition visually rich but not cluttered.
 ```
 
 ---
@@ -528,12 +590,12 @@ Avoid generic corporate office imagery, fake dashboard graphics, cheesy success 
 
 The image should feel like a real working system, not a staged productivity poster.
 
-Aspect ratio: [ASPECT RATIO]
+Create the image at 1200x630px, landscape blog hero format. Keep the main visual subject centered with comfortable safe margins so it works in article cards, article hero layouts, and social preview crops. Do not include the article title as large readable text. Use only short, realistic fragments such as labels, notes, message snippets, numbers, dates, or handwritten marks. Keep the composition visually rich but not cluttered.
 ```
 
 ---
 
-## 5. Article-to-Image Brief Template
+## 6. Article-to-Image Brief Template
 
 Use this before generating any new blog hero image.
 
@@ -595,13 +657,7 @@ Examples:
 
 ## Aspect Ratio
 
-Examples:
-
 - 1200x630
-- 16:9
-- 4:3
-- 3:2
-- 4:5
 
 ## Text in Image?
 
@@ -614,7 +670,7 @@ Recommended default:
 
 ---
 
-## 6. Order of Operations
+## 7. One-Prompt Workflow
 
 Use this workflow for every article.
 
@@ -665,7 +721,7 @@ Use the article’s job to choose the style.
 
 ---
 
-### Step 5: Build the Prompt
+### Step 5: Build the Final Prompt
 
 Use the chosen style template.
 
@@ -678,13 +734,17 @@ Fill in:
 - Avoid list
 - Aspect ratio
 
+Then append the **Default Prompt Footer** from Production Requirements. The final prompt should contain every requirement needed to generate the finished image in one pass.
+
 ---
 
-### Step 6: Generate 2–4 Variants
+### Step 6: Generate The Image
 
-Do not judge the first image as final.
+Generate from the final prompt.
 
-Generate several options using the same core prompt, then choose based on:
+If the image tool supports multiple candidates from the same prompt in one run, that is fine. If not, generate one strong image from the complete prompt.
+
+Judge the result based on:
 
 - Does it feel like SweatReceipts?
 - Does it show proof instead of vague inspiration?
@@ -695,9 +755,11 @@ Generate several options using the same core prompt, then choose based on:
 
 ---
 
-### Step 7: Tighten the Winner
+### Step 7: Only Re-Generate If Necessary
 
-After choosing the best direction, revise with targeted changes.
+Avoid image-to-image or "fix this image" follow-up prompts unless Lance specifically wants that tradeoff. Follow-up prompts can change the composition, objects, and mood.
+
+If the image fails in a major way, rewrite the original prompt and generate again from scratch. Keep the same core visual anchor and only adjust the failure point.
 
 Examples:
 
@@ -713,7 +775,7 @@ Examples:
 
 ---
 
-## 7. Prompt Quality Checklist
+## 8. Prompt Quality Checklist
 
 Before generating, check the prompt against this list.
 
@@ -728,7 +790,8 @@ Before generating, check the prompt against this list.
 - A visual anchor
 - A realistic physical setting
 - Evidence/proof artifacts
-- A defined aspect ratio
+- A defined aspect ratio: `1200x630px`
+- Safe-margin and no-large-title instructions
 
 ### Weak Prompts Usually Have
 
@@ -741,10 +804,11 @@ Before generating, check the prompt against this list.
 - Too much text in the image
 - Abstract business language
 - No connection to the SweatReceipts brand idea
+- Missing production requirements
 
 ---
 
-## 8. Text-in-Image Guidance
+## 9. Text-in-Image Guidance
 
 AI image tools often struggle with exact text. Use text carefully.
 
@@ -787,11 +851,11 @@ Avoid trying to make the image carry the full article message through readable t
 
 ---
 
-## 9. Common Failure Modes
+## 10. Common Failure Modes
 
 Watch for these problems.
 
-### 9.1 Too Generic
+### 10.1 Too Generic
 
 The image could appear on any marketing blog.
 
@@ -804,7 +868,7 @@ Fix:
 
 ---
 
-### 9.2 Too Fitness-Influencer
+### 10.2 Too Fitness-Influencer
 
 The image looks like a transformation ad.
 
@@ -816,7 +880,7 @@ Fix:
 
 ---
 
-### 9.3 Too Corporate SaaS
+### 10.3 Too Corporate SaaS
 
 The image looks like a generic productivity app header.
 
@@ -827,7 +891,7 @@ Fix:
 
 ---
 
-### 9.4 Too Cluttered
+### 10.4 Too Cluttered
 
 The image has too many objects and no clear focal point.
 
@@ -840,7 +904,7 @@ Fix:
 
 ---
 
-### 9.5 Too Much Text
+### 10.5 Too Much Text
 
 The image becomes hard to read or visually noisy.
 
@@ -853,7 +917,7 @@ Fix:
 
 ---
 
-## 10. Filled Example: “The 7 Questions to Ask Before a Client Win Goes Cold”
+## 11. Filled Example: “The 7 Questions to Ask Before a Client Win Goes Cold”
 
 ## Article Title
 
@@ -918,12 +982,12 @@ Avoid abstract glowing shapes, generic corporate icons, glossy fitness models, o
 
 Keep it visually rich but not cluttered, and suitable as a premium blog hero image.
 
-Aspect ratio: 1200x630px.
+Create the image at 1200x630px, landscape blog hero format. Keep the main visual subject centered with comfortable safe margins so it works in article cards, article hero layouts, and social preview crops. Do not include the article title as large readable text. Use only short, realistic fragments such as labels, notes, message snippets, numbers, dates, or handwritten marks. Keep the composition visually rich but not cluttered.
 ```
 
 ---
 
-## 11. Default SweatReceipts Negative Prompt
+## 12. Default SweatReceipts Negative Prompt
 
 Use this with most generations.
 
@@ -933,7 +997,7 @@ Avoid generic SaaS illustration, abstract glowing shapes, floating business icon
 
 ---
 
-## 12. Default SweatReceipts Style Add-On
+## 13. Default SweatReceipts Style Add-On
 
 Add this to most prompts when you want consistency.
 
@@ -943,7 +1007,7 @@ Use a tactile premium editorial style with realistic materials, warm neutral ton
 
 ---
 
-## 13. Fast Prompt Builder
+## 14. Fast Prompt Builder
 
 Use this when moving quickly.
 
@@ -960,12 +1024,12 @@ Use the SweatReceipts visual language: tactile editorial realism, warm neutrals,
 
 Avoid generic SaaS illustration, glossy fitness models, abstract glowing shapes, corporate icons, stock-photo transformation imagery, and excessive readable text.
 
-Aspect ratio: [ASPECT RATIO].
+Create the image at 1200x630px, landscape blog hero format. Keep the main visual subject centered with comfortable safe margins so it works in article cards, article hero layouts, and social preview crops. Do not include the article title as large readable text. Use only short, realistic fragments such as labels, notes, message snippets, numbers, dates, or handwritten marks. Keep the composition visually rich but not cluttered.
 ```
 
 ---
 
-## 14. Decision Rule
+## 15. Decision Rule
 
 When unsure which style to use, default to:
 
