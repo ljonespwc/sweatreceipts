@@ -136,10 +136,10 @@ export default function Nav() {
           </Link>
 
           <Link
-            href="/playbook"
+            href="/first-100"
             className="inline-flex shrink-0 whitespace-nowrap rounded-full bg-primary px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-hover sm:px-4 sm:py-2.5 sm:text-sm"
           >
-            Playbook
+            First 100
           </Link>
         </div>
 

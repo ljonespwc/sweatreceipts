@@ -16,6 +16,17 @@ Format:
 
 ## 2026-05-05
 
+### Testimonial request pivot planning — 22:28 PDT
+
+- Decided to pivot the free PDF playbook funnel into a "join the first 100" tester funnel for the first SweatReceipts product wedge: helping coaches ask one client for a stronger testimonial.
+- Added [`docs/testimonial-request-plan.md`](testimonial-request-plan.md) and [`docs/testimonial-request-light-prd.md`](testimonial-request-light-prd.md), both indexed from [`docs/README.md`](README.md), so future sessions can recover the current direction after compaction.
+- Current Phase 1 direction: replace `/playbook` with `/first-100`, keep the current four application questions, remove all PDF/download promises, and update homepage/nav/blog CTAs around the Client Win Interview / first-100 tester offer.
+- Current Phase 2 direction: approved coaches use magic-link access, create one client-facing testimonial request link, collect raw answers plus a polished draft, show the result on a private page, and email that private result link back to the coach.
+- Conversion Help note: `conversion-help` is the current reference project for share-token/chat patterns; `conversion-help-voice` is older and should only inform possible client speech-to-text input.
+- Phase 1 implementation started immediately after this note: new `/first-100` route, `/playbook` redirect, first-100 application API, CTA copy updates, and Supabase table rename from `playbook_signups` to `first100_applications`.
+
+## 2026-05-05
+
 ### Testimonial playbook funnel
 
 - Added a standalone `/playbook` landing page for the free Fitness Coach's Testimonial Playbook, intended as a direct funnel for homepage CTAs, blog CTAs, and future paid traffic.

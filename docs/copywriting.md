@@ -216,9 +216,9 @@ CTAs should be specific to the offer.
 
 Good:
 
-- `Get the Free Testimonial Playbook`
-- `Send me the playbook`
-- `Playbook`
+- `Join the First 100`
+- `Try the Client Win Interview`
+- `Get help asking one client`
 - `Want me to make one for you?`
 
 Avoid:

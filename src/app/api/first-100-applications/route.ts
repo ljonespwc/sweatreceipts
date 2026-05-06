@@ -4,7 +4,6 @@ import { createClient } from "@/lib/supabase/server";
 
 const FROM_CONFIRMATION = "Lance <lance@send.sweatreceipts.com>";
 const FROM_NOTIFICATION = "SweatReceipts <notifications@send.sweatreceipts.com>";
-const PLAYBOOK_URL = "https://sweatreceipts.com/downloads/testimonial-playbook.pdf";
 
 const CLIENT_COUNT_OPTIONS = new Set([
   "0-2",
@@ -37,7 +36,7 @@ const ASK_PROMPT_OPTIONS = new Set([
   "usage_clarity",
 ]);
 
-type PlaybookSignupPayload = {
+type First100ApplicationPayload = {
   email?: unknown;
   clientCount?: unknown;
   testimonialDestinations?: unknown;
@@ -61,17 +60,17 @@ function optionalString(value: unknown) {
 }
 
 function getConfirmationBody() {
-  return `Hey — Lance here.
+  return `Hey - Lance here.
 
-Here is your copy of The Fitness Coach's Testimonial Playbook:
+Thanks for raising your hand for the first 100.
 
-${PLAYBOOK_URL}
+I'm reviewing these personally. If the Client Win Interview is a fit for your coaching practice, I'll follow up within 24 hours and get you set up to test a new way to ask one client for a stronger testimonial.
 
-The playbook is built to help you ask better questions, collect stronger client stories, and turn real transformations into proof that can actually help fill your roster.
+No credit card, no obligation. Just a real test with a real client win.
 
-If you read it and realize your current testimonial workflow is clunkier than it needs to be, hit reply and tell me where it breaks. I read those replies personally.
+If there is a specific client result you already have in mind, hit reply and tell me the short version.
 
-— Lance
+Lance
 Founder, SweatReceipts
 https://sweatreceipts.com
 `;
@@ -79,7 +78,7 @@ https://sweatreceipts.com
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as PlaybookSignupPayload;
+    const body = (await request.json()) as First100ApplicationPayload;
 
     if (!isEmail(body.email)) {
       return NextResponse.json(
@@ -111,14 +110,14 @@ export async function POST(request: Request) {
       !ASK_PROMPT_OPTIONS.has(askPromptSignal)
     ) {
       return NextResponse.json(
-        { error: "Please answer each playbook question." },
+        { error: "Please answer each first-100 question." },
         { status: 400 }
       );
     }
 
     const supabase = await createClient();
     const { error: insertError } = await supabase
-      .from("playbook_signups")
+      .from("first100_applications")
       .insert({
         email,
         client_count: clientCount,
@@ -132,9 +131,9 @@ export async function POST(request: Request) {
       });
 
     if (insertError) {
-      console.error("[playbook] Supabase insert error:", insertError);
+      console.error("[first-100] Supabase insert error:", insertError);
       return NextResponse.json(
-        { error: "Failed to save your signup." },
+        { error: "Failed to save your application." },
         { status: 500 }
       );
     }
@@ -148,27 +147,27 @@ export async function POST(request: Request) {
         from: FROM_CONFIRMATION,
         to: email,
         replyTo,
-        subject: "Your Fitness Coach's Testimonial Playbook",
+        subject: "You're on the first 100 list",
         text: getConfirmationBody(),
       });
       if (error) {
-        console.error("[playbook] confirmation Resend error:", error);
+        console.error("[first-100] confirmation Resend error:", error);
       } else {
-        console.log("[playbook] confirmation sent, id:", data?.id);
+        console.log("[first-100] confirmation sent, id:", data?.id);
       }
     } catch (err) {
-      console.error("[playbook] confirmation send threw:", err);
+      console.error("[first-100] confirmation send threw:", err);
     }
 
     try {
       const { data, error } = await resend.contacts.create({ email });
       if (error) {
-        console.error("[playbook] contacts.create Resend error:", error);
+        console.error("[first-100] contacts.create Resend error:", error);
       } else {
-        console.log("[playbook] contact created, id:", data?.id);
+        console.log("[first-100] contact created, id:", data?.id);
       }
     } catch (err) {
-      console.error("[playbook] contacts.create threw:", err);
+      console.error("[first-100] contacts.create threw:", err);
     }
 
     const founderEmail = process.env.FOUNDER_NOTIFICATION_EMAIL;
@@ -177,9 +176,9 @@ export async function POST(request: Request) {
         const { data, error } = await resend.emails.send({
           from: FROM_NOTIFICATION,
           to: founderEmail,
-          subject: `New playbook signup: ${email}`,
+          subject: `First 100 application: ${email}`,
           text: [
-            `${email} requested the testimonial playbook.`,
+            `${email} asked to join the first 100 for the Client Win Interview.`,
             `Time: ${new Date().toISOString()}`,
             "",
             `Active clients: ${clientCount}`,
@@ -193,20 +192,20 @@ export async function POST(request: Request) {
           ].join("\n"),
         });
         if (error) {
-          console.error("[playbook] notification Resend error:", error);
+          console.error("[first-100] notification Resend error:", error);
         } else {
-          console.log("[playbook] notification sent, id:", data?.id);
+          console.log("[first-100] notification sent, id:", data?.id);
         }
       } catch (err) {
-        console.error("[playbook] notification send threw:", err);
+        console.error("[first-100] notification send threw:", err);
       }
     }
 
-    return NextResponse.json({ success: true, playbookUrl: PLAYBOOK_URL });
+    return NextResponse.json({ success: true });
   } catch (err) {
-    console.error("[playbook] handler error:", err);
+    console.error("[first-100] handler error:", err);
     return NextResponse.json(
-      { error: "Failed to request the playbook." },
+      { error: "Failed to join the first 100." },
       { status: 500 }
     );
   }

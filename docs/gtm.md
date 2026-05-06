@@ -65,9 +65,10 @@ Pricing is TBD (working range: $29–$79/month — see PRD §8.10.1), so these n
 
 **What to run:**
 
-Start with lead magnet ads, not direct-to-signup. The lead magnet should be something genuinely useful that also positions SweatReceipts as the obvious next step. Options:
+Start with product-led lead capture, not direct-to-signup. The current direction is the **First 100 / Client Win Interview** funnel: invite 100 coaches to test a new way to ask one client for a stronger testimonial. No credit card, no obligation. This replaces the earlier PDF playbook idea.
 
-- **"The Fitness Testimonial Playbook"** — a short PDF covering the 83/29 gap, the three reasons testimonials aren't working, and the specific questions to ask clients for high-converting testimonials. End with: "Or skip the manual work entirely."
+A later product-demo offer may still be useful:
+
 - **Free transformation card** — "Send us one client's results. We'll send you back a professional transformation card you can post today." This is the product demo disguised as a lead magnet. Once they see the output, the pitch is obvious.
 
 **Budget:** Start at $1,500/month. Run for 30 days before making any optimization decisions. Test 3 audiences: (1) fitness coaches interested in business growth, (2) lookalike audience built from your PN beta users, (3) retargeting visitors to sweatreceipts.com. Expect to burn the first $500 learning. That's normal.

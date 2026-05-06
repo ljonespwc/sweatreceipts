@@ -42,7 +42,7 @@ function optionClass(active: boolean) {
   }`;
 }
 
-export default function PlaybookSignupForm() {
+export default function First100ApplicationForm() {
   const [email, setEmail] = useState("");
   const [clientCount, setClientCount] = useState("");
   const [testimonialDestinations, setTestimonialDestinations] = useState<
@@ -80,7 +80,7 @@ export default function PlaybookSignupForm() {
       !askPromptSignal
     ) {
       setStatus("error");
-      setErrorMsg("Please answer each question before sending the playbook.");
+      setErrorMsg("Please answer each question before joining the first 100.");
       return;
     }
 
@@ -88,7 +88,7 @@ export default function PlaybookSignupForm() {
     setStatus("loading");
 
     try {
-      const response = await fetch("/api/playbook-signups", {
+      const response = await fetch("/api/first-100-applications", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -127,11 +127,11 @@ export default function PlaybookSignupForm() {
           <Check className="h-6 w-6" />
         </div>
         <h2 className="mt-4 font-display text-2xl font-bold text-text">
-          You&apos;re in.
+          You&apos;re on the list.
         </h2>
         <p className="mt-2 text-base leading-relaxed text-text-muted">
-          Check your email for the playbook. I&apos;ll also use your answers to
-          make SweatReceipts sharper for coaches like you.
+          I&apos;ll review your answers and follow up within 24 hours if the
+          Client Win Interview is a fit for your coaching practice.
         </p>
       </div>
     );
@@ -144,13 +144,13 @@ export default function PlaybookSignupForm() {
     >
       <div>
         <label
-          htmlFor="playbook-email"
+          htmlFor="first-100-email"
           className="text-sm font-bold uppercase tracking-[0.08em] text-primary"
         >
-          Send the guide here
+          Join with your email
         </label>
         <input
-          id="playbook-email"
+          id="first-100-email"
           type="email"
           value={email}
           onChange={(event) => {
@@ -257,7 +257,7 @@ export default function PlaybookSignupForm() {
             Sending
           </>
         ) : (
-          "Send me the playbook"
+          "Join the first 100"
         )}
       </button>
     </form>

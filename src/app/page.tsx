@@ -703,7 +703,7 @@ export default function Home() {
       </section>
 
       {/* ====== FINAL CTA ====== */}
-      <section id="playbook-cta" className="relative bg-bg mesh-gold px-6 py-16 lg:py-24">
+      <section id="first-100-cta" className="relative bg-bg mesh-gold px-6 py-16 lg:py-24">
         <div className="relative mx-auto max-w-4xl">
           {/* Fox mascot - welcoming (absolute on desktop, inline on mobile) */}
           <div className="pointer-events-none absolute right-8 bottom-4 hidden lg:block">
@@ -718,10 +718,10 @@ export default function Home() {
               </p>
               <div className="mx-auto mt-8 max-w-md">
                 <Link
-                  href="/playbook"
+                  href="/first-100"
                   className="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3 text-base font-semibold text-white transition-all hover:bg-primary-hover active:scale-[0.98]"
                 >
-                  Get the Free Testimonial Playbook
+                  Join the First 100
                 </Link>
                 <button
                   type="button"
