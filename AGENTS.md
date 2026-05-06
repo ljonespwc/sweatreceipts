@@ -28,4 +28,10 @@ Use these skills when Lance explicitly asks for them or when they clearly fit th
 
 # Design context
 
+Start with [`DESIGN.md`](DESIGN.md) for operational design tokens, component rules, and page-pattern guidance before making visual changes.
+
+@DESIGN.md
+
+Use [`.impeccable.md`](.impeccable.md) as the deeper creative brief for audience, taste, anti-references, and visual principles.
+
 @.impeccable.md

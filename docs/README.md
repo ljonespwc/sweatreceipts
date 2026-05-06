@@ -16,6 +16,8 @@ Authoritative reference material for the SweatReceipts product. Start here.
 | [prd.md](prd.md) | Product requirements: features, user flows, data model, technical architecture, phased delivery, success metrics. Consult before proposing any non-trivial product or engineering change. |
 | [research/testimonials.md](research/testimonials.md) | Research brief on testimonials as a conversion tool. Consult for landing-page copy, social-proof design, and testimonial-capture flows. |
 | [image-prompts.md](image-prompts.md) | Reference catalogue of prompts used to generate imagery for the landing page via Nano Banana Pro. Consult when generating or editing site imagery. |
+| [blog-image-design-system.md](blog-image-design-system.md) | Creative system, house styles, and prompt-question framework for premium blog hero images. Consult before generating Must Reads imagery. |
+| [blog-article-images.md](blog-article-images.md) | Blog image dimensions, Supabase storage details, CMS upload workflow, and implementation notes. Consult when preparing or uploading article images. |
 | [progress.md](progress.md) | Daily progress log — what shipped, decisions made, blockers. Append new entries on top when Lance asks. |
 
 If you're about to make a non-trivial change, skim `strategy.md`, `gtm.md`, and `prd.md` first — together they set the direction the code should be heading.

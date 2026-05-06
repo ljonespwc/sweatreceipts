@@ -2,6 +2,8 @@
 
 Reference for SweatReceipts `Must Reads` article images, featured images, and social preview images.
 
+For the visual creative system, house styles, and prompt-question framework, use [`blog-image-design-system.md`](blog-image-design-system.md). This file covers storage, dimensions, implementation, and publishing workflow.
+
 ## Canonical size
 
 Use **1200 x 630 px** for blog article featured images.
@@ -94,3 +96,5 @@ Good image concepts for this article:
 - Before/after contrast without literal body imagery: scattered fragments becoming a clean proof stack.
 
 Do not put the article title inside the image unless Lance specifically asks for a text-based image.
+
+For future articles, start with the house styles and prompt templates in [`blog-image-design-system.md`](blog-image-design-system.md), then return here to confirm size, upload, and CMS requirements.
