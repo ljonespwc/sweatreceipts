@@ -77,7 +77,11 @@ When a coach submits the form:
 
 ### Open naming question
 
-The route and CTA should probably stop saying `playbook`, but the new name is not settled.
+The route and CTA should stop saying `playbook`.
+
+Current route decision: `/first-100`.
+
+Current strongest tool/page naming candidate: **Client Win Interview**.
 
 Working labels to consider:
 
@@ -141,7 +145,7 @@ These should be narrowed before build:
 
 ## 5. Conversion Help Patterns To Borrow
 
-The `conversion-help` and `conversion-help-voice` projects are Lance-owned reference projects, but they are built for a different product. `conversion-help` is an older version. Treat both as inspiration and pattern references, not code to port blindly.
+The `conversion-help` and `conversion-help-voice` projects are Lance-owned reference projects, but they are built for a different product. `conversion-help` is the correct current reference project to inspect. `conversion-help-voice` is older and should only be consulted for historical voice-input context if needed.
 
 Borrow:
 
@@ -192,7 +196,7 @@ Approved coach records.
 - auth_user_id
 - email
 - name
-- business_name
+- business_name optional
 - created_at
 
 ### testimonial_requests
@@ -205,8 +209,12 @@ One request a coach creates for one client.
 - testimonial_type
 - coach_intro
 - selected_questions
+- coach_name
+- coach_business_name optional
 - client_name
 - client_email optional
+- result_or_win
+- consent_acknowledged_at
 - status: draft, active, completed
 - created_at
 - completed_at
@@ -227,10 +235,13 @@ Structured output from the completed interview.
 
 - id
 - request_id
+- raw_answers
 - raw_summary
+- polished_testimonial_draft
 - useful_quotes
 - key_results
 - objections_or_before_state
+- private_result_token
 - created_at
 
 ## 7. Auth / Access Options
@@ -271,16 +282,14 @@ Option C: hybrid
 
 ## 9. Key Open Questions
 
-1. What should the new landing page route be?
-2. What is the product/tool name for this first wedge?
-3. Should the four public funnel questions stay exactly as-is or change for the tester offer?
-4. Should the coach receive an immediate confirmation email, or only Lance's follow-up?
-5. What coach context is required before generating the client link?
-6. Should clients provide name/email before the AI chat starts?
-7. Where should the completed result go first: email to coach, private result page, or both?
-8. What are the first 3-4 testimonial types?
-9. Should every client request include a consent/usage checkbox in v1?
-10. What is the lightest reliable way to support client speech input?
+1. Should the public funnel keep the exact current four application questions for phase 1? Current direction: yes.
+2. Should the coach receive an immediate confirmation email, or only Lance's follow-up?
+3. What is the minimum coach setup context beyond coach name, optional business name, client first name, and the result/win?
+4. Should clients provide name/email before the AI chat starts, or is client first name from the coach enough?
+5. What should the client acknowledgement checkbox say before submitting answers?
+6. What should the private result page show first: raw answers, polished draft, useful quotes, or all three?
+7. What are the first 3-4 testimonial types?
+8. What is the lightest reliable way to support client speech input?
 
 ## 10. Recommended Build Order
 
@@ -291,4 +300,5 @@ Option C: hybrid
 5. Decide coach access model.
 6. Build coach request creation.
 7. Build client-facing AI interview page.
-8. Build result delivery.
+8. Build private result page.
+9. Email the private result page link to the coach.
