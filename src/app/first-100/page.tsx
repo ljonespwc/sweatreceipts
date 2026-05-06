@@ -35,7 +35,9 @@ function ClientWinPreview() {
             alt="SweatReceipts"
             width={180}
             height={45}
-            className="h-10 w-auto"
+            loading="eager"
+            style={{ width: "auto" }}
+            className="h-10"
           />
         </div>
         <div className="px-7 py-8">

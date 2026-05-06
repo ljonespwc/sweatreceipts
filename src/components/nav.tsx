@@ -125,6 +125,8 @@ export default function Nav() {
             alt="SweatReceipts"
             width={200}
             height={50}
+            priority
+            loading="eager"
             className="h-[42px] w-auto shrink-0 select-none sm:h-[48px]"
           />
 
@@ -157,7 +159,8 @@ export default function Nav() {
                 alt=""
                 width={60}
                 height={90}
-                className={`absolute inset-0 h-[90px] w-auto select-none transition-opacity duration-500 ${
+                style={{ width: "auto" }}
+                className={`absolute left-0 top-0 h-[90px] select-none transition-opacity duration-500 ${
                   i === currentIdx ? "opacity-100" : "opacity-0"
                 }`}
               />

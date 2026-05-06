@@ -161,7 +161,7 @@ export default function Home() {
 
             {/* Right: coaching checklist */}
             <ScrollReveal animation="slide-in-right" delay={300} className="mt-12 flex justify-center lg:mt-0 lg:block">
-              <Image src="/images/checklist-notebook.png" alt="Coaching checklist with every item crossed off except Ask for testimonial" width={484} height={471} className="w-[260px] lg:w-[305px] select-none" />
+              <Image src="/images/checklist-notebook.png" alt="Coaching checklist with every item crossed off except Ask for testimonial" width={484} height={471} className="h-auto w-[260px] select-none lg:w-[305px]" />
             </ScrollReveal>
           </div>
         </div>
@@ -204,7 +204,7 @@ export default function Home() {
 
             {/* Right: empty testimonials phone */}
             <ScrollReveal animation="slide-in-right" delay={200} className="mt-10 flex justify-center lg:mt-0">
-              <Image src="/images/empty-results-phone.png" alt="Coach's profile page with empty testimonials section showing No testimonials yet" width={220} height={403} className="w-[155px] lg:w-[165px] select-none" />
+              <Image src="/images/empty-results-phone.png" alt="Coach's profile page with empty testimonials section showing No testimonials yet" width={220} height={403} className="h-auto w-[155px] select-none lg:w-[165px]" />
             </ScrollReveal>
           </div>
         </div>
@@ -261,7 +261,7 @@ export default function Home() {
 
             {/* Buried text phone */}
             <ScrollReveal animation="slide-in-right" delay={300} className="mt-10 flex justify-center lg:mt-0 lg:shrink-0">
-              <Image src="/images/buried-text-phone-v2.png" alt="Phone lock screen with a client celebration text buried under other notifications" width={713} height={579} className="w-[300px] lg:w-[415px] select-none" />
+              <Image src="/images/buried-text-phone-v2.png" alt="Phone lock screen with a client celebration text buried under other notifications" width={713} height={579} className="h-auto w-[300px] select-none lg:w-[415px]" />
             </ScrollReveal>
           </div>
 
@@ -288,7 +288,7 @@ export default function Home() {
             <ScrollReveal delay={100}>
               <div className="group">
                 <div className="relative overflow-hidden rounded-2xl shadow-lg transition-transform duration-300 lg:group-hover:scale-[1.02]">
-                  <Image src="/images/testimonial-website.png" alt="Generic five-star website testimonial with no specific results" width={360} height={296} className="w-full" />
+                  <Image src="/images/testimonial-website.png" alt="Generic five-star website testimonial with no specific results" width={360} height={296} className="h-auto w-full" />
                   <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
                     <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
                       Typical Testimonial
@@ -305,7 +305,7 @@ export default function Home() {
             <ScrollReveal delay={200}>
               <div className="group">
                 <div className="relative overflow-hidden rounded-2xl shadow-lg transition-transform duration-300 lg:group-hover:scale-[1.02]">
-                  <Image src="/images/testimonial-canva.png" alt="Generic Canva testimonial template with vague praise" width={300} height={300} className="w-full" />
+                  <Image src="/images/testimonial-canva.png" alt="Generic Canva testimonial template with vague praise" width={300} height={300} className="h-auto w-full" />
                   <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
                     <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
                       Typical Testimonial
@@ -322,7 +322,7 @@ export default function Home() {
             <ScrollReveal delay={300}>
               <div className="group">
                 <div className="relative overflow-hidden rounded-2xl shadow-lg transition-transform duration-300 lg:group-hover:scale-[1.02]">
-                  <Image src="/images/testimonial-text.png" alt="Text message testimonial screenshot that will disappear from feed" width={380} height={310} className="w-full" />
+                  <Image src="/images/testimonial-text.png" alt="Text message testimonial screenshot that will disappear from feed" width={380} height={310} className="h-auto w-full" />
                   <div className="pointer-events-none absolute -right-12 top-10 z-10 rotate-45">
                     <div className="bg-red-600 px-14 py-1.5 text-center text-[9px] font-bold uppercase tracking-wider text-white">
                       Typical Testimonial
@@ -360,11 +360,11 @@ export default function Home() {
             transition={
               <ScrollReveal animation="wipe-trigger" delay={100}>
                 <div className="mt-14 flex items-center justify-center gap-4">
-                  <Image src="/images/lock.png" alt="" width={48} height={48} className="h-[44px] w-auto select-none" />
+                  <Image src="/images/lock.png" alt="" width={48} height={48} style={{ width: "auto" }} className="h-[44px] select-none" />
                   <p className="text-center font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-bold leading-[1.15] tracking-tight text-text">
                     What if they all disappeared?
                   </p>
-                  <Image src="/images/key.png" alt="" width={64} height={40} className="h-[36px] w-auto select-none" />
+                  <Image src="/images/key.png" alt="" width={64} height={40} style={{ width: "auto" }} className="h-[36px] select-none" />
                 </div>
               </ScrollReveal>
             }
@@ -555,7 +555,7 @@ export default function Home() {
           {/* Full-width blockquote with fox — business-case math capstone */}
           <ScrollReveal delay={200}>
             <div className="mt-12 flex items-center gap-4">
-              <Image src="/images/fox-whisper.png" alt="" width={100} height={100} className="hidden h-[100px] w-auto shrink-0 select-none lg:block" />
+              <Image src="/images/fox-whisper.png" alt="" width={100} height={100} style={{ width: "auto" }} className="hidden h-[100px] shrink-0 select-none lg:block" />
               <blockquote className="flex-1 rounded-2xl border-l-4 border-[oklch(75%_0.12_80)] bg-[oklch(94%_0.04_80)] px-8 py-8">
                 <p className="text-lg leading-relaxed text-text">
                   Coaches who showcase structured proof convert at{" "}
@@ -695,7 +695,7 @@ export default function Home() {
                 alt="Marketing cards fanned out"
                 width={480}
                 height={270}
-                className="select-none"
+                className="h-auto select-none"
               />
             </ScrollReveal>
           </div>
@@ -707,7 +707,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-4xl">
           {/* Fox mascot - welcoming (absolute on desktop, inline on mobile) */}
           <div className="pointer-events-none absolute right-8 bottom-4 hidden lg:block">
-            <Image src="/images/fox-cta.png" alt="" width={110} height={160} className="h-[140px] w-auto select-none" />
+            <Image src="/images/fox-cta.png" alt="" width={110} height={160} loading="eager" style={{ width: "auto" }} className="h-[140px] select-none" />
           </div>
           <ScrollReveal delay={100}>
             <div className="relative text-center">
@@ -716,17 +716,17 @@ export default function Home() {
                 <br />
                 Start showing yours.
               </p>
-              <div className="mx-auto mt-8 max-w-md">
+              <div className="mx-auto mt-8 flex max-w-md flex-col items-center gap-5">
                 <Link
                   href="/first-100"
                   className="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3 text-base font-semibold text-white transition-all hover:bg-primary-hover active:scale-[0.98]"
                 >
-                  Join the First 100
+                  Join the First 100 coaches
                 </Link>
                 <button
                   type="button"
                   onClick={() => setLetterOpen(true)}
-                  className="mt-5 inline-flex items-center gap-1.5 text-base font-medium text-text underline decoration-primary/50 decoration-2 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+                  className="inline-flex items-center gap-1.5 text-base font-medium text-text underline decoration-primary/50 decoration-2 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
                 >
                   Where we stand on AI in coaching
                   <span aria-hidden="true">→</span>
@@ -734,7 +734,7 @@ export default function Home() {
               </div>
               {/* Fox below form on mobile/tablet */}
               <div className="mt-6 flex justify-center lg:hidden">
-                <Image src="/images/fox-cta.png" alt="" width={90} height={130} className="h-[110px] w-auto select-none" />
+                <Image src="/images/fox-cta.png" alt="" width={90} height={130} loading="eager" style={{ width: "auto" }} className="h-[110px] select-none" />
               </div>
             </div>
           </ScrollReveal>

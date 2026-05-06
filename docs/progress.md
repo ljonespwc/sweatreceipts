@@ -16,6 +16,20 @@ Format:
 
 ## 2026-05-05
 
+### First 100 funnel implementation and QA — 22:48 PDT
+
+- Completed the Phase 1 pivot from the old playbook/PDF funnel to the First 100 tester funnel.
+- Implemented `/first-100`, `/api/first-100-applications`, first-100 confirmation/founder notification copy, and the Supabase rename to `first100_applications`.
+- Removed the old `/playbook` route completely; no redirect is needed because the site has not launched.
+- Updated homepage, nav, and blog CTAs. The homepage final CTA now says `Join the First 100 coaches`; the nav CTA remains `First 100`.
+- Fixed the final CTA layout so `Where we stand on AI in coaching` sits below the button instead of beside it.
+- Scoped `AuthProvider` to `/admin` via `src/app/admin/layout.tsx`; public marketing pages no longer initialize Supabase auth.
+- Cleaned browser warnings on the homepage, `/first-100`, and `/#first-100-cta` by tightening Next image sizing/loading props.
+- Verified `npm run lint`, `npm run build`, and fresh localhost browser console checks for `/`, `/first-100`, and `/#first-100-cta` with no fresh warnings/errors.
+- Next up: inspect `conversion-help` for the minimal share-token/chat patterns, then turn Phase 2 into a small implementation plan for the Client Win Interview tool.
+
+## 2026-05-05
+
 ### Testimonial request pivot planning — 22:28 PDT
 
 - Decided to pivot the free PDF playbook funnel into a "join the first 100" tester funnel for the first SweatReceipts product wedge: helping coaches ask one client for a stronger testimonial.

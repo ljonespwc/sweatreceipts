@@ -1,7 +1,27 @@
 # Testimonial Request Tool Light PRD
 
-Status: Draft for discussion  
+Status: Phase 1 implemented locally; Phase 2 still draft for discussion  
 Related planning note: `docs/testimonial-request-plan.md`
+
+## Current Implementation Status
+
+### Phase 1 tester funnel
+
+Implemented on 2026-05-05.
+
+- Public route is now `/first-100`.
+- The old `/playbook` route was removed; there is no redirect because the site has not launched and there is no traffic to preserve.
+- The old playbook/PDF delivery assumptions were removed from the public funnel.
+- The application flow keeps the four-question form pattern and stores submissions through `/api/first-100-applications`.
+- Supabase table was renamed from `playbook_signups` to `first100_applications`.
+- Homepage, nav, and blog CTAs point to `/first-100`; homepage final CTA says `Join the First 100 coaches`, while the nav stays shorter as `First 100`.
+- The homepage AI-positioning link sits below the final CTA button instead of beside it.
+- Public marketing routes do not initialize Supabase auth. Auth is scoped to `/admin` only.
+- Local browser QA on `http://localhost:3000/`, `http://localhost:3000/first-100`, and `http://localhost:3000/#first-100-cta` showed no fresh warnings or errors.
+
+### Phase 2 testimonial request tool
+
+Not started. The next product build is still the Client Win Interview / testimonial request tool described below.
 
 ## 1. Summary
 
@@ -30,11 +50,10 @@ The new direction is stronger because it turns the lead magnet into product usag
 
 ### Goal
 
-Replace the current playbook/PDF funnel with an early tester application page.
+Replace the playbook/PDF funnel with an early tester application page.
 
 ### Existing assets to reuse
 
-- Current `/playbook` route structure.
 - Email capture.
 - Four-question form pattern.
 - Supabase insert flow.
@@ -43,16 +62,7 @@ Replace the current playbook/PDF funnel with an early tester application page.
 
 ### Existing assets to change
 
-- Page metadata.
-- Hero copy.
-- Visual "playbook cover" treatment.
-- Form labels and success message.
-- API route naming/copy.
-- Confirmation email copy.
-- Homepage final CTA.
-- Nav CTA.
-- Blog CTA.
-- Any "download PDF" or `testimonial-playbook.pdf` assumptions.
+- The remaining implementation should only change Phase 1 if Lance asks for copy/design refinements or QA fixes.
 
 ### Proposed public page promise
 
@@ -67,7 +77,7 @@ The tone should feel selective and useful, not artificially scarce. The core emo
 
 ### Submission behavior
 
-When a coach submits the form:
+Current submission behavior:
 
 - Store the email and answers.
 - Add/keep the contact in Resend.
@@ -79,7 +89,7 @@ When a coach submits the form:
 
 The route and CTA should stop saying `playbook`.
 
-Current route decision: `/first-100`.
+Current route decision: `/first-100` (implemented).
 
 Current strongest tool/page naming candidate: **Client Win Interview**.
 
