@@ -9,7 +9,7 @@ SweatReceipts is pivoting the current `/playbook` lead magnet away from a PDF do
 
 The public offer:
 
-> We are inviting 100 coaches to test a new way to ask clients for testimonials. No commitment, no obligation, no credit card. Answer a few quick questions and Lance will be in touch within 24 hours.
+> Join the first 100 coaches testing a new way to ask clients for testimonials. No commitment, no obligation, no credit card. Answer a few quick questions and Lance will be in touch within 24 hours.
 
 The product wedge:
 
@@ -56,12 +56,14 @@ Replace the current playbook/PDF funnel with an early tester application page.
 
 ### Proposed public page promise
 
-- We are inviting 100 coaches.
-- You will test a new testimonial-request system.
+- Join the first 100 coaches.
+- Test a new testimonial-request system.
 - No credit card.
 - No obligation.
 - Lance reviews submissions.
 - Accepted coaches hear back within 24 hours.
+
+The tone should feel selective and useful, not artificially scarce. The core emotional hook is that asking a client for a testimonial can feel awkward, vague, or easy to avoid. The page should position SweatReceipts as a cleaner way to make that ask while the client win is still fresh.
 
 ### Submission behavior
 
@@ -77,7 +79,7 @@ When a coach submits the form:
 
 The route and CTA should probably stop saying `playbook`, but the new name is not settled.
 
-Working labels:
+Working labels to consider:
 
 - Testimonial Sprint
 - Testimonial Pilot
@@ -85,6 +87,19 @@ Working labels:
 - Proof Request
 - Testimonial Request Lab
 - First 100 Coaches
+
+Additional naming directions:
+
+- Proof Ask
+- The Proof Request
+- Ask for Proof
+- Client Proof Invite
+- The Testimonial Ask
+- Proof Signal
+- Win to Words
+- The Client Win Interview
+- The Receipt Request
+- The First 100
 
 ## 4. Phase 2: Testimonial Request Tool
 
@@ -94,7 +109,7 @@ Build the smallest complete tool that lets one approved coach request one useful
 
 ### Coach flow
 
-1. Coach signs in or opens an approved access link.
+1. Coach signs in through a magic link after Lance grants access.
 2. Coach creates a testimonial request.
 3. Coach enters basic coach/program context.
 4. Coach chooses a testimonial type.
@@ -113,6 +128,8 @@ Build the smallest complete tool that lets one approved coach request one useful
 6. The completed answers are stored.
 7. Coach receives or views the result.
 
+Client input should support typing in v1. Speech-to-text is likely important because some clients will give better, more natural answers by speaking than by typing. The goal is client voice input, not an AI voice assistant and not text-to-speech output.
+
 ### First testimonial types to consider
 
 These should be narrowed before build:
@@ -124,7 +141,7 @@ These should be narrowed before build:
 
 ## 5. Conversion Help Patterns To Borrow
 
-The `conversion-help` project has useful patterns, but it is built for a different product.
+The `conversion-help` and `conversion-help-voice` projects are Lance-owned reference projects, but they are built for a different product. `conversion-help` is an older version. Treat both as inspiration and pattern references, not code to port blindly.
 
 Borrow:
 
@@ -146,7 +163,7 @@ Do not blindly port:
 
 Voice note:
 
-`conversion-help-voice` has Layercode voice infrastructure, but voice should be treated as a later enhancement unless Lance makes it a v1 requirement.
+`conversion-help-voice` has Layercode voice infrastructure. For SweatReceipts, avoid AI voice output unless separately requested. The useful v1 direction is client speech input that becomes text answers in the interview.
 
 ## 6. Minimal Data Model Shape
 
@@ -236,8 +253,9 @@ Option C: hybrid
 
 - Public application first.
 - Lance manually approves.
-- Approved coaches get a magic link or account invite.
-- Likely best fit if we want control without building a big admin system.
+- Approved coaches get a magic link.
+- Current preferred direction.
+- Keeps the first 100 controlled without asking coaches to create a full account up front.
 
 ## 8. Out Of Scope For V1
 
@@ -247,26 +265,22 @@ Option C: hybrid
 - Automatic email/text sending to clients.
 - Full asset generation.
 - Wall of Love or case study publishing.
-- Voice input, unless explicitly pulled into v1.
+- AI voice output / text-to-speech.
 - Multi-coach teams.
 - Complex admin workflows.
 
 ## 9. Key Open Questions
 
-1. Is the public offer "apply to test" or "join the first 100"?
-2. Do all 100 coaches need manual approval before getting access?
-3. What should the new landing page route be?
-4. What is the product/tool name for this first wedge?
-5. Should the four public funnel questions stay exactly as-is or change for the tester offer?
-6. Should the coach receive an immediate confirmation email, or only Lance's follow-up?
-7. For v1, does a coach need a password login, a magic link, or an admin-created access link?
-8. What coach context is required before generating the client link?
-9. Should clients provide name/email before the AI chat starts?
-10. Should the AI output raw answers only, a polished testimonial draft, or both?
-11. Where should the completed result go first: email to coach, private result page, or both?
-12. What are the first 3-4 testimonial types?
-13. Should every client request include a consent/usage checkbox in v1?
-14. Is voice input part of v1 or later?
+1. What should the new landing page route be?
+2. What is the product/tool name for this first wedge?
+3. Should the four public funnel questions stay exactly as-is or change for the tester offer?
+4. Should the coach receive an immediate confirmation email, or only Lance's follow-up?
+5. What coach context is required before generating the client link?
+6. Should clients provide name/email before the AI chat starts?
+7. Where should the completed result go first: email to coach, private result page, or both?
+8. What are the first 3-4 testimonial types?
+9. Should every client request include a consent/usage checkbox in v1?
+10. What is the lightest reliable way to support client speech input?
 
 ## 10. Recommended Build Order
 
@@ -278,4 +292,3 @@ Option C: hybrid
 6. Build coach request creation.
 7. Build client-facing AI interview page.
 8. Build result delivery.
-
