@@ -11,6 +11,8 @@ Authoritative reference material for the SweatReceipts product. Start here.
 | [copywriting.md](copywriting.md) | SweatReceipts voice, messaging principles, headline patterns, CTA guidance, and words to avoid. Consult before writing landing pages, ads, blog CTAs, emails, or other marketing copy. |
 | [outreach.md](outreach.md) | Local PN directory scraping, website enrichment, outreach dashboard, daily batches, CSV export, and future Resend outreach notes. Consult before changing outreach tooling. |
 | [outreach-lance-guide.md](outreach-lance-guide.md) | Plain-English guide for Lance explaining the `/outreach` dashboard UI: top stats, filters, card fields, buttons, enrichment, queueing, and daily workflow. |
+| [testimonial-request-plan.md](testimonial-request-plan.md) | Pre-PRD planning note for the pivot from the PDF playbook funnel to the first testimonial-request tool. |
+| [testimonial-request-light-prd.md](testimonial-request-light-prd.md) | Draft light PRD for the early tester funnel, coach-created testimonial request links, client AI interview, and first data model shape. |
 | [prd.md](prd.md) | Product requirements: features, user flows, data model, technical architecture, phased delivery, success metrics. Consult before proposing any non-trivial product or engineering change. |
 | [research/testimonials.md](research/testimonials.md) | Research brief on testimonials as a conversion tool. Consult for landing-page copy, social-proof design, and testimonial-capture flows. |
 | [image-prompts.md](image-prompts.md) | Reference catalogue of prompts used to generate imagery for the landing page via Nano Banana Pro. Consult when generating or editing site imagery. |
