@@ -128,8 +128,6 @@ One bonus question earns a permanent spot: **"Why do you come?"**
 
 Founder note: this is the question that can quietly humble you. A coach may expect to hear "programming," "accountability," or "great coaching." Then a client says "community," "I feel included here," or "I come because this is the only place I don't feel judged." Tiny panic, huge insight. Better questions do more than collect compliments. They show you what people buy from you, which isn't always what you thought you were selling.
 
-**CTA placeholder:** Try the SweatReceipts testimonial asking tool when it launches.
-
 ## Match the ask to the moment
 
 Not every win needs the same collection method. Match the ask to the size of the moment and the client's energy.
@@ -177,5 +175,3 @@ Praise is nice. Proof sells the transformation.
 The next time a client wins, don't wait for some imaginary testimonial day. Ask one better question while the win is still warm. Capture the before, the hesitation, the result, the surprise, and the words they'd use with a friend.
 
 That's how you get testimonials clients can answer and prospects can believe.
-
-**CTA placeholder:** Use the SweatReceipts testimonial asking tool to turn fresh client wins into testimonials, case studies, sales copy, and landing-page proof.

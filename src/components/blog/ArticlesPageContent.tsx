@@ -15,9 +15,9 @@ export default function ArticlesPageContent({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <main className="min-h-screen bg-bg pt-28">
-        <section className="mesh-blue px-6 py-16 sm:py-20">
-          <div className="mx-auto max-w-5xl">
+      <main className="min-h-screen bg-bg">
+        <section className="mesh-warm relative overflow-hidden px-6 pb-16 pt-32 sm:pb-20 sm:pt-36">
+          <div className="relative mx-auto max-w-5xl">
             <p className="font-hand text-3xl font-bold text-primary">
               Must Reads
             </p>
@@ -29,14 +29,13 @@ export default function ArticlesPageContent({
               turning client wins into marketing assets worth sharing.
             </p>
           </div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-bg to-transparent" />
         </section>
 
         <section className="px-6 py-12 sm:py-16">
           <div className="mx-auto max-w-6xl">
-            <BlogCTA compact />
-
             {articles.length === 0 ? (
-              <div className="mt-10 rounded-[8px] border border-border bg-surface px-6 py-16 text-center">
+              <div className="rounded-[8px] border border-border bg-surface px-6 py-16 text-center">
                 <h2 className="font-display text-2xl font-bold text-text">
                   No must reads published yet.
                 </h2>
@@ -46,12 +45,16 @@ export default function ArticlesPageContent({
                 </p>
               </div>
             ) : (
-              <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {articles.map((article) => (
                   <ArticleCard key={article.id} article={article} />
                 ))}
               </div>
             )}
+
+            <div className="mt-10">
+              <BlogCTA compact />
+            </div>
           </div>
         </section>
       </main>

@@ -4,11 +4,11 @@
 
 import { useState, type ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
-import ReactMarkdown from "react-markdown";
 import { Eye, EyeOff, Save, Upload, X } from "lucide-react";
 import { calculateReadingTime } from "@/lib/blog/reading-time";
 import { generateSlug } from "@/lib/blog/slug";
 import type { ArticleFormData, ArticleStatus } from "@/types/blog";
+import BlogMarkdown from "@/components/blog/BlogMarkdown";
 
 export default function ArticleForm({
   initialData,
@@ -235,7 +235,7 @@ export default function ArticleForm({
 
         {showPreview ? (
           <div className="mt-2 min-h-[360px] rounded-[8px] border border-border bg-bg p-6 text-text">
-            <ReactMarkdown>{content}</ReactMarkdown>
+            <BlogMarkdown content={content} />
           </div>
         ) : (
           <textarea

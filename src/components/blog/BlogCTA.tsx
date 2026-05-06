@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -14,28 +15,39 @@ export default function BlogCTA({
 }) {
   return (
     <section
-      className={`rounded-[8px] border border-primary/20 bg-primary-light/70 ${
-        compact ? "p-5" : "p-7 sm:p-8"
+      className={`overflow-hidden rounded-[8px] border border-primary/20 bg-primary-light/70 ${
+        compact ? "p-5" : "p-6 sm:p-7"
       }`}
     >
-      <div className="mx-auto max-w-2xl text-center">
-        <h2
-          className={`font-display font-bold leading-tight text-text ${
-            compact ? "text-2xl" : "text-3xl"
-          }`}
-        >
-          {ctaText || DEFAULT_HEADING}
-        </h2>
-        <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-text-muted">
-          {DEFAULT_SUBTITLE}
-        </p>
-        <Link
-          href="/first-100"
-          className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
-        >
-          Join the first 100
-          <ArrowRight className="h-4 w-4" />
-        </Link>
+      <div className="grid grid-cols-[72px_minmax(0,1fr)] items-center gap-4 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-7">
+        <div className="flex justify-center">
+          <Image
+            src="/images/fox-cta.png"
+            alt=""
+            width={123}
+            height={257}
+            className={`${compact ? "h-24" : "h-28 sm:h-36"} w-auto select-none`}
+          />
+        </div>
+        <div className="min-w-0 text-left">
+          <h2
+            className={`font-display font-bold leading-tight text-text ${
+              compact ? "text-2xl" : "text-2xl sm:text-3xl"
+            }`}
+          >
+            {ctaText || DEFAULT_HEADING}
+          </h2>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-text-muted">
+            {DEFAULT_SUBTITLE}
+          </p>
+          <Link
+            href="/first-100"
+            className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+          >
+            Join the first 100
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
       </div>
     </section>
   );
