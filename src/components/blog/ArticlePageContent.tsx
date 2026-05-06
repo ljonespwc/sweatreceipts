@@ -33,7 +33,7 @@ export default function ArticlePageContent({
       <main className="min-h-screen bg-bg">
         <article>
           <section className="mesh-warm relative overflow-hidden">
-            <div className="mx-auto max-w-4xl px-6 pb-8 pt-28 sm:pb-10 sm:pt-32">
+            <div className="mx-auto max-w-4xl px-6 pb-8 pt-20 sm:pb-10 sm:pt-24">
               <Link
                 href="/articles"
                 className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-hover"

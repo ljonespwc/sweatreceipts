@@ -15,7 +15,7 @@ export default function BlogCTA({
 }) {
   return (
     <section
-      className={`overflow-hidden rounded-[8px] border border-primary/20 bg-primary-light/70 ${
+      className={`overflow-hidden rounded-[8px] border border-[oklch(75%_0.12_80)] bg-[oklch(94%_0.04_80)] ${
         compact ? "p-5" : "p-6 sm:p-7"
       }`}
     >

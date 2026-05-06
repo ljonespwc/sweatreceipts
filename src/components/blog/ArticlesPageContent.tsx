@@ -16,7 +16,7 @@ export default function ArticlesPageContent({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <main className="min-h-screen bg-bg">
-        <section className="mesh-warm relative overflow-hidden px-6 pb-16 pt-32 sm:pb-20 sm:pt-36">
+        <section className="mesh-warm relative overflow-hidden px-6 pb-6 pt-20 sm:pb-8 sm:pt-24">
           <div className="relative mx-auto max-w-5xl">
             <p className="font-hand text-3xl font-bold text-primary">
               Must Reads
@@ -32,7 +32,7 @@ export default function ArticlesPageContent({
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-bg to-transparent" />
         </section>
 
-        <section className="px-6 py-12 sm:py-16">
+        <section className="px-6 pb-12 pt-4 sm:pb-16 sm:pt-6">
           <div className="mx-auto max-w-6xl">
             {articles.length === 0 ? (
               <div className="rounded-[8px] border border-border bg-surface px-6 py-16 text-center">
@@ -52,7 +52,7 @@ export default function ArticlesPageContent({
               </div>
             )}
 
-            <div className="mt-10">
+            <div className="mx-auto mt-10 max-w-3xl">
               <BlogCTA compact />
             </div>
           </div>
