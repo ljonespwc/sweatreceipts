@@ -26,11 +26,12 @@ const painOptions = [
   { value: "forget_to_ask", label: "I forget to ask" },
 ];
 
-const pricingOptions = [
-  { value: "absolutely", label: "Absolutely" },
-  { value: "probably", label: "Probably, if it saved me time" },
-  { value: "maybe", label: "Maybe, I would need to see it" },
-  { value: "no", label: "No, I would stick with what I do now" },
+const askPromptOptions = [
+  { value: "ready_message", label: "A ready-to-send message" },
+  { value: "right_timing", label: "Knowing the right timing" },
+  { value: "simple_client_form", label: "A simple client form" },
+  { value: "automatic_reminders", label: "Automatic reminders" },
+  { value: "usage_clarity", label: "Seeing exactly how the testimonial would be used" },
 ];
 
 function optionClass(active: boolean) {
@@ -48,7 +49,7 @@ export default function PlaybookSignupForm() {
     string[]
   >([]);
   const [testimonialPain, setTestimonialPain] = useState("");
-  const [pricingSignal, setPricingSignal] = useState("");
+  const [askPromptSignal, setAskPromptSignal] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
     "idle"
   );
@@ -76,7 +77,7 @@ export default function PlaybookSignupForm() {
       !clientCount ||
       testimonialDestinations.length === 0 ||
       !testimonialPain ||
-      !pricingSignal
+      !askPromptSignal
     ) {
       setStatus("error");
       setErrorMsg("Please answer each question before sending the playbook.");
@@ -95,7 +96,7 @@ export default function PlaybookSignupForm() {
           clientCount,
           testimonialDestinations,
           testimonialPain,
-          pricingSignal,
+          askPromptSignal,
           sourcePath: window.location.pathname,
           utmSource: params.get("utm_source"),
           utmMedium: params.get("utm_medium"),
@@ -223,15 +224,15 @@ export default function PlaybookSignupForm() {
 
       <div className="mt-6">
         <p className="font-display text-xl font-bold text-text">
-          If a tool handled this for you, would $29/month feel reasonable?
+          What would make you more likely to actually ask?
         </p>
         <div className="mt-3 grid gap-2">
-          {pricingOptions.map((option) => (
+          {askPromptOptions.map((option) => (
             <button
               key={option.value}
               type="button"
-              onClick={() => setPricingSignal(option.value)}
-              className={optionClass(pricingSignal === option.value)}
+              onClick={() => setAskPromptSignal(option.value)}
+              className={optionClass(askPromptSignal === option.value)}
             >
               {option.label}
             </button>

@@ -29,11 +29,12 @@ const PAIN_OPTIONS = new Set([
   "forget_to_ask",
 ]);
 
-const PRICING_OPTIONS = new Set([
-  "absolutely",
-  "probably",
-  "maybe",
-  "no",
+const ASK_PROMPT_OPTIONS = new Set([
+  "ready_message",
+  "right_timing",
+  "simple_client_form",
+  "automatic_reminders",
+  "usage_clarity",
 ]);
 
 type PlaybookSignupPayload = {
@@ -41,7 +42,7 @@ type PlaybookSignupPayload = {
   clientCount?: unknown;
   testimonialDestinations?: unknown;
   testimonialPain?: unknown;
-  pricingSignal?: unknown;
+  askPromptSignal?: unknown;
   sourcePath?: unknown;
   utmSource?: unknown;
   utmMedium?: unknown;
@@ -92,8 +93,8 @@ export async function POST(request: Request) {
       typeof body.clientCount === "string" ? body.clientCount : "";
     const testimonialPain =
       typeof body.testimonialPain === "string" ? body.testimonialPain : "";
-    const pricingSignal =
-      typeof body.pricingSignal === "string" ? body.pricingSignal : "";
+    const askPromptSignal =
+      typeof body.askPromptSignal === "string" ? body.askPromptSignal : "";
     const testimonialDestinations = Array.isArray(
       body.testimonialDestinations
     )
@@ -107,7 +108,7 @@ export async function POST(request: Request) {
       testimonialDestinations.length === 0 ||
       testimonialDestinations.some((value) => !DESTINATION_OPTIONS.has(value)) ||
       !PAIN_OPTIONS.has(testimonialPain) ||
-      !PRICING_OPTIONS.has(pricingSignal)
+      !ASK_PROMPT_OPTIONS.has(askPromptSignal)
     ) {
       return NextResponse.json(
         { error: "Please answer each playbook question." },
@@ -123,7 +124,7 @@ export async function POST(request: Request) {
         client_count: clientCount,
         testimonial_destinations: testimonialDestinations,
         testimonial_pain: testimonialPain,
-        pricing_signal: pricingSignal,
+        ask_prompt_signal: askPromptSignal,
         source_path: optionalString(body.sourcePath),
         utm_source: optionalString(body.utmSource),
         utm_medium: optionalString(body.utmMedium),
@@ -184,7 +185,7 @@ export async function POST(request: Request) {
             `Active clients: ${clientCount}`,
             `Current testimonial destinations: ${testimonialDestinations.join(", ")}`,
             `Hardest part: ${testimonialPain}`,
-            `$29/month signal: ${pricingSignal}`,
+            `Would make asking easier: ${askPromptSignal}`,
             `Source path: ${optionalString(body.sourcePath) || "unknown"}`,
             `UTM source: ${optionalString(body.utmSource) || "none"}`,
             `UTM medium: ${optionalString(body.utmMedium) || "none"}`,
