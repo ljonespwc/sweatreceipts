@@ -30,7 +30,7 @@ In fitness, a prospect isn't only asking, "Did this work?" They're asking, "Will
 
 A coach with 15 sorted testimonials has a stronger sales asset than a coach with 80 vague quotes.
 
-**Use the SweatReceipts Client Win Interview** to turn one fresh client result into testimonials, case studies, sales copy, ads, and landing-page proof.
+**Use SweatReceipts Ask** to turn one fresh client result into testimonials, case studies, sales copy, ads, and landing-page proof.
 
 ## Transformation story testimonials
 
@@ -324,7 +324,7 @@ Use this system:
 
 Use this article as the example library. For the ask script, read [The 7 questions to ask before a client win goes cold](/articles/7-questions-to-ask-before-a-client-win-goes-cold).
 
-**Use the SweatReceipts Client Win Interview** to turn fresh client wins into testimonials, case studies, sales copy, ads, and landing-page proof.
+**Use SweatReceipts Ask** to turn fresh client wins into testimonials, case studies, sales copy, ads, and landing-page proof.
 
 ## Build proof clients can answer and prospects can believe
 

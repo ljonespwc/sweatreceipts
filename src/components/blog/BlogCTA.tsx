@@ -2,9 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-const DEFAULT_HEADING = "Turn your next client win into proof.";
-const DEFAULT_SUBTITLE =
-  "Join the first 100 coaches testing the Client Win Interview, a new way to ask one client for a stronger testimonial.";
+const DEFAULT_HEADING = "Turn your next client win into proof that sells.";
 
 export default function BlogCTA({
   ctaText,
@@ -38,7 +36,10 @@ export default function BlogCTA({
             {ctaText || DEFAULT_HEADING}
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-text-muted">
-            {DEFAULT_SUBTITLE}
+            Be amongst the first 100 coaches to get free access to the{" "}
+            <strong className="font-bold text-text">SweatReceipts Ask</strong>{" "}
+            tool, a new and effective way to ask your clients for stronger
+            testimonials.
           </p>
           <Link
             href="/first-100"

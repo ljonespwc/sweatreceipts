@@ -64,7 +64,7 @@ function getConfirmationBody() {
 
 Thanks for raising your hand for the first 100.
 
-I'm reviewing these personally. If the Client Win Interview is a fit for your coaching practice, I'll follow up within 24 hours and get you set up to test a new way to ask one client for a stronger testimonial.
+I'm reviewing these personally. If the SweatReceipts Ask is a fit for your coaching practice, I'll follow up within 24 hours and get you set up to test a new way to ask one client for a stronger testimonial.
 
 No credit card, no obligation. Just a real test with a real client win.
 
@@ -178,7 +178,7 @@ export async function POST(request: Request) {
           to: founderEmail,
           subject: `First 100 application: ${email}`,
           text: [
-            `${email} asked to join the first 100 for the Client Win Interview.`,
+            `${email} asked to join the first 100 for the SweatReceipts Ask.`,
             `Time: ${new Date().toISOString()}`,
             "",
             `Active clients: ${clientCount}`,

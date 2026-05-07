@@ -217,7 +217,7 @@ CTAs should be specific to the offer.
 Good:
 
 - `Join the First 100`
-- `Try the Client Win Interview`
+- `Try the SweatReceipts Ask`
 - `Get help asking one client`
 - `Want me to make one for you?`
 

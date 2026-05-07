@@ -39,7 +39,7 @@ export default function ArticlePageContent({
                 className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-hover"
               >
                 <ChevronLeft className="h-4 w-4" />
-                Back to Must Reads
+                Back to All Must Reads
               </Link>
 
               <header>

@@ -21,7 +21,7 @@ Implemented on 2026-05-05.
 
 ### Phase 2 testimonial request tool
 
-Not started. The next product build is still the Client Win Interview / testimonial request tool described below.
+Not started. The next product build is still the SweatReceipts Ask / testimonial request tool described below.
 
 ## 1. Summary
 
@@ -91,7 +91,7 @@ The route and CTA should stop saying `playbook`.
 
 Current route decision: `/first-100` (implemented).
 
-Current strongest tool/page naming candidate: **Client Win Interview**.
+Current strongest tool/page naming candidate: **SweatReceipts Ask**.
 
 Working labels to consider:
 
@@ -111,7 +111,7 @@ Additional naming directions:
 - The Testimonial Ask
 - Proof Signal
 - Win to Words
-- The Client Win Interview
+- The SweatReceipts Ask
 - The Receipt Request
 - The First 100
 

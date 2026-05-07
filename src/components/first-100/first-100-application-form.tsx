@@ -131,7 +131,7 @@ export default function First100ApplicationForm() {
         </h2>
         <p className="mt-2 text-base leading-relaxed text-text-muted">
           I&apos;ll review your answers and follow up within 24 hours if the
-          Client Win Interview is a fit for your coaching practice.
+          SweatReceipts Ask is a fit for your coaching practice.
         </p>
       </div>
     );

@@ -103,35 +103,49 @@ export default function FounderLetter({
             </p>
 
             <p>
-              Thanks for reading. I hope the product earns your trust when it ships.
+              Thanks for reading. We hope the product earns your trust when it ships.
             </p>
           </div>
 
           {/* Signature */}
-          <div className="mt-10">
-            <p
-              className="text-[clamp(2rem,4.5vw,2.75rem)] leading-none text-text"
-              style={{ fontFamily: "var(--font-hand)" }}
-            >
-              Tina I.
-            </p>
-            <p className="mt-2 text-sm text-text-muted">
-              Founder, SweatReceipts.com
-            </p>
-            <p className="mt-1 text-sm text-text-muted">
-              PN-certified nutrition coach
-            </p>
-          </div>
-
-          {/* Fox-and-founder image below signature, centered */}
-          <div className="mt-8 flex justify-center">
+          <div className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row sm:items-center">
             <Image
               src="/images/fox-and-tina.png"
               alt="Tina and the SweatReceipts fox, arm in arm"
               width={539}
               height={979}
-              className="h-auto w-[140px] select-none sm:w-[160px]"
+              className="h-auto w-[120px] shrink-0 select-none sm:w-[140px]"
             />
+            <div className="text-center sm:text-left">
+              <div>
+                <p
+                  className="text-[clamp(2rem,4.5vw,2.75rem)] leading-none text-text"
+                  style={{ fontFamily: "var(--font-hand)" }}
+                >
+                  Tina I.
+                </p>
+                <p className="mt-2 text-sm text-text-muted">
+                  Co-founder, SweatReceipts.com
+                </p>
+                <p className="mt-1 text-sm text-text-muted">
+                  PN-certified nutrition coach
+                </p>
+              </div>
+              <div className="mt-6">
+                <p
+                  className="text-[clamp(2rem,4.5vw,2.75rem)] leading-none text-text"
+                  style={{ fontFamily: "var(--font-hand)" }}
+                >
+                  Lance J.
+                </p>
+                <p className="mt-2 text-sm text-text-muted">
+                  Co-founder, SweatReceipts.com
+                </p>
+                <p className="mt-1 text-sm text-text-muted">
+                  Former marketing lead, Precision Nutrition
+                </p>
+              </div>
+            </div>
           </div>
         </article>
       </div>

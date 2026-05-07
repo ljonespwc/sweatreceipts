@@ -13,6 +13,7 @@ Authoritative reference material for the SweatReceipts product. Start here.
 | [outreach-lance-guide.md](outreach-lance-guide.md) | Plain-English guide for Lance explaining the `/outreach` dashboard UI: top stats, filters, card fields, buttons, enrichment, queueing, and daily workflow. |
 | [testimonial-request-plan.md](testimonial-request-plan.md) | Pre-PRD planning note for the pivot from the PDF playbook funnel to the first testimonial-request tool. |
 | [testimonial-request-light-prd.md](testimonial-request-light-prd.md) | Draft light PRD for the early tester funnel, coach-created testimonial request links, client AI interview, and first data model shape. |
+| [sweatreceipts-ask-implementation-plan.md](sweatreceipts-ask-implementation-plan.md) | Detailed Phase 2 implementation plan after read-only discovery of `conversion-help`: what to borrow, what to avoid, data model, routes, AI flow, emails, and build sequence. |
 | [prd.md](prd.md) | Product requirements: features, user flows, data model, technical architecture, phased delivery, success metrics. Consult before proposing any non-trivial product or engineering change. |
 | [research/testimonials.md](research/testimonials.md) | Research brief on testimonials as a conversion tool. Consult for landing-page copy, social-proof design, and testimonial-capture flows. |
 | [image-prompts.md](image-prompts.md) | Reference catalogue of prompts used to generate imagery for the landing page via Nano Banana Pro. Consult when generating or editing site imagery. |

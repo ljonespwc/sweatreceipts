@@ -7,7 +7,7 @@ import First100ApplicationForm from "@/components/first-100/first-100-applicatio
 export const metadata: Metadata = {
   title: "Join the First 100 Coaches | SweatReceipts",
   description:
-    "Apply to test the Client Win Interview, a new way for fitness coaches to ask clients for stronger testimonials.",
+    "Apply to test the SweatReceipts Ask, a new way for fitness coaches to ask clients for stronger testimonials.",
   openGraph: {
     title: "Join the First 100 Coaches",
     description:
@@ -23,7 +23,7 @@ const takeaways = [
   "Test the first step of SweatReceipts before the full product launches",
 ];
 
-function ClientWinPreview() {
+function SweatReceiptsAskPreview() {
   return (
     <div className="relative mx-auto w-full max-w-[360px]">
       <div className="absolute -right-3 top-5 h-full w-full rotate-3 rounded-[8px] bg-primary/20" />
@@ -42,7 +42,7 @@ function ClientWinPreview() {
         </div>
         <div className="px-7 py-8">
           <p className="font-hand text-3xl font-bold text-primary">
-            Client Win Interview
+            SweatReceipts Ask
           </p>
           <h2 className="mt-4 font-display text-4xl font-black leading-none text-text">
             Ask for proof without making it weird.
@@ -83,8 +83,8 @@ export default function First100Page() {
                 Test a better way to ask for testimonials.
               </h1>
               <p className="mt-6 max-w-2xl text-xl leading-relaxed text-text-muted">
-                We&apos;re inviting 100 fitness coaches to test the Client Win
-                Interview: a simple way to ask one client for a stronger
+                We&apos;re inviting 100 fitness coaches to test SweatReceipts Ask:
+                a simple way to ask one client for a stronger
                 testimonial without handing them a blank page or making the
                 moment feel awkward.
               </p>
@@ -101,7 +101,7 @@ export default function First100Page() {
               </div>
             </div>
 
-            <ClientWinPreview />
+            <SweatReceiptsAskPreview />
           </div>
         </div>
       </section>

@@ -132,7 +132,7 @@ export default function Nav() {
 
           <Link
             href="/articles"
-            className="ml-auto inline-flex shrink-0 rounded-full px-2.5 py-2 text-xs font-semibold text-text transition-colors hover:bg-primary-light sm:px-4 sm:text-sm"
+            className="ml-auto inline-flex shrink-0 rounded-full px-2.5 py-2 font-hand text-2xl font-bold leading-none text-primary transition-colors hover:bg-primary-light sm:px-4 sm:text-3xl"
           >
             Must Reads
           </Link>
@@ -141,7 +141,7 @@ export default function Nav() {
             href="/first-100"
             className="inline-flex shrink-0 whitespace-nowrap rounded-full bg-primary px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-hover sm:px-4 sm:py-2.5 sm:text-sm"
           >
-            First 100
+            Join First 100
           </Link>
         </div>
 

@@ -249,7 +249,7 @@ export default function Home() {
                     'A spouse who messages you: "I have my wife back"',
                   ].map((item, i) => (
                     <li key={i}>
-                      <span className="-mx-3 inline-flex items-start gap-3 rounded-lg px-3 py-1.5 transition-colors duration-200 lg:hover:bg-[oklch(88%_0.08_80/0.5)]">
+                      <span className="-mx-3 inline-flex items-start gap-3 rounded-lg px-3 py-1.5 transition-colors duration-200 lg:hover:bg-[oklch(97%_0.018_150)]">
                         <span className="mt-2 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-primary shadow-[0_0_6px_oklch(62%_0.2_25/0.4)]" />
                         <span className="text-lg text-text">{item}</span>
                       </span>
@@ -416,7 +416,7 @@ export default function Home() {
             }
             resolutions={
               <div className="mt-10 space-y-8 lg:mt-0">
-                  <div data-resolution="0" className="rounded-2xl border-l-4 border-[oklch(55%_0.12_150)] bg-bg p-8 transition-opacity duration-150">
+                  <div data-resolution="0" className="rounded-2xl border-l-4 border-[oklch(82%_0.055_150)] bg-[oklch(97%_0.018_150)] p-8 transition-opacity duration-150">
                     <div className="flex items-start gap-3">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-[oklch(45%_0.14_150)]">
                         <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" />
@@ -435,14 +435,14 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div data-resolution="1" className="rounded-2xl border-l-4 border-[oklch(62%_0.15_75)] bg-bg p-8 transition-opacity duration-150">
+                  <div data-resolution="1" className="rounded-2xl border-l-4 border-[oklch(82%_0.055_150)] bg-[oklch(97%_0.018_150)] p-8 transition-opacity duration-150">
                     <div className="flex items-start gap-3">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-[oklch(48%_0.15_75)]">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-[oklch(45%_0.14_150)]">
                         <circle cx="12" cy="12" r="10" />
                         <path d="M12 6v6l4 2" />
                       </svg>
                       <div>
-                        <p className="font-display text-xl font-bold text-[oklch(48%_0.15_75)]">
+                        <p className="font-display text-xl font-bold text-[oklch(45%_0.14_150)]">
                           Under two minutes, not sixty.
                         </p>
                         <p className="mt-2 text-base leading-relaxed text-text-muted">
@@ -454,13 +454,13 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div data-resolution="2" className="rounded-2xl border-l-4 border-primary bg-bg p-8 transition-opacity duration-150">
+                  <div data-resolution="2" className="rounded-2xl border-l-4 border-[oklch(82%_0.055_150)] bg-[oklch(97%_0.018_150)] p-8 transition-opacity duration-150">
                     <div className="flex items-start gap-3">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-primary">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-[oklch(45%_0.14_150)]">
                         <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
                       </svg>
                       <div>
-                        <p className="font-display text-xl font-bold text-primary">
+                        <p className="font-display text-xl font-bold text-[oklch(45%_0.14_150)]">
                           Nothing gets lost. Everything gets used.
                         </p>
                         <p className="mt-2 text-base leading-relaxed text-text-muted">
@@ -556,7 +556,7 @@ export default function Home() {
           <ScrollReveal delay={200}>
             <div className="mt-12 flex items-center gap-4">
               <Image src="/images/fox-whisper.png" alt="" width={100} height={100} style={{ width: "auto" }} className="hidden h-[100px] shrink-0 select-none lg:block" />
-              <blockquote className="flex-1 rounded-2xl border-l-4 border-[oklch(75%_0.12_80)] bg-[oklch(94%_0.04_80)] px-8 py-8">
+              <blockquote className="flex-1 rounded-2xl border-l-4 border-[oklch(82%_0.055_150)] bg-[oklch(97%_0.018_150)] px-8 py-8">
                 <p className="text-lg leading-relaxed text-text">
                   Coaches who showcase structured proof convert at{" "}
                   <strong className="text-[oklch(45%_0.15_145)] font-bold">34–40%</strong>.
@@ -712,24 +712,24 @@ export default function Home() {
           <ScrollReveal delay={100}>
             <div className="relative text-center">
               <p className="font-display text-[clamp(1.25rem,3vw,1.75rem)] font-bold text-text">
-                Stop losing clients to coaches who show their work.
+                While we&apos;re building the full platform,
                 <br />
-                Start showing yours.
+                we&apos;re giving 100 coaches free access to the first feature:
+                SweatReceipts Ask.
               </p>
               <div className="mx-auto mt-8 flex max-w-md flex-col items-center gap-5">
                 <Link
                   href="/first-100"
                   className="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3 text-base font-semibold text-white transition-all hover:bg-primary-hover active:scale-[0.98]"
                 >
-                  Join the First 100 coaches
+                  Join the First 100 Coaches
                 </Link>
                 <button
                   type="button"
                   onClick={() => setLetterOpen(true)}
-                  className="inline-flex items-center gap-1.5 text-base font-medium text-text underline decoration-primary/50 decoration-2 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+                  className="inline-block text-base font-medium text-text underline decoration-primary/50 decoration-2 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
                 >
-                  Where we stand on AI in coaching
-                  <span aria-hidden="true">→</span>
+                  (Where we stand on AI in coaching →)
                 </button>
               </div>
               {/* Fox below form on mobile/tablet */}
