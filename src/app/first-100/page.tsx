@@ -1,27 +1,21 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import First100ApplicationForm from "@/components/first-100/first-100-application-form";
 
 export const metadata: Metadata = {
   title: "Join the First 100 Coaches | SweatReceipts",
   description:
-    "Apply to test the SweatReceipts Ask, a new way for fitness coaches to ask clients for stronger testimonials.",
+    "Join the first 100 coaches getting free access to SweatReceipts Ask, a guided way to capture stronger testimonial proof.",
   openGraph: {
     title: "Join the First 100 Coaches",
     description:
-      "Test a new way to ask one client for a testimonial while the win is still fresh. No credit card, no obligation.",
+      "Get free access to SweatReceipts Ask and turn one fresh client win into proof prospects can believe.",
     url: "/first-100",
     siteName: "SweatReceipts",
   },
 };
-
-const takeaways = [
-  "Get help asking one client while the win is still fresh",
-  "Turn a vague testimonial ask into a guided client interview",
-  "Test the first step of SweatReceipts before the full product launches",
-];
 
 function SweatReceiptsAskPreview() {
   return (
@@ -44,11 +38,12 @@ function SweatReceiptsAskPreview() {
           <p className="font-hand text-3xl font-bold text-primary">
             SweatReceipts Ask
           </p>
-          <h2 className="mt-4 font-display text-4xl font-black leading-none text-text">
-            Ask for proof without making it weird.
+          <h2 className="mt-4 font-display text-[2.1rem] font-black leading-none text-text">
+            One client win. Better questions. Stronger proof.
           </h2>
           <p className="mt-5 text-base leading-relaxed text-text-muted">
-            A guided way to ask one client the right questions after a real win.
+            A guided way to help your clients tell the story behind their
+            results.
           </p>
         </div>
         <div className="grid grid-cols-3 border-t border-border">
@@ -77,28 +72,21 @@ export default function First100Page() {
           <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_420px] lg:items-center">
             <div>
               <p className="font-hand text-4xl font-bold text-primary">
-                Join the first 100 coaches
+                FREE ACCESS: Join the first 100 coaches
               </p>
               <h1 className="mt-4 max-w-3xl font-display text-[clamp(3rem,8vw,6.7rem)] font-black leading-[0.9] text-text">
-                Test a better way to ask for testimonials.
+                Turn your client wins into proof prospects can believe.
               </h1>
               <p className="mt-6 max-w-2xl text-xl leading-relaxed text-text-muted">
-                We&apos;re inviting 100 fitness coaches to test SweatReceipts Ask:
-                a simple way to ask one client for a stronger
-                testimonial without handing them a blank page or making the
-                moment feel awkward.
+                Join the first 100 coaches getting free access to
+                <strong className="font-bold text-text">
+                  {" "}
+                  SweatReceipts Ask
+                </strong>
+                : a guided way to capture the before, the doubt, the result,
+                and the words that make a testimonial useful. All without the
+                usual awkwardness.
               </p>
-              <div className="mt-8 grid gap-3 sm:max-w-xl">
-                {takeaways.map((takeaway) => (
-                  <div
-                    key={takeaway}
-                    className="flex items-center gap-3 rounded-[8px] bg-bg/75 px-4 py-3 text-base font-semibold text-text"
-                  >
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-sage" />
-                    {takeaway}
-                  </div>
-                ))}
-              </div>
             </div>
 
             <SweatReceiptsAskPreview />
@@ -110,13 +98,31 @@ export default function First100Page() {
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           <div className="lg:sticky lg:top-24">
             <p className="font-display text-4xl font-black leading-tight text-text">
-              Bring one fresh client win. We&apos;ll help you ask for the proof.
+              Bring a fresh client win. We&apos;ll help you ask for the proof.
             </p>
             <p className="mt-4 text-lg leading-relaxed text-text-muted">
-              Answer four quick questions about your testimonial workflow. If
-              there&apos;s a fit, Lance will follow up within 24 hours and set
-              you up to test the first step of SweatReceipts. No credit card,
-              no obligation.
+              Answer four quick questions about your testimonial workflow.
+              We&apos;ll follow up within 24 hours and get you set up with free
+              access to SweatReceipts Ask. No credit card. No obligation. Just
+              one real client result turned into a stronger ask.
+            </p>
+            <div className="mt-8 rounded-[8px] border-l-4 border-[oklch(82%_0.055_150)] bg-[oklch(97%_0.018_150)] px-5 py-4">
+              <p className="font-display text-xl font-bold leading-snug text-text">
+                This is for coaches with a real result worth turning into
+                proof.
+              </p>
+              <p className="mt-3 text-base leading-relaxed text-text-muted">
+                Maybe it&apos;s a new PR, a weight change, a consistency streak,
+                a pain-free workout, or a client who finally feels different in
+                their own body. If the win is real, SweatReceipts Ask helps you
+                pull out the story prospects actually trust.
+              </p>
+            </div>
+            <p className="mt-6 text-lg leading-relaxed text-text-muted">
+              How you ask matters because you only get one clean shot. You
+              don&apos;t want the client staring at a blank box, wondering what
+              to say. You want the ask to feel easy, specific, and worth their
+              time so the testimonial comes back stronger.
             </p>
           </div>
 

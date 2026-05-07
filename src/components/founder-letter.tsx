@@ -110,11 +110,11 @@ export default function FounderLetter({
           {/* Signature */}
           <div className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row sm:items-center">
             <Image
-              src="/images/fox-and-tina.png"
-              alt="Tina and the SweatReceipts fox, arm in arm"
-              width={539}
-              height={979}
-              className="h-auto w-[120px] shrink-0 select-none sm:w-[140px]"
+              src="/images/fox-tina-lance.png"
+              alt="Lance, the SweatReceipts fox, and Tina"
+              width={663}
+              height={920}
+              className="h-auto w-[150px] shrink-0 select-none sm:w-[180px]"
             />
             <div className="text-center sm:text-left">
               <div>

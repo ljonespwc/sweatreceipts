@@ -13,10 +13,11 @@ const CLIENT_COUNT_OPTIONS = new Set([
 ]);
 
 const DESTINATION_OPTIONS = new Set([
-  "instagram",
-  "website",
-  "google_reviews",
   "folder",
+  "google_reviews",
+  "instagram",
+  "texts_dms",
+  "website",
   "not_collecting",
 ]);
 
@@ -29,10 +30,10 @@ const PAIN_OPTIONS = new Set([
 ]);
 
 const ASK_PROMPT_OPTIONS = new Set([
-  "ready_message",
+  "better_questions",
   "right_timing",
+  "ready_message",
   "simple_client_form",
-  "automatic_reminders",
   "usage_clarity",
 ]);
 
@@ -57,6 +58,12 @@ function isEmail(value: unknown): value is string {
 
 function optionalString(value: unknown) {
   return typeof value === "string" && value.trim() ? value.trim() : null;
+}
+
+function stringArray(value: unknown) {
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === "string")
+    : [];
 }
 
 function getConfirmationBody() {
@@ -90,24 +97,18 @@ export async function POST(request: Request) {
     const email = body.email.trim().toLowerCase();
     const clientCount =
       typeof body.clientCount === "string" ? body.clientCount : "";
-    const testimonialPain =
-      typeof body.testimonialPain === "string" ? body.testimonialPain : "";
-    const askPromptSignal =
-      typeof body.askPromptSignal === "string" ? body.askPromptSignal : "";
-    const testimonialDestinations = Array.isArray(
-      body.testimonialDestinations
-    )
-      ? body.testimonialDestinations.filter(
-          (value): value is string => typeof value === "string"
-        )
-      : [];
+    const testimonialDestinations = stringArray(body.testimonialDestinations);
+    const testimonialPains = stringArray(body.testimonialPain);
+    const askPromptSignals = stringArray(body.askPromptSignal);
 
     if (
       !CLIENT_COUNT_OPTIONS.has(clientCount) ||
       testimonialDestinations.length === 0 ||
       testimonialDestinations.some((value) => !DESTINATION_OPTIONS.has(value)) ||
-      !PAIN_OPTIONS.has(testimonialPain) ||
-      !ASK_PROMPT_OPTIONS.has(askPromptSignal)
+      testimonialPains.length === 0 ||
+      testimonialPains.some((value) => !PAIN_OPTIONS.has(value)) ||
+      askPromptSignals.length === 0 ||
+      askPromptSignals.some((value) => !ASK_PROMPT_OPTIONS.has(value))
     ) {
       return NextResponse.json(
         { error: "Please answer each first-100 question." },
@@ -122,8 +123,8 @@ export async function POST(request: Request) {
         email,
         client_count: clientCount,
         testimonial_destinations: testimonialDestinations,
-        testimonial_pain: testimonialPain,
-        ask_prompt_signal: askPromptSignal,
+        testimonial_pain: testimonialPains.join(", "),
+        ask_prompt_signal: askPromptSignals.join(", "),
         source_path: optionalString(body.sourcePath),
         utm_source: optionalString(body.utmSource),
         utm_medium: optionalString(body.utmMedium),
@@ -183,8 +184,8 @@ export async function POST(request: Request) {
             "",
             `Active clients: ${clientCount}`,
             `Current testimonial destinations: ${testimonialDestinations.join(", ")}`,
-            `Hardest part: ${testimonialPain}`,
-            `Would make asking easier: ${askPromptSignal}`,
+            `Hardest part: ${testimonialPains.join(", ")}`,
+            `Would make asking easier: ${askPromptSignals.join(", ")}`,
             `Source path: ${optionalString(body.sourcePath) || "unknown"}`,
             `UTM source: ${optionalString(body.utmSource) || "none"}`,
             `UTM medium: ${optionalString(body.utmMedium) || "none"}`,

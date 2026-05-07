@@ -11,26 +11,27 @@ const clientCountOptions = [
 ];
 
 const destinationOptions = [
-  { value: "instagram", label: "Instagram" },
-  { value: "website", label: "My website" },
-  { value: "google_reviews", label: "Google reviews" },
   { value: "folder", label: "A folder I never open" },
+  { value: "google_reviews", label: "Google reviews" },
+  { value: "instagram", label: "Instagram" },
+  { value: "texts_dms", label: "Texts or DMs" },
+  { value: "website", label: "My website" },
   { value: "not_collecting", label: "I do not really collect them yet" },
 ];
 
 const painOptions = [
   { value: "asking_awkward", label: "Asking feels awkward" },
-  { value: "takes_too_long", label: "Making them look good takes too long" },
-  { value: "dont_know_what_to_ask", label: "I do not know what to ask" },
   { value: "clients_dont_follow_through", label: "Clients say yes but do not follow through" },
+  { value: "dont_know_what_to_ask", label: "I do not know what to ask" },
   { value: "forget_to_ask", label: "I forget to ask" },
+  { value: "takes_too_long", label: "Making them look good takes too long" },
 ];
 
 const askPromptOptions = [
-  { value: "ready_message", label: "A ready-to-send message" },
+  { value: "better_questions", label: "Better questions to ask" },
   { value: "right_timing", label: "Knowing the right timing" },
+  { value: "ready_message", label: "A ready-to-send message" },
   { value: "simple_client_form", label: "A simple client form" },
-  { value: "automatic_reminders", label: "Automatic reminders" },
   { value: "usage_clarity", label: "Seeing exactly how the testimonial would be used" },
 ];
 
@@ -48,8 +49,8 @@ export default function First100ApplicationForm() {
   const [testimonialDestinations, setTestimonialDestinations] = useState<
     string[]
   >([]);
-  const [testimonialPain, setTestimonialPain] = useState("");
-  const [askPromptSignal, setAskPromptSignal] = useState("");
+  const [testimonialPains, setTestimonialPains] = useState<string[]>([]);
+  const [askPromptSignals, setAskPromptSignals] = useState<string[]>([]);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
     "idle"
   );
@@ -57,6 +58,22 @@ export default function First100ApplicationForm() {
 
   function toggleDestination(value: string) {
     setTestimonialDestinations((current) =>
+      current.includes(value)
+        ? current.filter((item) => item !== value)
+        : [...current, value]
+    );
+  }
+
+  function toggleTestimonialPain(value: string) {
+    setTestimonialPains((current) =>
+      current.includes(value)
+        ? current.filter((item) => item !== value)
+        : [...current, value]
+    );
+  }
+
+  function toggleAskPromptSignal(value: string) {
+    setAskPromptSignals((current) =>
       current.includes(value)
         ? current.filter((item) => item !== value)
         : [...current, value]
@@ -76,8 +93,8 @@ export default function First100ApplicationForm() {
     if (
       !clientCount ||
       testimonialDestinations.length === 0 ||
-      !testimonialPain ||
-      !askPromptSignal
+      testimonialPains.length === 0 ||
+      askPromptSignals.length === 0
     ) {
       setStatus("error");
       setErrorMsg("Please answer each question before joining the first 100.");
@@ -95,8 +112,8 @@ export default function First100ApplicationForm() {
           email,
           clientCount,
           testimonialDestinations,
-          testimonialPain,
-          askPromptSignal,
+          testimonialPain: testimonialPains,
+          askPromptSignal: askPromptSignals,
           sourcePath: window.location.pathname,
           utmSource: params.get("utm_source"),
           utmMedium: params.get("utm_medium"),
@@ -147,7 +164,7 @@ export default function First100ApplicationForm() {
           htmlFor="first-100-email"
           className="text-sm font-bold uppercase tracking-[0.08em] text-primary"
         >
-          Join with your email
+          Start with your email
         </label>
         <input
           id="first-100-email"
@@ -208,13 +225,14 @@ export default function First100ApplicationForm() {
         <p className="font-display text-xl font-bold text-text">
           What makes testimonials hardest to collect?
         </p>
+        <p className="mt-1 text-sm text-text-muted">Choose all that apply.</p>
         <div className="mt-3 grid gap-2">
           {painOptions.map((option) => (
             <button
               key={option.value}
               type="button"
-              onClick={() => setTestimonialPain(option.value)}
-              className={optionClass(testimonialPain === option.value)}
+              onClick={() => toggleTestimonialPain(option.value)}
+              className={optionClass(testimonialPains.includes(option.value))}
             >
               {option.label}
             </button>
@@ -226,13 +244,14 @@ export default function First100ApplicationForm() {
         <p className="font-display text-xl font-bold text-text">
           What would make you more likely to actually ask?
         </p>
+        <p className="mt-1 text-sm text-text-muted">Choose all that apply.</p>
         <div className="mt-3 grid gap-2">
           {askPromptOptions.map((option) => (
             <button
               key={option.value}
               type="button"
-              onClick={() => setAskPromptSignal(option.value)}
-              className={optionClass(askPromptSignal === option.value)}
+              onClick={() => toggleAskPromptSignal(option.value)}
+              className={optionClass(askPromptSignals.includes(option.value))}
             >
               {option.label}
             </button>
@@ -257,7 +276,7 @@ export default function First100ApplicationForm() {
             Sending
           </>
         ) : (
-          "Join the first 100"
+          "Get Exclusive Access"
         )}
       </button>
     </form>
