@@ -29,13 +29,13 @@ export default function ArticlesPageContent({
             </Link>
 
             <div className="mx-auto mt-12 max-w-4xl text-center sm:mt-14">
-              <p className="font-hand text-3xl font-bold text-primary">
+              <p className="font-hand text-2xl font-bold text-primary sm:text-3xl">
                 Must Reads for Coaches
               </p>
-              <h1 className="mx-auto mt-3 max-w-4xl font-display text-[clamp(2.5rem,6vw,4.75rem)] font-extrabold leading-[1.02] text-text">
+              <h1 className="mx-auto mt-3 max-w-4xl break-words font-display text-[clamp(2.15rem,6vw,4.75rem)] font-extrabold leading-[1.06] text-text">
                 Practical proof-building for fitness coaches.
               </h1>
-              <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-text-muted">
+              <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-text-muted sm:text-lg">
                 Guides on testimonials, transformation stories, social proof,
                 and turning client wins into marketing assets worth sharing.
               </p>

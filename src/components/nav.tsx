@@ -119,7 +119,7 @@ export default function Nav() {
 
       {/* Nav content row */}
       <nav className="relative">
-        <div className="mx-auto flex h-[64px] max-w-6xl items-center gap-2 px-4 pr-20 sm:px-6 sm:pr-24">
+        <div className="mx-auto flex h-[64px] max-w-6xl items-center gap-1.5 px-3 sm:gap-2 sm:px-6 lg:pr-24">
           <Image
             src="/images/logo.png"
             alt="SweatReceipts"
@@ -127,19 +127,19 @@ export default function Nav() {
             height={50}
             priority
             loading="eager"
-            className="h-[42px] w-auto shrink-0 select-none sm:h-[48px]"
+            className="h-[34px] w-auto shrink-0 select-none sm:h-[48px]"
           />
 
           <Link
             href="/articles"
-            className="ml-auto inline-flex shrink-0 rounded-full px-2.5 py-2 font-hand text-2xl font-bold leading-none text-primary transition-colors hover:bg-primary-light sm:px-4 sm:text-3xl"
+            className="ml-auto inline-flex shrink-0 rounded-full px-1.5 py-2 font-hand text-xl font-bold leading-none text-primary transition-colors hover:bg-primary-light sm:px-4 sm:text-3xl"
           >
             Must Reads
           </Link>
 
           <Link
             href="/first-100"
-            className="inline-flex shrink-0 whitespace-nowrap rounded-full bg-primary px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-hover sm:px-4 sm:py-2.5 sm:text-sm"
+            className="inline-flex shrink-0 whitespace-nowrap rounded-full bg-primary px-2.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-primary-hover sm:px-4 sm:py-2.5 sm:text-sm"
           >
             Join First 100
           </Link>

@@ -19,9 +19,9 @@ export const metadata: Metadata = {
 
 function SweatReceiptsAskPreview() {
   return (
-    <div className="relative mx-auto w-full max-w-[360px]">
-      <div className="absolute -right-3 top-5 h-full w-full rotate-3 rounded-[8px] bg-primary/20" />
-      <div className="absolute -right-6 top-10 h-full w-full rotate-6 rounded-[8px] bg-sage/20" />
+    <div className="relative mx-auto w-full max-w-[320px] sm:max-w-[360px]">
+      <div className="absolute -right-2 top-5 h-full w-full rotate-3 rounded-[8px] bg-primary/20 sm:-right-3" />
+      <div className="absolute -right-3 top-10 h-full w-full rotate-6 rounded-[8px] bg-sage/20 sm:-right-6" />
       <div className="relative overflow-hidden rounded-[8px] border border-border bg-bg shadow-[0_26px_80px_rgba(0,0,0,0.18)]">
         <div className="bg-primary-light px-7 py-5">
           <Image
@@ -71,13 +71,13 @@ export default function First100Page() {
 
           <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_420px] lg:items-center">
             <div>
-              <p className="font-hand text-4xl font-bold text-primary">
+              <p className="font-hand text-3xl font-bold text-primary sm:text-4xl">
                 FREE ACCESS: Join the first 100 coaches
               </p>
-              <h1 className="mt-4 max-w-3xl font-display text-[clamp(3rem,8vw,6.7rem)] font-black leading-[0.9] text-text">
+              <h1 className="mt-4 max-w-3xl break-words font-display text-[clamp(2.35rem,8vw,6.7rem)] font-black leading-[0.96] text-text">
                 Turn your client wins into proof prospects can believe.
               </h1>
-              <p className="mt-6 max-w-2xl text-xl leading-relaxed text-text-muted">
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl">
                 Join the first 100 coaches getting free access to
                 <strong className="font-bold text-text">
                   {" "}

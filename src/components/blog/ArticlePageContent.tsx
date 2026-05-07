@@ -43,13 +43,13 @@ export default function ArticlePageContent({
               </Link>
 
               <header>
-                <p className="font-hand text-3xl font-bold text-primary">
+                <p className="font-hand text-2xl font-bold text-primary sm:text-3xl">
                   Must Read for Coaches
                 </p>
-                <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.75rem)] font-extrabold leading-[1.02] text-text">
+                <h1 className="mt-3 break-words font-display text-[clamp(2.15rem,6vw,4.75rem)] font-extrabold leading-[1.06] text-text">
                   {article.title}
                 </h1>
-                <p className="mt-6 text-xl leading-relaxed text-text-muted">
+                <p className="mt-6 text-lg leading-relaxed text-text-muted sm:text-xl">
                   {article.excerpt}
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-text-muted">

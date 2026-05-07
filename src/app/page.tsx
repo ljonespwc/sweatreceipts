@@ -127,7 +127,7 @@ export default function Home() {
       {/* ====== HERO (stats-led) ====== */}
       <section className="relative bg-bg mesh-blue px-6 pt-40 pb-16 lg:pt-48 lg:pb-20">
         <div className="mx-auto w-full max-w-5xl">
-          <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight text-text">
+          <h1 className="break-words font-display text-[clamp(2.25rem,6vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight text-text">
             83% of happy clients would gladly give a testimonial.
             <br />
             <span className="text-primary">
