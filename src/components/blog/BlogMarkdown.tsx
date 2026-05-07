@@ -43,7 +43,7 @@ const markdownComponents: Components = {
   ),
   li: ({ children }) => <li className="pl-2">{children}</li>,
   blockquote: ({ children }) => (
-    <blockquote className="mt-6 rounded-[8px] border-l-4 border-[oklch(75%_0.12_80)] bg-[oklch(94%_0.04_80)] px-5 py-4 text-text">
+    <blockquote className="mt-6 rounded-[8px] border-l-4 border-[oklch(82%_0.055_150)] bg-[oklch(97%_0.018_150)] px-5 py-4 text-text">
       {children}
     </blockquote>
   ),

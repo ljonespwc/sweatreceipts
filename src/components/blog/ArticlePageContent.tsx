@@ -32,7 +32,7 @@ export default function ArticlePageContent({
       />
       <main className="min-h-screen bg-bg">
         <article>
-          <section className="mesh-warm relative overflow-hidden">
+          <section className="mesh-green relative overflow-hidden">
             <div className="mx-auto max-w-4xl px-6 pb-8 pt-20 sm:pb-10 sm:pt-24">
               <Link
                 href="/articles"
@@ -44,7 +44,7 @@ export default function ArticlePageContent({
 
               <header>
                 <p className="font-hand text-3xl font-bold text-primary">
-                  Must Read
+                  Must Read for Coaches
                 </p>
                 <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.75rem)] font-extrabold leading-[1.02] text-text">
                   {article.title}
@@ -80,7 +80,7 @@ export default function ArticlePageContent({
             <BlogMarkdown content={article.content} />
           </div>
 
-          <section className="mesh-warm relative overflow-hidden">
+          <section className="mesh-green relative overflow-hidden">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-bg to-transparent" />
             <div className="relative mx-auto max-w-4xl px-6 pb-12 pt-8 sm:pb-16 sm:pt-10">
               <div className="mb-10 text-center">
