@@ -41,34 +41,36 @@ export default function Carousel({
 
   return (
     <div>
-      <div
-        ref={trackRef}
-        onScroll={handleScroll}
-        className="carousel-track"
-      >
-        {Children.map(children, (child, i) =>
-          onItemClick ? (
-            <button
-              key={i}
-              type="button"
-              onClick={() => onItemClick(i)}
-              className="shrink-0 cursor-pointer text-left transition-transform duration-300 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-            >
-              {child}
-              <p className={`mt-2 text-center text-xs transition-colors duration-300 ${
-                i === activeIndex
-                  ? "text-primary font-semibold"
-                  : variant === "dark" ? "text-text-muted-on-dark/50" : "text-text-muted/50"
-              }`}>
-                Click to expand
-              </p>
-            </button>
-          ) : (
-            <div key={i} className="shrink-0">
-              {child}
-            </div>
-          )
-        )}
+      <div className="overflow-hidden">
+        <div
+          ref={trackRef}
+          onScroll={handleScroll}
+          className="carousel-track"
+        >
+          {Children.map(children, (child, i) =>
+            onItemClick ? (
+              <button
+                key={i}
+                type="button"
+                onClick={() => onItemClick(i)}
+                className="shrink-0 cursor-pointer text-left transition-transform duration-300 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              >
+                {child}
+                <p className={`mt-2 text-center text-xs transition-colors duration-300 ${
+                  i === activeIndex
+                    ? "text-primary font-semibold"
+                    : variant === "dark" ? "text-text-muted-on-dark/50" : "text-text-muted/50"
+                }`}>
+                  Click to expand
+                </p>
+              </button>
+            ) : (
+              <div key={i} className="shrink-0">
+                {child}
+              </div>
+            )
+          )}
+        </div>
       </div>
       {totalItems > 1 && (
         <div className="mt-6 flex justify-center gap-1">

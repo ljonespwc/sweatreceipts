@@ -125,7 +125,7 @@ export default function Home() {
       <Nav />
 
       {/* ====== HERO (stats-led) ====== */}
-      <section className="relative bg-bg mesh-blue px-6 pt-40 pb-16 lg:pt-48 lg:pb-20">
+      <section className="relative overflow-hidden bg-bg mesh-blue px-6 pt-40 pb-16 lg:pt-48 lg:pb-20">
         <div className="mx-auto w-full max-w-5xl">
           <h1 className="break-words font-display text-[clamp(2.25rem,6vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight text-text">
             83% of happy clients would gladly give a testimonial.
@@ -168,7 +168,7 @@ export default function Home() {
       </section>
 
       {/* ====== WHY FITNESS ====== */}
-      <section className="relative bg-bg mesh-green px-6 py-16 lg:py-20">
+      <section className="relative overflow-hidden bg-bg mesh-green px-6 py-16 lg:py-20">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -212,7 +212,7 @@ export default function Home() {
       </section>
 
       {/* ====== YOU'VE GOT THE RECEIPTS (merged hero + material) ====== */}
-      <section className="relative bg-surface mesh-gold px-6 py-16 lg:py-20">
+      <section className="relative overflow-hidden bg-surface mesh-gold px-6 py-16 lg:py-20">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -275,7 +275,7 @@ export default function Home() {
       </section>
 
       {/* ====== THE STATUS QUO (before) ====== */}
-      <section className="relative bg-bg mesh-blue px-6 py-16 lg:py-20">
+      <section className="relative overflow-hidden bg-bg mesh-blue px-6 py-16 lg:py-20">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text text-center">
@@ -347,7 +347,7 @@ export default function Home() {
       </section>
 
       {/* ====== THREE BLOCKERS ====== */}
-      <section className="relative bg-bg mesh-green px-6 py-16 lg:py-20">
+      <section className="relative overflow-hidden bg-bg mesh-green px-6 py-16 lg:py-20">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -478,7 +478,7 @@ export default function Home() {
       </section>
 
       {/* ====== CAROUSEL ====== */}
-      <section className="relative bg-bg mesh-gold px-6 py-16 lg:py-24">
+      <section className="relative overflow-hidden bg-bg mesh-gold px-6 py-16 lg:py-24">
         <div className="relative mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -585,7 +585,7 @@ export default function Home() {
       </section>
 
       {/* ====== LESS TIME IN CANVA (3-step workflow) ====== */}
-      <section className="relative bg-bg mesh-blue px-6 py-16 lg:py-20">
+      <section className="relative overflow-hidden bg-bg mesh-blue px-6 py-16 lg:py-20">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -651,7 +651,7 @@ export default function Home() {
       </section>
 
       {/* ====== ONE TRANSFORMATION. TEN MARKETING ASSETS. ====== */}
-      <section className="relative bg-bg mesh-green px-6 py-16 lg:py-20">
+      <section className="relative overflow-hidden bg-bg mesh-green px-6 py-16 lg:py-20">
         <div className="mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
@@ -703,7 +703,7 @@ export default function Home() {
       </section>
 
       {/* ====== FINAL CTA ====== */}
-      <section id="first-100-cta" className="relative bg-bg mesh-gold px-6 py-16 lg:py-24">
+      <section id="first-100-cta" className="relative overflow-hidden bg-bg mesh-gold px-6 py-16 lg:py-24">
         <div className="relative mx-auto max-w-4xl">
           {/* Fox mascot - welcoming (absolute on desktop, inline on mobile) */}
           <div className="pointer-events-none absolute right-8 bottom-4 hidden lg:block">
