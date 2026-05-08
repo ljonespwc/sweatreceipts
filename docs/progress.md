@@ -16,6 +16,13 @@ Format:
 
 ## 2026-05-07
 
+### SweatReceipts Ask clarification handling — 22:07 PDT
+
+- Added a Gemini `clarify` interview action for client questions like "Can you ask that differently?".
+- Clarification replies now answer/rephrase the current ask without advancing the selected question, consuming another follow-up, completing the interview, or implying the client gave an answer they did not give.
+- Reproduced the screenshot issue against the reusable sample link, verified the clarification stayed on the same ask with `completed: false`, then reset the sample link back to the start state.
+- Verified `npm run lint` and `npm run build`.
+
 ### SweatReceipts Ask Gemini-owned interview flow — 21:48 PDT
 
 - Switched the full client interview process to `gemini-3.1-flash-lite`: opener, follow-up/next/complete decisions, and the final result draft all use the same model.

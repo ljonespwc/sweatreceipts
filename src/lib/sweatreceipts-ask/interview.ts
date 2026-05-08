@@ -27,7 +27,7 @@ export type InterviewDecision = {
 };
 
 type GeminiDecision = {
-  action?: "follow_up" | "next" | "complete";
+  action?: "clarify" | "follow_up" | "next" | "complete";
   message?: string;
 };
 
@@ -78,6 +78,9 @@ export async function getInterviewDecision(
   const transcript = messages
     .map((message) => `${message.role}: ${message.message}`)
     .join("\n");
+  const lastAssistantMessage =
+    [...messages].reverse().find((message) => message.role === "assistant")
+      ?.message || currentQuestion;
 
   const prompt = `You are guiding a client through a short testimonial interview for a fitness coach.
 
@@ -91,7 +94,10 @@ Client win/result: ${request.result_or_win}
 Current selected question:
 ${currentQuestion}
 
-Client's latest answer:
+Most recent assistant message:
+${lastAssistantMessage}
+
+Client's latest message:
 ${userMessage}
 
 Recent transcript:
@@ -105,6 +111,9 @@ Rules:
 - If the latest answer is only a generic reaction like "it was great" or "I felt good", use the follow-up when one is available.
 - If the answer has usable detail, move on.
 - If this was the final selected question and the answer is usable, complete the interview.
+- If the client asks a question, asks what you mean, asks you to ask it differently, says they are confused, or otherwise responds about the conversation instead of answering the testimonial question, use action "clarify".
+- For action "clarify", answer their question or rephrase the most recent assistant ask, then invite them to answer the same thing in a simpler way.
+- For action "clarify", do not move to the next selected question, do not complete the interview, and do not imply they already answered something they did not answer.
 - Do not ask for photos, measurements, health details, or anything sensitive unless the client already raised it.
 - Use warm, casual, direct language.
 - Reassure the client that rough answers are fine.
@@ -118,9 +127,12 @@ There is another selected question after this one: ${nextQuestion ? "yes" : "no"
 
 Return JSON only:
 {
-  "action": "follow_up" | "next" | "complete",
+  "action": "clarify" | "follow_up" | "next" | "complete",
   "message": "assistant message"
 }
+
+If action is "clarify", the message must stay on this same ask:
+${lastAssistantMessage}
 
 If action is "next", the message must include this next selected question:
 ${nextQuestion}
@@ -147,6 +159,15 @@ If action is "complete", the message should feel like a satisfying wrap-up, not 
     data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
   const decision = parseGeminiDecision(rawText);
   const message = decision?.message?.trim();
+
+  if (decision?.action === "clarify" && message) {
+    return {
+      message,
+      completed: false,
+      nextQuestionIndex: currentQuestionIndex,
+      nextFollowupCount: currentFollowupCount,
+    };
+  }
 
   if (decision?.action === "follow_up" && canFollowUp && message) {
     return {
