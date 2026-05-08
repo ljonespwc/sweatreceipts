@@ -16,6 +16,14 @@ Format:
 
 ## 2026-05-07
 
+### SweatReceipts Ask client answer flow — 19:59 PDT
+
+- Added `/api/interview/[token]/message` and updated the client interview page so clients can type answers after the consent/start step.
+- User answers and assistant messages are stored in `client_interview_messages` with ordered sequence numbers.
+- Added deterministic question progression for now: after each answer, the next selected question is shown; after the final selected question is answered, the session and request are marked `completed`.
+- Verified bad session `404`, first answer creates the next question, final answer returns completion, completed transcript survives page reload, `npm run lint`, and `npm run build`.
+- Gemini follow-up behavior, raw-answer extraction, polished draft generation, result page, and result email remain separate future slices.
+
 ### SweatReceipts Ask client interview shell — 17:27 PDT
 
 - Added the third Phase 2 build slice: public `/interview/[token]`, `/api/interview/[token]`, and `/api/interview/[token]/start`.

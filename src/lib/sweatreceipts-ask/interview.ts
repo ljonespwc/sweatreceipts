@@ -18,6 +18,31 @@ export type ClientInterviewMessage = {
   created_at: string;
 };
 
+export function getQuestionAnswerCount(messages: ClientInterviewMessage[]) {
+  return messages.filter((message) => message.role === "user").length;
+}
+
+export function getNextAssistantMessage(
+  request: ClientSafeInterviewRequest,
+  messages: ClientInterviewMessage[]
+) {
+  const answerCount = getQuestionAnswerCount(messages);
+  const nextQuestion = request.selected_questions[answerCount]?.text;
+
+  if (nextQuestion) {
+    return {
+      message: nextQuestion,
+      completed: false,
+    };
+  }
+
+  return {
+    message:
+      "That's all I need for now. Thanks for sharing the details in your own words.",
+    completed: true,
+  };
+}
+
 export function getFirstAssistantMessage(request: ClientSafeInterviewRequest) {
   const coachLabel = request.coach_business_name || request.coach_name;
   const firstQuestion = request.selected_questions[0]?.text;

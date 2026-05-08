@@ -16,7 +16,7 @@ This plan is intentionally detailed so implementation can follow it closely with
 | Foundation | Supabase migration, approved question config, token helper | Done | Added 2026-05-07. Remote Supabase migration applied through CLI. `supabase db lint --linked`, `npm run lint`, and `npm run build` pass. |
 | Coach request | Magic-link accepted coach access, request creation page/API, generated client link | Done | Added 2026-05-07. `npm run lint`, `npm run build`, `supabase db lint --linked`, and unauthenticated route/API checks pass. Full happy-path request creation needs an accepted coach row plus magic-link session. |
 | Client interview shell | Public interview page, consent, session start, first assistant message | Done | Added 2026-05-07. Public `/interview/[token]`, GET/start APIs, consent gate, session creation, and stored scripted first assistant message are working. |
-| AI interview behavior | Message route, Gemini call, ordered transcript, one-question-at-a-time progression | Not started | Keep isolated because this is the highest-risk batch. |
+| AI interview behavior | Message route, Gemini call, ordered transcript, one-question-at-a-time progression | Partial | Client answer UI, message route, ordered transcript, and deterministic question progression are done. Gemini follow-up behavior remains. |
 | Results | Raw answers, transcript, display-only polished draft, token-only result page | Not started | No coach login for result token in v1. |
 | Email and QA | Result email, lint/build/browser checks, docs | Not started | Sender address still needs final confirmation. |
 

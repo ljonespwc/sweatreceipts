@@ -38,7 +38,9 @@ export default async function InterviewPage({ params }: InterviewPageProps) {
     .from("client_interview_sessions")
     .select("session_id, status")
     .eq("testimonial_request_id", request.id)
-    .eq("status", "active")
+    .in("status", ["active", "completed"])
+    .order("created_at", { ascending: false })
+    .limit(1)
     .maybeSingle();
 
   let messages: ClientInterviewMessage[] = [];
@@ -71,6 +73,7 @@ export default async function InterviewPage({ params }: InterviewPageProps) {
         initialRequest={clientRequest}
         initialMessages={messages}
         hasActiveSession={!!session}
+        initialSessionId={session?.session_id || null}
       />
     </main>
   );

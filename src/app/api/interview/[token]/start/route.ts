@@ -55,6 +55,13 @@ export async function POST(
     return NextResponse.json({ error: "Not found." }, { status: 404 });
   }
 
+  if (requestRow.status === "completed") {
+    return NextResponse.json(
+      { error: "This interview is already complete." },
+      { status: 400 }
+    );
+  }
+
   const { data: existingSession, error: existingSessionError } = await supabase
     .from("client_interview_sessions")
     .select("session_id, status")

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, MessageCircle, Play } from "lucide-react";
+import { CheckCircle2, MessageCircle, Play, Send } from "lucide-react";
 import type {
   ClientInterviewMessage,
   ClientSafeInterviewRequest,
@@ -12,6 +12,7 @@ type InterviewShellProps = {
   initialRequest: ClientSafeInterviewRequest;
   initialMessages: ClientInterviewMessage[];
   hasActiveSession: boolean;
+  initialSessionId: string | null;
 };
 
 export default function InterviewShell({
@@ -19,11 +20,16 @@ export default function InterviewShell({
   initialRequest,
   initialMessages,
   hasActiveSession,
+  initialSessionId,
 }: InterviewShellProps) {
   const [consentAcknowledged, setConsentAcknowledged] = useState(hasActiveSession);
   const [messages, setMessages] = useState<ClientInterviewMessage[]>(initialMessages);
   const [started, setStarted] = useState(hasActiveSession || initialMessages.length > 0);
+  const [sessionId, setSessionId] = useState(initialSessionId);
+  const [answer, setAnswer] = useState("");
+  const [completed, setCompleted] = useState(initialRequest.status === "completed");
   const [loading, setLoading] = useState(false);
+  const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
   async function startInterview() {
@@ -38,6 +44,7 @@ export default function InterviewShell({
       });
       const data = (await response.json()) as {
         error?: string;
+        session?: { session_id: string; status: string };
         messages?: ClientInterviewMessage[];
       };
 
@@ -47,11 +54,45 @@ export default function InterviewShell({
       }
 
       setMessages(data.messages);
+      setSessionId(data.session?.session_id || null);
       setStarted(true);
     } catch {
       setError("Could not start the interview.");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function sendAnswer() {
+    if (!sessionId || !answer.trim()) return;
+
+    setError("");
+    setSending(true);
+
+    try {
+      const response = await fetch(`/api/interview/${token}/message`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId, message: answer }),
+      });
+      const data = (await response.json()) as {
+        error?: string;
+        messages?: ClientInterviewMessage[];
+        completed?: boolean;
+      };
+
+      if (!response.ok || !data.messages) {
+        setError(data.error || "Could not send your answer.");
+        return;
+      }
+
+      setMessages((current) => [...current, ...data.messages!]);
+      setAnswer("");
+      setCompleted(data.completed === true);
+    } catch {
+      setError("Could not send your answer.");
+    } finally {
+      setSending(false);
     }
   }
 
@@ -127,7 +168,9 @@ export default function InterviewShell({
               {messages.map((message) => (
                 <div
                   key={`${message.sequence}-${message.created_at}`}
-                  className="rounded-[8px] border border-border bg-surface p-4"
+                  className={`rounded-[8px] border border-border p-4 ${
+                    message.role === "assistant" ? "bg-surface" : "bg-bg"
+                  }`}
                 >
                   <p className="text-xs font-semibold text-primary">
                     {message.role === "assistant" ? "SweatReceipts" : "You"}
@@ -138,9 +181,37 @@ export default function InterviewShell({
                 </div>
               ))}
             </div>
-            <p className="text-sm text-text-muted">
-              Typing your answers comes in the next build slice.
-            </p>
+            {error ? (
+              <p className="rounded-[8px] border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                {error}
+              </p>
+            ) : null}
+            {completed ? (
+              <p className="rounded-[8px] border border-gold-callout-border bg-gold-callout px-4 py-3 text-sm font-semibold text-text">
+                Thanks. This interview is complete.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                <label htmlFor="client-answer" className="block text-sm font-semibold text-text">
+                  Your answer
+                </label>
+                <textarea
+                  id="client-answer"
+                  value={answer}
+                  onChange={(event) => setAnswer(event.target.value)}
+                  className="min-h-28 w-full rounded-[8px] border border-border bg-bg px-4 py-3 text-text outline-none transition-shadow focus:ring-2 focus:ring-primary/30"
+                />
+                <button
+                  type="button"
+                  onClick={sendAnswer}
+                  disabled={sending || !answer.trim()}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover disabled:opacity-60"
+                >
+                  <Send className="h-4 w-4" />
+                  {sending ? "Sending..." : "Send answer"}
+                </button>
+              </div>
+            )}
           </div>
         )}
       </section>
