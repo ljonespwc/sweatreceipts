@@ -20,6 +20,22 @@ This plan is intentionally detailed so implementation can follow it closely with
 | Results | Raw answers, transcript, display-only polished draft, token-only result page | Done | Added 2026-05-07. Completion now generates/stores `testimonial_results`, creates a private `res_` token, and exposes token-only `/results/[token]`. Coach home links to completed results. |
 | Email and QA | Result email, lint/build/browser checks, docs | Done | Result email added 2026-05-07 using the existing Resend pattern and `lance@send.sweatreceipts.com`. Full API/browser QA passed, the completed result email was delivered through Resend, `npm run lint`, `npm run build`, and `supabase db lint --linked` pass, and the remaining browser image warnings were cleaned. |
 | UX refinement | Streaming responses, more conversational interview behavior, result-page clarity, coach request polish, human end-to-end test | Partial | Client interview UX pass added 2026-05-07: warmer opener, rationale-backed follow-ups, more human transitions/wrap-up, immediate user message display, assistant thinking state, and lightweight typing reveal. Still to come: decide whether true server streaming is needed, refine result page, polish coach request flow, and run a human end-to-end test. |
+| Coach send-message options | Always-visible copy options for texting/emailing the client interview link after a coach creates a request | To do | Add 3 short coach-facing message options with different angles so the coach can copy/paste the link naturally. Include Lance's fresh-win example and options for low-pressure, grateful, and specific-result angles. |
+
+## Planned Coach Send-Message Options
+
+When a coach creates a new client interview link, show a small always-visible section with copy/paste message options for sending the link by text or email.
+
+Working options:
+
+1. Fresh win / while it is still fresh:
+   "That was a huge win today. If you're open to it, I'd love to ask you a few quick questions while it's fresh. No pressure, and you can skip anything. Your answers help me explain this work to people who are where you were a few months ago."
+2. Low-pressure / casual:
+   "No pressure at all, but if you're open to it, I made a quick link with a few simple questions about your progress. You can answer casually and skip anything you don't want to answer."
+3. Grateful / helping others:
+   "I'm really proud of the work you've put in. If you're willing, a few quick answers here would help other people understand what's possible when they are starting from a similar place."
+4. Specific-result / proof-focused:
+   "Your progress on [specific win] is exactly the kind of real example that helps people believe this can work for them too. If you're open to it, this link asks a few quick questions so we can capture the details in your own words."
 
 ## Guardrails
 
