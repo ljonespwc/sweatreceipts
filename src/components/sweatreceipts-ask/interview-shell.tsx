@@ -63,6 +63,7 @@ export default function InterviewShell({
   showDevReset,
 }: InterviewShellProps) {
   const latestMessageRef = useRef<HTMLDivElement | null>(null);
+  const conversationEndRef = useRef<HTMLDivElement | null>(null);
   const coachFirstName = firstName(initialRequest.coach_name);
   const clientInitial = firstInitial(initialRequest.client_first_name);
   const clientWinText = clientFacingWinText({
@@ -88,6 +89,17 @@ export default function InterviewShell({
   useEffect(() => {
     latestMessageRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, visibleAssistantText, streamingAssistantMessage, sending]);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      conversationEndRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "end",
+      });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [messages.length, started, sending, completed]);
 
   useEffect(() => {
     if (typingAssistantSequence === null) return;
@@ -407,8 +419,16 @@ export default function InterviewShell({
                     </p>
                   </div>
                   <p className="mt-2 whitespace-pre-line leading-7 text-text">
-                    {visibleMessageText(message)}
+                    {visibleMessageText(message) || (
+                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-text-muted">
+                        <span>Thinking</span>
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary [animation-delay:120ms]" />
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary [animation-delay:240ms]" />
+                      </span>
+                    )}
                     {message.role === "assistant" &&
+                    visibleMessageText(message) &&
                     (message.sequence === typingAssistantSequence ||
                       message === streamingAssistantMessage) ? (
                       <span className="ml-0.5 inline-block h-4 w-1 animate-pulse rounded-full bg-primary align-middle" />
@@ -416,15 +436,6 @@ export default function InterviewShell({
                   </p>
                 </div>
               ))}
-              {sending && !streamingAssistantMessage?.message ? (
-                <div
-                  ref={latestMessageRef}
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold text-text-muted"
-                >
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
-                  Thinking about the best next question...
-                </div>
-              ) : null}
             </div>
             {error ? (
               <p className="rounded-[8px] border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -457,6 +468,7 @@ export default function InterviewShell({
                 </button>
               </div>
             )}
+            <div ref={conversationEndRef} />
           </div>
         )}
       </section>
