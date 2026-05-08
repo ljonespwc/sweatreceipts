@@ -2,6 +2,7 @@ import type {
   ClientInterviewMessage,
   ClientSafeInterviewRequest,
 } from "@/lib/sweatreceipts-ask/interview";
+import { getSweatReceiptsAskGeminiUrl } from "@/lib/sweatreceipts-ask/gemini";
 
 export type RawAnswer = {
   question_id: string;
@@ -19,38 +20,6 @@ export type TestimonialResultDraft = {
   }>;
   polished_draft: string;
 };
-
-function fallbackResultDraft(
-  request: ClientSafeInterviewRequest,
-  messages: ClientInterviewMessage[]
-): TestimonialResultDraft {
-  const userAnswers = messages.filter((message) => message.role === "user");
-  const raw_answers = request.selected_questions.map((question, index) => {
-    const answer = userAnswers[index]?.message || "";
-
-    return {
-      question_id: question.id,
-      question: question.text,
-      answer,
-      supporting_quotes: answer ? [answer] : [],
-    };
-  });
-  const answerText = userAnswers.map((message) => message.message).join(" ");
-
-  return {
-    raw_answers,
-    notable_quotes: userAnswers.map((message) => message.message).filter(Boolean),
-    missing_context: raw_answers
-      .filter((answer) => !answer.answer)
-      .map((answer) => ({
-        question_id: answer.question_id,
-        note: "No clear client answer was captured for this question.",
-      })),
-    polished_draft: answerText
-      ? `${request.client_first_name} shared: "${answerText}"`
-      : "",
-  };
-}
 
 function parseResultDraft(rawText: string): TestimonialResultDraft | null {
   try {
@@ -105,10 +74,6 @@ export async function generateTestimonialResultDraft(
   request: ClientSafeInterviewRequest,
   messages: ClientInterviewMessage[]
 ): Promise<TestimonialResultDraft> {
-  const fallback = fallbackResultDraft(request, messages);
-
-  if (!process.env.GEMINI_API_KEY) return fallback;
-
   const transcript = messages
     .map((message) => `${message.role}: ${message.message}`)
     .join("\n");
@@ -155,31 +120,27 @@ Return JSON only:
   "polished_draft": "display-only testimonial draft"
 }`;
 
-  try {
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.2,
-            maxOutputTokens: 1200,
-            responseMimeType: "application/json",
-          },
-        }),
-      }
-    );
+  const response = await fetch(getSweatReceiptsAskGeminiUrl(), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.2,
+        maxOutputTokens: 1200,
+        responseMimeType: "application/json",
+      },
+    }),
+  });
 
-    const data = await response.json();
-    const rawText =
-      data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
-    const result = parseResultDraft(rawText);
+  const data = await response.json();
+  const rawText =
+    data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
+  const result = parseResultDraft(rawText);
 
-    return result ? cleanResultDraft(result, request) : fallback;
-  } catch (error) {
-    console.error("[testimonial result] generation failed:", error);
-    return fallback;
+  if (!result) {
+    throw new Error("Gemini did not return a valid testimonial result draft.");
   }
+
+  return cleanResultDraft(result, request);
 }

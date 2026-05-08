@@ -16,6 +16,14 @@ Format:
 
 ## 2026-05-07
 
+### SweatReceipts Ask Gemini-owned interview flow — 21:48 PDT
+
+- Switched the full client interview process to `gemini-3.1-flash-lite`: opener, follow-up/next/complete decisions, and the final result draft all use the same model.
+- Removed canned assistant follow-up/transition/completion fallbacks and the hard-coded vague-answer override; the app now enforces only the deterministic coverage rules: current question, one follow-up max, next selected question, and final completion.
+- Kept failures explicit: if Gemini is unavailable or returns unusable output, the app surfaces an error instead of pretending with canned copy.
+- Verified the reusable sample link through reset, Gemini-generated opener, first answer, Gemini next-question transition, second answer, completion, result URL generation, and result email.
+- Reset the sample link back to the start state afterward and verified `npm run lint` and `npm run build`.
+
 ### SweatReceipts Ask reusable demo interview reset — 21:45 PDT
 
 - Added a local/dev-only reset control on public client interview pages so Lance can reuse the same sample client link repeatedly during UX testing.

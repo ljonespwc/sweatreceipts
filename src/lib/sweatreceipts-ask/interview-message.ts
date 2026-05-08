@@ -145,6 +145,11 @@ export async function processInterviewMessage({
   if (assistant.completed) {
     const completedAt = new Date().toISOString();
     const resultToken = requestRow.result_token || generateResultToken();
+    const resultDraft = await generateTestimonialResultDraft(clientRequest, [
+      ...messagesWithUser,
+      insertedAssistantMessage as ClientInterviewMessage,
+    ]);
+
     await supabase
       .from("client_interview_sessions")
       .update({
@@ -164,11 +169,6 @@ export async function processInterviewMessage({
         result_token: resultToken,
       })
       .eq("id", requestRow.id);
-
-    const resultDraft = await generateTestimonialResultDraft(clientRequest, [
-      ...messagesWithUser,
-      insertedAssistantMessage as ClientInterviewMessage,
-    ]);
 
     await supabase.from("testimonial_results").upsert(
       {

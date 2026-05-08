@@ -1,4 +1,5 @@
 import type { SweatReceiptsAskQuestion } from "@/lib/sweatreceipts-ask/questions";
+import { getSweatReceiptsAskGeminiUrl } from "@/lib/sweatreceipts-ask/gemini";
 
 export type ClientSafeInterviewRequest = {
   client_token: string;
@@ -42,46 +43,6 @@ function getQuestionText(request: ClientSafeInterviewRequest, index: number) {
   return request.selected_questions[index]?.text || "";
 }
 
-function fallbackInterviewDecision({
-  request,
-  currentQuestionIndex,
-}: Pick<GetInterviewDecisionParams, "request" | "currentQuestionIndex">): InterviewDecision {
-  const nextQuestionIndex = currentQuestionIndex + 1;
-  const nextQuestion = getQuestionText(request, nextQuestionIndex);
-
-  if (nextQuestion) {
-    return {
-      message: `Got it. That's useful because it gives ${request.coach_name} real words to work with, not a polished line that sounds forced.\n\nLet's keep going: ${nextQuestion}`,
-      completed: false,
-      nextQuestionIndex,
-      nextFollowupCount: 0,
-    };
-  }
-
-  return {
-    message:
-      `That's plenty. You gave ${request.coach_name} the raw material to work with: where things started, what changed, and why it mattered. I'll send this back now.`,
-    completed: true,
-    nextQuestionIndex: currentQuestionIndex,
-    nextFollowupCount: 0,
-  };
-}
-
-function isClearlyVagueAnswer(message: string) {
-  const cleanMessage = message.toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
-  const words = cleanMessage.split(/\s+/).filter(Boolean);
-  const genericPhrases = [
-    "it was great",
-    "it felt great",
-    "i felt good",
-    "i feel good",
-    "it was good",
-    "it felt good",
-  ];
-
-  return words.length <= 5 && genericPhrases.includes(cleanMessage);
-}
-
 function parseGeminiDecision(rawText: string): GeminiDecision | null {
   try {
     return JSON.parse(rawText) as GeminiDecision;
@@ -108,20 +69,10 @@ export async function getInterviewDecision(
   } = params;
   const currentQuestion = getQuestionText(request, currentQuestionIndex);
   const canFollowUp = currentFollowupCount < 1;
-  const fallback = fallbackInterviewDecision({ request, currentQuestionIndex });
+  const nextQuestion = getQuestionText(request, currentQuestionIndex + 1);
 
-  if (!process.env.GEMINI_API_KEY || !currentQuestion) {
-    return fallback;
-  }
-
-  if (canFollowUp && isClearlyVagueAnswer(userMessage)) {
-    return {
-      message:
-        "That's a start. The part that will make this useful is the specific moment behind it, because prospects believe real details more than polished praise.\n\nWhat actually happened or changed that made it feel like a win?",
-      completed: false,
-      nextQuestionIndex: currentQuestionIndex,
-      nextFollowupCount: currentFollowupCount + 1,
-    };
+  if (!currentQuestion) {
+    throw new Error("No selected interview question is available.");
   }
 
   const transcript = messages
@@ -163,7 +114,7 @@ Rules:
 - Do not use phrases like "as an AI", "testimonial copy", "marketing asset", or "proof job".
 
 You may ask a follow-up for this question: ${canFollowUp ? "yes" : "no"}.
-There is another selected question after this one: ${getQuestionText(request, currentQuestionIndex + 1) ? "yes" : "no"}.
+There is another selected question after this one: ${nextQuestion ? "yes" : "no"}.
 
 Return JSON only:
 {
@@ -172,79 +123,107 @@ Return JSON only:
 }
 
 If action is "next", the message must include this next selected question:
-${getQuestionText(request, currentQuestionIndex + 1)}
+${nextQuestion}
 
 For action "next", include the next selected question, but you may add one short human transition before it.
 
 If action is "complete", the message should feel like a satisfying wrap-up, not just a short thank-you.`;
 
-  try {
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=${process.env.GEMINI_API_KEY}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.2,
-            maxOutputTokens: 300,
-            responseMimeType: "application/json",
-          },
-        }),
-      }
-    );
+  const response = await fetch(getSweatReceiptsAskGeminiUrl(), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.2,
+        maxOutputTokens: 300,
+        responseMimeType: "application/json",
+      },
+    }),
+  });
 
-    const data = await response.json();
-    const rawText =
-      data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
-    const decision = parseGeminiDecision(rawText);
+  const data = await response.json();
+  const rawText =
+    data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
+  const decision = parseGeminiDecision(rawText);
+  const message = decision?.message?.trim();
 
-    if (
-      decision?.action === "follow_up" &&
-      canFollowUp &&
-      decision.message?.trim()
-    ) {
-      return {
-        message: decision.message.trim(),
-        completed: false,
-        nextQuestionIndex: currentQuestionIndex,
-        nextFollowupCount: currentFollowupCount + 1,
-      };
-    }
-
-    if (
-      decision?.action === "complete" &&
-      !getQuestionText(request, currentQuestionIndex + 1)
-    ) {
-      return {
-        message:
-          decision.message?.trim() ||
-          "That's all I need for now. Thanks for sharing the details in your own words.",
-        completed: true,
-        nextQuestionIndex: currentQuestionIndex,
-        nextFollowupCount: 0,
-      };
-    }
-
-    return fallback;
-  } catch (error) {
-    console.error("[interview] Gemini decision failed:", error);
-    return fallback;
+  if (decision?.action === "follow_up" && canFollowUp && message) {
+    return {
+      message,
+      completed: false,
+      nextQuestionIndex: currentQuestionIndex,
+      nextFollowupCount: currentFollowupCount + 1,
+    };
   }
+
+  if (decision?.action === "next" && nextQuestion && message) {
+    return {
+      message,
+      completed: false,
+      nextQuestionIndex: currentQuestionIndex + 1,
+      nextFollowupCount: 0,
+    };
+  }
+
+  if (decision?.action === "complete" && !nextQuestion && message) {
+    return {
+      message,
+      completed: true,
+      nextQuestionIndex: currentQuestionIndex,
+      nextFollowupCount: 0,
+    };
+  }
+
+  throw new Error("Gemini did not return a valid interview decision.");
 }
 
-export function getFirstAssistantMessage(request: ClientSafeInterviewRequest) {
+export async function getFirstAssistantMessage(request: ClientSafeInterviewRequest) {
   const coachLabel = request.coach_business_name || request.coach_name;
   const firstQuestion = request.selected_questions[0]?.text;
-  const resultOrWin = request.result_or_win.replace(/[.!?]+$/, "");
 
-  return [
-    `Hi ${request.client_first_name}. ${request.coach_name} asked me to help capture the story behind this win: ${resultOrWin}.`,
-    coachLabel ? `This is for ${coachLabel}.` : null,
-    "I'll keep it simple and ask one thing at a time. You don't need to make it sound polished. Just answer like you'd text a friend.",
-    firstQuestion ? `Let's start here: ${firstQuestion}` : null,
-  ]
-    .filter(Boolean)
-    .join("\n\n");
+  if (!firstQuestion) {
+    throw new Error("No selected interview question is available.");
+  }
+
+  const prompt = `Write the opening message for a short client testimonial interview.
+
+Coach: ${request.coach_name}
+Business/name to mention: ${coachLabel}
+Client first name: ${request.client_first_name}
+Client win/result: ${request.result_or_win}
+Intro note from coach: ${request.intro_note || "none"}
+First selected question: ${firstQuestion}
+
+Rules:
+- Sound like a thoughtful person, not a survey or generic chatbot.
+- You are not the coach. Do not speak as if you personally trained, coached, watched, or worked with the client.
+- Say that ${request.coach_name} asked you to help capture the story.
+- Keep it warm, casual, and direct.
+- Make clear the client can answer roughly, like texting a friend.
+- Do not invent details.
+- Do not use phrases like "as an AI", "testimonial copy", "marketing asset", or "proof job".
+- End by asking the first selected question exactly as written.
+- Return only the message text.`;
+
+  const response = await fetch(getSweatReceiptsAskGeminiUrl(), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.2,
+        maxOutputTokens: 260,
+      },
+    }),
+  });
+
+  const data = await response.json();
+  const message = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+
+  if (!message) {
+    throw new Error("Gemini did not return an opening interview message.");
+  }
+
+  return message;
 }

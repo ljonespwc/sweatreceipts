@@ -130,13 +130,21 @@ export async function POST(
       selected_questions: requestRow.selected_questions,
       status: "in_progress",
     };
+    let firstAssistantMessage: string;
+
+    try {
+      firstAssistantMessage = await getFirstAssistantMessage(clientRequest);
+    } catch (error) {
+      console.error("[interview start] Gemini opener failed:", error);
+      return NextResponse.json({ error: "Could not start interview." }, { status: 500 });
+    }
 
     const { data: firstMessage, error: firstMessageError } = await supabase
       .from("client_interview_messages")
       .insert({
         session_id: sessionId,
         role: "assistant",
-        message: getFirstAssistantMessage(clientRequest),
+        message: firstAssistantMessage,
         sequence: 1,
       })
       .select("role, message, sequence, created_at")
