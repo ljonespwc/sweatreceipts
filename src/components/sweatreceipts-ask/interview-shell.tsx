@@ -16,6 +16,40 @@ type InterviewShellProps = {
   showDevReset: boolean;
 };
 
+function firstName(fullName: string) {
+  return fullName.trim().split(/\s+/)[0] || fullName;
+}
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function lowerFirstLetter(value: string) {
+  if (/^I\b/.test(value)) return value;
+  return value.charAt(0).toLowerCase() + value.slice(1);
+}
+
+function clientFacingWinText({
+  coachFirstName,
+  clientFirstName,
+  resultOrWin,
+}: {
+  coachFirstName: string;
+  clientFirstName: string;
+  resultOrWin: string;
+}) {
+  const escapedClientName = escapeRegExp(clientFirstName.trim());
+  let clientWin = resultOrWin.trim();
+
+  if (escapedClientName) {
+    clientWin = clientWin
+      .replace(new RegExp(`\\b${escapedClientName}'s\\b`, "gi"), "your")
+      .replace(new RegExp(`\\b${escapedClientName}\\b`, "gi"), "you");
+  }
+
+  return `${coachFirstName} mentioned that ${lowerFirstLetter(clientWin)}`;
+}
+
 export default function InterviewShell({
   token,
   initialRequest,
@@ -25,6 +59,12 @@ export default function InterviewShell({
   showDevReset,
 }: InterviewShellProps) {
   const latestMessageRef = useRef<HTMLDivElement | null>(null);
+  const coachFirstName = firstName(initialRequest.coach_name);
+  const clientWinText = clientFacingWinText({
+    coachFirstName,
+    clientFirstName: initialRequest.client_first_name,
+    resultOrWin: initialRequest.result_or_win,
+  });
   const [consentAcknowledged, setConsentAcknowledged] = useState(hasActiveSession);
   const [messages, setMessages] = useState<ClientInterviewMessage[]>(initialMessages);
   const [started, setStarted] = useState(hasActiveSession || initialMessages.length > 0);
@@ -285,10 +325,10 @@ export default function InterviewShell({
           SweatReceipts Ask
         </p>
         <h1 className="mt-3 font-display text-4xl font-bold leading-tight text-text md:text-5xl">
-          {initialRequest.coach_name} asked about this win
+          Your coach, {coachFirstName}, asked about this win
         </h1>
         <p className="mt-4 text-lg leading-8 text-text-muted">
-          {initialRequest.result_or_win}
+          {clientWinText}
         </p>
         {initialRequest.intro_note ? (
           <div className="mt-5 rounded-[8px] border border-sage/30 bg-sage-light p-4 text-text">
