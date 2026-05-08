@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import {
-  getNextAssistantMessage,
+  getInterviewDecision,
   type ClientInterviewMessage,
   type ClientSafeInterviewRequest,
 } from "@/lib/sweatreceipts-ask/interview";
@@ -65,7 +65,7 @@ export async function POST(
 
   const { data: session, error: sessionError } = await supabase
     .from("client_interview_sessions")
-    .select("session_id, status")
+    .select("session_id, status, current_question_index, current_question_followups")
     .eq("session_id", sessionId)
     .eq("testimonial_request_id", requestRow.id)
     .maybeSingle();
@@ -130,7 +130,13 @@ export async function POST(
     ...messages,
     insertedUserMessage as ClientInterviewMessage,
   ];
-  const assistant = getNextAssistantMessage(clientRequest, messagesWithUser);
+  const assistant = await getInterviewDecision({
+    request: clientRequest,
+    messages: messagesWithUser,
+    currentQuestionIndex: session.current_question_index || 0,
+    currentFollowupCount: session.current_question_followups || 0,
+    userMessage,
+  });
   const { data: insertedAssistantMessage, error: assistantInsertError } =
     await supabase
       .from("client_interview_messages")
@@ -159,6 +165,8 @@ export async function POST(
         status: "completed",
         ended_at: completedAt,
         completion_reason: "answered_selected_questions",
+        current_question_index: assistant.nextQuestionIndex,
+        current_question_followups: assistant.nextFollowupCount,
       })
       .eq("session_id", sessionId);
 
@@ -169,6 +177,14 @@ export async function POST(
         completed_at: completedAt,
       })
       .eq("id", requestRow.id);
+  } else {
+    await supabase
+      .from("client_interview_sessions")
+      .update({
+        current_question_index: assistant.nextQuestionIndex,
+        current_question_followups: assistant.nextFollowupCount,
+      })
+      .eq("session_id", sessionId);
   }
 
   return NextResponse.json({

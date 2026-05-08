@@ -16,6 +16,15 @@ Format:
 
 ## 2026-05-07
 
+### SweatReceipts Ask AI interview behavior — 20:03 PDT
+
+- Added session progress tracking for the active selected question and the one-follow-up limit.
+- Applied the additive progress-state migration to the linked cloud Supabase project with `supabase db push --linked`.
+- Updated `/api/interview/[token]/message` to ask Gemini for the next interview decision using the existing `GEMINI_API_KEY` pattern, store the assistant response, persist progress, and complete the request/session after the final selected question is answered.
+- Added a small readable guardrail for obviously vague answers like `It was great.` so the interview uses its one focused follow-up before moving on.
+- Verified the live local API against cloud Supabase: consent start, vague answer follow-up, detailed answer advancing to the next selected question, final answer completion, `npm run lint`, `npm run build`, and `supabase db lint --linked`.
+- Raw-answer extraction, polished draft generation, result page, and result email remain separate future slices.
+
 ### SweatReceipts Ask client answer flow — 19:59 PDT
 
 - Added `/api/interview/[token]/message` and updated the client interview page so clients can type answers after the consent/start step.

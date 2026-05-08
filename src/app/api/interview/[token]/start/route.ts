@@ -64,7 +64,7 @@ export async function POST(
 
   const { data: existingSession, error: existingSessionError } = await supabase
     .from("client_interview_sessions")
-    .select("session_id, status")
+    .select("session_id, status, current_question_index, current_question_followups")
     .eq("testimonial_request_id", requestRow.id)
     .eq("status", "active")
     .maybeSingle();
@@ -85,6 +85,8 @@ export async function POST(
         session_id: sessionId,
         client_first_name: requestRow.client_first_name,
         status: "active",
+        current_question_index: 0,
+        current_question_followups: 0,
       });
 
     if (insertSessionError) {

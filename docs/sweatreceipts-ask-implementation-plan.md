@@ -1,6 +1,6 @@
 # SweatReceipts Ask Implementation Plan
 
-Status: Phase 2 implementation plan; foundation batch done  
+Status: Phase 2 implementation plan; AI interview behavior batch done  
 Last updated: 2026-05-07
 
 ## Purpose
@@ -16,7 +16,7 @@ This plan is intentionally detailed so implementation can follow it closely with
 | Foundation | Supabase migration, approved question config, token helper | Done | Added 2026-05-07. Remote Supabase migration applied through CLI. `supabase db lint --linked`, `npm run lint`, and `npm run build` pass. |
 | Coach request | Magic-link accepted coach access, request creation page/API, generated client link | Done | Added 2026-05-07. `npm run lint`, `npm run build`, `supabase db lint --linked`, and unauthenticated route/API checks pass. Full happy-path request creation needs an accepted coach row plus magic-link session. |
 | Client interview shell | Public interview page, consent, session start, first assistant message | Done | Added 2026-05-07. Public `/interview/[token]`, GET/start APIs, consent gate, session creation, and stored scripted first assistant message are working. |
-| AI interview behavior | Message route, Gemini call, ordered transcript, one-question-at-a-time progression | Partial | Client answer UI, message route, ordered transcript, and deterministic question progression are done. Gemini follow-up behavior remains. |
+| AI interview behavior | Message route, Gemini call, ordered transcript, one-question-at-a-time progression | Done | Added 2026-05-07. Message route now stores client answers, gets assistant decisions through the existing Gemini API-key pattern, allows one focused follow-up for vague answers, advances through selected questions, and completes the interview after the final answer. |
 | Results | Raw answers, transcript, display-only polished draft, token-only result page | Not started | No coach login for result token in v1. |
 | Email and QA | Result email, lint/build/browser checks, docs | Not started | Sender address still needs final confirmation. |
 
@@ -232,6 +232,8 @@ Fields:
 - `ended_at timestamptz`
 - `status text not null default 'active'`
 - `completion_reason text`
+- `current_question_index integer not null default 0`
+- `current_question_followups integer not null default 0`
 - `created_at timestamptz default now()`
 
 Status values:
@@ -549,7 +551,8 @@ Use the same provider/model pattern that is already working well in `conversion-
 
 Implementation direction:
 
-- Use Gemini 2.5 Flash through `@google/genai`.
+- Use Gemini 2.5 Flash through the existing `GEMINI_API_KEY` pattern.
+- Use the direct Gemini REST endpoint in v1 to avoid adding a new dependency.
 - Reuse the existing `GEMINI_API_KEY` environment-variable pattern.
 - Do not add File Search, RAG, or a new provider abstraction for v1.
 
@@ -885,7 +888,8 @@ Resolve these before writing Phase 2 code:
    - Revisit only if results later move into a fuller coach dashboard or need stricter access.
 4. Which model/provider should SweatReceipts use for the interview and extraction?
    - Decision: use the provider/model path already working well in `conversion-help` / EasyAsk.
-   - Implementation direction: Gemini 2.5 Flash via `@google/genai` and `GEMINI_API_KEY`.
+   - Implementation direction: Gemini 2.5 Flash via the existing `GEMINI_API_KEY` pattern.
+   - Use the direct Gemini REST endpoint in v1 to avoid adding a new dependency.
    - Reuse the existing environment-variable pattern; do not introduce a new model abstraction in v1.
 5. Should the first version include a coach-editable polished draft, or display-only draft?
    - Decision: display-only draft in v1.
