@@ -16,6 +16,17 @@ Format:
 
 ## 2026-05-07
 
+### SweatReceipts Ask streaming interview responses — 21:29 PDT
+
+- Added a streaming client interview message route at `/api/interview/[token]/message/stream`.
+- Kept the existing `/message` JSON route as the fallback path, with both routes sharing the same persistence/result/email helper so the working data path stays consistent.
+- Switched the interview decision model from `gemini-2.5-flash` to `gemini-3.1-flash-lite` for cheaper, stronger conversational behavior.
+- Updated the client interview UI to consume server-sent events: user answer appears immediately, the assistant shows a thinking state, and assistant words stream into the conversation as `assistant_delta` events.
+- Verified the streaming endpoint against cloud Supabase with a fresh QA request: consent start, vague-answer follow-up stream, detailed-answer next-question stream, and clean persisted messages.
+- Verified the retained JSON fallback route still completes the interview, generates the result, and sends the result email.
+- Verified the streaming interview page in the local browser with no new warnings/errors, plus `npm run lint` and `npm run build`.
+- Remaining UX refinements: result-page usefulness, coach request polish, and a human end-to-end test.
+
 ### SweatReceipts Ask client conversation UX pass — 21:08 PDT
 
 - Started the UX refinement batch with the client interview conversation, keeping it SLC: no new tables, providers, frameworks, or auth changes.
@@ -24,7 +35,7 @@ Format:
 - Added lightweight client-side conversation feel: user answers appear immediately, the assistant shows a thinking state, and new assistant replies reveal like typing.
 - Verified the live local API against cloud Supabase with a fresh QA request: warm opener, rationale-backed vague-answer follow-up, next-question progression, completion, result generation, and result email.
 - Verified the interview page in the local browser with no new warnings/errors, plus `npm run lint` and `npm run build`.
-- Still to refine later: true server-streamed responses if the lightweight typing reveal is not enough, richer result-page UX, and coach request polish.
+- Still to refine later: richer result-page UX, coach request polish, and a human end-to-end test.
 
 ### SweatReceipts Ask full QA and warning cleanup — 20:44 PDT
 

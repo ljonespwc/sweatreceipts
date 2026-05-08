@@ -31,13 +31,15 @@ export default function InterviewShell({
   const [completed, setCompleted] = useState(initialRequest.status === "completed");
   const [visibleAssistantText, setVisibleAssistantText] = useState("");
   const [typingAssistantSequence, setTypingAssistantSequence] = useState<number | null>(null);
+  const [streamingAssistantMessage, setStreamingAssistantMessage] =
+    useState<ClientInterviewMessage | null>(null);
   const [loading, setLoading] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
     latestMessageRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages, visibleAssistantText, sending]);
+  }, [messages, visibleAssistantText, streamingAssistantMessage, sending]);
 
   useEffect(() => {
     if (typingAssistantSequence === null) return;
@@ -110,40 +112,107 @@ export default function InterviewShell({
       sequence: Date.now(),
       created_at: new Date().toISOString(),
     };
+    const streamingMessage: ClientInterviewMessage = {
+      role: "assistant",
+      message: "",
+      sequence: optimisticUserMessage.sequence + 1,
+      created_at: optimisticUserMessage.created_at,
+    };
     setMessages((current) => [...current, optimisticUserMessage]);
+    setStreamingAssistantMessage(streamingMessage);
     setAnswer("");
 
     try {
-      const response = await fetch(`/api/interview/${token}/message`, {
+      const response = await fetch(`/api/interview/${token}/message/stream`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sessionId, message: optimisticUserMessage.message }),
       });
-      const data = (await response.json()) as {
-        error?: string;
-        messages?: ClientInterviewMessage[];
-        completed?: boolean;
-      };
 
-      if (!response.ok || !data.messages) {
-        setError(data.error || "Could not send your answer.");
+      if (!response.ok || !response.body) {
+        setError("Could not send your answer.");
         setMessages((current) => current.filter((message) => message !== optimisticUserMessage));
+        setStreamingAssistantMessage(null);
         setAnswer(optimisticUserMessage.message);
         return;
       }
 
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let finalMessages: ClientInterviewMessage[] | null = null;
+      let finalCompleted = false;
+
+      function handleEvent(eventBlock: string) {
+        const eventLine = eventBlock
+          .split("\n")
+          .find((line) => line.startsWith("event: "));
+        const dataLine = eventBlock
+          .split("\n")
+          .find((line) => line.startsWith("data: "));
+
+        if (!eventLine || !dataLine) return;
+
+        const eventName = eventLine.replace("event: ", "");
+        const data = JSON.parse(dataLine.replace("data: ", "")) as {
+          text?: string;
+          error?: string;
+          messages?: ClientInterviewMessage[];
+          completed?: boolean;
+        };
+
+        if (eventName === "assistant_delta" && data.text) {
+          setStreamingAssistantMessage((current) =>
+            current ? { ...current, message: current.message + data.text } : current
+          );
+        }
+
+        if (eventName === "done") {
+          finalMessages = data.messages || null;
+          finalCompleted = data.completed === true;
+        }
+
+        if (eventName === "error") {
+          throw new Error(data.error || "Could not send your answer.");
+        }
+      }
+
+      while (true) {
+        const chunk = await reader.read();
+        if (chunk.done) break;
+
+        buffer += decoder.decode(chunk.value, { stream: true });
+        const eventBlocks = buffer.split("\n\n");
+        buffer = eventBlocks.pop() || "";
+
+        for (const eventBlock of eventBlocks) {
+          handleEvent(eventBlock);
+        }
+      }
+
+      if (buffer.trim()) {
+        handleEvent(buffer);
+      }
+
+      const completedMessages = finalMessages;
+      if (!completedMessages) {
+        throw new Error("Could not finish the assistant response.");
+      }
+
       setMessages((current) => [
         ...current.filter((message) => message !== optimisticUserMessage),
-        ...data.messages!,
+        ...completedMessages,
       ]);
-      const assistantMessage = data.messages.find(
-        (message) => message.role === "assistant"
+      setStreamingAssistantMessage(null);
+      setCompleted(finalCompleted);
+    } catch (streamError) {
+      setError(
+        streamError instanceof Error
+          ? streamError.message
+          : "Could not send your answer."
       );
-      setTypingAssistantSequence(assistantMessage?.sequence ?? null);
-      setCompleted(data.completed === true);
-    } catch {
-      setError("Could not send your answer.");
       setMessages((current) => current.filter((message) => message !== optimisticUserMessage));
+      setStreamingAssistantMessage(null);
       setAnswer(optimisticUserMessage.message);
     } finally {
       setSending(false);
@@ -230,10 +299,10 @@ export default function InterviewShell({
               {completed ? "Interview complete" : "Interview started"}
             </div>
             <div className="space-y-3">
-              {messages.map((message, index) => (
+              {[...messages, ...(streamingAssistantMessage ? [streamingAssistantMessage] : [])].map((message, index, visibleMessages) => (
                 <div
                   key={`${message.sequence}-${message.created_at}`}
-                  ref={index === messages.length - 1 ? latestMessageRef : null}
+                  ref={index === visibleMessages.length - 1 ? latestMessageRef : null}
                   className={`rounded-[8px] border border-border p-4 ${
                     message.role === "assistant" ? "bg-surface" : "bg-bg"
                   }`}
@@ -244,13 +313,14 @@ export default function InterviewShell({
                   <p className="mt-2 whitespace-pre-line leading-7 text-text">
                     {visibleMessageText(message)}
                     {message.role === "assistant" &&
-                    message.sequence === typingAssistantSequence ? (
+                    (message.sequence === typingAssistantSequence ||
+                      message === streamingAssistantMessage) ? (
                       <span className="ml-0.5 inline-block h-4 w-1 animate-pulse rounded-full bg-primary align-middle" />
                     ) : null}
                   </p>
                 </div>
               ))}
-              {sending ? (
+              {sending && !streamingAssistantMessage?.message ? (
                 <div
                   ref={latestMessageRef}
                   className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold text-text-muted"
