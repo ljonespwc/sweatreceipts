@@ -162,7 +162,7 @@ export default function InterviewShell({
           <div className="mt-6 space-y-4">
             <div className="flex items-center gap-2 rounded-[8px] border border-gold-callout-border bg-gold-callout px-4 py-3 text-sm font-semibold text-text">
               <CheckCircle2 className="h-4 w-4 text-sage" />
-              Interview started
+              {completed ? "Interview complete" : "Interview started"}
             </div>
             <div className="space-y-3">
               {messages.map((message) => (
