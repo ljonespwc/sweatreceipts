@@ -163,7 +163,7 @@ export default function InterviewShell({
 
   return (
     <div className="mx-auto max-w-3xl">
-      <section className="mesh-gold rounded-[8px] border border-border p-6 md:p-8">
+      <section className="rounded-[8px] border border-border bg-bg p-6 md:p-8">
         <p className="text-sm font-semibold text-primary">
           SweatReceipts Ask
         </p>
@@ -174,7 +174,7 @@ export default function InterviewShell({
           {initialRequest.result_or_win}
         </p>
         {initialRequest.intro_note ? (
-          <div className="mt-5 rounded-[8px] border border-gold-callout-border bg-gold-callout p-4 text-text">
+          <div className="mt-5 rounded-[8px] border border-sage/30 bg-sage-light p-4 text-text">
             {initialRequest.intro_note}
           </div>
         ) : null}
@@ -225,7 +225,7 @@ export default function InterviewShell({
           </div>
         ) : (
           <div className="mt-6 space-y-4">
-            <div className="flex items-center gap-2 rounded-[8px] border border-gold-callout-border bg-gold-callout px-4 py-3 text-sm font-semibold text-text">
+            <div className="flex items-center gap-2 rounded-[8px] border border-sage/30 bg-sage-light px-4 py-3 text-sm font-semibold text-text">
               <CheckCircle2 className="h-4 w-4 text-sage" />
               {completed ? "Interview complete" : "Interview started"}
             </div>
@@ -266,7 +266,7 @@ export default function InterviewShell({
               </p>
             ) : null}
             {completed ? (
-              <p className="rounded-[8px] border border-gold-callout-border bg-gold-callout px-4 py-3 text-sm font-semibold text-text">
+              <p className="rounded-[8px] border border-sage/30 bg-sage-light px-4 py-3 text-sm font-semibold text-text">
                 All set. {initialRequest.coach_name} will get this conversation now.
               </p>
             ) : (

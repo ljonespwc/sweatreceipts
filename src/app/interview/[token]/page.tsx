@@ -67,7 +67,7 @@ export default async function InterviewPage({ params }: InterviewPageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-bg px-6 py-8 md:py-12">
+    <main className="mesh-blue min-h-screen bg-bg px-6 py-8 md:py-12">
       <InterviewShell
         token={token}
         initialRequest={clientRequest}
