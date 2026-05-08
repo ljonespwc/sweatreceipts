@@ -1,0 +1,111 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { Plus } from "lucide-react";
+import { createClient } from "@/lib/supabase/server";
+import {
+  getAcceptedCoachForUser,
+  getAuthenticatedUser,
+} from "@/lib/sweatreceipts-ask/coach-access";
+
+export const metadata: Metadata = {
+  title: "Coach | SweatReceipts",
+};
+
+type TestimonialRequestRow = {
+  id: string;
+  client_first_name: string;
+  result_or_win: string;
+  proof_job: string;
+  status: string;
+  created_at: string;
+};
+
+export default async function CoachPage() {
+  const supabase = await createClient();
+  const user = await getAuthenticatedUser(supabase);
+
+  if (!user) redirect("/coach/login");
+
+  const coach = await getAcceptedCoachForUser(supabase, user);
+  if (!coach) redirect("/coach/login");
+
+  const { data } = await supabase
+    .from("testimonial_requests")
+    .select("id, client_first_name, result_or_win, proof_job, status, created_at")
+    .order("created_at", { ascending: false })
+    .limit(10);
+
+  const requests = (data || []) as TestimonialRequestRow[];
+
+  return (
+    <main className="min-h-screen bg-bg px-6 py-10">
+      <div className="mx-auto max-w-5xl">
+        <div className="flex flex-col gap-5 border-b border-border pb-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+              SweatReceipts Ask
+            </p>
+            <h1 className="mt-3 font-display text-4xl font-bold text-text">
+              Coach home
+            </h1>
+            <p className="mt-2 text-text-muted">
+              Signed in as {coach.email}
+            </p>
+          </div>
+          <Link
+            href="/coach/requests/new"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-white transition-colors hover:bg-primary-hover"
+          >
+            <Plus className="h-4 w-4" />
+            New client link
+          </Link>
+        </div>
+
+        <section className="py-8">
+          <h2 className="font-display text-2xl font-bold text-text">
+            Recent requests
+          </h2>
+          {requests.length ? (
+            <div className="mt-5 overflow-hidden rounded-[8px] border border-border">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead className="bg-surface text-text-muted">
+                  <tr>
+                    <th className="px-4 py-3 font-semibold">Client</th>
+                    <th className="px-4 py-3 font-semibold">Proof job</th>
+                    <th className="px-4 py-3 font-semibold">Status</th>
+                    <th className="px-4 py-3 font-semibold">Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {requests.map((request) => (
+                    <tr key={request.id} className="border-t border-border">
+                      <td className="px-4 py-3 font-medium text-text">
+                        {request.client_first_name}
+                      </td>
+                      <td className="px-4 py-3 text-text-muted">
+                        {request.proof_job}
+                      </td>
+                      <td className="px-4 py-3 text-text-muted">
+                        {request.status}
+                      </td>
+                      <td className="max-w-md truncate px-4 py-3 text-text-muted">
+                        {request.result_or_win}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <div className="mt-5 rounded-[8px] border border-border bg-surface p-6">
+              <p className="text-text-muted">
+                No requests yet. Create the first client link when you have a win to capture.
+              </p>
+            </div>
+          )}
+        </section>
+      </div>
+    </main>
+  );
+}

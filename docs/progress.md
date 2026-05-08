@@ -16,6 +16,15 @@ Format:
 
 ## 2026-05-07
 
+### SweatReceipts Ask coach request batch — 17:13 PDT
+
+- Started the second Phase 2 build slice: accepted-coach magic-link access, coach home, new request form, generated client link, and request creation API.
+- This batch does not include the public client interview page, AI interview behavior, result page, or result email.
+- Added `/coach/login`, `/coach`, `/coach/requests/new`, `/auth/callback`, `/api/coach/magic-link`, and `/api/coach/testimonial-requests`.
+- Verified `npm run lint`, `npm run build`, and `supabase db lint --linked`.
+- Confirmed unauthenticated `/coach` and `/coach/requests/new` redirect to `/coach/login`, unauthenticated request creation returns `401`, and magic-link access checks use the linked cloud Supabase project.
+- Full happy-path request creation still needs an accepted coach row in Supabase plus a live magic-link session.
+
 ### SweatReceipts Ask foundation batch — 17:03 PDT
 
 - Started the first small Phase 2 build slice from [`docs/sweatreceipts-ask-implementation-plan.md`](sweatreceipts-ask-implementation-plan.md): Supabase foundation migration, approved proof-job question config, and token helpers.
