@@ -6,6 +6,9 @@ import {
   ArrowLeft,
   FileText,
   MessageSquare,
+  Megaphone,
+  Quote,
+  Sparkles,
 } from "lucide-react";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import type { ClientInterviewMessage } from "@/lib/sweatreceipts-ask/interview";
@@ -30,6 +33,10 @@ type TestimonialRequestForResult = {
 };
 
 type TestimonialResultRow = {
+  proof_summary: TestimonialResultDraft["proof_summary"] | null;
+  best_usable_lines: TestimonialResultDraft["best_usable_lines"] | null;
+  suggested_uses: TestimonialResultDraft["suggested_uses"] | null;
+  draft_variations: TestimonialResultDraft["draft_variations"] | null;
   polished_draft: string | null;
   missing_context: TestimonialResultDraft["missing_context"] | null;
 };
@@ -52,7 +59,9 @@ export default async function ResultPage({ params }: ResultPageProps) {
 
   const { data: result } = await supabase
     .from("testimonial_results")
-    .select("polished_draft, missing_context")
+    .select(
+      "proof_summary, best_usable_lines, suggested_uses, draft_variations, polished_draft, missing_context"
+    )
     .eq("testimonial_request_id", request.id)
     .maybeSingle();
 
@@ -83,6 +92,26 @@ export default async function ResultPage({ params }: ResultPageProps) {
   const resultRow = result as TestimonialResultRow;
   const missingContext = resultRow.missing_context || [];
   const clientInitial = requestRow.client_first_name.trim().charAt(0).toUpperCase() || "C";
+  const proofSummaryItems = resultRow.proof_summary
+    ? [
+        ["Client win", resultRow.proof_summary.client_win],
+        ["Why it feels believable", resultRow.proof_summary.why_believable],
+        ["Most useful detail", resultRow.proof_summary.most_useful_detail],
+        ["Best marketing angle", resultRow.proof_summary.best_marketing_angle],
+      ].filter((item): item is [string, string] => Boolean(item[1]))
+    : [];
+  const bestUsableLines = resultRow.best_usable_lines || [];
+  const suggestedUses = resultRow.suggested_uses || [];
+  const draftVariations = resultRow.draft_variations?.length
+    ? resultRow.draft_variations
+    : resultRow.polished_draft
+      ? [
+          {
+            label: "Website version",
+            draft: resultRow.polished_draft,
+          },
+        ]
+      : [];
 
   return (
     <main className="mesh-blue min-h-screen bg-bg px-4 py-8 text-text sm:px-6 sm:py-10">
@@ -106,20 +135,117 @@ export default async function ResultPage({ params }: ResultPageProps) {
           </p>
         </section>
 
-        <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
-          <div className="flex items-center gap-3">
-            <FileText className="h-5 w-5 text-primary" />
-            <h2 className="font-display text-2xl font-bold">
-              Polished draft
-            </h2>
-          </div>
-          <div className="mt-4 rounded-[8px] border border-border bg-surface p-5">
-            <p className="whitespace-pre-line text-lg leading-8">
-              {resultRow.polished_draft ||
-                "No polished draft was generated for this result."}
-            </p>
-          </div>
-        </section>
+        {proofSummaryItems.length ? (
+          <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
+            <div className="flex items-center gap-3">
+              <Sparkles className="h-5 w-5 text-primary" />
+              <h2 className="font-display text-2xl font-bold">
+                Proof summary
+              </h2>
+            </div>
+            <div className="mt-4 grid gap-3 md:grid-cols-2">
+              {proofSummaryItems.map(([label, value]) => (
+                <div
+                  key={label}
+                  className="rounded-[8px] border border-border bg-surface p-4"
+                >
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">
+                    {label}
+                  </p>
+                  <p className="mt-2 leading-7 text-text-muted">{value}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {bestUsableLines.length ? (
+          <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
+            <div className="flex items-center gap-3">
+              <Quote className="h-5 w-5 text-primary" />
+              <h2 className="font-display text-2xl font-bold">
+                Best usable lines
+              </h2>
+            </div>
+            <div className="mt-4 grid gap-3 md:grid-cols-2">
+              {bestUsableLines.map((item) => (
+                <div
+                  key={`${item.label}-${item.quote}`}
+                  className="rounded-[8px] border border-border bg-surface p-4"
+                >
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">
+                    {item.label}
+                  </p>
+                  <blockquote className="mt-2 text-lg font-semibold leading-8">
+                    &ldquo;{item.quote}&rdquo;
+                  </blockquote>
+                  {item.why_it_works ? (
+                    <p className="mt-3 leading-7 text-text-muted">
+                      {item.why_it_works}
+                    </p>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {suggestedUses.length ? (
+          <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
+            <div className="flex items-center gap-3">
+              <Megaphone className="h-5 w-5 text-primary" />
+              <h2 className="font-display text-2xl font-bold">
+                Suggested uses
+              </h2>
+            </div>
+            <div className="mt-4 grid gap-3 md:grid-cols-3">
+              {suggestedUses.map((item) => (
+                <div
+                  key={`${item.label}-${item.suggestion}`}
+                  className="rounded-[8px] border border-border bg-surface p-4"
+                >
+                  <p className="font-display text-xl font-bold">
+                    {item.label}
+                  </p>
+                  <p className="mt-2 leading-7 text-text-muted">
+                    {item.suggestion}
+                  </p>
+                  {item.why_it_fits ? (
+                    <p className="mt-3 text-sm font-semibold leading-6 text-primary">
+                      {item.why_it_fits}
+                    </p>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {draftVariations.length ? (
+          <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
+            <div className="flex items-center gap-3">
+              <FileText className="h-5 w-5 text-primary" />
+              <h2 className="font-display text-2xl font-bold">
+                Draft variations
+              </h2>
+            </div>
+            <div className="mt-4 space-y-3">
+              {draftVariations.map((item) => (
+                <div
+                  key={`${item.label}-${item.draft}`}
+                  className="rounded-[8px] border border-border bg-surface p-5"
+                >
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">
+                    {item.label}
+                  </p>
+                  <p className="mt-3 whitespace-pre-line text-lg leading-8">
+                    {item.draft}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {missingContext.length ? (
           <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">

@@ -17,10 +17,11 @@ This plan is intentionally detailed so implementation can follow it closely with
 | Coach request | Magic-link accepted coach access, request creation page/API, generated client link | Done | Added 2026-05-07. `npm run lint`, `npm run build`, `supabase db lint --linked`, and unauthenticated route/API checks pass. Full happy-path request creation needs an accepted coach row plus magic-link session. |
 | Client interview shell | Public interview page, consent, session start, first assistant message | Done | Added 2026-05-07. Public `/interview/[token]`, GET/start APIs, consent gate, session creation, and stored scripted first assistant message are working. |
 | AI interview behavior | Message route, Gemini call, ordered transcript, one-question-at-a-time progression | Done | Added 2026-05-07. Message route now stores client answers, gets assistant decisions through the existing Gemini API-key pattern, allows one focused follow-up for vague answers, advances through selected questions, and completes the interview after the final answer. |
-| Results | Transcript, display-only polished draft, token-only result page | Done | Added 2026-05-07; cleaned up 2026-05-08. Completion now generates/stores `testimonial_results`, creates a private `res_` token, and exposes token-only `/results/[token]`. Raw answers and notable quotes were removed because they duplicated the transcript. Coach home links to completed results. |
+| Results | Transcript, richer coach-facing result assets, token-only result page | In progress | Added 2026-05-07; cleaned up and expanded 2026-05-08. Completion now generates/stores `testimonial_results`, creates a private `res_` token, and exposes token-only `/results/[token]`. Raw answers and notable quotes were removed because they duplicated the transcript. The standalone polished draft is being repurposed into draft variations while the full transcript remains the source record. Coach home links to completed results. |
 | Email and QA | Result email, lint/build/browser checks, docs | Done | Result email added 2026-05-07 using the existing Resend pattern and `lance@send.sweatreceipts.com`. Full API/browser QA passed, the completed result email was delivered through Resend, `npm run lint`, `npm run build`, and `supabase db lint --linked` pass, and the remaining browser image warnings were cleaned. |
 | UX refinement | Streaming responses, more conversational interview behavior, result-page clarity, coach request polish, human end-to-end test | Partial | Client interview UX pass added 2026-05-07: warmer opener, rationale-backed follow-ups, human transitions/wrap-up, immediate user message display, SSE streaming assistant words through `/message/stream`, JSON `/message` fallback retained, full flow moved to `gemini-3.1-flash-lite`, and clarification questions stay on the current ask. Still to come: review/polish the coach request creation flow, especially proof-job/question selection; rethink the private result summary page for the highest-value coach output; run a human end-to-end test. |
 | Results cleanup | Remove duplicate raw answers/notable quotes result outputs | Done | Added 2026-05-08. Removed raw answers and notable quotes from the Gemini result prompt, app storage writes, result page display, and `testimonial_results` schema. The full transcript remains the source record. |
+| Rich result output | Add proof summary, best usable lines, suggested uses, and draft variations | In progress | Added 2026-05-08. Gemini should create high-value coach-facing commentary and assets after completion. Excludes `What this proves` and coach notes. Keep the transcript as-is and do not show a standalone polished draft section. |
 | Coach send-message options | Always-visible copy options for texting/emailing the client interview link after a coach creates a request | To do | Add 3 short coach-facing message options with different angles so the coach can copy/paste the link naturally. Include Lance's fresh-win example and options for low-pressure, grateful, and specific-result angles. |
 | Tomorrow review notes | Coach request form, coach result output, and Gemini prompt-language review | To do | Lance wants to revisit the coach-side request experience after client-conversation testing: choosing proof jobs/questions, making the form clearer, and deciding what the summarized result page should contain so the coach gets the most valuable output possible. Also review the Gemini prompt language for simpler wording, fewer em dashes, clearer client-facing questions, and better answer quality. Speech-to-text remains deferred until coaches/clients ask for it. |
 
@@ -49,7 +50,7 @@ Working options:
 - Coach access should stay light: magic-link access for accepted coaches.
 - Use the linked cloud Supabase project for this work; do not run a local Supabase stack unless Lance asks.
 - Client input is text first. Speech-to-text can be added later as an input convenience, not as AI voice output.
-- Store raw answers and the transcript. Produce a polished draft only after the raw material is captured.
+- Store the transcript. Produce richer coach-facing result assets only after the raw material is captured.
 
 ## Conversion Help Discovery Summary
 
@@ -180,9 +181,11 @@ A client can:
 The coach receives:
 
 1. A private result link by email.
-2. Raw client answers.
-3. Full transcript.
-4. A polished testimonial draft clearly marked as a draft.
+2. A proof summary.
+3. Best usable client lines.
+4. Suggested uses.
+5. Draft variations.
+6. Full transcript.
 
 ## Data Model Plan
 
@@ -286,6 +289,10 @@ Fields:
 
 - `id uuid primary key default gen_random_uuid()`
 - `testimonial_request_id uuid not null unique references testimonial_requests(id)`
+- `proof_summary jsonb`
+- `best_usable_lines jsonb`
+- `suggested_uses jsonb`
+- `draft_variations jsonb`
 - `polished_draft text`
 - `missing_context jsonb`
 - `created_at timestamptz default now()`
@@ -293,7 +300,11 @@ Fields:
 
 Notes:
 
-- `polished_draft` is display-only in v1.
+- `polished_draft` is a legacy compatibility field. The page should present draft variations instead of a standalone polished draft section.
+- `proof_summary` gives the coach a quick read on the win, credibility, strongest detail, and marketing angle.
+- `best_usable_lines` gives the coach ready-to-use client language.
+- `suggested_uses` gives practical ideas for where the story fits.
+- `draft_variations` gives the coach multiple usable versions of the testimonial.
 - `missing_context` lets the AI note if an answer is thin instead of pretending.
 - The full transcript remains the source record; do not duplicate transcript content into result fields.
 
@@ -453,7 +464,10 @@ Shows:
 
 - Client name.
 - Coach/result context.
-- Polished draft.
+- Proof summary.
+- Best usable lines.
+- Suggested uses.
+- Draft variations.
 - Missing context notes if any.
 - Full transcript.
 

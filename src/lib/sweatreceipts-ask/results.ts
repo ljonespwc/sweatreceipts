@@ -5,12 +5,36 @@ import type {
 import { getSweatReceiptsAskGeminiUrl } from "@/lib/sweatreceipts-ask/gemini";
 
 export type TestimonialResultDraft = {
+  proof_summary: {
+    client_win: string;
+    why_believable: string;
+    most_useful_detail: string;
+    best_marketing_angle: string;
+  };
+  best_usable_lines: Array<{
+    label: string;
+    quote: string;
+    why_it_works: string;
+  }>;
+  suggested_uses: Array<{
+    label: string;
+    suggestion: string;
+    why_it_fits: string;
+  }>;
+  draft_variations: Array<{
+    label: string;
+    draft: string;
+  }>;
   missing_context: Array<{
     question_id: string;
     note: string;
   }>;
   polished_draft: string;
 };
+
+function cleanText(value: unknown) {
+  return typeof value === "string" ? value.trim() : "";
+}
 
 function parseResultDraft(rawText: string): TestimonialResultDraft | null {
   try {
@@ -29,6 +53,38 @@ function parseResultDraft(rawText: string): TestimonialResultDraft | null {
 
 function cleanResultDraft(result: TestimonialResultDraft): TestimonialResultDraft {
   return {
+    proof_summary: {
+      client_win: cleanText(result.proof_summary?.client_win),
+      why_believable: cleanText(result.proof_summary?.why_believable),
+      most_useful_detail: cleanText(result.proof_summary?.most_useful_detail),
+      best_marketing_angle: cleanText(result.proof_summary?.best_marketing_angle),
+    },
+    best_usable_lines: Array.isArray(result.best_usable_lines)
+      ? result.best_usable_lines
+          .map((item) => ({
+            label: cleanText(item.label),
+            quote: cleanText(item.quote),
+            why_it_works: cleanText(item.why_it_works),
+          }))
+          .filter((item) => item.label && item.quote)
+      : [],
+    suggested_uses: Array.isArray(result.suggested_uses)
+      ? result.suggested_uses
+          .map((item) => ({
+            label: cleanText(item.label),
+            suggestion: cleanText(item.suggestion),
+            why_it_fits: cleanText(item.why_it_fits),
+          }))
+          .filter((item) => item.label && item.suggestion)
+      : [],
+    draft_variations: Array.isArray(result.draft_variations)
+      ? result.draft_variations
+          .map((item) => ({
+            label: cleanText(item.label),
+            draft: cleanText(item.draft),
+          }))
+          .filter((item) => item.label && item.draft)
+      : [],
     missing_context: Array.isArray(result.missing_context)
       ? result.missing_context
           .filter((item) => item.question_id && item.note)
@@ -67,19 +123,83 @@ ${transcript}
 Rules:
 - Preserve the client's natural words.
 - Do not invent details, numbers, outcomes, feelings, or claims.
-- The polished draft can lightly organize the client's words, but it must not add facts.
+- Draft variations can lightly organize the client's words, but they must not add facts.
 - If an answer is thin, note the missing context instead of pretending it is strong.
-- Keep the polished draft simple, human, and easy for a coach to review.
+- Keep drafts simple, human, and easy for a coach to review.
+- Make every section useful no matter which testimonial angle the coach selected.
+- Best usable lines must be verbatim or extremely close to the client's words.
+- Suggested uses should be practical marketing uses. Return 2 to 4 ideas, and pick only what fits this story.
+- Draft variations should give the coach different usable versions, not filler.
+- Avoid em dashes. Use simple punctuation and plain language.
 
 Return JSON only:
 {
+  "proof_summary": {
+    "client_win": "one-line summary of the client win",
+    "why_believable": "why this story feels credible based on concrete details",
+    "most_useful_detail": "the strongest specific detail, number, timeline, moment, or contrast",
+    "best_marketing_angle": "the most useful way a coach could frame this story"
+  },
+  "best_usable_lines": [
+    {
+      "label": "Best short quote",
+      "quote": "verbatim or near-verbatim client line",
+      "why_it_works": "why this line is useful"
+    },
+    {
+      "label": "Best specific-detail quote",
+      "quote": "verbatim or near-verbatim client line",
+      "why_it_works": "why this line is useful"
+    },
+    {
+      "label": "Best emotional quote",
+      "quote": "verbatim or near-verbatim client line",
+      "why_it_works": "why this line is useful"
+    },
+    {
+      "label": "Best before/after quote",
+      "quote": "verbatim or near-verbatim client line",
+      "why_it_works": "why this line is useful"
+    }
+  ],
+  "suggested_uses": [
+    {
+      "label": "Website proof block",
+      "suggestion": "how the coach could use this result",
+      "why_it_fits": "why this story fits that use"
+    },
+    {
+      "label": "Social post",
+      "suggestion": "how the coach could use this result",
+      "why_it_fits": "why this story fits that use"
+    },
+    {
+      "label": "Sales conversation",
+      "suggestion": "how the coach could use this result",
+      "why_it_fits": "why this story fits that use"
+    }
+  ],
+  "draft_variations": [
+    {
+      "label": "Short version",
+      "draft": "short testimonial draft"
+    },
+    {
+      "label": "Website version",
+      "draft": "website-ready testimonial draft"
+    },
+    {
+      "label": "Social caption version",
+      "draft": "social-caption style testimonial draft"
+    }
+  ],
   "missing_context": [
     {
       "question_id": "string",
       "note": "what is thin or missing"
     }
   ],
-  "polished_draft": "display-only testimonial draft"
+  "polished_draft": "legacy copy of the strongest general testimonial draft"
 }`;
 
   const response = await fetch(getSweatReceiptsAskGeminiUrl(), {
@@ -89,7 +209,7 @@ Return JSON only:
       contents: [{ parts: [{ text: prompt }] }],
       generationConfig: {
         temperature: 0.2,
-        maxOutputTokens: 1200,
+        maxOutputTokens: 2600,
         responseMimeType: "application/json",
       },
     }),

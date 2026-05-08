@@ -21,7 +21,7 @@ Implemented on 2026-05-05.
 
 ### Phase 2 testimonial request tool
 
-Not started. The next product build is still the SweatReceipts Ask / testimonial request tool described below.
+In progress as SweatReceipts Ask. The core coach request flow, public client interview, private result link, and result email are working locally. Current refinement work is focused on making the coach-facing result page more valuable after a client completes an interview.
 
 ## 1. Summary
 
@@ -245,9 +245,12 @@ Structured output from the completed interview.
 
 - id
 - request_id
-- polished_testimonial_draft
-- key_results
-- objections_or_before_state
+- proof_summary
+- best_usable_lines
+- suggested_uses
+- draft_variations
+- missing_context
+- legacy polished_testimonial_draft, used only as fallback compatibility
 - private_result_token
 - created_at
 
@@ -294,7 +297,7 @@ Option C: hybrid
 3. What is the minimum coach setup context beyond coach name, optional business name, client first name, and the result/win?
 4. Should clients provide name/email before the AI chat starts, or is client first name from the coach enough?
 5. What should the client acknowledgement checkbox say before submitting answers?
-6. What should the private result page show first: raw answers, polished draft, useful quotes, or all three?
+6. What should the private result page show first? Current direction: proof summary, best usable lines, suggested uses, draft variations, then the full transcript. Raw answers and notable quotes are removed as duplicate sections, and the old polished draft is being repurposed into draft variations.
 7. What are the first 3-4 testimonial types?
 8. What is the lightest reliable way to support client speech input?
 

@@ -173,6 +173,10 @@ export async function processInterviewMessage({
     await supabase.from("testimonial_results").upsert(
       {
         testimonial_request_id: requestRow.id,
+        proof_summary: resultDraft.proof_summary,
+        best_usable_lines: resultDraft.best_usable_lines,
+        suggested_uses: resultDraft.suggested_uses,
+        draft_variations: resultDraft.draft_variations,
         polished_draft: resultDraft.polished_draft,
         missing_context: resultDraft.missing_context,
       },
