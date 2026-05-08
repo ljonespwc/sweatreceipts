@@ -342,7 +342,7 @@ export default function InterviewShell({
           <MessageCircle className="mt-1 h-5 w-5 flex-none text-primary" />
           <div>
             <h2 className="font-display text-2xl font-bold text-text">
-              A short conversation for {initialRequest.client_first_name}
+              A short conversation for you
             </h2>
             <p className="mt-2 leading-7 text-text-muted">
               Answer casually. Rough is fine here. The goal is to capture what actually happened in your own words.
