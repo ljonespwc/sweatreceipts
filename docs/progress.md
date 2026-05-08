@@ -16,6 +16,15 @@ Format:
 
 ## 2026-05-07
 
+### SweatReceipts Ask result email batch — 20:26 PDT
+
+- Added the coach result email for completed interviews using the existing Resend pattern and `Lance <lance@send.sweatreceipts.com>`.
+- Completion now sends the coach a private `/results/[token]` link after the result is generated and stored.
+- The message API now returns `resultUrl` and `resultEmailSent` on completion so local verification is inspectable without relying on detached dev-server logs.
+- Verified a live local completion against cloud Supabase returned `resultEmailSent: true` and opened the generated localhost result URL in the in-app browser with a clean console.
+- Verified `npm run lint` and `npm run build`.
+- The core functional loop is now present; next up is full-flow QA/docs, then the conversation UX and result-page UX refinement passes.
+
 ### SweatReceipts Ask result page batch — 20:21 PDT
 
 - Added result generation for completed client interviews: raw answers, notable quotes, missing-context notes, and a display-only polished draft.

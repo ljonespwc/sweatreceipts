@@ -5,6 +5,7 @@ import {
   type ClientInterviewMessage,
   type ClientSafeInterviewRequest,
 } from "@/lib/sweatreceipts-ask/interview";
+import { sendCoachResultEmail } from "@/lib/sweatreceipts-ask/result-email";
 import { generateTestimonialResultDraft } from "@/lib/sweatreceipts-ask/results";
 import {
   generateResultToken,
@@ -53,7 +54,7 @@ export async function POST(
   const { data: requestRow, error: requestError } = await supabase
     .from("testimonial_requests")
     .select(
-      "id, client_token, result_token, coach_name, coach_business_name, client_first_name, result_or_win, intro_note, selected_questions, status"
+      "id, coach_id, client_token, result_token, coach_name, coach_business_name, client_first_name, result_or_win, intro_note, selected_questions, status"
     )
     .eq("client_token", token)
     .maybeSingle();
@@ -141,6 +142,8 @@ export async function POST(
     currentFollowupCount: session.current_question_followups || 0,
     userMessage,
   });
+  let resultUrl: string | null = null;
+  let resultEmailSent = false;
   const { data: insertedAssistantMessage, error: assistantInsertError } =
     await supabase
       .from("client_interview_messages")
@@ -163,6 +166,7 @@ export async function POST(
 
   if (assistant.completed) {
     const completedAt = new Date().toISOString();
+    const resultToken = requestRow.result_token || generateResultToken();
     await supabase
       .from("client_interview_sessions")
       .update({
@@ -179,7 +183,7 @@ export async function POST(
       .update({
         status: "completed",
         completed_at: completedAt,
-        result_token: requestRow.result_token || generateResultToken(),
+        result_token: resultToken,
       })
       .eq("id", requestRow.id);
 
@@ -198,6 +202,24 @@ export async function POST(
       },
       { onConflict: "testimonial_request_id" }
     );
+
+    const { data: coach } = await supabase
+      .from("coaches")
+      .select("email, name")
+      .eq("id", requestRow.coach_id)
+      .maybeSingle();
+
+    if (coach?.email) {
+      resultUrl = `${request.nextUrl.origin}/results/${resultToken}`;
+      const emailResult = await sendCoachResultEmail({
+        coachEmail: coach.email,
+        coachName: coach.name || requestRow.coach_name,
+        clientFirstName: requestRow.client_first_name,
+        resultOrWin: requestRow.result_or_win,
+        resultUrl,
+      });
+      resultEmailSent = emailResult.sent;
+    }
   } else {
     await supabase
       .from("client_interview_sessions")
@@ -214,5 +236,7 @@ export async function POST(
       insertedAssistantMessage as ClientInterviewMessage,
     ],
     completed: assistant.completed,
+    resultUrl,
+    resultEmailSent,
   });
 }
