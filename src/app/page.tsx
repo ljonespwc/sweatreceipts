@@ -360,11 +360,11 @@ export default function Home() {
             transition={
               <ScrollReveal animation="wipe-trigger" delay={100}>
                 <div className="mt-14 flex items-center justify-center gap-4">
-                  <Image src="/images/lock.png" alt="" width={48} height={48} style={{ width: "auto" }} className="h-[44px] select-none" />
+                  <Image src="/images/lock.png" alt="" width={345} height={480} style={{ width: "auto" }} className="h-[44px] select-none" />
                   <p className="text-center font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-bold leading-[1.15] tracking-tight text-text">
                     What if they all disappeared?
                   </p>
-                  <Image src="/images/key.png" alt="" width={64} height={40} style={{ width: "auto" }} className="h-[36px] select-none" />
+                  <Image src="/images/key.png" alt="" width={626} height={386} style={{ width: "auto" }} className="h-[36px] select-none" />
                 </div>
               </ScrollReveal>
             }
@@ -555,7 +555,7 @@ export default function Home() {
           {/* Full-width blockquote with fox — business-case math capstone */}
           <ScrollReveal delay={200}>
             <div className="mt-12 flex items-center gap-4">
-              <Image src="/images/fox-whisper.png" alt="" width={100} height={100} style={{ width: "auto" }} className="hidden h-[100px] shrink-0 select-none lg:block" />
+              <Image src="/images/fox-whisper.png" alt="" width={560} height={517} style={{ width: "auto" }} className="hidden h-[100px] shrink-0 select-none lg:block" />
               <blockquote className="flex-1 rounded-2xl border-l-4 border-[oklch(82%_0.055_150)] bg-[oklch(97%_0.018_150)] px-8 py-8">
                 <p className="text-lg leading-relaxed text-text">
                   Coaches who showcase structured proof convert at{" "}
@@ -707,7 +707,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-4xl">
           {/* Fox mascot - welcoming (absolute on desktop, inline on mobile) */}
           <div className="pointer-events-none absolute right-8 bottom-4 hidden lg:block">
-            <Image src="/images/fox-cta.png" alt="" width={110} height={160} loading="eager" style={{ width: "auto" }} className="h-[140px] select-none" />
+            <Image src="/images/fox-cta.png" alt="" width={246} height={514} loading="eager" style={{ width: 96, height: "auto" }} className="select-none" />
           </div>
           <ScrollReveal delay={100}>
             <div className="relative text-center">
@@ -734,7 +734,7 @@ export default function Home() {
               </div>
               {/* Fox below form on mobile/tablet */}
               <div className="mt-6 flex justify-center lg:hidden">
-                <Image src="/images/fox-cta.png" alt="" width={90} height={130} loading="eager" style={{ width: "auto" }} className="h-[110px] select-none" />
+                <Image src="/images/fox-cta.png" alt="" width={246} height={514} loading="eager" style={{ width: 76, height: "auto" }} className="select-none" />
               </div>
             </div>
           </ScrollReveal>

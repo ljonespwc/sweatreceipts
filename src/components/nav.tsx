@@ -11,14 +11,14 @@ import Image from "next/image";
 import Link from "next/link";
 
 const foxStates = [
-  { image: "/images/fox-overwhelmed.png", text: "Most coaches don't ask...", bubble: "bg-[oklch(85%_0.06_230/0.4)]" },
-  { image: "/images/fox-determined.png", text: "Proof changes everything.", bubble: "bg-[oklch(85%_0.06_150/0.4)]" },
-  { image: "/images/fox-proud.png", text: "You already have the gold.", bubble: "bg-[oklch(87%_0.06_80/0.4)]" },
-  { image: "/images/fox-cringe.png", text: "This is it?", bubble: "bg-[oklch(85%_0.06_230/0.4)]" },
-  { image: "/images/fox-frustrated.png", text: "Sound familiar?", bubble: "bg-[oklch(85%_0.06_150/0.4)]" },
-  { image: "/images/fox-confident.png", text: "This is the new way.", bubble: "bg-[oklch(87%_0.06_80/0.4)]" },
-  { image: "/images/fox-excited.png", text: "It builds itself.", bubble: "bg-[oklch(85%_0.06_230/0.4)]" },
-  { image: "/images/fox-cta.png", text: "Let's go!", bubble: "bg-[oklch(85%_0.06_150/0.4)]" },
+  { image: "/images/fox-overwhelmed.png", width: 242, height: 517, text: "Most coaches don't ask...", bubble: "bg-[oklch(85%_0.06_230/0.4)]" },
+  { image: "/images/fox-determined.png", width: 261, height: 529, text: "Proof changes everything.", bubble: "bg-[oklch(85%_0.06_150/0.4)]" },
+  { image: "/images/fox-proud.png", width: 266, height: 517, text: "You already have the gold.", bubble: "bg-[oklch(87%_0.06_80/0.4)]" },
+  { image: "/images/fox-cringe.png", width: 256, height: 533, text: "This is it?", bubble: "bg-[oklch(85%_0.06_230/0.4)]" },
+  { image: "/images/fox-frustrated.png", width: 366, height: 512, text: "Sound familiar?", bubble: "bg-[oklch(85%_0.06_150/0.4)]" },
+  { image: "/images/fox-confident.png", width: 272, height: 523, text: "This is the new way.", bubble: "bg-[oklch(87%_0.06_80/0.4)]" },
+  { image: "/images/fox-excited.png", width: 285, height: 516, text: "It builds itself.", bubble: "bg-[oklch(85%_0.06_230/0.4)]" },
+  { image: "/images/fox-cta.png", width: 246, height: 514, text: "Let's go!", bubble: "bg-[oklch(85%_0.06_150/0.4)]" },
 ];
 
 export default function Nav() {
@@ -123,11 +123,12 @@ export default function Nav() {
           <Image
             src="/images/logo.png"
             alt="SweatReceipts"
-            width={200}
-            height={50}
+            width={2091}
+            height={495}
             priority
             loading="eager"
-            className="h-[34px] w-auto shrink-0 select-none sm:h-[48px]"
+            style={{ width: 160, height: "auto" }}
+            className="shrink-0 select-none"
           />
 
           <Link
@@ -157,10 +158,10 @@ export default function Nav() {
                 key={state.image + i}
                 src={state.image}
                 alt=""
-                width={60}
-                height={90}
-                style={{ width: "auto" }}
-                className={`absolute left-0 top-0 h-[90px] select-none transition-opacity duration-500 ${
+                width={state.width}
+                height={state.height}
+                style={{ width: 60, height: "auto" }}
+                className={`absolute left-0 top-0 select-none transition-opacity duration-500 ${
                   i === currentIdx ? "opacity-100" : "opacity-0"
                 }`}
               />

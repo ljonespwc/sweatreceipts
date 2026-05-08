@@ -16,6 +16,15 @@ Format:
 
 ## 2026-05-07
 
+### SweatReceipts Ask full QA and warning cleanup — 20:44 PDT
+
+- Finished the full-loop QA pass for SweatReceipts Ask: homepage, `/first-100`, coach login, public interview, and private result page all load on local `localhost:3000`.
+- Verified the functional API path against cloud Supabase: request/session start, consent handling, ordered messages, Gemini follow-up behavior, completion, result generation, private result token, and result email.
+- Confirmed the result email was delivered through Resend and included the generated private `/results/[token]` link.
+- Cleaned the remaining Next image aspect-ratio warnings by matching `next/image` props to the real PNG dimensions and keeping rendered sizing explicit.
+- Verified `npm run lint`, `npm run build`, and `supabase db lint --linked`.
+- Remaining product work is UX refinement, especially streaming/more conversational interview behavior and a sharper result-page experience before testing with real coaches/clients.
+
 ### SweatReceipts Ask result email batch — 20:26 PDT
 
 - Added the coach result email for completed interviews using the existing Resend pattern and `Lance <lance@send.sweatreceipts.com>`.

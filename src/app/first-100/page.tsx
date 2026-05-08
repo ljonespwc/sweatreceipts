@@ -27,11 +27,11 @@ function SweatReceiptsAskPreview() {
           <Image
             src="/images/logo.png"
             alt="SweatReceipts"
-            width={180}
-            height={45}
+            width={2091}
+            height={495}
             loading="eager"
-            style={{ width: "auto" }}
-            className="h-10"
+            style={{ width: 160, height: "auto" }}
+            className="select-none"
           />
         </div>
         <div className="px-7 py-8">

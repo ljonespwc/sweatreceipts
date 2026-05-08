@@ -21,12 +21,12 @@ export default async function AdminLoginPage() {
           <Image
             src="/images/logo.png"
             alt="SweatReceipts"
-            width={190}
-            height={48}
+            width={2091}
+            height={495}
             priority
             loading="eager"
-            style={{ width: "auto" }}
-            className="h-12"
+            style={{ width: 190, height: "auto" }}
+            className="select-none"
           />
         </Link>
         <h1 className="mt-8 font-display text-3xl font-bold text-text">

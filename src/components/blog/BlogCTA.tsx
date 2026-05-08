@@ -22,9 +22,10 @@ export default function BlogCTA({
           <Image
             src="/images/fox-cta.png"
             alt=""
-            width={123}
-            height={257}
-            className={`${compact ? "h-24" : "h-28 sm:h-36"} w-auto select-none`}
+            width={246}
+            height={514}
+            style={{ width: compact ? 46 : 54, height: "auto" }}
+            className="select-none"
           />
         </div>
         <div className="min-w-0 text-left">
