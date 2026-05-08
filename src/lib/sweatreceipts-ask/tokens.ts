@@ -3,6 +3,7 @@ import { randomBytes } from "crypto";
 const TOKEN_BYTES = 16;
 const CLIENT_INTERVIEW_TOKEN_PREFIX = "cwi_";
 const RESULT_TOKEN_PREFIX = "res_";
+const CLIENT_INTERVIEW_SESSION_PREFIX = "cis_";
 
 function generateToken(prefix: string) {
   return `${prefix}${randomBytes(TOKEN_BYTES).toString("hex")}`;
@@ -18,6 +19,10 @@ export function generateClientInterviewToken() {
 
 export function generateResultToken() {
   return generateToken(RESULT_TOKEN_PREFIX);
+}
+
+export function generateClientInterviewSessionId() {
+  return generateToken(CLIENT_INTERVIEW_SESSION_PREFIX);
 }
 
 export function isClientInterviewToken(token: string) {

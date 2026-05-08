@@ -23,7 +23,10 @@ export default async function AdminLoginPage() {
             alt="SweatReceipts"
             width={190}
             height={48}
-            className="h-12 w-auto"
+            priority
+            loading="eager"
+            style={{ width: "auto" }}
+            className="h-12"
           />
         </Link>
         <h1 className="mt-8 font-display text-3xl font-bold text-text">

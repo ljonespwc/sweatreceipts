@@ -16,6 +16,14 @@ Format:
 
 ## 2026-05-07
 
+### SweatReceipts Ask client interview shell — 17:27 PDT
+
+- Added the third Phase 2 build slice: public `/interview/[token]`, `/api/interview/[token]`, and `/api/interview/[token]/start`.
+- The client interview page requires no auth, shows client-safe request context, requires a consent acknowledgement, creates or returns an active interview session, and stores the first assistant message.
+- This batch intentionally does not include typing answers, Gemini follow-up behavior, extraction, result pages, or result email.
+- Verified invalid token `404`, valid token lookup, consent-required `400`, consent start `200`, first assistant message insertion, `npm run lint`, and `npm run build`.
+- Left one temporary preview request in cloud Supabase at `/interview/cwi_22222222222222222222222222222222` so the local in-app browser can show the new page.
+
 ### SweatReceipts Ask coach request batch — 17:13 PDT
 
 - Started the second Phase 2 build slice: accepted-coach magic-link access, coach home, new request form, generated client link, and request creation API.
