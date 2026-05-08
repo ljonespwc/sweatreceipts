@@ -134,7 +134,7 @@ An accepted coach can:
 
 1. Open a magic-link protected coach setup page.
 2. Create one testimonial request for one client.
-3. Choose a testimonial type and suggested questions.
+3. Choose a proof job and suggested questions.
 4. Generate a unique client link.
 5. Send that link manually.
 
@@ -263,7 +263,7 @@ Fields:
 Notes:
 
 - `raw_answers` should map selected question id to verbatim client answer(s).
-- `polished_draft` must be editable later; for v1 it can simply be displayed.
+- `polished_draft` is display-only in v1.
 - `missing_context` lets the AI note if an answer is thin instead of pretending.
 
 ## Question Set Plan
@@ -277,7 +277,7 @@ Proposed file:
 Shape:
 
 ```ts
-type TestimonialType = {
+type ProofJob = {
   id: string;
   label: string;
   description: string;
@@ -289,19 +289,43 @@ type TestimonialType = {
 };
 ```
 
-Initial types:
+Initial proof jobs:
 
 - `fresh-win`
 - `transformation`
-- `objection-overcome`
-- `referral`
+- `hesitation`
+- `process-belief`
+
+This should be framed as the four most common proof jobs, not as a broad menu of testimonial formats. The two article drafts are strongest when they treat each testimonial as proof with a job:
+
+- show transformation
+- reduce hesitation
+- make the process believable
+- prove specificity
+- create identification
+
+The "7 questions" article should supply the universal core questions. The "testimonials that sell" article should supply the sharper job-specific follow-ups.
+
+For v1, keep the coach-facing choice to these four proof jobs. More buckets add thinking time and make the form feel heavier than it needs to be.
+
+Approved v1 question sets:
+
+| Proof job | Use when the coach wants | Suggested questions |
+| --- | --- | --- |
+| `fresh-win` | A quick capture right after a milestone | "What happened that made this feel like a win?", "What can you do now that you couldn't do 90 days ago?", "What specific numbers, milestones, or details changed?", "Where did you notice this outside the gym or program?" |
+| `transformation` | A fuller before/after story | "What were you struggling with before we started working together?", "What almost stopped you from signing up?", "What can you do now that you couldn't do 90 days ago?", "What specific numbers changed?", "How does this feel different from where you started?" |
+| `hesitation` | Proof that answers a nervous buyer's doubt | "What almost stopped you from signing up?", "What had you tried before this, and why didn't it stick?", "What did you believe about yourself before you started?", "What would you tell someone with the same worry?" |
+| `process-belief` | Proof that the coaching felt doable and personal | "What surprised you most about the process?", "What made the plan easier to follow?", "When did you feel supported during the process?", "What changed in your weekly routine?" |
+
+Do not include `screenshot` or `case-study` as v1 choices. They are useful ideas, but too complicated for this first version.
 
 Default behavior:
 
-- Coach selects one type.
+- Coach selects one proof job.
 - UI preselects the suggested set.
 - Coach can uncheck/check questions.
-- Require at least 3 selected questions.
+- Require at least 2 selected questions for a small fresh win.
+- Recommend 3 to 5 selected questions for fuller stories.
 - Store full question text snapshot on the request, not just ids.
 
 ## Route Plan
@@ -334,7 +358,7 @@ Fields:
 - Optional business name.
 - Client first name.
 - Result/win.
-- Testimonial type.
+- Proof job.
 - Question selection.
 - Optional intro note.
 
@@ -420,7 +444,7 @@ Input:
 - optional business name
 - client first name
 - result/win
-- testimonial type
+- proof job
 - selected questions
 - optional intro note
 
@@ -509,7 +533,13 @@ Behavior:
 
 ### Model
 
-Use the same provider/model pattern already used in SweatReceipts or the simplest available server-side model route at implementation time. `conversion-help` uses Gemini 2.5 Flash, but do not add Gemini only because Conversion Help uses it if SweatReceipts already has a simpler provider path.
+Use the same provider/model pattern that is already working well in `conversion-help` / EasyAsk.
+
+Implementation direction:
+
+- Use Gemini 2.5 Flash through `@google/genai`.
+- Reuse the existing `GEMINI_API_KEY` environment-variable pattern.
+- Do not add File Search, RAG, or a new provider abstraction for v1.
 
 ### Prompt Responsibilities
 
@@ -617,7 +647,7 @@ Controls:
 
 - Text inputs for coach/client/result.
 - Optional business name.
-- Radio/segmented control for testimonial type.
+- Radio/segmented control for proof job.
 - Checkboxes for selected questions.
 - Submit button.
 
@@ -828,15 +858,35 @@ Docs:
 Resolve these before writing Phase 2 code:
 
 1. Should Phase 2 use existing Supabase Auth magic links immediately, or should Lance manually seed/access accepted coaches first?
+   - Decision: use Supabase magic links immediately, but only for accepted coaches.
+   - Lance controls accepted coaches directly in Supabase for v1.
+   - No admin UI in v1.
+   - Access rule: a logged-in coach email must exist in `coaches` with `access_status = 'accepted'`.
 2. What exact sender/from address should send coach result emails?
+   - Decision direction: sender name should feel personal, likely `Lance at SweatReceipts`.
+   - From address can use the existing Resend sender/domain setup if appropriate.
+   - Final exact email address still needs confirmation before implementation.
 3. Should the result page be token-only private, or require coach login?
+   - Decision: token-only private result page for v1.
+   - The result URL should be unguessable and emailed only to the coach.
+   - No coach login required to view the result page in v1.
+   - Revisit only if results later move into a fuller coach dashboard or need stricter access.
 4. Which model/provider should SweatReceipts use for the interview and extraction?
+   - Decision: use the provider/model path already working well in `conversion-help` / EasyAsk.
+   - Implementation direction: Gemini 2.5 Flash via `@google/genai` and `GEMINI_API_KEY`.
+   - Reuse the existing environment-variable pattern; do not introduce a new model abstraction in v1.
 5. Should the first version include a coach-editable polished draft, or display-only draft?
-6. What are the exact initial question sets for the four testimonial types?
+   - Decision: display-only draft in v1.
+   - Store raw answers and transcript.
+   - Generate and display a polished testimonial draft, but do not make it coach-editable yet.
+6. What are the exact initial question sets?
+   - Decision: use the four approved v1 proof jobs in the Question Set Plan.
+   - The approved proof jobs are `fresh-win`, `transformation`, `hesitation`, and `process-belief`.
+   - Do not include screenshot or case-study choices in v1.
 
 ## Recommended Next Work Session
 
-Start with the open decisions above. After they are answered, implement Step 1 through Step 3 as the first code batch:
+The Phase 2 plan is ready for implementation, with one sender-address detail still to confirm before result emails go live. Start by implementing Step 1 through Step 3 as the first code batch:
 
 - migration
 - question config
