@@ -19,8 +19,19 @@ type TestimonialRequestRow = {
   proof_job: string;
   status: string;
   result_token: string | null;
+  completed_at: string | null;
   created_at: string;
 };
+
+function formatCompletedDate(completedAt: string | null) {
+  if (!completedAt) return "Not yet";
+
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(new Date(completedAt));
+}
 
 export default async function CoachPage() {
   const supabase = await createClient();
@@ -33,7 +44,7 @@ export default async function CoachPage() {
 
   const { data } = await supabase
     .from("testimonial_requests")
-    .select("id, client_first_name, result_or_win, proof_job, status, result_token, created_at")
+    .select("id, client_first_name, result_or_win, proof_job, status, result_token, completed_at, created_at")
     .order("created_at", { ascending: false })
     .limit(10);
 
@@ -75,6 +86,7 @@ export default async function CoachPage() {
                     <th className="px-4 py-3 font-semibold">Client</th>
                     <th className="px-4 py-3 font-semibold">Proof job</th>
                     <th className="px-4 py-3 font-semibold">Status</th>
+                    <th className="px-4 py-3 font-semibold">Completed</th>
                     <th className="px-4 py-3 font-semibold">Result</th>
                   </tr>
                 </thead>
@@ -89,6 +101,9 @@ export default async function CoachPage() {
                       </td>
                       <td className="px-4 py-3 text-text-muted">
                         {request.status}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-text-muted">
+                        {formatCompletedDate(request.completed_at)}
                       </td>
                       <td className="max-w-md truncate px-4 py-3 text-text-muted">
                         {request.result_token ? (

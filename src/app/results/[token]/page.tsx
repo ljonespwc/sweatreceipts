@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertCircle, FileText, MessageSquare, Quote } from "lucide-react";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
@@ -90,7 +91,13 @@ export default async function ResultPage({ params }: ResultPageProps) {
   return (
     <main className="mesh-blue min-h-screen bg-bg px-6 py-8 text-text md:py-12">
       <div className="mx-auto max-w-5xl">
-        <section className="rounded-[8px] border border-border bg-bg p-6 md:p-8">
+        <Link
+          href="/coach"
+          className="inline-flex text-sm font-semibold text-primary hover:text-primary-hover"
+        >
+          Back to coach home
+        </Link>
+        <section className="mt-6 rounded-[8px] border border-border bg-bg p-6 md:p-8">
           <p className="text-sm font-semibold text-primary">
             SweatReceipts Ask result
           </p>
