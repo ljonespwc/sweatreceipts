@@ -705,36 +705,33 @@ export default function Home() {
       {/* ====== FINAL CTA ====== */}
       <section id="first-100-cta" className="relative overflow-hidden bg-bg mesh-gold px-6 py-16 lg:py-24">
         <div className="relative mx-auto max-w-4xl">
-          {/* Fox mascot - welcoming (absolute on desktop, inline on mobile) */}
-          <div className="pointer-events-none absolute right-8 bottom-4 hidden lg:block">
-            <Image src="/images/fox-cta.png" alt="" width={246} height={514} loading="eager" style={{ width: 96, height: "auto" }} className="select-none" />
-          </div>
           <ScrollReveal delay={100}>
-            <div className="relative text-center">
+            <div className="text-center">
               <p className="font-display text-[clamp(1.25rem,3vw,1.75rem)] font-bold text-text">
                 While we&apos;re building the full platform,
                 <br />
                 we&apos;re giving 100 coaches free access to the first feature:
                 SweatReceipts Ask.
               </p>
-              <div className="mx-auto mt-8 flex max-w-md flex-col items-center gap-5">
-                <Link
-                  href="/first-100"
-                  className="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3 text-base font-semibold text-white transition-all hover:bg-primary-hover active:scale-[0.98]"
-                >
-                  Join the First 100 Coaches
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setLetterOpen(true)}
-                  className="inline-block text-base font-medium text-text underline decoration-primary/50 decoration-2 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
-                >
-                  (Where we stand on AI in coaching →)
-                </button>
-              </div>
-              {/* Fox below form on mobile/tablet */}
-              <div className="mt-6 flex justify-center lg:hidden">
-                <Image src="/images/fox-cta.png" alt="" width={246} height={514} loading="eager" style={{ width: 76, height: "auto" }} className="select-none" />
+              <div className="mx-auto mt-8 flex max-w-lg items-center justify-center gap-5">
+                <div className="flex min-w-0 flex-col items-center gap-5">
+                  <Link
+                    href="/first-100"
+                    className="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3 text-base font-semibold text-white transition-all hover:bg-primary-hover active:scale-[0.98]"
+                  >
+                    Join the First 100 Coaches
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => setLetterOpen(true)}
+                    className="inline-block text-base font-medium text-text underline decoration-primary/50 decoration-2 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+                  >
+                    (Where we stand on AI in coaching →)
+                  </button>
+                </div>
+                <div className="pointer-events-none shrink-0">
+                  <Image src="/images/fox-cta.png" alt="" width={246} height={514} loading="eager" style={{ width: 72, height: "auto" }} className="select-none" />
+                </div>
               </div>
             </div>
           </ScrollReveal>
