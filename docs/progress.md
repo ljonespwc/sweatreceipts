@@ -16,6 +16,16 @@ Format:
 
 ## 2026-05-07
 
+### SweatReceipts Ask client conversation UX pass — 21:08 PDT
+
+- Started the UX refinement batch with the client interview conversation, keeping it SLC: no new tables, providers, frameworks, or auth changes.
+- Made the first assistant message feel more human: context first, one thing at a time, rough answers are fine, answer like texting a friend.
+- Updated interview decision guidance so follow-ups explain why a more specific detail helps and next-question transitions can briefly reflect what the client just said.
+- Added lightweight client-side conversation feel: user answers appear immediately, the assistant shows a thinking state, and new assistant replies reveal like typing.
+- Verified the live local API against cloud Supabase with a fresh QA request: warm opener, rationale-backed vague-answer follow-up, next-question progression, completion, result generation, and result email.
+- Verified the interview page in the local browser with no new warnings/errors, plus `npm run lint` and `npm run build`.
+- Still to refine later: true server-streamed responses if the lightweight typing reveal is not enough, richer result-page UX, and coach request polish.
+
 ### SweatReceipts Ask full QA and warning cleanup — 20:44 PDT
 
 - Finished the full-loop QA pass for SweatReceipts Ask: homepage, `/first-100`, coach login, public interview, and private result page all load on local `localhost:3000`.

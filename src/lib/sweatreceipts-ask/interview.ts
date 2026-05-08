@@ -51,7 +51,7 @@ function fallbackInterviewDecision({
 
   if (nextQuestion) {
     return {
-      message: nextQuestion,
+      message: `Got it. That's useful because it gives ${request.coach_name} real words to work with, not a polished line that sounds forced.\n\nLet's keep going: ${nextQuestion}`,
       completed: false,
       nextQuestionIndex,
       nextFollowupCount: 0,
@@ -60,7 +60,7 @@ function fallbackInterviewDecision({
 
   return {
     message:
-      "That's all I need for now. Thanks for sharing the details in your own words.",
+      `That's plenty. You gave ${request.coach_name} the raw material to work with: where things started, what changed, and why it mattered. I'll send this back now.`,
     completed: true,
     nextQuestionIndex: currentQuestionIndex,
     nextFollowupCount: 0,
@@ -116,7 +116,8 @@ export async function getInterviewDecision(
 
   if (canFollowUp && isClearlyVagueAnswer(userMessage)) {
     return {
-      message: "What actually happened or changed that made it feel like a win?",
+      message:
+        "That's a start. The part that will make this useful is the specific moment behind it, because prospects believe real details more than polished praise.\n\nWhat actually happened or changed that made it feel like a win?",
       completed: false,
       nextQuestionIndex: currentQuestionIndex,
       nextFollowupCount: currentFollowupCount + 1,
@@ -128,6 +129,9 @@ export async function getInterviewDecision(
     .join("\n");
 
   const prompt = `You are guiding a client through a short testimonial interview for a fitness coach.
+
+You should feel like a thoughtful person helping the client tell the story well.
+Do not sound like a survey, form validator, marketer, therapist, or generic chatbot.
 
 Coach: ${request.coach_name}
 Client first name: ${request.client_first_name}
@@ -151,6 +155,12 @@ Rules:
 - If the answer has usable detail, move on.
 - If this was the final selected question and the answer is usable, complete the interview.
 - Do not ask for photos, measurements, health details, or anything sensitive unless the client already raised it.
+- Use warm, casual, direct language.
+- Reassure the client that rough answers are fine.
+- When asking a follow-up, briefly explain why that detail would make the story stronger.
+- When moving to the next question, reflect one useful thing you heard in one short sentence, then ask the next question.
+- Keep responses to 1-3 short sentences plus the next question when needed.
+- Do not use phrases like "as an AI", "testimonial copy", "marketing asset", or "proof job".
 
 You may ask a follow-up for this question: ${canFollowUp ? "yes" : "no"}.
 There is another selected question after this one: ${getQuestionText(request, currentQuestionIndex + 1) ? "yes" : "no"}.
@@ -161,10 +171,12 @@ Return JSON only:
   "message": "assistant message"
 }
 
-If action is "next", the message should be exactly the next selected question:
+If action is "next", the message must include this next selected question:
 ${getQuestionText(request, currentQuestionIndex + 1)}
 
-If action is "complete", the message should be a short thank-you.`;
+For action "next", include the next selected question, but you may add one short human transition before it.
+
+If action is "complete", the message should feel like a satisfying wrap-up, not just a short thank-you.`;
 
   try {
     const response = await fetch(
@@ -228,10 +240,10 @@ export function getFirstAssistantMessage(request: ClientSafeInterviewRequest) {
   const resultOrWin = request.result_or_win.replace(/[.!?]+$/, "");
 
   return [
-    `Hi ${request.client_first_name}. ${request.coach_name} asked me to help capture a few details about this win: ${resultOrWin}.`,
+    `Hi ${request.client_first_name}. ${request.coach_name} asked me to help capture the story behind this win: ${resultOrWin}.`,
     coachLabel ? `This is for ${coachLabel}.` : null,
-    "I'll ask one question at a time. Keep it casual and use your own words.",
-    firstQuestion ? `First question: ${firstQuestion}` : null,
+    "I'll keep it simple and ask one thing at a time. You don't need to make it sound polished. Just answer like you'd text a friend.",
+    firstQuestion ? `Let's start here: ${firstQuestion}` : null,
   ]
     .filter(Boolean)
     .join("\n\n");

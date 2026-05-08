@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, MessageCircle, Play, Send } from "lucide-react";
 import type {
   ClientInterviewMessage,
@@ -22,15 +22,47 @@ export default function InterviewShell({
   hasActiveSession,
   initialSessionId,
 }: InterviewShellProps) {
+  const latestMessageRef = useRef<HTMLDivElement | null>(null);
   const [consentAcknowledged, setConsentAcknowledged] = useState(hasActiveSession);
   const [messages, setMessages] = useState<ClientInterviewMessage[]>(initialMessages);
   const [started, setStarted] = useState(hasActiveSession || initialMessages.length > 0);
   const [sessionId, setSessionId] = useState(initialSessionId);
   const [answer, setAnswer] = useState("");
   const [completed, setCompleted] = useState(initialRequest.status === "completed");
+  const [visibleAssistantText, setVisibleAssistantText] = useState("");
+  const [typingAssistantSequence, setTypingAssistantSequence] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    latestMessageRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, visibleAssistantText, sending]);
+
+  useEffect(() => {
+    if (typingAssistantSequence === null) return;
+
+    const assistantMessage = messages.find(
+      (message) =>
+        message.role === "assistant" && message.sequence === typingAssistantSequence
+    );
+
+    if (!assistantMessage) return;
+
+    setVisibleAssistantText("");
+    let currentIndex = 0;
+    const interval = window.setInterval(() => {
+      currentIndex += 3;
+      setVisibleAssistantText(assistantMessage.message.slice(0, currentIndex));
+
+      if (currentIndex >= assistantMessage.message.length) {
+        window.clearInterval(interval);
+        setTypingAssistantSequence(null);
+      }
+    }, 18);
+
+    return () => window.clearInterval(interval);
+  }, [messages, typingAssistantSequence]);
 
   async function startInterview() {
     setError("");
@@ -56,6 +88,10 @@ export default function InterviewShell({
       setMessages(data.messages);
       setSessionId(data.session?.session_id || null);
       setStarted(true);
+      const firstAssistant = data.messages.findLast(
+        (message) => message.role === "assistant"
+      );
+      setTypingAssistantSequence(firstAssistant?.sequence ?? null);
     } catch {
       setError("Could not start the interview.");
     } finally {
@@ -68,12 +104,20 @@ export default function InterviewShell({
 
     setError("");
     setSending(true);
+    const optimisticUserMessage: ClientInterviewMessage = {
+      role: "user",
+      message: answer.trim(),
+      sequence: Date.now(),
+      created_at: new Date().toISOString(),
+    };
+    setMessages((current) => [...current, optimisticUserMessage]);
+    setAnswer("");
 
     try {
       const response = await fetch(`/api/interview/${token}/message`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId, message: answer }),
+        body: JSON.stringify({ sessionId, message: optimisticUserMessage.message }),
       });
       const data = (await response.json()) as {
         error?: string;
@@ -83,17 +127,38 @@ export default function InterviewShell({
 
       if (!response.ok || !data.messages) {
         setError(data.error || "Could not send your answer.");
+        setMessages((current) => current.filter((message) => message !== optimisticUserMessage));
+        setAnswer(optimisticUserMessage.message);
         return;
       }
 
-      setMessages((current) => [...current, ...data.messages!]);
-      setAnswer("");
+      setMessages((current) => [
+        ...current.filter((message) => message !== optimisticUserMessage),
+        ...data.messages!,
+      ]);
+      const assistantMessage = data.messages.find(
+        (message) => message.role === "assistant"
+      );
+      setTypingAssistantSequence(assistantMessage?.sequence ?? null);
       setCompleted(data.completed === true);
     } catch {
       setError("Could not send your answer.");
+      setMessages((current) => current.filter((message) => message !== optimisticUserMessage));
+      setAnswer(optimisticUserMessage.message);
     } finally {
       setSending(false);
     }
+  }
+
+  function visibleMessageText(message: ClientInterviewMessage) {
+    if (
+      message.role === "assistant" &&
+      message.sequence === typingAssistantSequence
+    ) {
+      return visibleAssistantText;
+    }
+
+    return message.message;
   }
 
   return (
@@ -120,10 +185,10 @@ export default function InterviewShell({
           <MessageCircle className="mt-1 h-5 w-5 flex-none text-primary" />
           <div>
             <h2 className="font-display text-2xl font-bold text-text">
-              A few quick questions for {initialRequest.client_first_name}
+              A short conversation for {initialRequest.client_first_name}
             </h2>
             <p className="mt-2 leading-7 text-text-muted">
-              Answer casually. The goal is to capture your real words, not make you write a polished testimonial.
+              Answer casually. Rough is fine here. The goal is to capture what actually happened in your own words.
             </p>
           </div>
         </div>
@@ -138,7 +203,7 @@ export default function InterviewShell({
                 className="mt-1 h-4 w-4 accent-primary"
               />
               <span className="text-sm leading-6 text-text-muted">
-                I understand my answers will be shared with {initialRequest.coach_name} and may be used to draft testimonial copy.
+                I understand my answers will be shared with {initialRequest.coach_name} and may be used to help draft a testimonial.
               </span>
             </label>
 
@@ -165,9 +230,10 @@ export default function InterviewShell({
               {completed ? "Interview complete" : "Interview started"}
             </div>
             <div className="space-y-3">
-              {messages.map((message) => (
+              {messages.map((message, index) => (
                 <div
                   key={`${message.sequence}-${message.created_at}`}
+                  ref={index === messages.length - 1 ? latestMessageRef : null}
                   className={`rounded-[8px] border border-border p-4 ${
                     message.role === "assistant" ? "bg-surface" : "bg-bg"
                   }`}
@@ -176,10 +242,23 @@ export default function InterviewShell({
                     {message.role === "assistant" ? "SweatReceipts" : "You"}
                   </p>
                   <p className="mt-2 whitespace-pre-line leading-7 text-text">
-                    {message.message}
+                    {visibleMessageText(message)}
+                    {message.role === "assistant" &&
+                    message.sequence === typingAssistantSequence ? (
+                      <span className="ml-0.5 inline-block h-4 w-1 animate-pulse rounded-full bg-primary align-middle" />
+                    ) : null}
                   </p>
                 </div>
               ))}
+              {sending ? (
+                <div
+                  ref={latestMessageRef}
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold text-text-muted"
+                >
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
+                  Thinking about the best next question...
+                </div>
+              ) : null}
             </div>
             {error ? (
               <p className="rounded-[8px] border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -188,7 +267,7 @@ export default function InterviewShell({
             ) : null}
             {completed ? (
               <p className="rounded-[8px] border border-gold-callout-border bg-gold-callout px-4 py-3 text-sm font-semibold text-text">
-                Thanks. This interview is complete.
+                All set. {initialRequest.coach_name} will get this conversation now.
               </p>
             ) : (
               <div className="space-y-3">
