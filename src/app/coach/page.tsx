@@ -17,14 +17,13 @@ type TestimonialRequestRow = {
   client_first_name: string;
   result_or_win: string;
   proof_job: string;
-  status: string;
   result_token: string | null;
   completed_at: string | null;
   created_at: string;
 };
 
-function formatCompletedDate(completedAt: string | null) {
-  if (!completedAt) return "Not yet";
+function formatCompletion(completedAt: string | null) {
+  if (!completedAt) return "Waiting on client";
 
   return new Intl.DateTimeFormat("en-US", {
     month: "short",
@@ -44,7 +43,7 @@ export default async function CoachPage() {
 
   const { data } = await supabase
     .from("testimonial_requests")
-    .select("id, client_first_name, result_or_win, proof_job, status, result_token, completed_at, created_at")
+    .select("id, client_first_name, result_or_win, proof_job, result_token, completed_at, created_at")
     .order("created_at", { ascending: false })
     .limit(10);
 
@@ -85,7 +84,6 @@ export default async function CoachPage() {
                   <tr>
                     <th className="px-4 py-3 font-semibold">Client</th>
                     <th className="px-4 py-3 font-semibold">Proof job</th>
-                    <th className="px-4 py-3 font-semibold">Status</th>
                     <th className="px-4 py-3 font-semibold">Completed</th>
                     <th className="px-4 py-3 font-semibold">Result</th>
                   </tr>
@@ -99,11 +97,8 @@ export default async function CoachPage() {
                       <td className="px-4 py-3 text-text-muted">
                         {request.proof_job}
                       </td>
-                      <td className="px-4 py-3 text-text-muted">
-                        {request.status}
-                      </td>
                       <td className="whitespace-nowrap px-4 py-3 text-text-muted">
-                        {formatCompletedDate(request.completed_at)}
+                        {formatCompletion(request.completed_at)}
                       </td>
                       <td className="max-w-md truncate px-4 py-3 text-text-muted">
                         {request.result_token ? (
