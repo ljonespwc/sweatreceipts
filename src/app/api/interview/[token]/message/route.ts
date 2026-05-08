@@ -5,7 +5,11 @@ import {
   type ClientInterviewMessage,
   type ClientSafeInterviewRequest,
 } from "@/lib/sweatreceipts-ask/interview";
-import { isClientInterviewToken } from "@/lib/sweatreceipts-ask/tokens";
+import { generateTestimonialResultDraft } from "@/lib/sweatreceipts-ask/results";
+import {
+  generateResultToken,
+  isClientInterviewToken,
+} from "@/lib/sweatreceipts-ask/tokens";
 
 type RouteParams = {
   token: string;
@@ -49,7 +53,7 @@ export async function POST(
   const { data: requestRow, error: requestError } = await supabase
     .from("testimonial_requests")
     .select(
-      "id, client_token, coach_name, coach_business_name, client_first_name, result_or_win, intro_note, selected_questions, status"
+      "id, client_token, result_token, coach_name, coach_business_name, client_first_name, result_or_win, intro_note, selected_questions, status"
     )
     .eq("client_token", token)
     .maybeSingle();
@@ -175,8 +179,25 @@ export async function POST(
       .update({
         status: "completed",
         completed_at: completedAt,
+        result_token: requestRow.result_token || generateResultToken(),
       })
       .eq("id", requestRow.id);
+
+    const resultDraft = await generateTestimonialResultDraft(clientRequest, [
+      ...messagesWithUser,
+      insertedAssistantMessage as ClientInterviewMessage,
+    ]);
+
+    await supabase.from("testimonial_results").upsert(
+      {
+        testimonial_request_id: requestRow.id,
+        raw_answers: resultDraft.raw_answers,
+        polished_draft: resultDraft.polished_draft,
+        notable_quotes: resultDraft.notable_quotes,
+        missing_context: resultDraft.missing_context,
+      },
+      { onConflict: "testimonial_request_id" }
+    );
   } else {
     await supabase
       .from("client_interview_sessions")

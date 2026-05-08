@@ -16,6 +16,15 @@ Format:
 
 ## 2026-05-07
 
+### SweatReceipts Ask result page batch — 20:21 PDT
+
+- Added result generation for completed client interviews: raw answers, notable quotes, missing-context notes, and a display-only polished draft.
+- Completion now generates a private `res_` token if needed and upserts `testimonial_results` for the completed request.
+- Added token-only `/results/[token]` with coach/result context, polished draft, raw answers, notable quotes, missing context, and full transcript.
+- Added a coach-home result link for completed requests so results can be opened before result email is wired.
+- Verified a live local interview completion against cloud Supabase generated a result, opened `/results/res_c3a952b2451f2089f58a3d782ad1c53a` in the in-app browser, browser console was clean, valid result route returned `200`, invalid result route returned `404`, `npm run lint`, and `npm run build`.
+- Result email and the larger conversation UX improvements remain separate future slices.
+
 ### SweatReceipts Ask AI interview behavior — 20:03 PDT
 
 - Added session progress tracking for the active selected question and the one-follow-up limit.

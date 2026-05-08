@@ -18,6 +18,7 @@ type TestimonialRequestRow = {
   result_or_win: string;
   proof_job: string;
   status: string;
+  result_token: string | null;
   created_at: string;
 };
 
@@ -32,7 +33,7 @@ export default async function CoachPage() {
 
   const { data } = await supabase
     .from("testimonial_requests")
-    .select("id, client_first_name, result_or_win, proof_job, status, created_at")
+    .select("id, client_first_name, result_or_win, proof_job, status, result_token, created_at")
     .order("created_at", { ascending: false })
     .limit(10);
 
@@ -90,7 +91,16 @@ export default async function CoachPage() {
                         {request.status}
                       </td>
                       <td className="max-w-md truncate px-4 py-3 text-text-muted">
-                        {request.result_or_win}
+                        {request.result_token ? (
+                          <Link
+                            href={`/results/${request.result_token}`}
+                            className="font-semibold text-primary hover:text-primary-hover"
+                          >
+                            View result
+                          </Link>
+                        ) : (
+                          request.result_or_win
+                        )}
                       </td>
                     </tr>
                   ))}

@@ -1,6 +1,6 @@
 # SweatReceipts Ask Implementation Plan
 
-Status: Phase 2 implementation plan; AI interview behavior batch done  
+Status: Phase 2 implementation plan; results batch done  
 Last updated: 2026-05-07
 
 ## Purpose
@@ -17,7 +17,7 @@ This plan is intentionally detailed so implementation can follow it closely with
 | Coach request | Magic-link accepted coach access, request creation page/API, generated client link | Done | Added 2026-05-07. `npm run lint`, `npm run build`, `supabase db lint --linked`, and unauthenticated route/API checks pass. Full happy-path request creation needs an accepted coach row plus magic-link session. |
 | Client interview shell | Public interview page, consent, session start, first assistant message | Done | Added 2026-05-07. Public `/interview/[token]`, GET/start APIs, consent gate, session creation, and stored scripted first assistant message are working. |
 | AI interview behavior | Message route, Gemini call, ordered transcript, one-question-at-a-time progression | Done | Added 2026-05-07. Message route now stores client answers, gets assistant decisions through the existing Gemini API-key pattern, allows one focused follow-up for vague answers, advances through selected questions, and completes the interview after the final answer. |
-| Results | Raw answers, transcript, display-only polished draft, token-only result page | Not started | No coach login for result token in v1. |
+| Results | Raw answers, transcript, display-only polished draft, token-only result page | Done | Added 2026-05-07. Completion now generates/stores `testimonial_results`, creates a private `res_` token, and exposes token-only `/results/[token]`. Coach home links to completed results. |
 | Email and QA | Result email, lint/build/browser checks, docs | Not started | Sender address still needs final confirmation. |
 
 ## Guardrails
@@ -545,6 +545,16 @@ Behavior:
 
 ## AI Interview Plan
 
+### Conversation UX Notes
+
+Captured 2026-05-07 after the first local demo:
+
+- The client interview is technically working, but it does not yet feel ready for real testers.
+- Add streaming AI responses so the assistant feels alive instead of posting static blocks.
+- Make the interview feel more conversational and less regimented.
+- The AI should ask stronger follow-up questions when an answer is vague, and it should briefly explain why the follow-up helps the coach capture a better testimonial.
+- Improve the answer experience before inviting real clients into the flow.
+
 ### Model
 
 Use the same provider/model pattern that is already working well in `conversion-help` / EasyAsk.
@@ -902,10 +912,11 @@ Resolve these before writing Phase 2 code:
 
 ## Recommended Next Work Session
 
-The Phase 2 plan is ready for implementation, with one sender-address detail still to confirm before result emails go live. Start by implementing Step 1 through Step 3 as the first code batch:
+The next core product batch is Step 9: email the coach result link.
 
-- migration
-- question config
-- token helper
+- send result email on completion
+- include the private `/results/[token]` link
+- use the existing Resend pattern
+- confirm final sender address before real use
 
-Then stop, verify, and review before building UI/API flows.
+After that, build Step 10 QA/docs. Before real client testing, return to the Conversation UX Notes above and improve the interview experience.
