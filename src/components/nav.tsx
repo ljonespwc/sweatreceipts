@@ -152,7 +152,7 @@ export default function Nav() {
             scrolled ? "opacity-100" : "opacity-0"
           }`}
         >
-          <div className="relative h-[90px] w-[60px] shrink-0">
+          <div className="relative h-[90px] w-[70px] shrink-0">
             {foxStates.map((state, i) => (
               <Image
                 key={state.image + i}
@@ -160,7 +160,7 @@ export default function Nav() {
                 alt=""
                 width={state.width}
                 height={state.height}
-                style={{ width: 60, height: "auto" }}
+                style={{ width: "auto", height: 90 }}
                 className={`absolute left-0 top-0 select-none transition-opacity duration-500 ${
                   i === currentIdx ? "opacity-100" : "opacity-0"
                 }`}

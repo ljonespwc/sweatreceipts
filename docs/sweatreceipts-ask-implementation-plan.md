@@ -19,6 +19,7 @@ This plan is intentionally detailed so implementation can follow it closely with
 | AI interview behavior | Message route, Gemini call, ordered transcript, one-question-at-a-time progression | Done | Added 2026-05-07. Message route now stores client answers, gets assistant decisions through the existing Gemini API-key pattern, allows one focused follow-up for vague answers, advances through selected questions, and completes the interview after the final answer. |
 | Results | Raw answers, transcript, display-only polished draft, token-only result page | Done | Added 2026-05-07. Completion now generates/stores `testimonial_results`, creates a private `res_` token, and exposes token-only `/results/[token]`. Coach home links to completed results. |
 | Email and QA | Result email, lint/build/browser checks, docs | Done | Result email added 2026-05-07 using the existing Resend pattern and `lance@send.sweatreceipts.com`. Full API/browser QA passed, the completed result email was delivered through Resend, `npm run lint`, `npm run build`, and `supabase db lint --linked` pass, and the remaining browser image warnings were cleaned. |
+| UX refinement | Streaming responses, more conversational interview behavior, result-page clarity, coach request polish, human end-to-end test | Next | Still to come. Start with the client interview experience because that determines whether real clients give strong material or bail. |
 
 ## Guardrails
 
