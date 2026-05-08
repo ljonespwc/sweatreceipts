@@ -74,6 +74,7 @@ export default async function InterviewPage({ params }: InterviewPageProps) {
         initialMessages={messages}
         hasActiveSession={!!session}
         initialSessionId={session?.session_id || null}
+        showDevReset={process.env.NODE_ENV !== "production"}
       />
     </main>
   );

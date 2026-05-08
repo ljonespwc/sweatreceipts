@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, MessageCircle, Play, Send } from "lucide-react";
+import { CheckCircle2, MessageCircle, Play, RotateCcw, Send } from "lucide-react";
 import type {
   ClientInterviewMessage,
   ClientSafeInterviewRequest,
@@ -13,6 +13,7 @@ type InterviewShellProps = {
   initialMessages: ClientInterviewMessage[];
   hasActiveSession: boolean;
   initialSessionId: string | null;
+  showDevReset: boolean;
 };
 
 export default function InterviewShell({
@@ -21,6 +22,7 @@ export default function InterviewShell({
   initialMessages,
   hasActiveSession,
   initialSessionId,
+  showDevReset,
 }: InterviewShellProps) {
   const latestMessageRef = useRef<HTMLDivElement | null>(null);
   const [consentAcknowledged, setConsentAcknowledged] = useState(hasActiveSession);
@@ -35,6 +37,7 @@ export default function InterviewShell({
     useState<ClientInterviewMessage | null>(null);
   const [loading, setLoading] = useState(false);
   const [sending, setSending] = useState(false);
+  const [resetting, setResetting] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -219,6 +222,37 @@ export default function InterviewShell({
     }
   }
 
+  async function resetDemoInterview() {
+    setError("");
+    setResetting(true);
+
+    try {
+      const response = await fetch(`/api/interview/${token}/dev-reset`, {
+        method: "POST",
+      });
+      const data = (await response.json()) as { error?: string };
+
+      if (!response.ok) {
+        setError(data.error || "Could not reset the demo conversation.");
+        return;
+      }
+
+      setConsentAcknowledged(false);
+      setMessages([]);
+      setStarted(false);
+      setSessionId(null);
+      setAnswer("");
+      setCompleted(false);
+      setVisibleAssistantText("");
+      setTypingAssistantSequence(null);
+      setStreamingAssistantMessage(null);
+    } catch {
+      setError("Could not reset the demo conversation.");
+    } finally {
+      setResetting(false);
+    }
+  }
+
   function visibleMessageText(message: ClientInterviewMessage) {
     if (
       message.role === "assistant" &&
@@ -232,6 +266,20 @@ export default function InterviewShell({
 
   return (
     <div className="mx-auto max-w-3xl">
+      {showDevReset ? (
+        <div className="mb-4 flex justify-end">
+          <button
+            type="button"
+            onClick={resetDemoInterview}
+            disabled={resetting || loading || sending}
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-bg px-4 py-2 text-sm font-semibold text-text-muted transition-colors hover:border-primary hover:text-primary disabled:opacity-60"
+          >
+            <RotateCcw className="h-4 w-4" />
+            {resetting ? "Resetting..." : "Reset demo conversation"}
+          </button>
+        </div>
+      ) : null}
+
       <section className="rounded-[8px] border border-border bg-bg p-6 md:p-8">
         <p className="text-sm font-semibold text-primary">
           SweatReceipts Ask

@@ -16,6 +16,14 @@ Format:
 
 ## 2026-05-07
 
+### SweatReceipts Ask reusable demo interview reset — 21:45 PDT
+
+- Added a local/dev-only reset control on public client interview pages so Lance can reuse the same sample client link repeatedly during UX testing.
+- The reset clears the request's active/completed sessions, stored messages, generated result, result token, completion timestamp, and consent timestamp, then puts the request back to `active`.
+- The endpoint returns `404` in production, so this stays a local testing helper instead of a live product feature.
+- Verified the reset/start/reset loop against the reusable sample link at `/interview/cwi_4f1eee658edfd02d434f4d45f0f0c1f6`, plus `npm run lint` and `npm run build`.
+- Next up: continue refining the client conversation UX.
+
 ### SweatReceipts Ask streaming interview responses — 21:29 PDT
 
 - Added a streaming client interview message route at `/api/interview/[token]/message/stream`.
