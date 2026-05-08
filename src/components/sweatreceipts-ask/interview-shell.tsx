@@ -325,7 +325,7 @@ export default function InterviewShell({
           SweatReceipts Ask
         </p>
         <h1 className="mt-3 font-display text-4xl font-bold leading-tight text-text md:text-5xl">
-          Your coach, {coachFirstName}, asked about this win
+          Your coach, {coachFirstName}, asked about this win 🎉
         </h1>
         <p className="mt-4 text-lg leading-8 text-text-muted">
           {clientWinText}
@@ -342,7 +342,7 @@ export default function InterviewShell({
           <MessageCircle className="mt-1 h-5 w-5 flex-none text-primary" />
           <div>
             <h2 className="font-display text-2xl font-bold text-text">
-              Tell the story in your own words
+              A few quick questions about your win
             </h2>
             <p className="mt-2 leading-7 text-text-muted">
               Answer casually. Rough is fine here. The goal is to capture what actually happened in your own words.
