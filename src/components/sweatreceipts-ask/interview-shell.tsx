@@ -332,11 +332,6 @@ export default function InterviewShell({
         <p className="mt-4 text-lg leading-8 text-text-muted">
           {clientWinText}
         </p>
-        {initialRequest.intro_note ? (
-          <div className="mt-5 rounded-[8px] border border-sage/30 bg-sage-light p-4 text-text">
-            {initialRequest.intro_note}
-          </div>
-        ) : null}
       </section>
 
       <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 md:p-6">
@@ -354,7 +349,7 @@ export default function InterviewShell({
 
         {!started ? (
           <div className="mt-6 space-y-5">
-            <label className="flex gap-3 rounded-[8px] border border-border bg-surface p-4">
+            <label className="flex gap-3 rounded-[8px] border border-sage/30 bg-sage-light p-4">
               <input
                 type="checkbox"
                 checked={consentAcknowledged}
