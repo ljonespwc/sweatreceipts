@@ -21,6 +21,7 @@ Format:
 - Deferred speech-to-text/microphone input for now; add it only if coaches or clients actually ask for it.
 - Tomorrow follow-up: review and polish the coach request creation flow, especially how the coach chooses proof jobs and interview questions.
 - Tomorrow follow-up: deeply review the private result summary page and decide what output would be most valuable for the coach after the client finishes.
+- Tomorrow follow-up: review the Gemini prompt language for simpler wording, fewer em dashes, clearer client-facing questions, and better answer quality.
 - Also added these follow-ups to the top tracker in `docs/sweatreceipts-ask-implementation-plan.md`.
 
 ### SweatReceipts Ask clarification handling — 22:07 PDT
