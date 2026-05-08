@@ -40,9 +40,9 @@ export default async function CoachPage() {
   const requests = (data || []) as TestimonialRequestRow[];
 
   return (
-    <main className="min-h-screen bg-bg px-6 py-10">
+    <main className="mesh-blue min-h-screen bg-bg px-6 py-10">
       <div className="mx-auto max-w-5xl">
-        <div className="flex flex-col gap-5 border-b border-border pb-8 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-5 rounded-[8px] border border-border bg-bg p-6 md:flex-row md:items-end md:justify-between md:p-8">
           <div>
             <p className="text-sm font-semibold text-primary">
               SweatReceipts Ask
@@ -63,7 +63,7 @@ export default async function CoachPage() {
           </Link>
         </div>
 
-        <section className="py-8">
+        <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 md:p-6">
           <h2 className="font-display text-2xl font-bold text-text">
             Recent requests
           </h2>

@@ -22,7 +22,7 @@ export default async function NewRequestPage() {
   if (!coach) redirect("/coach/login");
 
   return (
-    <main className="min-h-screen bg-bg px-6 py-10">
+    <main className="mesh-blue min-h-screen bg-bg px-6 py-10">
       <div className="mx-auto max-w-4xl">
         <Link
           href="/coach"
@@ -30,7 +30,7 @@ export default async function NewRequestPage() {
         >
           Back to coach home
         </Link>
-        <div className="mt-6 border-b border-border pb-8">
+        <div className="mt-6 rounded-[8px] border border-border bg-bg p-6 md:p-8">
           <p className="text-sm font-semibold text-primary">
             New client link
           </p>
@@ -42,7 +42,7 @@ export default async function NewRequestPage() {
           </p>
         </div>
 
-        <section className="py-8">
+        <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 md:p-6">
           <RequestForm
             defaultCoachName={coach.name || ""}
             defaultBusinessName={coach.business_name || ""}

@@ -88,9 +88,9 @@ export default async function ResultPage({ params }: ResultPageProps) {
   const missingContext = resultRow.missing_context || [];
 
   return (
-    <main className="min-h-screen bg-bg px-6 py-8 text-text md:py-12">
+    <main className="mesh-blue min-h-screen bg-bg px-6 py-8 text-text md:py-12">
       <div className="mx-auto max-w-5xl">
-        <section className="mesh-gold rounded-[8px] border border-border p-6 md:p-8">
+        <section className="rounded-[8px] border border-border bg-bg p-6 md:p-8">
           <p className="text-sm font-semibold text-primary">
             SweatReceipts Ask result
           </p>
@@ -106,7 +106,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
           </div>
         </section>
 
-        <section className="py-8">
+        <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 md:p-6">
           <div className="flex items-center gap-3">
             <FileText className="h-5 w-5 text-primary" />
             <h2 className="font-display text-2xl font-bold">
@@ -121,7 +121,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
           </div>
         </section>
 
-        <section className="border-t border-border py-8">
+        <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 md:p-6">
           <div className="flex items-center gap-3">
             <Quote className="h-5 w-5 text-primary" />
             <h2 className="font-display text-2xl font-bold">
@@ -146,7 +146,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
         </section>
 
         {notableQuotes.length ? (
-          <section className="border-t border-border py-8">
+          <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 md:p-6">
             <div className="flex items-center gap-3">
               <Quote className="h-5 w-5 text-primary" />
               <h2 className="font-display text-2xl font-bold">
@@ -157,7 +157,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
               {notableQuotes.map((quote) => (
                 <blockquote
                   key={quote}
-                  className="rounded-[8px] border border-gold-callout-border bg-gold-callout p-4 leading-7"
+                  className="rounded-[8px] border border-sage/30 bg-sage-light p-4 leading-7"
                 >
                   &ldquo;{quote}&rdquo;
                 </blockquote>
@@ -167,7 +167,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
         ) : null}
 
         {missingContext.length ? (
-          <section className="border-t border-border py-8">
+          <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 md:p-6">
             <div className="flex items-center gap-3">
               <AlertCircle className="h-5 w-5 text-primary" />
               <h2 className="font-display text-2xl font-bold">
@@ -187,7 +187,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
           </section>
         ) : null}
 
-        <section className="border-t border-border py-8">
+        <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 md:p-6">
           <div className="flex items-center gap-3">
             <MessageSquare className="h-5 w-5 text-primary" />
             <h2 className="font-display text-2xl font-bold">
