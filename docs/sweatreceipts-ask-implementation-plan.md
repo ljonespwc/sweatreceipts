@@ -1,13 +1,24 @@
 # SweatReceipts Ask Implementation Plan
 
-Status: Draft implementation plan after read-only discovery of `/Users/lancejones/projects/conversion-help`  
-Last updated: 2026-05-06
+Status: Phase 2 implementation plan; foundation batch done  
+Last updated: 2026-05-07
 
 ## Purpose
 
 Build the first real SweatReceipts product wedge: a coach can ask one client for one stronger testimonial through a guided SweatReceipts Ask.
 
 This plan is intentionally detailed so implementation can follow it closely without inventing architecture on the fly.
+
+## Build Tracker
+
+| Batch | Scope | Status | Notes |
+| --- | --- | --- | --- |
+| Foundation | Supabase migration, approved question config, token helper | Done | Added 2026-05-07. Remote Supabase migration applied through CLI. `supabase db lint --linked`, `npm run lint`, and `npm run build` pass. |
+| Coach request | Magic-link accepted coach access, request creation page/API, generated client link | Not started | Start after the foundation batch is verified and committed. |
+| Client interview shell | Public interview page, consent, session start, first assistant message | Not started | No client auth. |
+| AI interview behavior | Message route, Gemini call, ordered transcript, one-question-at-a-time progression | Not started | Keep isolated because this is the highest-risk batch. |
+| Results | Raw answers, transcript, display-only polished draft, token-only result page | Not started | No coach login for result token in v1. |
+| Email and QA | Result email, lint/build/browser checks, docs | Not started | Sender address still needs final confirmation. |
 
 ## Guardrails
 
@@ -17,6 +28,7 @@ This plan is intentionally detailed so implementation can follow it closely with
 - Public marketing pages must not initialize auth.
 - Client interview pages must not require client auth.
 - Coach access should stay light: magic-link access for accepted coaches.
+- Use the linked cloud Supabase project for this work; do not run a local Supabase stack unless Lance asks.
 - Client input is text first. Speech-to-text can be added later as an input convenience, not as AI voice output.
 - Store raw answers and the transcript. Produce a polished draft only after the raw material is captured.
 
@@ -186,7 +198,7 @@ Fields:
 - `coach_id uuid not null references coaches(id)`
 - `client_token text not null unique`
 - `result_token text unique`
-- `testimonial_type text not null`
+- `proof_job text not null`
 - `selected_questions jsonb not null`
 - `coach_name text not null`
 - `coach_business_name text`

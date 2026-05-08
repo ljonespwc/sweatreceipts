@@ -14,6 +14,18 @@ Format:
 
 ---
 
+## 2026-05-07
+
+### SweatReceipts Ask foundation batch — 17:03 PDT
+
+- Started the first small Phase 2 build slice from [`docs/sweatreceipts-ask-implementation-plan.md`](sweatreceipts-ask-implementation-plan.md): Supabase foundation migration, approved proof-job question config, and token helpers.
+- Kept this batch intentionally limited to foundation code only; coach UI, client interview UI, AI behavior, result pages, and email remain separate future batches.
+- Confirmed the v1 coach-facing proof jobs are `fresh-win`, `transformation`, `hesitation`, and `process-belief`.
+- Verified `npm run lint` and `npm run build`.
+- Applied the additive foundation migration to the linked cloud Supabase project with `supabase db push --linked`.
+- Verified the cloud Supabase schema with `supabase db lint --linked`; no schema errors found.
+- Open detail before result emails go live: final exact sender email address for `Lance at SweatReceipts`.
+
 ## 2026-05-05
 
 ### First 100 funnel implementation and QA — 22:48 PDT
