@@ -11,6 +11,8 @@ type MessagePayload = {
   message?: unknown;
 };
 
+const ASSISTANT_STREAM_CHUNK_DELAY_MS = 42;
+
 function cleanMessage(value: unknown) {
   return typeof value === "string" && value.trim() ? value.trim() : null;
 }
@@ -77,7 +79,7 @@ export async function POST(
 
         for (const chunk of messageChunks(assistantMessage.message)) {
           controller.enqueue(encoder.encode(sse("assistant_delta", { text: chunk })));
-          await delay(26);
+          await delay(ASSISTANT_STREAM_CHUNK_DELAY_MS);
         }
 
         controller.enqueue(encoder.encode(sse("done", result)));
