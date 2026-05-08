@@ -161,7 +161,7 @@ export default function Nav() {
                 width={state.width}
                 height={state.height}
                 style={{ width: "auto", height: 90 }}
-                className={`absolute left-0 top-0 select-none transition-opacity duration-500 ${
+                className={`absolute right-0 top-0 select-none transition-opacity duration-500 ${
                   i === currentIdx ? "opacity-100" : "opacity-0"
                 }`}
               />

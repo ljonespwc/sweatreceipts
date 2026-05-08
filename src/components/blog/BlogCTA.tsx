@@ -24,6 +24,7 @@ export default function BlogCTA({
             alt=""
             width={246}
             height={514}
+            loading="eager"
             style={{ width: compact ? 46 : 54, height: "auto" }}
             className="select-none"
           />
