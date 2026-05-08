@@ -20,6 +20,10 @@ function firstName(fullName: string) {
   return fullName.trim().split(/\s+/)[0] || fullName;
 }
 
+function firstInitial(name: string) {
+  return firstName(name).charAt(0).toUpperCase() || "?";
+}
+
 function escapeRegExp(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -60,6 +64,7 @@ export default function InterviewShell({
 }: InterviewShellProps) {
   const latestMessageRef = useRef<HTMLDivElement | null>(null);
   const coachFirstName = firstName(initialRequest.coach_name);
+  const clientInitial = firstInitial(initialRequest.client_first_name);
   const clientWinText = clientFacingWinText({
     coachFirstName,
     clientFirstName: initialRequest.client_first_name,
@@ -321,10 +326,7 @@ export default function InterviewShell({
       ) : null}
 
       <section className="rounded-[8px] border border-border bg-bg p-6 md:p-8">
-        <p className="text-sm font-semibold text-primary">
-          SweatReceipts Ask
-        </p>
-        <h1 className="mt-3 font-display text-4xl font-bold leading-tight text-text md:text-5xl">
+        <h1 className="font-display text-4xl font-bold leading-tight text-text md:text-5xl">
           Your coach, {coachFirstName}, asked about this win 🎉
         </h1>
         <p className="mt-4 text-lg leading-8 text-text-muted">
@@ -395,9 +397,20 @@ export default function InterviewShell({
                     message.role === "assistant" ? "bg-surface" : "bg-bg"
                   }`}
                 >
-                  <p className="text-xs font-semibold text-primary">
-                    {message.role === "assistant" ? "SweatReceipts" : "You"}
-                  </p>
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
+                        message.role === "assistant"
+                          ? "bg-primary text-white"
+                          : "bg-sage-light text-text"
+                      }`}
+                    >
+                      {message.role === "assistant" ? "CA" : clientInitial}
+                    </span>
+                    <p className="text-xs font-semibold text-primary">
+                      {message.role === "assistant" ? "Coach's assistant" : "You"}
+                    </p>
+                  </div>
                   <p className="mt-2 whitespace-pre-line leading-7 text-text">
                     {visibleMessageText(message)}
                     {message.role === "assistant" &&
