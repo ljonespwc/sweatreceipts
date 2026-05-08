@@ -30,8 +30,7 @@ function SweatReceiptsAskPreview() {
             width={2091}
             height={495}
             loading="eager"
-            style={{ width: 160, height: "auto" }}
-            className="select-none"
+            className="h-auto w-[160px] select-none"
           />
         </div>
         <div className="px-7 py-8">

@@ -16,8 +16,8 @@ export type ProofJob = {
 export const proofJobs: ProofJob[] = [
   {
     id: "fresh-win",
-    label: "Fresh win",
-    description: "Capture a client milestone while the details are still easy to remember.",
+    label: "Fresh client win",
+    description: "Capture what just happened while the details are still easy to remember.",
     suggestedQuestions: [
       {
         id: "fresh-win-what-happened",
@@ -31,8 +31,8 @@ export const proofJobs: ProofJob[] = [
       },
       {
         id: "fresh-win-specific-details",
-        text: "What specific numbers, milestones, or details changed?",
-        purpose: "Pulls out measurable or vivid proof.",
+        text: "What did you notice that told you something had really changed?",
+        purpose: "Pulls out the client-side details behind the visible result.",
       },
       {
         id: "fresh-win-real-life",
@@ -43,8 +43,8 @@ export const proofJobs: ProofJob[] = [
   },
   {
     id: "transformation",
-    label: "Transformation",
-    description: "Build a fuller before-and-after story with context, result, and emotional payoff.",
+    label: "Full transformation story",
+    description: "Show the before, the change, and why the result mattered.",
     suggestedQuestions: [
       {
         id: "transformation-before",
@@ -62,11 +62,6 @@ export const proofJobs: ProofJob[] = [
         purpose: "Shows the client transformation as a lived outcome.",
       },
       {
-        id: "transformation-specific-numbers",
-        text: "What specific numbers changed?",
-        purpose: "Adds concrete evidence to the story.",
-      },
-      {
         id: "transformation-feels-different",
         text: "How does this feel different from where you started?",
         purpose: "Captures the emotional payoff without forcing polished copy.",
@@ -75,8 +70,8 @@ export const proofJobs: ProofJob[] = [
   },
   {
     id: "hesitation",
-    label: "Hesitation",
-    description: "Collect proof that speaks to a nervous prospect with the same concern.",
+    label: "Hesitation or objection",
+    description: "Help a future client see how someone with the same worry moved forward.",
     suggestedQuestions: [
       {
         id: "hesitation-almost-stopped",
@@ -102,8 +97,8 @@ export const proofJobs: ProofJob[] = [
   },
   {
     id: "process-belief",
-    label: "Process belief",
-    description: "Show that the coaching felt doable, personal, and realistic week to week.",
+    label: "Why the process worked",
+    description: "Show that your coaching felt doable, personal, and realistic week to week.",
     suggestedQuestions: [
       {
         id: "process-belief-surprised",

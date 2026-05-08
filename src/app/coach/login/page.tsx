@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import CoachMagicLinkForm from "@/components/sweatreceipts-ask/coach-magic-link-form";
+import CoachAuthHashHandler from "@/components/sweatreceipts-ask/coach-auth-hash-handler";
 import { createClient } from "@/lib/supabase/server";
 import {
   getAcceptedCoachForUser,
@@ -23,6 +24,7 @@ export default async function CoachLoginPage() {
 
   return (
     <main className="mesh-blue flex min-h-screen items-center justify-center px-6 py-12">
+      <CoachAuthHashHandler />
       <section className="w-full max-w-md rounded-[8px] border border-border bg-bg p-7 shadow-xl">
         <Link href="/" className="inline-flex items-center">
           <Image
@@ -32,8 +34,7 @@ export default async function CoachLoginPage() {
             height={495}
             priority
             loading="eager"
-            style={{ width: 190, height: "auto" }}
-            className="select-none"
+            className="h-auto w-[190px] select-none"
           />
         </Link>
         <h1 className="mt-8 font-display text-3xl font-bold text-text">

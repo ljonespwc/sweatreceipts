@@ -25,8 +25,7 @@ export default function BlogCTA({
             width={246}
             height={514}
             loading="eager"
-            style={{ width: compact ? 46 : 54, height: "auto" }}
-            className="select-none"
+            className={`${compact ? "w-[46px]" : "w-[54px]"} h-auto select-none`}
           />
         </div>
         <div className="min-w-0 text-left">

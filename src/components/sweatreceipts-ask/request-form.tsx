@@ -118,12 +118,11 @@ export default function RequestForm({
         </label>
 
         <label className="block">
-          <span className="text-sm font-semibold text-text">Business name</span>
+          <span className="text-sm font-semibold text-text">Business name (optional)</span>
           <input
             value={coachBusinessName}
             onChange={(event) => setCoachBusinessName(event.target.value)}
             className="mt-2 w-full rounded-[8px] border border-border bg-bg px-4 py-3 text-text outline-none transition-shadow focus:ring-2 focus:ring-primary/30"
-            placeholder="Optional"
           />
         </label>
       </div>
@@ -139,18 +138,27 @@ export default function RequestForm({
       </label>
 
       <label className="block">
-        <span className="text-sm font-semibold text-text">Result or win</span>
+        <span className="text-sm font-semibold text-text">Describe the result or win</span>
+        <span className="mt-1 block text-sm leading-6 text-text-muted">
+          Your client will see this as the context for the questions, so write it in
+          plain language.
+        </span>
         <textarea
           value={resultOrWin}
           onChange={(event) => setResultOrWin(event.target.value)}
           className="mt-2 min-h-28 w-full rounded-[8px] border border-border bg-bg px-4 py-3 text-text outline-none transition-shadow focus:ring-2 focus:ring-primary/30"
-          placeholder="First pull-up, 12 weeks consistent, pain-free running..."
+          placeholder="Morgan hit a 100-pound deadlift for the first time after months of consistent training."
           required
         />
       </label>
 
       <fieldset>
-        <legend className="text-sm font-semibold text-text">Proof job</legend>
+        <legend className="text-sm font-semibold text-text">
+          What should this client story help prove?
+        </legend>
+        <p className="mt-1 text-sm leading-6 text-text-muted">
+          Pick the angle that will make this win useful when you share it later.
+        </p>
         <div className="mt-3 grid gap-3 md:grid-cols-2">
           {proofJobs.map((proofJob) => (
             <label
@@ -179,7 +187,12 @@ export default function RequestForm({
       </fieldset>
 
       <fieldset>
-        <legend className="text-sm font-semibold text-text">Questions</legend>
+        <legend className="text-sm font-semibold text-text">
+          Questions to ask the client
+        </legend>
+        <p className="mt-1 text-sm leading-6 text-text-muted">
+          The coach&apos;s AI assistant will use these prompts in the client interview.
+        </p>
         <div className="mt-3 space-y-3">
           {activeProofJob.suggestedQuestions.map((question) => (
             <label
@@ -207,12 +220,16 @@ export default function RequestForm({
       </fieldset>
 
       <label className="block">
-        <span className="text-sm font-semibold text-text">Intro note</span>
+        <span className="text-sm font-semibold text-text">Intro note (optional)</span>
+        <span className="mt-1 block text-sm leading-6 text-text-muted">
+          This appears near the start of the client interview if you want the ask
+          to feel more personal.
+        </span>
         <textarea
           value={introNote}
           onChange={(event) => setIntroNote(event.target.value)}
           className="mt-2 min-h-24 w-full rounded-[8px] border border-border bg-bg px-4 py-3 text-text outline-none transition-shadow focus:ring-2 focus:ring-primary/30"
-          placeholder="Optional"
+          placeholder="This was such a big milestone. I’d love to capture what changed while it’s still fresh. Just answer like you’re texting me."
         />
       </label>
 
@@ -250,7 +267,7 @@ export default function RequestForm({
         className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover disabled:opacity-60"
       >
         <Send className="h-4 w-4" />
-        {loading ? "Creating..." : "Create client link"}
+        {loading ? "Creating..." : "Create secure client link"}
       </button>
     </form>
   );

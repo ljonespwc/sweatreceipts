@@ -25,8 +25,7 @@ export default async function AdminLoginPage() {
             height={495}
             priority
             loading="eager"
-            style={{ width: 190, height: "auto" }}
-            className="select-none"
+            className="h-auto w-[190px] select-none"
           />
         </Link>
         <h1 className="mt-8 font-display text-3xl font-bold text-text">

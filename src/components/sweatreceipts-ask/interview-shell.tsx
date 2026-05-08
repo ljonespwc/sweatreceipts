@@ -445,7 +445,7 @@ export default function InterviewShell({
             ) : null}
             {completed ? (
               <p className="rounded-[8px] border border-sage/30 bg-sage-light px-4 py-3 text-sm font-semibold text-text">
-                All set. {initialRequest.coach_name} will get this conversation now.
+                All set. I&apos;ll send this back to {coachFirstName} now.
               </p>
             ) : (
               <div className="space-y-3">

@@ -127,8 +127,7 @@ export default function Nav() {
             height={495}
             priority
             loading="eager"
-            style={{ width: 160, height: "auto" }}
-            className="shrink-0 select-none"
+            className="h-auto w-[160px] shrink-0 select-none"
           />
 
           <Link
@@ -160,8 +159,7 @@ export default function Nav() {
                 alt=""
                 width={state.width}
                 height={state.height}
-                style={{ width: "auto", height: 90 }}
-                className={`absolute right-0 top-0 select-none transition-opacity duration-500 ${
+                className={`absolute right-0 top-0 h-[90px] w-auto select-none transition-opacity duration-500 ${
                   i === currentIdx ? "opacity-100" : "opacity-0"
                 }`}
               />

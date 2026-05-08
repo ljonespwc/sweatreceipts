@@ -730,7 +730,7 @@ export default function Home() {
                   </button>
                 </div>
                 <div className="pointer-events-none shrink-0">
-                  <Image src="/images/fox-cta.png" alt="" width={246} height={514} loading="eager" style={{ width: 72, height: "auto" }} className="select-none" />
+                  <Image src="/images/fox-cta.png" alt="" width={246} height={514} loading="eager" className="h-auto w-[72px] select-none" />
                 </div>
               </div>
             </div>
