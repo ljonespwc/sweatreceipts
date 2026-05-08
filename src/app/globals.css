@@ -46,6 +46,8 @@
   /* Additional accent */
   --color-sage: oklch(60% 0.1 145);
   --color-sage-light: oklch(92% 0.03 145);
+  --color-gold-callout: oklch(94% 0.04 80);
+  --color-gold-callout-border: oklch(75% 0.12 80);
 
   /* Easing */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -68,6 +70,8 @@
   --color-border-dark: var(--color-border-dark);
   --color-sage: var(--color-sage);
   --color-sage-light: var(--color-sage-light);
+  --color-gold-callout: var(--color-gold-callout);
+  --color-gold-callout-border: var(--color-gold-callout-border);
   --font-display: var(--font-bricolage);
   --font-body: var(--font-archivo);
   --font-hand: var(--font-caveat);

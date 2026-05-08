@@ -157,7 +157,7 @@ export default function RequestForm({
               key={proofJob.id}
               className={`rounded-[8px] border p-4 transition-colors ${
                 proofJob.id === proofJobId
-                  ? "border-primary bg-primary/10"
+                  ? "border-primary bg-surface"
                   : "border-border bg-bg"
               }`}
             >
@@ -223,7 +223,7 @@ export default function RequestForm({
       ) : null}
 
       {createdRequest ? (
-        <div className="rounded-[8px] border border-primary/20 bg-primary/10 p-4">
+        <div className="rounded-[8px] border border-gold-callout-border bg-gold-callout p-4">
           <div className="flex items-start gap-3">
             <LinkIcon className="mt-1 h-4 w-4 flex-none text-primary" />
             <div className="min-w-0 flex-1">

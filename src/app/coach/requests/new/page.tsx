@@ -31,7 +31,7 @@ export default async function NewRequestPage() {
           Back to coach home
         </Link>
         <div className="mt-6 border-b border-border pb-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+          <p className="text-sm font-semibold text-primary">
             New client link
           </p>
           <h1 className="mt-3 font-display text-4xl font-bold text-text">

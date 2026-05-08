@@ -43,7 +43,7 @@ export default async function CoachPage() {
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-col gap-5 border-b border-border pb-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+            <p className="text-sm font-semibold text-primary">
               SweatReceipts Ask
             </p>
             <h1 className="mt-3 font-display text-4xl font-bold text-text">

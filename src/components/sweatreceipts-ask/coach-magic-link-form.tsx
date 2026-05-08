@@ -53,7 +53,7 @@ export default function CoachMagicLinkForm() {
       </div>
 
       {message ? (
-        <p className="rounded-[8px] border border-primary/20 bg-primary/10 px-4 py-3 text-sm text-text">
+        <p className="rounded-[8px] border border-gold-callout-border bg-gold-callout px-4 py-3 text-sm text-text">
           {message}
         </p>
       ) : null}
