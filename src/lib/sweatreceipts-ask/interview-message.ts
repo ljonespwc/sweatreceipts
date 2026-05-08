@@ -173,9 +173,7 @@ export async function processInterviewMessage({
     await supabase.from("testimonial_results").upsert(
       {
         testimonial_request_id: requestRow.id,
-        raw_answers: resultDraft.raw_answers,
         polished_draft: resultDraft.polished_draft,
-        notable_quotes: resultDraft.notable_quotes,
         missing_context: resultDraft.missing_context,
       },
       { onConflict: "testimonial_request_id" }

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertCircle, FileText, MessageSquare, Quote } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowLeft,
+  FileText,
+  MessageSquare,
+} from "lucide-react";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import type { ClientInterviewMessage } from "@/lib/sweatreceipts-ask/interview";
-import type {
-  RawAnswer,
-  TestimonialResultDraft,
-} from "@/lib/sweatreceipts-ask/results";
+import type { TestimonialResultDraft } from "@/lib/sweatreceipts-ask/results";
 import { isResultToken } from "@/lib/sweatreceipts-ask/tokens";
 
 export const metadata: Metadata = {
@@ -22,18 +24,13 @@ type ResultPageProps = {
 
 type TestimonialRequestForResult = {
   id: string;
-  coach_name: string;
-  coach_business_name: string | null;
   client_first_name: string;
   result_or_win: string;
-  proof_job: string;
   completed_at: string | null;
 };
 
 type TestimonialResultRow = {
-  raw_answers: RawAnswer[];
   polished_draft: string | null;
-  notable_quotes: string[] | null;
   missing_context: TestimonialResultDraft["missing_context"] | null;
 };
 
@@ -46,7 +43,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
   const { data: request } = await supabase
     .from("testimonial_requests")
     .select(
-      "id, coach_name, coach_business_name, client_first_name, result_or_win, proof_job, completed_at"
+      "id, client_first_name, result_or_win, completed_at"
     )
     .eq("result_token", token)
     .maybeSingle();
@@ -55,7 +52,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
 
   const { data: result } = await supabase
     .from("testimonial_results")
-    .select("raw_answers, polished_draft, notable_quotes, missing_context")
+    .select("polished_draft, missing_context")
     .eq("testimonial_request_id", request.id)
     .maybeSingle();
 
@@ -84,21 +81,21 @@ export default async function ResultPage({ params }: ResultPageProps) {
 
   const requestRow = request as TestimonialRequestForResult;
   const resultRow = result as TestimonialResultRow;
-  const rawAnswers = resultRow.raw_answers || [];
-  const notableQuotes = resultRow.notable_quotes || [];
   const missingContext = resultRow.missing_context || [];
+  const clientInitial = requestRow.client_first_name.trim().charAt(0).toUpperCase() || "C";
 
   return (
-    <main className="mesh-blue min-h-screen bg-bg px-6 py-8 text-text md:py-12">
+    <main className="mesh-blue min-h-screen bg-bg px-4 py-8 text-text sm:px-6 sm:py-10">
       <div className="mx-auto max-w-5xl">
         <Link
           href="/coach"
-          className="inline-flex text-sm font-semibold text-primary hover:text-primary-hover"
+          className="inline-flex items-center gap-2 rounded-full bg-bg/85 px-4 py-2 text-sm font-semibold text-text shadow-sm transition-colors hover:bg-white"
         >
-          Back to coach home
+          <ArrowLeft className="h-4 w-4" />
+          Back to Coach Home
         </Link>
-        <section className="mt-6 rounded-[8px] border border-border bg-bg p-6 md:p-8">
-          <p className="text-sm font-semibold text-primary">
+        <section className="mt-6 rounded-[8px] border border-border bg-bg p-6 shadow-[0_24px_80px_rgba(32,24,23,0.10)] md:p-8">
+          <p className="font-hand text-3xl font-bold leading-none text-primary">
             SweatReceipts Ask result
           </p>
           <h1 className="mt-3 font-display text-4xl font-bold leading-tight md:text-5xl">
@@ -107,13 +104,9 @@ export default async function ResultPage({ params }: ResultPageProps) {
           <p className="mt-4 max-w-3xl text-lg leading-8 text-text-muted">
             {requestRow.result_or_win}
           </p>
-          <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold text-text-muted">
-            <span>{requestRow.coach_business_name || requestRow.coach_name}</span>
-            <span>Proof job: {requestRow.proof_job}</span>
-          </div>
         </section>
 
-        <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 md:p-6">
+        <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
           <div className="flex items-center gap-3">
             <FileText className="h-5 w-5 text-primary" />
             <h2 className="font-display text-2xl font-bold">
@@ -128,53 +121,8 @@ export default async function ResultPage({ params }: ResultPageProps) {
           </div>
         </section>
 
-        <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 md:p-6">
-          <div className="flex items-center gap-3">
-            <Quote className="h-5 w-5 text-primary" />
-            <h2 className="font-display text-2xl font-bold">
-              Raw answers
-            </h2>
-          </div>
-          <div className="mt-4 grid gap-4">
-            {rawAnswers.map((answer) => (
-              <article
-                key={answer.question_id}
-                className="rounded-[8px] border border-border bg-bg p-5"
-              >
-                <p className="text-sm font-semibold text-primary">
-                  {answer.question}
-                </p>
-                <p className="mt-3 whitespace-pre-line leading-7">
-                  {answer.answer || "No answer captured."}
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {notableQuotes.length ? (
-          <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 md:p-6">
-            <div className="flex items-center gap-3">
-              <Quote className="h-5 w-5 text-primary" />
-              <h2 className="font-display text-2xl font-bold">
-                Notable quotes
-              </h2>
-            </div>
-            <div className="mt-4 grid gap-3">
-              {notableQuotes.map((quote) => (
-                <blockquote
-                  key={quote}
-                  className="rounded-[8px] border border-sage/30 bg-sage-light p-4 leading-7"
-                >
-                  &ldquo;{quote}&rdquo;
-                </blockquote>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
         {missingContext.length ? (
-          <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 md:p-6">
+          <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
             <div className="flex items-center gap-3">
               <AlertCircle className="h-5 w-5 text-primary" />
               <h2 className="font-display text-2xl font-bold">
@@ -194,7 +142,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
           </section>
         ) : null}
 
-        <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 md:p-6">
+        <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
           <div className="flex items-center gap-3">
             <MessageSquare className="h-5 w-5 text-primary" />
             <h2 className="font-display text-2xl font-bold">
@@ -205,11 +153,24 @@ export default async function ResultPage({ params }: ResultPageProps) {
             {messages.map((message) => (
               <div
                 key={`${message.sequence}-${message.created_at}`}
-                className="rounded-[8px] border border-border bg-surface p-4"
+                className={`rounded-[8px] border border-border p-4 ${
+                  message.role === "assistant" ? "bg-surface" : "bg-bg"
+                }`}
               >
-                <p className="text-xs font-semibold text-primary">
-                  {message.role === "assistant" ? "SweatReceipts" : "Client"}
-                </p>
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
+                      message.role === "assistant"
+                        ? "bg-primary text-white"
+                        : "bg-sage-light text-text"
+                    }`}
+                  >
+                    {message.role === "assistant" ? "CA" : clientInitial}
+                  </span>
+                  <p className="text-xs font-semibold text-primary">
+                    {message.role === "assistant" ? "Coach's assistant" : "Client"}
+                  </p>
+                </div>
                 <p className="mt-2 whitespace-pre-line leading-7">
                   {message.message}
                 </p>

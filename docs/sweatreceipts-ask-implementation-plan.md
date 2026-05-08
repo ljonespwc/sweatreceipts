@@ -1,7 +1,7 @@
 # SweatReceipts Ask Implementation Plan
 
 Status: Phase 2 implementation plan; full functional QA done  
-Last updated: 2026-05-07
+Last updated: 2026-05-08
 
 ## Purpose
 
@@ -17,9 +17,10 @@ This plan is intentionally detailed so implementation can follow it closely with
 | Coach request | Magic-link accepted coach access, request creation page/API, generated client link | Done | Added 2026-05-07. `npm run lint`, `npm run build`, `supabase db lint --linked`, and unauthenticated route/API checks pass. Full happy-path request creation needs an accepted coach row plus magic-link session. |
 | Client interview shell | Public interview page, consent, session start, first assistant message | Done | Added 2026-05-07. Public `/interview/[token]`, GET/start APIs, consent gate, session creation, and stored scripted first assistant message are working. |
 | AI interview behavior | Message route, Gemini call, ordered transcript, one-question-at-a-time progression | Done | Added 2026-05-07. Message route now stores client answers, gets assistant decisions through the existing Gemini API-key pattern, allows one focused follow-up for vague answers, advances through selected questions, and completes the interview after the final answer. |
-| Results | Raw answers, transcript, display-only polished draft, token-only result page | Done | Added 2026-05-07. Completion now generates/stores `testimonial_results`, creates a private `res_` token, and exposes token-only `/results/[token]`. Coach home links to completed results. |
+| Results | Transcript, display-only polished draft, token-only result page | Done | Added 2026-05-07; cleaned up 2026-05-08. Completion now generates/stores `testimonial_results`, creates a private `res_` token, and exposes token-only `/results/[token]`. Raw answers and notable quotes were removed because they duplicated the transcript. Coach home links to completed results. |
 | Email and QA | Result email, lint/build/browser checks, docs | Done | Result email added 2026-05-07 using the existing Resend pattern and `lance@send.sweatreceipts.com`. Full API/browser QA passed, the completed result email was delivered through Resend, `npm run lint`, `npm run build`, and `supabase db lint --linked` pass, and the remaining browser image warnings were cleaned. |
 | UX refinement | Streaming responses, more conversational interview behavior, result-page clarity, coach request polish, human end-to-end test | Partial | Client interview UX pass added 2026-05-07: warmer opener, rationale-backed follow-ups, human transitions/wrap-up, immediate user message display, SSE streaming assistant words through `/message/stream`, JSON `/message` fallback retained, full flow moved to `gemini-3.1-flash-lite`, and clarification questions stay on the current ask. Still to come: review/polish the coach request creation flow, especially proof-job/question selection; rethink the private result summary page for the highest-value coach output; run a human end-to-end test. |
+| Results cleanup | Remove duplicate raw answers/notable quotes result outputs | Done | Added 2026-05-08. Removed raw answers and notable quotes from the Gemini result prompt, app storage writes, result page display, and `testimonial_results` schema. The full transcript remains the source record. |
 | Coach send-message options | Always-visible copy options for texting/emailing the client interview link after a coach creates a request | To do | Add 3 short coach-facing message options with different angles so the coach can copy/paste the link naturally. Include Lance's fresh-win example and options for low-pressure, grateful, and specific-result angles. |
 | Tomorrow review notes | Coach request form, coach result output, and Gemini prompt-language review | To do | Lance wants to revisit the coach-side request experience after client-conversation testing: choosing proof jobs/questions, making the form clearer, and deciding what the summarized result page should contain so the coach gets the most valuable output possible. Also review the Gemini prompt language for simpler wording, fewer em dashes, clearer client-facing questions, and better answer quality. Speech-to-text remains deferred until coaches/clients ask for it. |
 
@@ -285,18 +286,16 @@ Fields:
 
 - `id uuid primary key default gen_random_uuid()`
 - `testimonial_request_id uuid not null unique references testimonial_requests(id)`
-- `raw_answers jsonb not null`
 - `polished_draft text`
-- `notable_quotes jsonb`
 - `missing_context jsonb`
 - `created_at timestamptz default now()`
 - `updated_at timestamptz default now()`
 
 Notes:
 
-- `raw_answers` should map selected question id to verbatim client answer(s).
 - `polished_draft` is display-only in v1.
 - `missing_context` lets the AI note if an answer is thin instead of pretending.
+- The full transcript remains the source record; do not duplicate transcript content into result fields.
 
 ## Question Set Plan
 
@@ -454,11 +453,9 @@ Shows:
 
 - Client name.
 - Coach/result context.
-- Raw answers by question.
-- Full transcript.
 - Polished draft.
-- Notable quotes if generated.
 - Missing context notes if any.
+- Full transcript.
 
 No auth in v1 if the result token is unguessable. Revisit if results become sensitive enough to require login.
 
@@ -624,15 +621,6 @@ After completion, run a separate extraction step that returns JSON:
 
 ```json
 {
-  "raw_answers": [
-    {
-      "question_id": "string",
-      "question": "string",
-      "answer": "verbatim client answer or concise stitched answer from transcript",
-      "supporting_quotes": ["verbatim quote"]
-    }
-  ],
-  "notable_quotes": ["verbatim quote"],
   "missing_context": [
     {
       "question_id": "string",
@@ -645,7 +633,6 @@ After completion, run a separate extraction step that returns JSON:
 
 Important:
 
-- `raw_answers.answer` should stay close to the client's wording.
 - `polished_draft` can clean up structure but must not add facts.
 - Store the JSON result exactly.
 
@@ -727,8 +714,6 @@ Sections:
 
 - Summary.
 - Polished draft.
-- Raw answers.
-- Notable quotes.
 - Transcript.
 - Missing context notes.
 

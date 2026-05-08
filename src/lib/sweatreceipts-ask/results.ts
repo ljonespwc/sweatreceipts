@@ -4,16 +4,7 @@ import type {
 } from "@/lib/sweatreceipts-ask/interview";
 import { getSweatReceiptsAskGeminiUrl } from "@/lib/sweatreceipts-ask/gemini";
 
-export type RawAnswer = {
-  question_id: string;
-  question: string;
-  answer: string;
-  supporting_quotes: string[];
-};
-
 export type TestimonialResultDraft = {
-  raw_answers: RawAnswer[];
-  notable_quotes: string[];
   missing_context: Array<{
     question_id: string;
     note: string;
@@ -36,28 +27,8 @@ function parseResultDraft(rawText: string): TestimonialResultDraft | null {
   }
 }
 
-function cleanResultDraft(
-  result: TestimonialResultDraft,
-  request: ClientSafeInterviewRequest
-): TestimonialResultDraft {
+function cleanResultDraft(result: TestimonialResultDraft): TestimonialResultDraft {
   return {
-    raw_answers: request.selected_questions.map((question) => {
-      const answer = result.raw_answers?.find(
-        (item) => item.question_id === question.id
-      );
-
-      return {
-        question_id: question.id,
-        question: question.text,
-        answer: answer?.answer?.trim() || "",
-        supporting_quotes: Array.isArray(answer?.supporting_quotes)
-          ? answer.supporting_quotes.filter(Boolean)
-          : [],
-      };
-    }),
-    notable_quotes: Array.isArray(result.notable_quotes)
-      ? result.notable_quotes.filter(Boolean)
-      : [],
     missing_context: Array.isArray(result.missing_context)
       ? result.missing_context
           .filter((item) => item.question_id && item.note)
@@ -96,21 +67,12 @@ ${transcript}
 Rules:
 - Preserve the client's natural words.
 - Do not invent details, numbers, outcomes, feelings, or claims.
-- Raw answers should stay close to the client's wording.
 - The polished draft can lightly organize the client's words, but it must not add facts.
 - If an answer is thin, note the missing context instead of pretending it is strong.
+- Keep the polished draft simple, human, and easy for a coach to review.
 
 Return JSON only:
 {
-  "raw_answers": [
-    {
-      "question_id": "string",
-      "question": "string",
-      "answer": "verbatim or lightly stitched client answer",
-      "supporting_quotes": ["short verbatim client quote"]
-    }
-  ],
-  "notable_quotes": ["short verbatim client quote"],
   "missing_context": [
     {
       "question_id": "string",
@@ -142,5 +104,5 @@ Return JSON only:
     throw new Error("Gemini did not return a valid testimonial result draft.");
   }
 
-  return cleanResultDraft(result, request);
+  return cleanResultDraft(result);
 }

@@ -245,10 +245,7 @@ Structured output from the completed interview.
 
 - id
 - request_id
-- raw_answers
-- raw_summary
 - polished_testimonial_draft
-- useful_quotes
 - key_results
 - objections_or_before_state
 - private_result_token
