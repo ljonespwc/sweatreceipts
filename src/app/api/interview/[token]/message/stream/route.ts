@@ -11,7 +11,7 @@ type MessagePayload = {
   message?: unknown;
 };
 
-const ASSISTANT_STREAM_CHUNK_DELAY_MS = 42;
+const ASSISTANT_STREAM_CHUNK_DELAY_MS = 60;
 
 function cleanMessage(value: unknown) {
   return typeof value === "string" && value.trim() ? value.trim() : null;
