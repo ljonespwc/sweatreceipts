@@ -62,7 +62,6 @@ export default function InterviewShell({
   initialSessionId,
   showDevReset,
 }: InterviewShellProps) {
-  const latestMessageRef = useRef<HTMLDivElement | null>(null);
   const conversationEndRef = useRef<HTMLDivElement | null>(null);
   const coachFirstName = firstName(initialRequest.coach_name);
   const clientInitial = firstInitial(initialRequest.client_first_name);
@@ -87,10 +86,6 @@ export default function InterviewShell({
   const [error, setError] = useState("");
 
   useEffect(() => {
-    latestMessageRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages, visibleAssistantText, streamingAssistantMessage, sending]);
-
-  useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
       conversationEndRef.current?.scrollIntoView({
         behavior: "smooth",
@@ -99,7 +94,14 @@ export default function InterviewShell({
     });
 
     return () => window.cancelAnimationFrame(frame);
-  }, [messages.length, started, sending, completed]);
+  }, [
+    completed,
+    messages.length,
+    sending,
+    started,
+    streamingAssistantMessage?.message,
+    visibleAssistantText,
+  ]);
 
   useEffect(() => {
     if (typingAssistantSequence === null) return;
@@ -396,10 +398,9 @@ export default function InterviewShell({
               {completed ? "Interview complete" : "Interview started"}
             </div>
             <div className="space-y-3">
-              {[...messages, ...(streamingAssistantMessage ? [streamingAssistantMessage] : [])].map((message, index, visibleMessages) => (
+              {[...messages, ...(streamingAssistantMessage ? [streamingAssistantMessage] : [])].map((message) => (
                 <div
                   key={`${message.sequence}-${message.created_at}`}
-                  ref={index === visibleMessages.length - 1 ? latestMessageRef : null}
                   className={`rounded-[8px] border border-border p-4 ${
                     message.role === "assistant" ? "bg-surface" : "bg-bg"
                   }`}
