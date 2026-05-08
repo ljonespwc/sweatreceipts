@@ -91,14 +91,34 @@ export default async function ResultPage({ params }: ResultPageProps) {
   const requestRow = request as TestimonialRequestForResult;
   const resultRow = result as TestimonialResultRow;
   const missingContext = resultRow.missing_context || [];
-  const clientInitial = requestRow.client_first_name.trim().charAt(0).toUpperCase() || "C";
+  const clientInitial =
+    requestRow.client_first_name.trim().charAt(0).toUpperCase() || "C";
   const proofSummaryItems = resultRow.proof_summary
     ? [
-        ["Client win", resultRow.proof_summary.client_win],
-        ["Why it feels believable", resultRow.proof_summary.why_believable],
-        ["Most useful detail", resultRow.proof_summary.most_useful_detail],
-        ["Best marketing angle", resultRow.proof_summary.best_marketing_angle],
-      ].filter((item): item is [string, string] => Boolean(item[1]))
+        {
+          label: "Client win",
+          value: resultRow.proof_summary.client_win,
+          classes:
+            "border-[oklch(75%_0.12_80)] bg-[oklch(96%_0.035_82)]",
+        },
+        {
+          label: "Why it feels believable",
+          value: resultRow.proof_summary.why_believable,
+          classes:
+            "border-[oklch(75%_0.1_230)] bg-[oklch(94%_0.035_230)]",
+        },
+        {
+          label: "Most useful detail",
+          value: resultRow.proof_summary.most_useful_detail,
+          classes:
+            "border-[oklch(75%_0.1_150)] bg-[oklch(95%_0.035_150)]",
+        },
+        {
+          label: "Best marketing angle",
+          value: resultRow.proof_summary.best_marketing_angle,
+          classes: "border-primary/35 bg-primary-light/55",
+        },
+      ].filter((item) => Boolean(item.value))
     : [];
   const bestUsableLines = resultRow.best_usable_lines || [];
   const suggestedUses = resultRow.suggested_uses || [];
@@ -128,31 +148,86 @@ export default async function ResultPage({ params }: ResultPageProps) {
             SweatReceipts Ask result
           </p>
           <h1 className="mt-3 font-display text-4xl font-bold leading-tight md:text-5xl">
-            {requestRow.client_first_name}&apos;s testimonial draft
+            {requestRow.client_first_name}&apos;s testimonial assets
           </h1>
           <p className="mt-4 max-w-3xl text-lg leading-8 text-text-muted">
-            {requestRow.result_or_win}
+            Turn one client conversation into clearer proof, stronger copy, and
+            easier ways to share the story.
           </p>
         </section>
 
         {proofSummaryItems.length ? (
-          <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
-            <div className="flex items-center gap-3">
-              <Sparkles className="h-5 w-5 text-primary" />
-              <h2 className="font-display text-2xl font-bold">
-                Proof summary
-              </h2>
+          <section className="mt-6 rounded-[8px] border border-[oklch(86%_0.08_95)] bg-[oklch(98%_0.035_95)] p-5 shadow-sm md:p-6">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[oklch(82%_0.09_95)] bg-[oklch(92%_0.08_95)] text-text shadow-sm">
+                  <Sparkles className="h-5 w-5" />
+                </span>
+                <h2 className="font-display text-2xl font-bold">
+                  Proof summary
+                </h2>
+              </div>
+              <p className="text-sm font-semibold text-text-muted">
+                The quick read on what makes this useful.
+              </p>
             </div>
             <div className="mt-4 grid gap-3 md:grid-cols-2">
-              {proofSummaryItems.map(([label, value]) => (
+              {proofSummaryItems.map((item) => (
                 <div
-                  key={label}
-                  className="rounded-[8px] border border-border bg-surface p-4"
+                  key={item.label}
+                  className={`rounded-[8px] border p-4 shadow-sm ${item.classes}`}
                 >
                   <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">
-                    {label}
+                    {item.label}
                   </p>
-                  <p className="mt-2 leading-7 text-text-muted">{value}</p>
+                  <p className="mt-2 leading-7 text-text-muted">{item.value}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {draftVariations.length ? (
+          <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[oklch(75%_0.1_230)] bg-[oklch(83%_0.09_230)] text-text shadow-sm">
+                  <FileText className="h-5 w-5" />
+                </span>
+                <h2 className="font-display text-2xl font-bold">
+                  Draft variations
+                </h2>
+              </div>
+              <p className="text-sm font-semibold text-text-muted">
+                Starting points, not final copy.
+              </p>
+            </div>
+            <div className="mt-4 space-y-3">
+              {draftVariations.map((item, index) => (
+                <div
+                  key={`${item.label}-${item.draft}`}
+                  className={`flex gap-4 rounded-[8px] border border-border bg-surface p-5 shadow-sm ${
+                    index % 3 === 0
+                      ? "border-l-4 border-l-[oklch(75%_0.12_80)]"
+                      : index % 3 === 1
+                        ? "border-l-4 border-l-[oklch(75%_0.1_230)]"
+                        : "border-l-4 border-l-sage"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-6xl font-bold leading-none text-primary/35"
+                  >
+                    &ldquo;
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">
+                      {item.label}
+                    </p>
+                    <p className="mt-3 whitespace-pre-line text-lg leading-8">
+                      {item.draft}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -160,27 +235,34 @@ export default async function ResultPage({ params }: ResultPageProps) {
         ) : null}
 
         {bestUsableLines.length ? (
-          <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
-            <div className="flex items-center gap-3">
-              <Quote className="h-5 w-5 text-primary" />
-              <h2 className="font-display text-2xl font-bold">
-                Best usable lines
-              </h2>
+          <section className="glow-coral mt-6 rounded-[8px] border border-border-dark bg-bg-dark p-5 text-text-on-dark shadow-[0_24px_80px_rgba(32,24,23,0.18)] md:p-6">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-primary-light">
+                  <Quote className="h-5 w-5" />
+                </span>
+                <h2 className="font-display text-2xl font-bold">
+                  Best usable lines
+                </h2>
+              </div>
+              <p className="text-sm font-semibold text-text-muted-on-dark">
+                Client language worth saving.
+              </p>
             </div>
             <div className="mt-4 grid gap-3 md:grid-cols-2">
               {bestUsableLines.map((item) => (
                 <div
                   key={`${item.label}-${item.quote}`}
-                  className="rounded-[8px] border border-border bg-surface p-4"
+                  className="rounded-[8px] border border-white/10 bg-white/[0.06] p-4 shadow-sm"
                 >
-                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[oklch(87%_0.09_85)]">
                     {item.label}
                   </p>
                   <blockquote className="mt-2 text-lg font-semibold leading-8">
                     &ldquo;{item.quote}&rdquo;
                   </blockquote>
                   {item.why_it_works ? (
-                    <p className="mt-3 leading-7 text-text-muted">
+                    <p className="mt-3 leading-7 text-text-muted-on-dark">
                       {item.why_it_works}
                     </p>
                   ) : null}
@@ -191,18 +273,25 @@ export default async function ResultPage({ params }: ResultPageProps) {
         ) : null}
 
         {suggestedUses.length ? (
-          <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
-            <div className="flex items-center gap-3">
-              <Megaphone className="h-5 w-5 text-primary" />
-              <h2 className="font-display text-2xl font-bold">
-                Suggested uses
-              </h2>
+          <section className="mt-6 rounded-[8px] border border-sage/35 bg-sage-light/90 p-5 shadow-sm md:p-6">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-sage/35 bg-[oklch(85%_0.07_150)] text-text shadow-sm">
+                  <Megaphone className="h-5 w-5" />
+                </span>
+                <h2 className="font-display text-2xl font-bold">
+                  Suggested uses
+                </h2>
+              </div>
+              <p className="text-sm font-semibold text-text-muted">
+                Practical places this story can work.
+              </p>
             </div>
             <div className="mt-4 grid gap-3 md:grid-cols-3">
               {suggestedUses.map((item) => (
                 <div
                   key={`${item.label}-${item.suggestion}`}
-                  className="rounded-[8px] border border-border bg-surface p-4"
+                  className="rounded-[8px] border border-sage/25 bg-bg p-4 shadow-sm"
                 >
                   <p className="font-display text-xl font-bold">
                     {item.label}
@@ -211,7 +300,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
                     {item.suggestion}
                   </p>
                   {item.why_it_fits ? (
-                    <p className="mt-3 text-sm font-semibold leading-6 text-primary">
+                    <p className="mt-3 text-sm font-semibold leading-6 text-sage">
                       {item.why_it_fits}
                     </p>
                   ) : null}
@@ -221,34 +310,8 @@ export default async function ResultPage({ params }: ResultPageProps) {
           </section>
         ) : null}
 
-        {draftVariations.length ? (
-          <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
-            <div className="flex items-center gap-3">
-              <FileText className="h-5 w-5 text-primary" />
-              <h2 className="font-display text-2xl font-bold">
-                Draft variations
-              </h2>
-            </div>
-            <div className="mt-4 space-y-3">
-              {draftVariations.map((item) => (
-                <div
-                  key={`${item.label}-${item.draft}`}
-                  className="rounded-[8px] border border-border bg-surface p-5"
-                >
-                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">
-                    {item.label}
-                  </p>
-                  <p className="mt-3 whitespace-pre-line text-lg leading-8">
-                    {item.draft}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
         {missingContext.length ? (
-          <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
+          <section className="mt-6 rounded-[8px] border border-gold-callout-border/45 bg-gold-callout/75 p-5 shadow-sm md:p-6">
             <div className="flex items-center gap-3">
               <AlertCircle className="h-5 w-5 text-primary" />
               <h2 className="font-display text-2xl font-bold">
@@ -259,7 +322,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
               {missingContext.map((item) => (
                 <p
                   key={`${item.question_id}-${item.note}`}
-                  className="rounded-[8px] border border-border bg-surface p-4 leading-7 text-text-muted"
+                  className="rounded-[8px] border border-gold-callout-border/35 bg-bg/80 p-4 leading-7 text-text-muted"
                 >
                   {item.note}
                 </p>
@@ -268,12 +331,19 @@ export default async function ResultPage({ params }: ResultPageProps) {
           </section>
         ) : null}
 
-        <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
-          <div className="flex items-center gap-3">
-            <MessageSquare className="h-5 w-5 text-primary" />
-            <h2 className="font-display text-2xl font-bold">
-              Full transcript
-            </h2>
+        <section className="mt-6 rounded-[8px] border border-border bg-surface/80 p-5 shadow-sm md:p-6">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-bg text-primary shadow-sm">
+                <MessageSquare className="h-5 w-5" />
+              </span>
+              <h2 className="font-display text-2xl font-bold">
+                Full transcript
+              </h2>
+            </div>
+            <p className="text-sm font-semibold text-text-muted">
+              The source record stays intact.
+            </p>
           </div>
           <div className="mt-4 space-y-3">
             {messages.map((message) => (
