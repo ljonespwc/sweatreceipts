@@ -23,30 +23,36 @@ export default async function NewRequestPage() {
   if (!coach) redirect("/coach/login");
 
   return (
-    <main className="mesh-blue min-h-screen bg-bg px-6 py-10">
-      <div className="mx-auto max-w-4xl">
+    <main className="mesh-blue min-h-screen bg-bg px-4 py-8 sm:px-6 sm:py-10">
+      <div className="mx-auto max-w-5xl">
         <Link
           href="/coach"
-          className="inline-flex items-center gap-2 rounded-full bg-bg/80 px-4 py-2 text-sm font-semibold text-text transition-colors hover:bg-white"
+          className="inline-flex items-center gap-2 rounded-full bg-bg/85 px-4 py-2 text-sm font-semibold text-text shadow-sm transition-colors hover:bg-white"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Coach Home
         </Link>
-        <div className="mt-6 rounded-[8px] border border-border bg-bg p-6 md:p-8">
-          <h1 className="font-display text-4xl font-bold text-text">
-            Capture the win while it&apos;s still fresh 🎉
-          </h1>
-          <p className="mt-3 max-w-2xl text-text-muted">
-            Choose the kind of proof you need, pick a few questions, and send your client one simple link.
-          </p>
-        </div>
+        <div className="mt-6 overflow-hidden rounded-[8px] border border-border bg-bg shadow-[0_24px_80px_rgba(32,24,23,0.10)]">
+          <header className="bg-bg px-5 pt-6 sm:px-7 md:px-8 md:pt-8">
+            <p className="font-hand text-3xl font-bold leading-none text-primary">
+              SweatReceipts Ask
+            </p>
+            <h1 className="mt-3 max-w-4xl font-display text-4xl font-bold leading-tight text-text">
+              Capture the win while it&apos;s still fresh 🎉
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-text-muted">
+              Choose the kind of proof you need, pick a few questions, and send your
+              client one simple link.
+            </p>
+          </header>
 
-        <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 md:p-6">
-          <RequestForm
-            defaultCoachName={coach.name || ""}
-            defaultBusinessName={coach.business_name || ""}
-          />
-        </section>
+          <section className="bg-bg px-5 py-6 sm:px-7 md:px-8 md:py-8">
+            <RequestForm
+              defaultCoachName={coach.name || ""}
+              defaultBusinessName={coach.business_name || ""}
+            />
+          </section>
+        </div>
       </div>
     </main>
   );
