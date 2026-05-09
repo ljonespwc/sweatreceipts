@@ -7,6 +7,7 @@ import {
   getAcceptedCoachForUser,
   getAuthenticatedUser,
 } from "@/lib/sweatreceipts-ask/coach-access";
+import { getProofJob } from "@/lib/sweatreceipts-ask/questions";
 
 export const metadata: Metadata = {
   title: "Coach | SweatReceipts",
@@ -30,6 +31,10 @@ function formatCompletion(completedAt: string | null) {
     day: "numeric",
     year: "numeric",
   }).format(new Date(completedAt));
+}
+
+function formatStoryAngle(proofJob: string) {
+  return getProofJob(proofJob)?.label || proofJob;
 }
 
 export default async function CoachPage() {
@@ -69,7 +74,7 @@ export default async function CoachPage() {
             className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-white transition-colors hover:bg-primary-hover"
           >
             <Plus className="h-4 w-4" />
-            New client link
+            New Client Request
           </Link>
         </div>
 
@@ -83,7 +88,7 @@ export default async function CoachPage() {
                 <thead className="bg-surface text-text-muted">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Client</th>
-                    <th className="px-4 py-3 font-semibold">Proof job</th>
+                    <th className="px-4 py-3 font-semibold">Story angle</th>
                     <th className="px-4 py-3 font-semibold">Completed</th>
                     <th className="px-4 py-3 font-semibold">Result</th>
                   </tr>
@@ -95,7 +100,7 @@ export default async function CoachPage() {
                         {request.client_first_name}
                       </td>
                       <td className="px-4 py-3 text-text-muted">
-                        {request.proof_job}
+                        {formatStoryAngle(request.proof_job)}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 text-text-muted">
                         {formatCompletion(request.completed_at)}
@@ -106,7 +111,7 @@ export default async function CoachPage() {
                             href={`/results/${request.result_token}`}
                             className="font-semibold text-primary hover:text-primary-hover"
                           >
-                            View result
+                            View
                           </Link>
                         ) : (
                           request.result_or_win

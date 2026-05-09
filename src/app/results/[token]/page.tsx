@@ -10,6 +10,7 @@ import {
   Quote,
   Sparkles,
 } from "lucide-react";
+import ResultAssetPreviewGallery from "@/components/sweatreceipts-ask/result-asset-preview-gallery";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import type { ClientInterviewMessage } from "@/lib/sweatreceipts-ask/interview";
 import type { TestimonialResultDraft } from "@/lib/sweatreceipts-ask/results";
@@ -49,9 +50,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
   const supabase = createServiceRoleClient();
   const { data: request } = await supabase
     .from("testimonial_requests")
-    .select(
-      "id, client_first_name, result_or_win, completed_at"
-    )
+    .select("id, client_first_name, result_or_win, completed_at")
     .eq("result_token", token)
     .maybeSingle();
 
@@ -98,25 +97,18 @@ export default async function ResultPage({ params }: ResultPageProps) {
         {
           label: "Client win",
           value: resultRow.proof_summary.client_win,
-          classes:
-            "border-[oklch(75%_0.12_80)] bg-[oklch(96%_0.035_82)]",
         },
         {
           label: "Why it feels believable",
           value: resultRow.proof_summary.why_believable,
-          classes:
-            "border-[oklch(75%_0.1_230)] bg-[oklch(94%_0.035_230)]",
         },
         {
           label: "Most useful detail",
           value: resultRow.proof_summary.most_useful_detail,
-          classes:
-            "border-[oklch(75%_0.1_150)] bg-[oklch(95%_0.035_150)]",
         },
         {
           label: "Best marketing angle",
           value: resultRow.proof_summary.best_marketing_angle,
-          classes: "border-primary/35 bg-primary-light/55",
         },
       ].filter((item) => Boolean(item.value))
     : [];
@@ -132,7 +124,6 @@ export default async function ResultPage({ params }: ResultPageProps) {
           },
         ]
       : [];
-
   return (
     <main className="mesh-blue min-h-screen bg-bg px-4 py-8 text-text sm:px-6 sm:py-10">
       <div className="mx-auto max-w-5xl">
@@ -157,10 +148,10 @@ export default async function ResultPage({ params }: ResultPageProps) {
         </section>
 
         {proofSummaryItems.length ? (
-          <section className="mt-6 rounded-[8px] border border-[oklch(86%_0.08_95)] bg-[oklch(98%_0.035_95)] p-5 shadow-sm md:p-6">
+          <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[oklch(82%_0.09_95)] bg-[oklch(92%_0.08_95)] text-text shadow-sm">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[oklch(82%_0.09_95)] bg-[oklch(96%_0.035_82)] text-text shadow-sm">
                   <Sparkles className="h-5 w-5" />
                 </span>
                 <h2 className="font-display text-2xl font-bold">
@@ -175,9 +166,9 @@ export default async function ResultPage({ params }: ResultPageProps) {
               {proofSummaryItems.map((item) => (
                 <div
                   key={item.label}
-                  className={`rounded-[8px] border p-4 shadow-sm ${item.classes}`}
+                  className="rounded-[8px] border border-border bg-surface/70 p-4 shadow-sm"
                 >
-                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-text">
                     {item.label}
                   </p>
                   <p className="mt-2 leading-7 text-text-muted">{item.value}</p>
@@ -195,7 +186,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
                   <FileText className="h-5 w-5" />
                 </span>
                 <h2 className="font-display text-2xl font-bold">
-                  Draft variations
+                  Ready-to-use testimonial drafts
                 </h2>
               </div>
               <p className="text-sm font-semibold text-text-muted">
@@ -234,44 +225,6 @@ export default async function ResultPage({ params }: ResultPageProps) {
           </section>
         ) : null}
 
-        {bestUsableLines.length ? (
-          <section className="glow-coral mt-6 rounded-[8px] border border-border-dark bg-bg-dark p-5 text-text-on-dark shadow-[0_24px_80px_rgba(32,24,23,0.18)] md:p-6">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-primary-light">
-                  <Quote className="h-5 w-5" />
-                </span>
-                <h2 className="font-display text-2xl font-bold">
-                  Best usable lines
-                </h2>
-              </div>
-              <p className="text-sm font-semibold text-text-muted-on-dark">
-                Client language worth saving.
-              </p>
-            </div>
-            <div className="mt-4 grid gap-3 md:grid-cols-2">
-              {bestUsableLines.map((item) => (
-                <div
-                  key={`${item.label}-${item.quote}`}
-                  className="rounded-[8px] border border-white/10 bg-white/[0.06] p-4 shadow-sm"
-                >
-                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[oklch(87%_0.09_85)]">
-                    {item.label}
-                  </p>
-                  <blockquote className="mt-2 text-lg font-semibold leading-8">
-                    &ldquo;{item.quote}&rdquo;
-                  </blockquote>
-                  {item.why_it_works ? (
-                    <p className="mt-3 leading-7 text-text-muted-on-dark">
-                      {item.why_it_works}
-                    </p>
-                  ) : null}
-                </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
         {suggestedUses.length ? (
           <section className="mt-6 rounded-[8px] border border-sage/35 bg-sage-light/90 p-5 shadow-sm md:p-6">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -302,6 +255,68 @@ export default async function ResultPage({ params }: ResultPageProps) {
                   {item.why_it_fits ? (
                     <p className="mt-3 text-sm font-semibold leading-6 text-sage">
                       {item.why_it_fits}
+                    </p>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/25 bg-primary-light text-primary shadow-sm">
+                <Sparkles className="h-5 w-5" />
+              </span>
+              <h2 className="font-display text-2xl font-bold">
+                See what this story can become
+              </h2>
+            </div>
+            <p className="text-sm font-semibold text-text-muted">
+              A mini preview of the SweatReceipts asset system.
+            </p>
+          </div>
+          <p className="mt-3 max-w-2xl leading-7 text-text-muted">
+            This page gives you the words first. The same client story can also
+            become polished assets for social posts, result pages, case studies,
+            and proof sections on your site.
+          </p>
+          <div className="mt-5">
+            <ResultAssetPreviewGallery />
+          </div>
+        </section>
+
+        {bestUsableLines.length ? (
+          <section className="glow-coral mt-6 rounded-[8px] border border-border-dark bg-bg-dark p-5 text-text-on-dark shadow-[0_24px_80px_rgba(32,24,23,0.18)] md:p-6">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-primary-light">
+                  <Quote className="h-5 w-5" />
+                </span>
+                <h2 className="font-display text-2xl font-bold">
+                  Strong client quotes
+                </h2>
+              </div>
+              <p className="text-sm font-semibold text-text-muted-on-dark">
+                Client language worth saving.
+              </p>
+            </div>
+            <div className="mt-4 grid gap-3 md:grid-cols-2">
+              {bestUsableLines.map((item) => (
+                <div
+                  key={`${item.label}-${item.quote}`}
+                  className="rounded-[8px] border border-white/10 bg-white/[0.06] p-4 shadow-sm"
+                >
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[oklch(87%_0.09_85)]">
+                    {item.label}
+                  </p>
+                  <blockquote className="mt-2 text-lg font-semibold leading-8">
+                    &ldquo;{item.quote}&rdquo;
+                  </blockquote>
+                  {item.why_it_works ? (
+                    <p className="mt-3 leading-7 text-text-muted-on-dark">
+                      {item.why_it_works}
                     </p>
                   ) : null}
                 </div>
