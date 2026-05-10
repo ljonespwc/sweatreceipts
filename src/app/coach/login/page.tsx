@@ -14,9 +14,48 @@ export const metadata: Metadata = {
   title: "Coach Login | SweatReceipts",
 };
 
-export default async function CoachLoginPage() {
+type CoachLoginPageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+function getStatusMessage(params: Record<string, string | string[] | undefined>) {
+  if (params.sent === "1") {
+    return {
+      message:
+        "Check your email for a secure sign-in link. It may take a minute to arrive.",
+      error: "",
+    };
+  }
+
+  if (params.error === "invalid-email") {
+    return { message: "", error: "Enter a valid email address." };
+  }
+
+  if (params.error === "not-accepted") {
+    return {
+      message: "",
+      error: "That email has not been approved for coach access yet.",
+    };
+  }
+
+  if (params.error === "access-check-failed") {
+    return { message: "", error: "Could not check coach access." };
+  }
+
+  if (params.error === "send-failed") {
+    return { message: "", error: "Could not send the sign-in link." };
+  }
+
+  return { message: "", error: "" };
+}
+
+export default async function CoachLoginPage({
+  searchParams,
+}: CoachLoginPageProps) {
   const supabase = await createClient();
   const user = await getAuthenticatedUser(supabase);
+  const params = await searchParams;
+  const status = getStatusMessage(params);
 
   if (user && (await getAcceptedCoachForUser(supabase, user))) {
     redirect("/coach");
@@ -38,13 +77,17 @@ export default async function CoachLoginPage() {
           />
         </Link>
         <h1 className="mt-8 font-display text-3xl font-bold text-text">
-          Coach access
+          Access your coach workspace
         </h1>
         <p className="mt-2 text-text-muted">
-          Enter the email Lance accepted for the First 100.
+          Use the email you signed up with and we&apos;ll send you a secure
+          sign-in link.
         </p>
         <div className="mt-7">
-          <CoachMagicLinkForm />
+          <CoachMagicLinkForm
+            initialMessage={status.message}
+            initialError={status.error}
+          />
         </div>
       </section>
     </main>

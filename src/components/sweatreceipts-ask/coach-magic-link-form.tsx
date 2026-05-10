@@ -3,16 +3,32 @@
 import { useState, type FormEvent } from "react";
 import { Mail } from "lucide-react";
 
-export default function CoachMagicLinkForm() {
+function isEmail(value: string) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+}
+
+export default function CoachMagicLinkForm({
+  initialMessage = "",
+  initialError = "",
+}: {
+  initialMessage?: string;
+  initialError?: string;
+}) {
   const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
+  const [message, setMessage] = useState(initialMessage);
+  const [error, setError] = useState(initialError);
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
     setMessage("");
+
+    if (!isEmail(email)) {
+      setError("Enter a valid email address.");
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -28,7 +44,10 @@ export default function CoachMagicLinkForm() {
         return;
       }
 
-      setMessage(data.message || "Check your email for a sign-in link.");
+      setMessage(
+        data.message ||
+          "Check your email for a secure sign-in link. It may take a minute to arrive."
+      );
     } catch {
       setError("Could not send the sign-in link.");
     } finally {
@@ -37,13 +56,20 @@ export default function CoachMagicLinkForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form
+      action="/api/coach/magic-link"
+      method="post"
+      onSubmit={handleSubmit}
+      className="space-y-5"
+      noValidate
+    >
       <div>
         <label htmlFor="coach-email" className="block text-sm font-semibold text-text">
           Email
         </label>
         <input
           id="coach-email"
+          name="email"
           type="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
