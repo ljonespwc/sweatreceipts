@@ -80,6 +80,7 @@ export default function RequestForm({
     activeProofJob.suggestedQuestions.map((question) => question.id)
   );
   const [createdRequest, setCreatedRequest] = useState<CreatedRequest | null>(null);
+  const [requestChangedAfterCreate, setRequestChangedAfterCreate] = useState(false);
   const [copied, setCopied] = useState(false);
   const [selectedMessageId, setSelectedMessageId] = useState("fresh-win");
   const [copiedMessageId, setCopiedMessageId] = useState("");
@@ -109,13 +110,25 @@ export default function RequestForm({
   const selectedMessage =
     sendMessageOptions.find((option) => option.id === selectedMessageId) ||
     sendMessageOptions[0];
+  const clientQuestionLabel = clientFirstName.trim() || "the client";
+  const clientInterviewLabel = clientFirstName.trim()
+    ? `${clientFirstName.trim()}'s interview`
+    : "the client interview";
+
+  function clearCreatedRequestForChange() {
+    setCreatedRequest((current) => {
+      if (current) setRequestChangedAfterCreate(true);
+      return null;
+    });
+    setCopied(false);
+    setError("");
+  }
 
   function changeProofJob(nextProofJobId: ProofJobId) {
     const nextProofJob = proofJobs.find((proofJob) => proofJob.id === nextProofJobId) || proofJobs[0];
     setProofJobId(nextProofJob.id);
     setSelectedQuestionIds(nextProofJob.suggestedQuestions.map((question) => question.id));
-    setCreatedRequest(null);
-    setError("");
+    clearCreatedRequestForChange();
   }
 
   function toggleQuestion(questionId: string) {
@@ -124,8 +137,7 @@ export default function RequestForm({
         ? current.filter((id) => id !== questionId)
         : [...current, questionId]
     );
-    setCreatedRequest(null);
-    setError("");
+    clearCreatedRequestForChange();
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -133,6 +145,7 @@ export default function RequestForm({
     setError("");
     setCreatedRequest(null);
     setCopied(false);
+    setRequestChangedAfterCreate(false);
     setLoading(true);
 
     try {
@@ -158,6 +171,7 @@ export default function RequestForm({
 
       setCreatedRequest({ clientUrl: data.clientUrl });
       setSelectedMessageId("fresh-win");
+      setRequestChangedAfterCreate(false);
     } catch {
       setError("Could not create the request.");
     } finally {
@@ -225,11 +239,15 @@ export default function RequestForm({
         <div className="space-y-5">
           <div className="grid gap-5 md:grid-cols-2">
             <label className="block">
-              <span className="text-sm font-semibold text-text">Your name</span>
+              <span className="text-sm font-semibold text-text">Your full name</span>
               <input
                 value={coachName}
-                onChange={(event) => setCoachName(event.target.value)}
+                onChange={(event) => {
+                  setCoachName(event.target.value);
+                  clearCreatedRequestForChange();
+                }}
                 className="mt-2 w-full rounded-[8px] border border-border bg-bg px-4 py-3 text-text outline-none transition-shadow focus:ring-2 focus:ring-primary/30"
+                placeholder="So your client knows it's you."
                 required
               />
             </label>
@@ -238,17 +256,23 @@ export default function RequestForm({
               <span className="text-sm font-semibold text-text">Business name (optional)</span>
               <input
                 value={coachBusinessName}
-                onChange={(event) => setCoachBusinessName(event.target.value)}
+                onChange={(event) => {
+                  setCoachBusinessName(event.target.value);
+                  clearCreatedRequestForChange();
+                }}
                 className="mt-2 w-full rounded-[8px] border border-border bg-bg px-4 py-3 text-text outline-none transition-shadow focus:ring-2 focus:ring-primary/30"
               />
             </label>
           </div>
 
           <label className="block">
-            <span className="text-sm font-semibold text-text">Client first name</span>
+            <span className="text-sm font-semibold text-text">Your client&apos;s first name</span>
             <input
               value={clientFirstName}
-              onChange={(event) => setClientFirstName(event.target.value)}
+              onChange={(event) => {
+                setClientFirstName(event.target.value);
+                clearCreatedRequestForChange();
+              }}
               className="mt-2 w-full rounded-[8px] border border-border bg-bg px-4 py-3 text-text outline-none transition-shadow focus:ring-2 focus:ring-primary/30"
               required
             />
@@ -262,7 +286,10 @@ export default function RequestForm({
             </span>
             <textarea
               value={resultOrWin}
-              onChange={(event) => setResultOrWin(event.target.value)}
+              onChange={(event) => {
+                setResultOrWin(event.target.value);
+                clearCreatedRequestForChange();
+              }}
               className="mt-2 min-h-28 w-full rounded-[8px] border border-border bg-bg px-4 py-3 text-text outline-none transition-shadow focus:ring-2 focus:ring-primary/30"
               placeholder="Morgan hit a 100-pound deadlift for the first time after months of consistent training."
               required
@@ -280,16 +307,16 @@ export default function RequestForm({
             Choose the story angle
           </h2>
           <p className="mt-2 text-sm leading-6 text-text-muted">
-            Pick the kind of proof this client win should create.
+            Choose the angle that best matches this client&apos;s story.
           </p>
         </div>
 
         <fieldset>
           <legend className="text-sm font-semibold text-text">
-            What should this client story help prove?
+            What kind of client story are you trying to capture?
           </legend>
           <p className="mt-1 text-sm leading-6 text-text-muted">
-            Pick the angle that will make this win useful when you share it later.
+            The questions will adapt from there.
           </p>
           <div className="mt-4 grid gap-3 md:grid-cols-2">
             {proofJobs.map((proofJob) => {
@@ -352,10 +379,10 @@ export default function RequestForm({
         <div className="space-y-6">
           <fieldset>
             <legend className="text-sm font-semibold text-text">
-              Questions to ask the client
+              Questions to ask {clientQuestionLabel}
             </legend>
             <p className="mt-1 text-sm leading-6 text-text-muted">
-              The coach&apos;s AI assistant will use these prompts in the client interview.
+              Your AI assistant will use these prompts in {clientInterviewLabel}.
             </p>
             <div className="mt-4 space-y-3">
               {activeProofJob.suggestedQuestions.map((question) => {
@@ -410,7 +437,10 @@ export default function RequestForm({
             </span>
             <textarea
               value={introNote}
-              onChange={(event) => setIntroNote(event.target.value)}
+              onChange={(event) => {
+                setIntroNote(event.target.value);
+                clearCreatedRequestForChange();
+              }}
               className="mt-2 min-h-24 w-full rounded-[8px] border border-border bg-bg px-4 py-3 text-text outline-none transition-shadow focus:ring-2 focus:ring-primary/30"
               placeholder="This was such a big milestone. I’d love to capture what changed while it’s still fresh. Just answer like you’re texting me."
             />
@@ -534,6 +564,11 @@ export default function RequestForm({
 
       {!createdRequest ? (
         <div className="px-4 pb-2 text-center">
+          {requestChangedAfterCreate ? (
+            <p className="mx-auto mb-4 max-w-md rounded-[8px] border border-gold-callout-border/30 bg-gold-callout/60 px-4 py-3 text-sm font-medium leading-6 text-text-muted">
+              You changed the request. Create a new secure link when you&apos;re ready.
+            </p>
+          ) : null}
           <button
             type="submit"
             disabled={loading}

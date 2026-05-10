@@ -16,18 +16,18 @@ export type ProofJob = {
 export const proofJobs: ProofJob[] = [
   {
     id: "fresh-win",
-    label: "Fresh client win",
-    description: "Capture what just happened while the details are still easy to remember.",
+    label: "A fresh win",
+    description: "Something good just happened and you want to capture it while it's fresh.",
     suggestedQuestions: [
       {
         id: "fresh-win-what-happened",
-        text: "What happened that made this feel like a win?",
-        purpose: "Names the fresh client result in their own words.",
+        text: "What happened that made this feel like such a big win for you?",
+        purpose: "Gets the client to name the win in their own words.",
       },
       {
         id: "fresh-win-now-possible",
-        text: "What can you do now that you couldn't do 90 days ago?",
-        purpose: "Turns the win into a concrete before-and-after change.",
+        text: "What can you do now that you couldn't do before?",
+        purpose: "Turns the win into a clear before-and-after change.",
       },
       {
         id: "fresh-win-specific-details",
@@ -36,61 +36,61 @@ export const proofJobs: ProofJob[] = [
       },
       {
         id: "fresh-win-real-life",
-        text: "Where did you notice this outside the gym or program?",
+        text: "Where have you noticed this showing up outside the gym or program?",
         purpose: "Connects the result to real life.",
       },
     ],
   },
   {
     id: "transformation",
-    label: "Full transformation story",
-    description: "Show the before, the change, and why the result mattered.",
+    label: "A bigger transformation",
+    description: "The client has changed meaningfully over time and there's a clear before and after.",
     suggestedQuestions: [
       {
         id: "transformation-before",
-        text: "What were you struggling with before we started working together?",
-        purpose: "Captures the before state a future client can recognize.",
+        text: "Before we started working together, what felt hardest or most frustrating?",
+        purpose: "Captures the before state in language a future client can recognize.",
       },
       {
         id: "transformation-hesitation",
-        text: "What almost stopped you from signing up?",
-        purpose: "Surfaces the decision barrier before the client started.",
+        text: "What almost stopped you from getting started?",
+        purpose: "Surfaces the hesitation before the client took action.",
       },
       {
         id: "transformation-now-possible",
-        text: "What can you do now that you couldn't do 90 days ago?",
-        purpose: "Shows the client transformation as a lived outcome.",
+        text: "What can you do now that you couldn't do before?",
+        purpose: "Shows the transformation as a lived outcome.",
       },
       {
         id: "transformation-feels-different",
-        text: "How does this feel different from where you started?",
-        purpose: "Captures the emotional payoff without forcing polished copy.",
+        text: "How does life or training feel different now than when you started?",
+        purpose: "Captures the emotional payoff in plain language.",
       },
     ],
   },
   {
     id: "hesitation",
-    label: "Hesitation or objection",
-    description: "Help a future client see how someone with the same worry moved forward.",
+    label: "A common hesitation",
+    description: "The client had a doubt, fear, or objection that future clients may also have.",
     suggestedQuestions: [
       {
         id: "hesitation-almost-stopped",
-        text: "What almost stopped you from signing up?",
-        purpose: "Names the objection that almost prevented action.",
+        text: "What almost stopped you from getting started?",
+        purpose: "Names the worry or objection that almost prevented action.",
       },
       {
         id: "hesitation-tried-before",
-        text: "What had you tried before this, and why didn't it stick?",
+        text: "What had you tried before, and why didn't it stick?",
         purpose: "Shows why this attempt was different from past failures.",
       },
       {
         id: "hesitation-believed-before",
-        text: "What did you believe about yourself before you started?",
-        purpose: "Finds the self-doubt or identity barrier beneath the objection.",
+        text: "Before you started, what were you worried might be true for you?",
+        purpose: "Finds the self-doubt beneath the objection without making it feel heavy.",
       },
       {
         id: "hesitation-same-worry",
-        text: "What would you tell someone with the same worry?",
+        text: "What would you tell someone who has that same worry?",
         purpose: "Creates natural recommendation language for a similar prospect.",
       },
     ],
@@ -98,26 +98,26 @@ export const proofJobs: ProofJob[] = [
   {
     id: "process-belief",
     label: "Why the process worked",
-    description: "Show that your coaching felt doable, personal, and realistic week to week.",
+    description: "The client's result came from your process, support, or way of coaching.",
     suggestedQuestions: [
       {
         id: "process-belief-surprised",
         text: "What surprised you most about the process?",
-        purpose: "Reveals what made the coaching different from expectations.",
+        purpose: "Reveals what made the coaching different from what the client expected.",
       },
       {
         id: "process-belief-easier",
-        text: "What made the plan easier to follow?",
+        text: "What made the plan feel easier to follow than you expected?",
         purpose: "Makes the process feel practical and believable.",
       },
       {
         id: "process-belief-supported",
-        text: "When did you feel supported during the process?",
+        text: "Was there a moment when you felt especially supported?",
         purpose: "Captures a concrete moment of coaching support.",
       },
       {
         id: "process-belief-weekly-routine",
-        text: "What changed in your weekly routine?",
+        text: "What changed in your week-to-week routine?",
         purpose: "Shows the practical behavior change behind the result.",
       },
     ],
