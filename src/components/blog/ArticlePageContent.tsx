@@ -1,7 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
-
+import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import type { ArticleWithLikes } from "@/types/blog";
 import { formatReadingTime } from "@/lib/blog/reading-time";
 import LikeButton from "@/components/blog/LikeButton";
@@ -36,10 +35,10 @@ export default function ArticlePageContent({
             <div className="mx-auto max-w-4xl px-6 pb-8 pt-20 sm:pb-10 sm:pt-24">
               <Link
                 href="/articles"
-                className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-hover"
+                className="mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-bg/90 px-4 py-2 text-sm font-semibold text-text shadow-sm transition-colors hover:border-primary/35 hover:bg-white"
               >
-                <ChevronLeft className="h-4 w-4" />
-                Back to All Must Reads
+                <ArrowLeft className="h-4 w-4" />
+                Back to all Must Reads
               </Link>
 
               <header>
@@ -66,11 +65,15 @@ export default function ArticlePageContent({
               </header>
 
               {article.featured_image_url ? (
-                <img
-                  src={article.featured_image_url}
-                  alt={article.title}
-                  className="mt-10 w-full rounded-[8px] border border-border shadow-sm"
-                />
+                <div className="relative mt-10 aspect-[1200/630] overflow-hidden rounded-[8px] border border-border shadow-sm">
+                  <Image
+                    src={article.featured_image_url}
+                    alt={article.title}
+                    fill
+                    sizes="(min-width: 1024px) 896px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
               ) : null}
             </div>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-bg to-transparent" />

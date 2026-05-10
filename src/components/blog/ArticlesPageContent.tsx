@@ -22,10 +22,10 @@ export default function ArticlesPageContent({
           <div className="relative mx-auto max-w-5xl">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-full bg-bg/80 px-4 py-2 text-sm font-semibold text-text transition-colors hover:bg-white"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-bg/90 px-4 py-2 text-sm font-semibold text-text shadow-sm transition-colors hover:border-primary/35 hover:bg-white"
             >
               <ArrowLeft className="h-4 w-4" />
-              Back to SweatReceipts
+              Back to SweatReceipts home
             </Link>
 
             <div className="mx-auto mt-12 max-w-4xl text-center sm:mt-14">

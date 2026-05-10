@@ -1,5 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
-
+import Image from "next/image";
 import Link from "next/link";
 import { Heart } from "lucide-react";
 import type { ArticleWithLikes } from "@/types/blog";
@@ -21,10 +20,12 @@ export default function ArticleCard({ article }: { article: ArticleWithLikes }) 
       className="group flex h-full flex-col overflow-hidden rounded-[8px] border border-border bg-bg shadow-sm transition-all hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl"
     >
       {article.featured_image_url ? (
-        <div className="aspect-[1200/630] overflow-hidden bg-surface">
-          <img
+        <div className="relative aspect-[1200/630] overflow-hidden bg-surface">
+          <Image
             src={article.featured_image_url}
             alt={article.title}
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>
