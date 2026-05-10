@@ -90,9 +90,9 @@ const testimonialPainPoints = [
 
 function ResultsPayoffPreview() {
   return (
-    <div className="relative mx-auto w-full max-w-[540px]">
-      <div className="absolute -right-3 top-8 h-[90%] w-[82%] rotate-3 rounded-[8px] bg-sage/18" />
-      <div className="absolute -right-6 top-16 h-[78%] w-[76%] rotate-6 rounded-[8px] bg-gold-callout/75" />
+    <div className="relative mx-auto w-full max-w-[540px] px-5 sm:px-0">
+      <div className="absolute right-7 top-8 h-[90%] w-[76%] rotate-3 rounded-[8px] bg-sage/18 sm:-right-3 sm:w-[82%]" />
+      <div className="absolute right-6 top-16 h-[78%] w-[70%] rotate-6 rounded-[8px] bg-gold-callout/75 sm:-right-6 sm:w-[76%]" />
 
       <div className="relative overflow-hidden rounded-[8px] border border-border bg-bg shadow-[0_26px_80px_rgba(32,24,23,0.18)]">
         <div className="border-b border-border bg-bg-dark px-5 py-5 text-text-on-dark">
@@ -186,9 +186,9 @@ function ClientRequestPreview() {
   ];
 
   return (
-    <div className="relative mx-auto w-full max-w-[540px]">
-      <div className="absolute -right-3 top-8 h-[90%] w-[82%] rotate-3 rounded-[8px] bg-sage/18" />
-      <div className="absolute -right-6 top-16 h-[78%] w-[76%] rotate-6 rounded-[8px] bg-primary/14" />
+    <div className="relative mx-auto w-full max-w-[540px] px-5 sm:px-0">
+      <div className="absolute right-7 top-8 h-[90%] w-[76%] rotate-3 rounded-[8px] bg-sage/18 sm:-right-3 sm:w-[82%]" />
+      <div className="absolute right-6 top-16 h-[78%] w-[70%] rotate-6 rounded-[8px] bg-primary/14 sm:-right-6 sm:w-[76%]" />
 
       <div className="relative overflow-hidden rounded-[8px] border border-border bg-bg shadow-[0_26px_80px_rgba(32,24,23,0.18)]">
         <div className="border-b border-border bg-bg-dark px-5 py-5 text-text-on-dark">
@@ -261,7 +261,7 @@ function ClientRequestPreview() {
 
 export default function First100Page() {
   return (
-    <main className="min-h-screen bg-bg text-text">
+    <main className="min-h-screen overflow-x-hidden bg-bg text-text">
       <section className="relative overflow-hidden bg-bg mesh-blue px-6 pb-16 pt-8 lg:pb-20">
         <div className="relative z-10 mx-auto max-w-6xl">
           <Link
@@ -269,7 +269,7 @@ export default function First100Page() {
             className="inline-flex items-center gap-2 rounded-full bg-bg/80 px-4 py-2 text-sm font-semibold text-text transition-colors hover:bg-white"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to SweatReceipts
+            Back to SweatReceipts home
           </Link>
 
           <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_520px] lg:items-center">
@@ -298,7 +298,12 @@ export default function First100Page() {
               </div>
             </div>
 
-            <ClientRequestPreview />
+            <div>
+              <ClientRequestPreview />
+              <p className="mt-4 text-center text-xs font-semibold text-text-muted">
+                This is a mock-up of the actual page.
+              </p>
+            </div>
           </div>
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-bg" />
@@ -437,7 +442,12 @@ export default function First100Page() {
             </div>
           </div>
 
-          <ResultsPayoffPreview />
+          <div>
+            <ResultsPayoffPreview />
+            <p className="mt-4 text-center text-xs font-semibold text-text-muted">
+              This is a mock-up of the actual page.
+            </p>
+          </div>
         </div>
       </section>
 
