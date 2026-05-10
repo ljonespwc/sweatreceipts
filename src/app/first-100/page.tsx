@@ -178,6 +178,87 @@ function ResultsPayoffPreview() {
   );
 }
 
+function ClientRequestPreview() {
+  const questions = [
+    "What made this feel like such a big win for you?",
+    "What can you do now that you couldn't do before?",
+    "Where have you noticed this showing up outside the gym?",
+  ];
+
+  return (
+    <div className="relative mx-auto w-full max-w-[540px]">
+      <div className="absolute -right-3 top-8 h-[90%] w-[82%] rotate-3 rounded-[8px] bg-sage/18" />
+      <div className="absolute -right-6 top-16 h-[78%] w-[76%] rotate-6 rounded-[8px] bg-primary/14" />
+
+      <div className="relative overflow-hidden rounded-[8px] border border-border bg-bg shadow-[0_26px_80px_rgba(32,24,23,0.18)]">
+        <div className="border-b border-border bg-bg-dark px-5 py-5 text-text-on-dark">
+          <p className="font-hand text-3xl font-bold leading-none text-primary-light">
+            SweatReceipts Ask
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-bold leading-tight">
+            Create the client request
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-text-muted-on-dark">
+            Pick the angle, choose the prompts, and send one secure link.
+          </p>
+        </div>
+
+        <div className="space-y-4 p-5">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-[8px] border border-border bg-surface p-4">
+              <p className="text-xs font-bold uppercase text-primary">
+                Client
+              </p>
+              <p className="mt-2 font-display text-2xl font-bold text-text">
+                Tina
+              </p>
+            </div>
+            <div className="rounded-[8px] border border-sage/35 bg-sage-light p-4">
+              <p className="text-xs font-bold uppercase text-[oklch(42%_0.12_150)]">
+                Story angle
+              </p>
+              <p className="mt-2 font-display text-2xl font-bold text-text">
+                A fresh win
+              </p>
+            </div>
+          </div>
+
+          <div className="rounded-[8px] border border-border bg-surface p-4">
+            <p className="text-xs font-bold uppercase text-primary">
+              Result or win
+            </p>
+            <p className="mt-2 text-base font-semibold leading-7 text-text">
+              Tina finished her first steady 10K after months of stop-start
+              training.
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-sm font-bold text-text">
+              Questions to ask Tina
+            </p>
+            {questions.map((question) => (
+              <div
+                key={question}
+                className="flex items-start gap-3 rounded-[8px] border border-sage/35 bg-sage-light p-3"
+              >
+                <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-sage" />
+                <p className="text-sm font-semibold leading-5 text-text">
+                  {question}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-[8px] bg-primary px-4 py-3 text-center text-sm font-bold text-white shadow-sm">
+            Create secure client link
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function First100Page() {
   return (
     <main className="min-h-screen bg-bg text-text">
@@ -217,7 +298,7 @@ export default function First100Page() {
               </div>
             </div>
 
-            <ResultsPayoffPreview />
+            <ClientRequestPreview />
           </div>
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-bg" />
@@ -365,17 +446,17 @@ export default function First100Page() {
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
               <p className="font-display text-[clamp(2rem,5vw,3.6rem)] font-black leading-tight text-text">
-                This is for coaches with a real result worth turning into proof.
+                Bring the win. SweatReceipts Ask will deliver a compelling story.
               </p>
               <p className="mt-5 text-lg leading-relaxed text-text-muted">
-                Maybe it is a new PR, a weight change, a consistency streak, a
+                Maybe it&apos;s a new PR, a weight change, a consistency streak, a
                 pain-free workout, or a client who finally feels different in
                 their own body. If the win is real, SweatReceipts Ask helps you
                 pull out the story prospects actually trust.
               </p>
               <div className="mt-6 rounded-[8px] border border-gold-callout-border/35 bg-gold-callout/75 p-5">
                 <p className="font-display text-xl font-bold text-text">
-                  Accepted coaches get free access by email.
+                  Accepted coaches get free access.
                 </p>
                 <p className="mt-2 leading-7 text-text-muted">
                   Answer four quick questions. If it is a fit, we will follow
