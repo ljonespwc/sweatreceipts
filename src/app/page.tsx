@@ -713,13 +713,13 @@ export default function Home() {
                 we&apos;re giving 100 coaches free access to the first feature:
                 SweatReceipts Ask.
               </p>
-              <div className="mx-auto mt-8 flex max-w-lg items-center justify-center gap-5">
+              <div className="relative mx-auto mt-8 flex max-w-lg justify-center">
                 <div className="flex min-w-0 flex-col items-center gap-5">
                   <Link
                     href="/first-100"
                     className="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3 text-base font-semibold text-white transition-all hover:bg-primary-hover active:scale-[0.98]"
                   >
-                    Join the First 100 Coaches
+                    Get free access to a better way to ask
                   </Link>
                   <button
                     type="button"
@@ -729,7 +729,7 @@ export default function Home() {
                     (Where we stand on AI in coaching →)
                   </button>
                 </div>
-                <div className="pointer-events-none shrink-0">
+                <div className="pointer-events-none absolute left-[calc(50%+170px)] top-1/2 hidden -translate-y-1/2 sm:block">
                   <Image src="/images/fox-cta.png" alt="" width={246} height={514} loading="eager" className="h-auto w-[72px] select-none" />
                 </div>
               </div>
