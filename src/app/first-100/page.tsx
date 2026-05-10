@@ -223,7 +223,7 @@ export default function First100Page() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-bg" />
       </section>
 
-      <section className="px-6 pb-14 pt-8 lg:pb-20 lg:pt-10">
+      <section className="px-6 pb-14 pt-10 lg:pb-20 lg:pt-14">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
@@ -263,7 +263,7 @@ export default function First100Page() {
               How SweatReceipts Ask works
             </p>
             <h2 className="mt-3 font-display text-[clamp(2.2rem,6vw,4.7rem)] font-black leading-none">
-              One client win becomes a guided proof conversation.
+              One client win becomes proof you can actually use.
             </h2>
           </div>
 
@@ -302,9 +302,10 @@ export default function First100Page() {
               Your client does not get a blank testimonial form.
             </p>
             <p className="mt-5 text-lg leading-relaxed text-text-muted">
-              The link opens a short guided chat with your AI assistant. It
-              feels more like texting than writing a polished testimonial from
-              scratch.
+              The link opens a short guided chat with your AI assistant. Your
+              client can answer like they&apos;re texting you, while the
+              assistant keeps the conversation focused on the story worth
+              capturing.
             </p>
           </div>
 
@@ -313,7 +314,7 @@ export default function First100Page() {
               {clientReassurance.map((item) => (
                 <div
                   key={item}
-                  className="flex items-start gap-3 rounded-[8px] border border-sage/25 bg-bg/70 p-4"
+                  className="flex items-start gap-3 rounded-[8px] border border-sage/25 bg-bg/70 p-4 transition-all duration-200 hover:-translate-y-1 hover:border-sage/45 hover:bg-bg hover:shadow-[0_14px_34px_rgba(32,24,23,0.10)]"
                 >
                   <CheckCircle2 className="mt-0.5 h-5 w-5 flex-none text-sage" />
                   <p className="font-semibold text-text">{item}</p>
@@ -321,8 +322,8 @@ export default function First100Page() {
               ))}
             </div>
             <p className="mt-5 text-base leading-relaxed text-text-muted">
-              The assistant can ask natural follow-ups, but it stays focused on
-              the questions you picked.
+              The assistant can ask natural follow-ups without drifting away
+              from the story you asked for.
             </p>
           </div>
         </div>
@@ -333,14 +334,15 @@ export default function First100Page() {
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <p className="font-hand text-3xl font-bold leading-none text-primary">
-              What the coach gets back
+              What you get back
             </p>
             <h2 className="mt-3 font-display text-[clamp(2.2rem,6vw,4.7rem)] font-black leading-none text-text">
               More than a nice quote.
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-text-muted">
-              The results page turns one client conversation into clearer
-              proof, stronger copy, and easier ways to share the story.
+              The results page pulls the useful parts out of the conversation:
+              what changed, why it matters, the lines worth quoting, and where
+              the story could work next.
             </p>
             <div className="mt-7 space-y-3">
               {resultPayoffBullets.map((item) => (
