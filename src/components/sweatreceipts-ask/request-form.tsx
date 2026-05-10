@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Check, Copy, Link as LinkIcon, Send } from "lucide-react";
 import ClientExperiencePreviewLink from "@/components/sweatreceipts-ask/client-experience-preview-link";
 import {
@@ -24,6 +24,20 @@ type RequestFormProps = {
   defaultCoachName: string;
   defaultBusinessName: string;
 };
+
+type RequestFormDraft = {
+  coachName: string;
+  coachBusinessName: string;
+  clientFirstName: string;
+  resultOrWin: string;
+  introNote: string;
+  proofJobId: ProofJobId;
+  selectedQuestionIds: string[];
+  createdRequest: CreatedRequest | null;
+  selectedMessageId: string;
+};
+
+const draftStorageKey = "sweatreceipts-ask-request-draft";
 
 function createSendMessageOptions({
   clientFirstName,
@@ -83,6 +97,80 @@ export default function RequestForm({
   const [copiedMessageId, setCopiedMessageId] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const loadedDraftRef = useRef(false);
+
+  useEffect(() => {
+    const savedDraft = window.sessionStorage.getItem(draftStorageKey);
+    if (!savedDraft) {
+      loadedDraftRef.current = true;
+      return;
+    }
+
+    try {
+      const draft = JSON.parse(savedDraft) as Partial<RequestFormDraft>;
+      const draftProofJobId =
+        draft.proofJobId &&
+        proofJobs.some((proofJob) => proofJob.id === draft.proofJobId)
+          ? draft.proofJobId
+          : defaultProofJobId;
+      const draftProofJob =
+        proofJobs.find((proofJob) => proofJob.id === draftProofJobId) ||
+        proofJobs[0];
+      const draftQuestionIds = Array.isArray(draft.selectedQuestionIds)
+        ? draft.selectedQuestionIds.filter((questionId) =>
+            draftProofJob.suggestedQuestions.some(
+              (question) => question.id === questionId
+            )
+          )
+        : [];
+
+      setCoachName(draft.coachName || defaultCoachName);
+      setCoachBusinessName(draft.coachBusinessName || defaultBusinessName);
+      setClientFirstName(draft.clientFirstName || "");
+      setResultOrWin(draft.resultOrWin || "");
+      setIntroNote(draft.introNote || "");
+      setProofJobId(draftProofJobId);
+      setSelectedQuestionIds(
+        draftQuestionIds.length
+          ? draftQuestionIds
+          : draftProofJob.suggestedQuestions.map((question) => question.id)
+      );
+      setCreatedRequest(draft.createdRequest?.clientUrl ? draft.createdRequest : null);
+      setSelectedMessageId(draft.selectedMessageId || "fresh-win");
+    } catch {
+      window.sessionStorage.removeItem(draftStorageKey);
+    } finally {
+      loadedDraftRef.current = true;
+    }
+  }, [defaultBusinessName, defaultCoachName]);
+
+  useEffect(() => {
+    if (!loadedDraftRef.current) return;
+
+    const draft: RequestFormDraft = {
+      coachName,
+      coachBusinessName,
+      clientFirstName,
+      resultOrWin,
+      introNote,
+      proofJobId,
+      selectedQuestionIds,
+      createdRequest,
+      selectedMessageId,
+    };
+
+    window.sessionStorage.setItem(draftStorageKey, JSON.stringify(draft));
+  }, [
+    coachName,
+    coachBusinessName,
+    clientFirstName,
+    resultOrWin,
+    introNote,
+    proofJobId,
+    selectedQuestionIds,
+    createdRequest,
+    selectedMessageId,
+  ]);
 
   const selectedCount = useMemo(
     () =>
