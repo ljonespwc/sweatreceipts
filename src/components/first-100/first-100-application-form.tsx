@@ -276,9 +276,12 @@ export default function First100ApplicationForm() {
             Sending
           </>
         ) : (
-          "Get Exclusive Access"
+          "Get free access"
         )}
       </button>
+      <p className="mt-3 text-center text-sm font-medium text-text-muted">
+        We&apos;ll follow up within 24 hours if it&apos;s a fit.
+      </p>
     </form>
   );
 }

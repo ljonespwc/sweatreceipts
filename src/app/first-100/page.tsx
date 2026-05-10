@@ -54,82 +54,123 @@ const clientReassurance = [
   "They do not need to sound polished.",
 ];
 
-const resultAssets = [
-  "A plain-English proof summary",
-  "Ready-to-use testimonial copy",
-  "Best usable lines from the conversation",
-  "Suggested places to share the story",
+const resultPayoffBullets = [
+  "A fast read on what makes the story believable.",
+  "Copy you can use without starting from a blank page.",
+  "The strongest lines pulled out of the conversation.",
+  "Practical ideas for where to share the proof next.",
 ];
 
-function ProductFlowPreview() {
+const testimonialPainPoints = [
+  {
+    title: "The best wins happen in passing",
+    copy: "A client says the perfect thing in a check-in, a DM, or a casual moment. Then it disappears.",
+  },
+  {
+    title: "Asking can feel self-serving",
+    copy: "Even when the client is happy, it can feel like asking for a pat on the back.",
+  },
+  {
+    title: "Clients freeze at the blank box",
+    copy: "They want to help, but they do not know what to say or how polished it needs to be.",
+  },
+  {
+    title: "Generic praise does not sell",
+    copy: "Nice words are nice. They do not explain why your coaching worked.",
+  },
+  {
+    title: "The real story is not always the metric",
+    copy: "The sticky proof might be confidence, relief, momentum, or feeling understood.",
+  },
+  {
+    title: "Video is usually too big an ask",
+    copy: "Clients worry about how they look, what to say, or whether it will feel scripted.",
+  },
+];
+
+function ResultsPayoffPreview() {
   return (
-    <div className="relative mx-auto w-full max-w-[520px]">
-      <div className="absolute -right-3 top-8 h-[88%] w-[82%] rotate-3 rounded-[8px] bg-sage/18" />
-      <div className="absolute -right-6 top-16 h-[78%] w-[76%] rotate-6 rounded-[8px] bg-primary/14" />
+    <div className="relative mx-auto w-full max-w-[540px]">
+      <div className="absolute -right-3 top-8 h-[90%] w-[82%] rotate-3 rounded-[8px] bg-sage/18" />
+      <div className="absolute -right-6 top-16 h-[78%] w-[76%] rotate-6 rounded-[8px] bg-gold-callout/75" />
 
       <div className="relative overflow-hidden rounded-[8px] border border-border bg-bg shadow-[0_26px_80px_rgba(32,24,23,0.18)]">
-        <div className="border-b border-border bg-primary-light px-5 py-4">
-          <p className="font-hand text-3xl font-bold leading-none text-primary">
+        <div className="border-b border-border bg-bg-dark px-5 py-5 text-text-on-dark">
+          <p className="font-hand text-3xl font-bold leading-none text-primary-light">
             SweatReceipts Ask
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-bold leading-tight">
+            Tina&apos;s client story
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-text-muted-on-dark">
+            One client conversation turned into proof a coach can actually use.
           </p>
         </div>
 
-        <div className="grid gap-0 md:grid-cols-3">
-          <div className="border-b border-border p-5 md:border-b-0 md:border-r">
-            <p className="text-xs font-bold uppercase text-primary">
-              Coach
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-bold leading-tight text-text">
-              Create the ask
-            </h2>
-            <div className="mt-5 space-y-2">
-              <div className="rounded-[8px] border border-border bg-surface px-3 py-2 text-sm font-semibold">
-                A fresh win
-              </div>
-              <div className="rounded-[8px] border border-sage/40 bg-sage-light px-3 py-2 text-sm font-semibold">
-                Better questions
-              </div>
-              <div className="rounded-full bg-primary px-4 py-2 text-center text-sm font-bold text-white">
-                Secure link
+        <div className="space-y-4 p-5">
+          <div className="rounded-[8px] border border-gold-callout-border/35 bg-gold-callout/70 p-4">
+            <div className="flex items-start gap-3">
+              <Sparkles className="mt-1 h-5 w-5 flex-none text-primary" />
+              <div>
+                <p className="font-display text-xl font-bold text-text">
+                  Proof summary
+                </p>
+                <p className="mt-2 text-sm leading-6 text-text-muted">
+                  Tina rebuilt her running confidence after months of stop-start
+                  training and finished her first steady 10K.
+                </p>
               </div>
             </div>
           </div>
 
-          <div className="border-b border-border p-5 md:border-b-0 md:border-r">
-            <p className="text-xs font-bold uppercase text-primary">
-              Client
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-bold leading-tight text-text">
-              Answer in a chat
-            </h2>
-            <div className="mt-5 space-y-3">
-              <div className="rounded-[8px] border border-border bg-surface px-3 py-2 text-sm leading-5 text-text-muted">
-                What made this feel like such a big win?
+          <div className="grid gap-4 md:grid-cols-[1.15fr_0.85fr]">
+            <div className="rounded-[8px] border border-border bg-surface p-4">
+              <p className="text-xs font-bold uppercase text-primary">
+                Ready-to-use copy
+              </p>
+              <p className="mt-3 font-display text-5xl font-bold leading-none text-primary/30">
+                &ldquo;
+              </p>
+              <p className="-mt-3 text-base font-semibold leading-7 text-text">
+                I stopped seeing running as something I kept failing at. The
+                10K proved I could trust the work I was putting in.
+              </p>
+              <p className="mt-4 text-sm font-semibold text-text-muted">
+                Short testimonial version
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <div className="rounded-[8px] border border-border bg-bg p-4">
+                <p className="text-xs font-bold uppercase text-primary">
+                  Best line
+                </p>
+                <p className="mt-2 text-sm font-semibold leading-6 text-text">
+                  &ldquo;I could finally do it without second guessing
+                  myself.&rdquo;
+                </p>
               </div>
-              <div className="ml-6 rounded-[8px] border border-sage/35 bg-sage-light px-3 py-2 text-sm leading-5 text-text-muted">
-                I could finally do it without second guessing myself.
+              <div className="rounded-[8px] border border-sage/35 bg-sage-light p-4">
+                <p className="text-xs font-bold uppercase text-[oklch(42%_0.12_150)]">
+                  Suggested use
+                </p>
+                <p className="mt-2 text-sm font-semibold leading-6 text-text">
+                  Share as a quick Instagram caption or website proof block.
+                </p>
               </div>
             </div>
           </div>
+        </div>
 
-          <div className="p-5">
-            <p className="text-xs font-bold uppercase text-primary">
-              Result
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-bold leading-tight text-text">
-              Get proof back
-            </h2>
-            <div className="mt-5 space-y-2">
-              <div className="rounded-[8px] border border-gold-callout-border/35 bg-gold-callout/70 px-3 py-2 text-sm font-semibold">
-                Proof summary
-              </div>
-              <div className="rounded-[8px] border border-border bg-surface px-3 py-2 text-sm font-semibold">
-                Testimonial copy
-              </div>
-              <div className="rounded-[8px] border border-border bg-surface px-3 py-2 text-sm font-semibold">
-                Suggested uses
-              </div>
-            </div>
+        <div className="grid grid-cols-3 border-t border-border text-center text-xs font-bold text-text-muted">
+          <div className="bg-[oklch(95%_0.03_80)] px-3 py-3">
+            Proof summary
+          </div>
+          <div className="bg-[oklch(93%_0.035_230)] px-3 py-3">
+            Copy options
+          </div>
+          <div className="bg-sage-light px-3 py-3">
+            Suggested uses
           </div>
         </div>
       </div>
@@ -140,8 +181,8 @@ function ProductFlowPreview() {
 export default function First100Page() {
   return (
     <main className="min-h-screen bg-bg text-text">
-      <section className="relative overflow-hidden bg-bg mesh-blue px-6 pb-14 pt-8 lg:pb-20">
-        <div className="mx-auto max-w-6xl">
+      <section className="relative overflow-hidden bg-bg mesh-blue px-6 pb-16 pt-8 lg:pb-20">
+        <div className="relative z-10 mx-auto max-w-6xl">
           <Link
             href="/"
             className="inline-flex items-center gap-2 rounded-full bg-bg/80 px-4 py-2 text-sm font-semibold text-text transition-colors hover:bg-white"
@@ -156,37 +197,38 @@ export default function First100Page() {
                 Free access for the first 100 coaches
               </p>
               <h1 className="mt-4 max-w-4xl break-words font-display text-[clamp(2.7rem,8vw,6.9rem)] font-black leading-[0.95] text-text">
-                Ask for better testimonials without making it weird.
+                Your client got the win. Now comes the hard part.
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl">
-                SweatReceipts Ask gives coaches a simple way to send one client
-                a secure link, let an AI assistant guide the conversation, and
-                get back stronger testimonial proof.
+                SweatReceipts Ask turns the testimonial ask into a guided client
+                conversation, so you get the story behind the result without
+                putting your client on the spot.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
                   href="#first-100-application"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover"
                 >
-                  Join the First 100
+                  Get free access
                 </a>
                 <p className="text-sm font-semibold text-text-muted">
-                  No credit card. No obligation. Just one real client story.
+                  No credit card. No obligation. Bring your client wins.
                 </p>
               </div>
             </div>
 
-            <ProductFlowPreview />
+            <ResultsPayoffPreview />
           </div>
         </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-bg" />
       </section>
 
-      <section className="px-6 py-14 lg:py-20">
+      <section className="px-6 pb-14 pt-8 lg:pb-20 lg:pt-10">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
               <p className="font-display text-[clamp(2rem,5vw,4rem)] font-black leading-tight text-text">
-                The hard part is not the testimonial. It is the ask.
+                The hardest part about getting a testimonial is asking for one.
               </p>
               <p className="mt-5 text-lg leading-relaxed text-text-muted">
                 Your client has the result. You know the story matters. But the
@@ -195,18 +237,17 @@ export default function First100Page() {
               </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-3">
-              {[
-                "Asking feels awkward.",
-                "Clients forget the best details.",
-                "Generic testimonials do not carry the proof.",
-              ].map((item) => (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {testimonialPainPoints.map((item) => (
                 <div
-                  key={item}
-                  className="rounded-[8px] border border-border bg-surface p-5"
+                  key={item.title}
+                  className="rounded-[8px] border border-border bg-surface p-4 transition-all duration-200 hover:-translate-y-1 hover:border-primary/30 hover:bg-bg hover:shadow-[0_14px_34px_rgba(32,24,23,0.10)]"
                 >
-                  <p className="font-display text-xl font-bold leading-snug">
-                    {item}
+                  <p className="font-display text-lg font-bold leading-snug">
+                    {item.title}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-text-muted">
+                    {item.copy}
                   </p>
                 </div>
               ))}
@@ -254,8 +295,8 @@ export default function First100Page() {
         </div>
       </section>
 
-      <section className="bg-bg mesh-green px-6 py-14 lg:py-20">
-        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+      <section className="relative overflow-hidden bg-bg mesh-green px-6 py-14 lg:py-20">
+        <div className="relative z-10 mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <div>
             <p className="font-display text-[clamp(2rem,5vw,4rem)] font-black leading-tight text-text">
               Your client does not get a blank testimonial form.
@@ -285,6 +326,7 @@ export default function First100Page() {
             </p>
           </div>
         </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-bg" />
       </section>
 
       <section className="px-6 py-14 lg:py-20">
@@ -300,33 +342,19 @@ export default function First100Page() {
               The results page turns one client conversation into clearer
               proof, stronger copy, and easier ways to share the story.
             </p>
-          </div>
-
-          <div className="rounded-[8px] border border-border bg-bg p-5 shadow-[0_20px_60px_rgba(32,24,23,0.10)] md:p-6">
-            <div className="rounded-[8px] border border-gold-callout-border/35 bg-gold-callout/70 p-5">
-              <div className="flex items-start gap-3">
-                <Sparkles className="mt-1 h-5 w-5 flex-none text-primary" />
-                <div>
-                  <p className="font-display text-2xl font-bold">
-                    Proof summary
+            <div className="mt-7 space-y-3">
+              {resultPayoffBullets.map((item) => (
+                <div key={item} className="flex items-start gap-3">
+                  <CheckCircle2 className="mt-1 h-5 w-5 flex-none text-sage" />
+                  <p className="text-base font-semibold leading-7 text-text">
+                    {item}
                   </p>
-                  <p className="mt-2 leading-7 text-text-muted">
-                    A quick read on what makes the story useful and believable.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {resultAssets.map((item) => (
-                <div
-                  key={item}
-                  className="rounded-[8px] border border-border bg-surface p-4 font-semibold"
-                >
-                  {item}
                 </div>
               ))}
             </div>
           </div>
+
+          <ResultsPayoffPreview />
         </div>
       </section>
 
