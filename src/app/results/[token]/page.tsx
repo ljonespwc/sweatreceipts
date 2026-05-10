@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import ResultAssetPreviewGallery from "@/components/sweatreceipts-ask/result-asset-preview-gallery";
+import TestimonialDraftCard from "@/components/sweatreceipts-ask/testimonial-draft-card";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import type { ClientInterviewMessage } from "@/lib/sweatreceipts-ask/interview";
 import type { TestimonialResultDraft } from "@/lib/sweatreceipts-ask/results";
@@ -190,36 +191,23 @@ export default async function ResultPage({ params }: ResultPageProps) {
                 </h2>
               </div>
               <p className="text-sm font-semibold text-text-muted">
-                Starting points, not final copy.
+                Ready to use as-is, or lightly edit for your voice.
               </p>
             </div>
             <div className="mt-4 space-y-3">
               {draftVariations.map((item, index) => (
-                <div
+                <TestimonialDraftCard
                   key={`${item.label}-${item.draft}`}
-                  className={`flex gap-4 rounded-[8px] border border-border bg-surface p-5 shadow-sm ${
+                  label={item.label}
+                  draft={item.draft}
+                  accentClass={
                     index % 3 === 0
                       ? "border-l-4 border-l-[oklch(75%_0.12_80)]"
                       : index % 3 === 1
                         ? "border-l-4 border-l-[oklch(75%_0.1_230)]"
                         : "border-l-4 border-l-sage"
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="font-display text-6xl font-bold leading-none text-primary/35"
-                  >
-                    &ldquo;
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">
-                      {item.label}
-                    </p>
-                    <p className="mt-3 whitespace-pre-line text-lg leading-8">
-                      {item.draft}
-                    </p>
-                  </div>
-                </div>
+                  }
+                />
               ))}
             </div>
           </section>

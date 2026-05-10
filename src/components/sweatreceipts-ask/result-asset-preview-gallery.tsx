@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FileText, Grid3X3, ImageIcon, Quote } from "lucide-react";
+import { ArrowRight, FileText, Grid3X3, ImageIcon, Quote } from "lucide-react";
 import CarouselBrowserFrame from "@/components/carousel-browser-frame";
 import CarouselCardPicker from "@/components/carousel-card-picker";
 import MockupModal from "@/components/mockup-modal";
@@ -208,8 +208,9 @@ function AssetTeaser({
             <p className="mt-1 text-sm leading-6 text-text-muted">
               {asset.note}
             </p>
-            <p className="mt-3 text-sm font-bold text-primary">
+            <p className="mt-3 inline-flex items-center gap-1.5 rounded-full text-sm font-bold text-primary transition-all duration-200 group-hover:gap-2.5 group-hover:bg-primary-light group-hover:px-3 group-hover:py-1 group-focus-visible:gap-2.5 group-focus-visible:bg-primary-light group-focus-visible:px-3 group-focus-visible:py-1">
               Preview example
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5" />
             </p>
           </div>
         </div>
