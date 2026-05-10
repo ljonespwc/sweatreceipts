@@ -64,31 +64,31 @@ export default function TestimonialDraftCard({
         &ldquo;
       </span>
       <div className="min-w-0 flex-1">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">
+        <div className="relative">
+          <p className="pr-28 text-xs font-bold uppercase tracking-[0.12em] text-primary">
             {label}
           </p>
           <button
             type="button"
             onClick={copyDraft}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-bg px-3 py-1.5 text-sm font-bold text-text transition-colors hover:border-primary/30 hover:bg-primary-light hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/35 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            className="absolute right-0 top-[-3px] inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-bg px-2.5 py-1 text-xs font-bold text-text transition-colors hover:border-primary/30 hover:bg-primary-light hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/35 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             {copyFailed ? (
               <>Copy failed</>
             ) : copied ? (
               <>
-                <Check className="h-4 w-4" />
+                <Check className="h-3.5 w-3.5" />
                 Copied
               </>
             ) : (
               <>
-                <Copy className="h-4 w-4" />
+                <Copy className="h-3.5 w-3.5" />
                 Copy
               </>
             )}
           </button>
         </div>
-        <p className="mt-3 whitespace-pre-line text-lg leading-8">{draft}</p>
+        <p className="mt-2 whitespace-pre-line text-lg leading-8">{draft}</p>
       </div>
     </div>
   );

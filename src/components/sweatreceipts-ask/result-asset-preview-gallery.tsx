@@ -22,7 +22,6 @@ const MOCKUP_SECTION_PAD_X = "clamp(20px, 5vw, 80px)";
 
 type AssetPreview = {
   label: string;
-  eyebrow: string;
   note: string;
   icon: typeof Quote;
   accentClass: string;
@@ -32,7 +31,6 @@ type AssetPreview = {
 const assetPreviews: AssetPreview[] = [
   {
     label: "Quote card",
-    eyebrow: "Social proof",
     note: "A polished pull quote for social posts, emails, and simple proof moments.",
     icon: Quote,
     accentClass: "bg-[oklch(96%_0.018_160)] text-[oklch(42%_0.12_160)]",
@@ -40,7 +38,6 @@ const assetPreviews: AssetPreview[] = [
   },
   {
     label: "Transformation card",
-    eyebrow: "Visual result",
     note: "A before-and-after style asset with the outcome and proof details up front.",
     icon: ImageIcon,
     accentClass: "bg-[oklch(96%_0.035_82)] text-[oklch(45%_0.13_80)]",
@@ -48,16 +45,14 @@ const assetPreviews: AssetPreview[] = [
   },
   {
     label: "Wall of love",
-    eyebrow: "Proof library",
-    note: "A result page that collects client wins and makes proof easier to browse.",
+    note: "A proof page for your website that collects client wins in one easy-to-browse place.",
     icon: Grid3X3,
     accentClass: "bg-[oklch(94%_0.035_230)] text-[oklch(42%_0.13_230)]",
     preview: "wall",
   },
   {
     label: "Case study",
-    eyebrow: "Deeper story",
-    note: "A longer client story for prospects who need context before they trust.",
+    note: "A deeper story page for your website, built for prospects who need more context before they trust.",
     icon: FileText,
     accentClass: "bg-primary-light text-primary",
     preview: "case-study",
@@ -194,15 +189,12 @@ function AssetTeaser({
       <div className="border-t border-border px-4 py-4">
         <div className="flex items-start gap-3">
           <span
-            className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${asset.accentClass}`}
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${asset.accentClass}`}
           >
             <Icon className="h-4 w-4" />
           </span>
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">
-              {asset.eyebrow}
-            </p>
-            <p className="mt-1 font-display text-xl font-bold text-text">
+            <p className="font-display text-xl font-bold leading-8 text-text">
               {asset.label}
             </p>
             <p className="mt-1 text-sm leading-6 text-text-muted">

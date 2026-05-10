@@ -137,10 +137,10 @@ export default async function ResultPage({ params }: ResultPageProps) {
         </Link>
         <section className="mt-6 rounded-[8px] border border-border bg-bg p-6 shadow-[0_24px_80px_rgba(32,24,23,0.10)] md:p-8">
           <p className="font-hand text-3xl font-bold leading-none text-primary">
-            SweatReceipts Ask result
+            SweatReceipts Ask
           </p>
           <h1 className="mt-3 font-display text-4xl font-bold leading-tight md:text-5xl">
-            {requestRow.client_first_name}&apos;s testimonial assets
+            {requestRow.client_first_name}&apos;s client story
           </h1>
           <p className="mt-4 max-w-3xl text-lg leading-8 text-text-muted">
             Turn one client conversation into clearer proof, stronger copy, and
@@ -262,13 +262,13 @@ export default async function ResultPage({ params }: ResultPageProps) {
               </h2>
             </div>
             <p className="text-sm font-semibold text-text-muted">
-              A mini preview of the SweatReceipts asset system.
+              A mini preview of the full SweatReceipts system.
             </p>
           </div>
           <p className="mt-3 max-w-2xl leading-7 text-text-muted">
-            This page gives you the words first. The same client story can also
-            become polished assets for social posts, result pages, case studies,
-            and proof sections on your site.
+            One client conversation can become much more than a testimonial.
+            SweatReceipts helps shape it into shareable proof everywhere coaches
+            need trust.
           </p>
           <div className="mt-5">
             <ResultAssetPreviewGallery />
