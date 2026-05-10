@@ -12,10 +12,57 @@ type CreatedRequest = {
   clientUrl: string;
 };
 
+type SendMessageOption = {
+  id: string;
+  label: string;
+  angle: string;
+  message: string;
+};
+
 type RequestFormProps = {
   defaultCoachName: string;
   defaultBusinessName: string;
 };
+
+function createSendMessageOptions({
+  clientFirstName,
+  resultOrWin,
+  clientUrl,
+}: {
+  clientFirstName: string;
+  resultOrWin: string;
+  clientUrl: string;
+}): SendMessageOption[] {
+  const clientName = clientFirstName.trim() || "there";
+  const win = resultOrWin.trim() || "the progress you made";
+
+  return [
+    {
+      id: "fresh-win",
+      label: "Fresh win",
+      angle: "Best right after a great session or milestone.",
+      message: `That was a huge win today. If you're open to it, I'd love to ask you a few quick questions while it's fresh. No pressure, and you can skip anything. Your answers help me explain this work to people who are where you were a few months ago.\n\n${clientUrl}`,
+    },
+    {
+      id: "low-pressure",
+      label: "Low pressure",
+      angle: "Best when the client may feel nervous about testimonials.",
+      message: `Hey ${clientName}, no pressure at all, but I'd love to capture a little of what changed for you around ${win}. It's just a few quick questions, and rough answers are completely fine.\n\n${clientUrl}`,
+    },
+    {
+      id: "help-others",
+      label: "Help others",
+      angle: "Best when the story could encourage someone similar.",
+      message: `Hey ${clientName}, would you be open to answering a few quick questions about your progress? Your story could really help someone else see what's possible and feel less stuck at the start.\n\n${clientUrl}`,
+    },
+    {
+      id: "specific-result",
+      label: "Specific result",
+      angle: "Best when the win is concrete and easy to name.",
+      message: `Hey ${clientName}, I'm still thinking about this win: ${win}. If you're up for it, I'd love to capture what made it meaningful from your side. Just a few quick questions here:\n\n${clientUrl}`,
+    },
+  ];
+}
 
 export default function RequestForm({
   defaultCoachName,
@@ -33,6 +80,8 @@ export default function RequestForm({
   );
   const [createdRequest, setCreatedRequest] = useState<CreatedRequest | null>(null);
   const [copied, setCopied] = useState(false);
+  const [selectedMessageId, setSelectedMessageId] = useState("fresh-win");
+  const [copiedMessageId, setCopiedMessageId] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -43,6 +92,22 @@ export default function RequestForm({
       ).length,
     [activeProofJob.suggestedQuestions, selectedQuestionIds]
   );
+
+  const sendMessageOptions = useMemo(
+    () =>
+      createdRequest
+        ? createSendMessageOptions({
+            clientFirstName,
+            resultOrWin,
+            clientUrl: createdRequest.clientUrl,
+          })
+        : [],
+    [clientFirstName, createdRequest, resultOrWin]
+  );
+
+  const selectedMessage =
+    sendMessageOptions.find((option) => option.id === selectedMessageId) ||
+    sendMessageOptions[0];
 
   function changeProofJob(nextProofJobId: ProofJobId) {
     const nextProofJob = proofJobs.find((proofJob) => proofJob.id === nextProofJobId) || proofJobs[0];
@@ -91,6 +156,7 @@ export default function RequestForm({
       }
 
       setCreatedRequest({ clientUrl: data.clientUrl });
+      setSelectedMessageId("fresh-win");
     } catch {
       setError("Could not create the request.");
     } finally {
@@ -98,10 +164,46 @@ export default function RequestForm({
     }
   }
 
+  async function copyText(text: string) {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "true");
+    textarea.style.position = "fixed";
+    textarea.style.top = "0";
+    textarea.style.left = "0";
+    textarea.style.width = "1px";
+    textarea.style.height = "1px";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    textarea.setSelectionRange(0, text.length);
+
+    let didCopy = document.execCommand("copy");
+    document.body.removeChild(textarea);
+
+    try {
+      if (!didCopy && navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+        didCopy = true;
+      }
+    } catch {
+      didCopy = false;
+    }
+
+    return didCopy;
+  }
+
   async function copyClientUrl() {
     if (!createdRequest) return;
-    await navigator.clipboard.writeText(createdRequest.clientUrl);
-    setCopied(true);
+    if (await copyText(createdRequest.clientUrl)) setCopied(true);
+  }
+
+  async function copyMessage(option: SendMessageOption) {
+    if (await copyText(option.message)) {
+      setCopiedMessageId(option.id);
+      window.setTimeout(() => setCopiedMessageId(""), 1600);
+    }
   }
 
   return (
@@ -328,7 +430,7 @@ export default function RequestForm({
       ) : null}
 
       {createdRequest ? (
-        <div className="rounded-[8px] border border-sage/30 bg-sage-light p-4">
+        <div className="rounded-[8px] border border-sage/30 bg-sage-light p-4 sm:p-5">
           <div className="flex items-start gap-3">
             <LinkIcon className="mt-1 h-4 w-4 flex-none text-primary" />
             <div className="min-w-0 flex-1">
@@ -346,6 +448,66 @@ export default function RequestForm({
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             {copied ? "Copied" : "Copy link"}
           </button>
+
+          <div className="mt-6 border-t border-sage/25 pt-5">
+            <div className="max-w-2xl">
+              <p className="font-display text-2xl font-bold text-text">
+                What to say when you send it
+              </p>
+              <p className="mt-2 text-sm leading-6 text-text-muted">
+                Pick the version that fits the moment, then send it with the link
+                by text or email.
+              </p>
+            </div>
+
+            <div className="mt-4 grid gap-3 md:grid-cols-4">
+              {sendMessageOptions.map((option) => {
+                const selected = selectedMessage?.id === option.id;
+
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => setSelectedMessageId(option.id)}
+                    className={`rounded-[8px] border p-3 text-left transition-colors ${
+                      selected
+                        ? "border-primary/60 bg-bg"
+                        : "border-sage/25 bg-bg/55 hover:border-primary/35 hover:bg-bg"
+                    }`}
+                  >
+                    <span className="block font-semibold text-text">
+                      {option.label}
+                    </span>
+                    <span className="mt-1 block text-xs leading-5 text-text-muted">
+                      {option.angle}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {selectedMessage ? (
+              <div className="mt-4 rounded-[8px] border border-sage/25 bg-bg p-4">
+                <p className="whitespace-pre-line text-sm leading-6 text-text">
+                  {selectedMessage.message}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => copyMessage(selectedMessage)}
+                  className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-bg px-4 py-2 text-sm font-semibold text-text transition-colors hover:border-primary"
+                >
+                  {copiedMessageId === selectedMessage.id ? (
+                    <Check className="h-4 w-4" />
+                  ) : (
+                    <Copy className="h-4 w-4" />
+                  )}
+                  {copiedMessageId === selectedMessage.id
+                    ? "Copied"
+                    : "Copy message"}
+                </button>
+              </div>
+            ) : null}
+          </div>
         </div>
       ) : null}
 

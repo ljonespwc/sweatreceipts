@@ -123,14 +123,19 @@ ${transcript}
 Rules:
 - Preserve the client's natural words.
 - Do not invent details, numbers, outcomes, feelings, or claims.
-- Draft variations can lightly organize the client's words, but they must not add facts.
+- Use simple, plain language.
+- Do not use em dashes.
+- Do not polish away the client's natural voice.
+- Do not make the client sound more certain, emotional, or specific than they were.
+- Draft variations may tighten wording, but must preserve meaning and must not add facts.
 - If an answer is thin, note the missing context instead of pretending it is strong.
+- If the transcript does not support a claim, put it in missing_context instead of writing around it.
 - Keep drafts simple, human, and easy for a coach to review.
 - Make every section useful no matter which testimonial angle the coach selected.
 - Best usable lines must be verbatim or extremely close to the client's words.
-- Suggested uses should be practical marketing uses. Return 2 to 4 ideas, and pick only what fits this story.
+- Best usable lines should prioritize specificity and usefulness, not just emotion.
+- Suggested uses should be practical, specific to this story, and easy for a coach to understand. Return 2 to 4 ideas, and pick only what fits this story.
 - Draft variations should give the coach different usable versions, not filler.
-- Avoid em dashes. Use simple punctuation and plain language.
 
 Return JSON only:
 {

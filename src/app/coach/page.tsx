@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Plus } from "lucide-react";
+import CopyClientLinkButton from "@/components/sweatreceipts-ask/copy-client-link-button";
 import { createClient } from "@/lib/supabase/server";
 import {
   getAcceptedCoachForUser,
@@ -18,6 +19,7 @@ type TestimonialRequestRow = {
   client_first_name: string;
   result_or_win: string;
   proof_job: string;
+  client_token: string;
   result_token: string | null;
   completed_at: string | null;
   created_at: string;
@@ -48,7 +50,9 @@ export default async function CoachPage() {
 
   const { data } = await supabase
     .from("testimonial_requests")
-    .select("id, client_first_name, result_or_win, proof_job, result_token, completed_at, created_at")
+    .select(
+      "id, client_first_name, result_or_win, proof_job, client_token, result_token, completed_at, created_at"
+    )
     .order("created_at", { ascending: false })
     .limit(10);
 
@@ -90,6 +94,7 @@ export default async function CoachPage() {
                     <th className="px-4 py-3 font-semibold">Client</th>
                     <th className="px-4 py-3 font-semibold">Story angle</th>
                     <th className="px-4 py-3 font-semibold">Completed</th>
+                    <th className="px-4 py-3 font-semibold">Client link</th>
                     <th className="px-4 py-3 font-semibold">Result</th>
                   </tr>
                 </thead>
@@ -104,6 +109,9 @@ export default async function CoachPage() {
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 text-text-muted">
                         {formatCompletion(request.completed_at)}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-text-muted">
+                        <CopyClientLinkButton token={request.client_token} />
                       </td>
                       <td className="max-w-md truncate px-4 py-3 text-text-muted">
                         {request.result_token ? (

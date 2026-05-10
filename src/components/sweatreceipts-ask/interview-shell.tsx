@@ -24,36 +24,6 @@ function firstInitial(name: string) {
   return firstName(name).charAt(0).toUpperCase() || "?";
 }
 
-function escapeRegExp(value: string) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function lowerFirstLetter(value: string) {
-  if (/^I\b/.test(value)) return value;
-  return value.charAt(0).toLowerCase() + value.slice(1);
-}
-
-function clientFacingWinText({
-  coachFirstName,
-  clientFirstName,
-  resultOrWin,
-}: {
-  coachFirstName: string;
-  clientFirstName: string;
-  resultOrWin: string;
-}) {
-  const escapedClientName = escapeRegExp(clientFirstName.trim());
-  let clientWin = resultOrWin.trim();
-
-  if (escapedClientName) {
-    clientWin = clientWin
-      .replace(new RegExp(`\\b${escapedClientName}'s\\b`, "gi"), "your")
-      .replace(new RegExp(`\\b${escapedClientName}\\b`, "gi"), "you");
-  }
-
-  return `${coachFirstName} mentioned that ${lowerFirstLetter(clientWin)}`;
-}
-
 export default function InterviewShell({
   token,
   initialRequest,
@@ -65,11 +35,6 @@ export default function InterviewShell({
   const conversationEndRef = useRef<HTMLDivElement | null>(null);
   const coachFirstName = firstName(initialRequest.coach_name);
   const clientInitial = firstInitial(initialRequest.client_first_name);
-  const clientWinText = clientFacingWinText({
-    coachFirstName,
-    clientFirstName: initialRequest.client_first_name,
-    resultOrWin: initialRequest.result_or_win,
-  });
   const [consentAcknowledged, setConsentAcknowledged] = useState(hasActiveSession);
   const [messages, setMessages] = useState<ClientInterviewMessage[]>(initialMessages);
   const [started, setStarted] = useState(hasActiveSession || initialMessages.length > 0);
@@ -341,10 +306,10 @@ export default function InterviewShell({
 
       <section className="rounded-[8px] border border-border bg-bg p-6 md:p-8">
         <h1 className="font-display text-4xl font-bold leading-tight text-text md:text-5xl">
-          Your coach, {coachFirstName}, asked about this win 🎉
+          Your coach {coachFirstName} asked about this win 🎉
         </h1>
-        <p className="mt-4 text-lg leading-8 text-text-muted">
-          {clientWinText}
+        <p className="mt-4 border-l-4 border-sage pl-4 text-lg leading-8 text-text-muted">
+          &ldquo;{initialRequest.result_or_win.trim()}&rdquo;
         </p>
       </section>
 

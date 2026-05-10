@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import ResultAssetPreviewGallery from "@/components/sweatreceipts-ask/result-asset-preview-gallery";
+import ResultInterestButton from "@/components/sweatreceipts-ask/result-interest-button";
 import TestimonialDraftCard from "@/components/sweatreceipts-ask/testimonial-draft-card";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import type { ClientInterviewMessage } from "@/lib/sweatreceipts-ask/interview";
@@ -125,6 +126,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
           },
         ]
       : [];
+
   return (
     <main className="mesh-blue min-h-screen bg-bg px-4 py-8 text-text sm:px-6 sm:py-10">
       <div className="mx-auto max-w-5xl">
@@ -273,6 +275,18 @@ export default async function ResultPage({ params }: ResultPageProps) {
           <div className="mt-5">
             <ResultAssetPreviewGallery />
           </div>
+          <div className="mt-5 rounded-[8px] border border-sage/30 bg-sage-light p-5 md:flex md:items-center md:justify-between md:gap-6">
+            <div className="max-w-2xl">
+              <h3 className="font-display text-2xl font-bold text-text">
+                Want help turning this story into polished proof?
+              </h3>
+              <p className="mt-2 leading-7 text-text-muted">
+                SweatReceipts can shape this client win into shareable pieces
+                for your site, socials, and follow-up conversations.
+              </p>
+            </div>
+            <ResultInterestButton token={token} />
+          </div>
         </section>
 
         {bestUsableLines.length ? (
@@ -318,7 +332,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
             <div className="flex items-center gap-3">
               <AlertCircle className="h-5 w-5 text-primary" />
               <h2 className="font-display text-2xl font-bold">
-                Missing context
+                Worth clarifying before you publish
               </h2>
             </div>
             <div className="mt-4 grid gap-3">
