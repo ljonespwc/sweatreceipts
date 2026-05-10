@@ -27,40 +27,37 @@ type RequestFormProps = {
 
 function createSendMessageOptions({
   clientFirstName,
-  resultOrWin,
   clientUrl,
 }: {
   clientFirstName: string;
-  resultOrWin: string;
   clientUrl: string;
 }): SendMessageOption[] {
   const clientName = clientFirstName.trim() || "there";
-  const win = resultOrWin.trim() || "the progress you made";
 
   return [
     {
       id: "fresh-win",
       label: "Fresh win",
-      angle: "Best right after a great session or milestone.",
-      message: `That was a huge win today. If you're open to it, I'd love to ask you a few quick questions while it's fresh. No pressure, and you can skip anything. Your answers help me explain this work to people who are where you were a few months ago.\n\n${clientUrl}`,
+      angle: "Best right after a milestone.",
+      message: `That was a huge win today. If you're open to it, I'd love to capture a little of what changed while it's fresh. The link opens a short guided chat with my AI assistant, so you can answer naturally and skip anything you want. Most people find it easier than trying to write a testimonial from scratch.\n\n${clientUrl}`,
     },
     {
       id: "low-pressure",
       label: "Low pressure",
-      angle: "Best when the client may feel nervous about testimonials.",
-      message: `Hey ${clientName}, no pressure at all, but I'd love to capture a little of what changed for you around ${win}. It's just a few quick questions, and rough answers are completely fine.\n\n${clientUrl}`,
+      angle: "Best when they may feel unsure.",
+      message: `Hey ${clientName}, no pressure at all, but I'd love to capture a little of your experience. The link opens a short guided chat with my AI assistant. It's not a call, and you don't need to make anything sound polished. Most people find it easier than trying to write a testimonial from scratch.\n\n${clientUrl}`,
     },
     {
       id: "help-others",
       label: "Help others",
-      angle: "Best when the story could encourage someone similar.",
-      message: `Hey ${clientName}, would you be open to answering a few quick questions about your progress? Your story could really help someone else see what's possible and feel less stuck at the start.\n\n${clientUrl}`,
+      angle: "Best when their story may encourage someone.",
+      message: `Hey ${clientName}, would you be open to sharing a little about your experience? It could help someone else who's wondering if this kind of coaching is right for them. The link opens a short guided chat with my AI assistant, and you can answer naturally. Most people find it easier than trying to write a testimonial from scratch.\n\n${clientUrl}`,
     },
     {
       id: "specific-result",
       label: "Specific result",
-      angle: "Best when the win is concrete and easy to name.",
-      message: `Hey ${clientName}, I'm still thinking about this win: ${win}. If you're up for it, I'd love to capture what made it meaningful from your side. Just a few quick questions here:\n\n${clientUrl}`,
+      angle: "Best when the win is clear.",
+      message: `Hey ${clientName}, I'd love to capture the story behind the progress you made. The link opens a short guided chat with my AI assistant, so you can answer a few questions naturally and skip anything you want. Most people find it easier than trying to write a testimonial from scratch.\n\n${clientUrl}`,
     },
   ];
 }
@@ -100,11 +97,10 @@ export default function RequestForm({
       createdRequest
         ? createSendMessageOptions({
             clientFirstName,
-            resultOrWin,
             clientUrl: createdRequest.clientUrl,
           })
         : [],
-    [clientFirstName, createdRequest, resultOrWin]
+    [clientFirstName, createdRequest]
   );
 
   const selectedMessage =
@@ -114,6 +110,7 @@ export default function RequestForm({
   const clientInterviewLabel = clientFirstName.trim()
     ? `${clientFirstName.trim()}'s interview`
     : "the client interview";
+  const askClientLabel = clientFirstName.trim() || "your client";
 
   function clearCreatedRequestForChange() {
     setCreatedRequest((current) => {
@@ -211,7 +208,10 @@ export default function RequestForm({
 
   async function copyClientUrl() {
     if (!createdRequest) return;
-    if (await copyText(createdRequest.clientUrl)) setCopied(true);
+    if (await copyText(createdRequest.clientUrl)) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    }
   }
 
   async function copyMessage(option: SendMessageOption) {
@@ -493,11 +493,11 @@ export default function RequestForm({
           <div className="px-4 py-5 sm:px-5">
             <div className="max-w-2xl">
               <p className="font-display text-2xl font-bold text-text">
-                What to say when you send it
+                Want help asking {askClientLabel}?
               </p>
               <p className="mt-2 text-sm leading-6 text-text-muted">
-                Pick the version that fits the moment, then send it with the link
-                by text or email.
+                Pick a message that fits the moment. Each one already includes
+                the secure link.
               </p>
             </div>
 
