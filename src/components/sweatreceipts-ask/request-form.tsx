@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import { Check, Copy, Link as LinkIcon, Send } from "lucide-react";
+import ClientExperiencePreviewLink from "@/components/sweatreceipts-ask/client-experience-preview-link";
 import {
   defaultProofJobId,
   proofJobs,
@@ -208,19 +209,17 @@ export default function RequestForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
-      <section className="grid gap-5 rounded-[8px] border border-border bg-surface/60 p-4 sm:p-5 md:grid-cols-[180px_minmax(0,1fr)] md:gap-7 md:p-6">
-        <div className="flex h-full flex-col">
-          <div className="flex flex-1 flex-col justify-center">
-            <p className="mx-auto mb-5 flex h-11 w-11 flex-none items-center justify-center rounded-full border border-[oklch(75%_0.12_80)] bg-[oklch(87%_0.09_85)] text-lg font-bold text-text shadow-sm">
-              1
-            </p>
-            <h2 className="font-display text-2xl font-bold leading-tight text-text">
-              Who is this for?
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-text-muted">
-              Name the client and the win that prompted the ask.
-            </p>
-          </div>
+      <section className="relative grid gap-5 rounded-[8px] border border-border bg-surface/60 p-4 sm:p-5 md:grid-cols-[180px_minmax(0,1fr)] md:gap-7 md:p-6">
+        <div className="flex h-full flex-col justify-center pt-10 md:pt-0">
+          <p className="absolute left-3 top-3 flex h-7 w-7 flex-none items-center justify-center rounded-full border border-text-muted/80 bg-text-muted/70 text-xs font-medium text-text-on-dark shadow-sm sm:left-4 sm:top-4">
+            1
+          </p>
+          <h2 className="font-display text-2xl font-bold leading-tight text-text">
+            Who is this for?
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-text-muted">
+            Name the client and the win that prompted the ask.
+          </p>
         </div>
 
         <div className="space-y-5">
@@ -272,19 +271,17 @@ export default function RequestForm({
         </div>
       </section>
 
-      <section className="grid gap-5 rounded-[8px] border border-border bg-bg p-4 sm:p-5 md:grid-cols-[180px_minmax(0,1fr)] md:gap-7 md:p-6">
-        <div className="flex h-full flex-col">
-          <div className="flex flex-1 flex-col justify-center">
-            <p className="mx-auto mb-5 flex h-11 w-11 flex-none items-center justify-center rounded-full border border-[oklch(75%_0.1_230)] bg-[oklch(83%_0.09_230)] text-lg font-bold text-text shadow-sm">
-              2
-            </p>
-            <h2 className="font-display text-2xl font-bold leading-tight text-text">
-              Choose the story angle
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-text-muted">
-              Pick the kind of proof this client win should create.
-            </p>
-          </div>
+      <section className="relative grid gap-5 rounded-[8px] border border-border bg-surface/60 p-4 sm:p-5 md:grid-cols-[180px_minmax(0,1fr)] md:gap-7 md:p-6">
+        <div className="flex h-full flex-col justify-center pt-10 md:pt-0">
+          <p className="absolute left-3 top-3 flex h-7 w-7 flex-none items-center justify-center rounded-full border border-text-muted/80 bg-text-muted/70 text-xs font-medium text-text-on-dark shadow-sm sm:left-4 sm:top-4">
+            2
+          </p>
+          <h2 className="font-display text-2xl font-bold leading-tight text-text">
+            Choose the story angle
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-text-muted">
+            Pick the kind of proof this client win should create.
+          </p>
         </div>
 
         <fieldset>
@@ -303,7 +300,7 @@ export default function RequestForm({
                   key={proofJob.id}
                   className={`group rounded-[8px] border p-4 shadow-sm transition-colors ${
                     selected
-                      ? "border-primary/70 bg-primary-light/55"
+                      ? "border-sage/45 bg-sage-light"
                       : "border-border bg-bg hover:border-primary/40 hover:bg-surface/60"
                   }`}
                 >
@@ -339,19 +336,17 @@ export default function RequestForm({
         </fieldset>
       </section>
 
-      <section className="grid gap-5 rounded-[8px] border border-border bg-surface/60 p-4 sm:p-5 md:grid-cols-[180px_minmax(0,1fr)] md:gap-7 md:p-6">
-        <div className="flex h-full flex-col">
-          <div className="flex flex-1 flex-col justify-center">
-            <p className="mx-auto mb-5 flex h-11 w-11 flex-none items-center justify-center rounded-full border border-[oklch(75%_0.1_150)] bg-[oklch(85%_0.07_150)] text-lg font-bold text-text shadow-sm">
-              3
-            </p>
-            <h2 className="font-display text-2xl font-bold leading-tight text-text">
-              Shape the interview
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-text-muted">
-              Choose the prompts and add a personal note if it helps.
-            </p>
-          </div>
+      <section className="relative grid gap-5 rounded-[8px] border border-border bg-surface/60 p-4 sm:p-5 md:grid-cols-[180px_minmax(0,1fr)] md:gap-7 md:p-6">
+        <div className="flex h-full flex-col justify-center pt-10 md:pt-0">
+          <p className="absolute left-3 top-3 flex h-7 w-7 flex-none items-center justify-center rounded-full border border-text-muted/80 bg-text-muted/70 text-xs font-medium text-text-on-dark shadow-sm sm:left-4 sm:top-4">
+            3
+          </p>
+          <h2 className="font-display text-2xl font-bold leading-tight text-text">
+            Shape the interview
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-text-muted">
+            Choose the prompts and add a personal note if it helps.
+          </p>
         </div>
 
         <div className="space-y-6">
@@ -430,26 +425,42 @@ export default function RequestForm({
       ) : null}
 
       {createdRequest ? (
-        <div className="rounded-[8px] border border-sage/30 bg-sage-light p-4 sm:p-5">
-          <div className="flex items-start gap-3">
-            <LinkIcon className="mt-1 h-4 w-4 flex-none text-primary" />
-            <div className="min-w-0 flex-1">
-              <p className="font-semibold text-text">Client link created</p>
-              <p className="mt-1 break-all text-sm text-text-muted">
-                {createdRequest.clientUrl}
-              </p>
+        <div className="overflow-hidden rounded-[8px] border border-border bg-bg shadow-[0_18px_54px_rgba(32,24,23,0.10)]">
+          <div className="bg-bg-dark px-4 py-4 text-text-on-dark sm:px-5">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div className="flex items-start gap-3">
+                <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-primary text-white">
+                  <LinkIcon className="h-4 w-4" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-2xl font-bold leading-tight">
+                    Client link created
+                  </p>
+                  <p className="mt-1 text-sm leading-6 text-text-muted-on-dark">
+                    Copy the secure link, or use one of the ready-to-send
+                    messages below.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={copyClientUrl}
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+              >
+                {copied ? (
+                  <Check className="h-4 w-4" />
+                ) : (
+                  <Copy className="h-4 w-4" />
+                )}
+                {copied ? "Copied" : "Copy link"}
+              </button>
             </div>
+            <p className="mt-4 break-all rounded-[8px] border border-white/10 bg-white/[0.06] px-3 py-2 text-sm text-text-muted-on-dark">
+              {createdRequest.clientUrl}
+            </p>
           </div>
-          <button
-            type="button"
-            onClick={copyClientUrl}
-            className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-bg px-4 py-2 text-sm font-semibold text-text transition-colors hover:border-primary"
-          >
-            {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            {copied ? "Copied" : "Copy link"}
-          </button>
 
-          <div className="mt-6 border-t border-sage/25 pt-5">
+          <div className="px-4 py-5 sm:px-5">
             <div className="max-w-2xl">
               <p className="font-display text-2xl font-bold text-text">
                 What to say when you send it
@@ -471,8 +482,8 @@ export default function RequestForm({
                     onClick={() => setSelectedMessageId(option.id)}
                     className={`rounded-[8px] border p-3 text-left transition-colors ${
                       selected
-                        ? "border-primary/60 bg-bg"
-                        : "border-sage/25 bg-bg/55 hover:border-primary/35 hover:bg-bg"
+                        ? "border-sage/45 bg-sage-light shadow-sm"
+                        : "border-border bg-surface/55 hover:border-primary/35 hover:bg-bg"
                     }`}
                   >
                     <span className="block font-semibold text-text">
@@ -487,14 +498,14 @@ export default function RequestForm({
             </div>
 
             {selectedMessage ? (
-              <div className="mt-4 rounded-[8px] border border-sage/25 bg-bg p-4">
+              <div className="mt-4 rounded-[8px] border border-border bg-surface/55 p-4">
                 <p className="whitespace-pre-line text-sm leading-6 text-text">
                   {selectedMessage.message}
                 </p>
                 <button
                   type="button"
                   onClick={() => copyMessage(selectedMessage)}
-                  className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-bg px-4 py-2 text-sm font-semibold text-text transition-colors hover:border-primary"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-bg px-4 py-2 text-sm font-semibold text-text transition-colors hover:border-primary hover:text-primary"
                 >
                   {copiedMessageId === selectedMessage.id ? (
                     <Check className="h-4 w-4" />
@@ -508,22 +519,34 @@ export default function RequestForm({
               </div>
             ) : null}
           </div>
+
+          <ClientExperiencePreviewLink
+            coachName={coachName}
+            coachBusinessName={coachBusinessName}
+            clientFirstName={clientFirstName}
+            resultOrWin={resultOrWin}
+            introNote={introNote}
+            proofJobId={proofJobId}
+            selectedQuestionIds={selectedQuestionIds}
+          />
         </div>
       ) : null}
 
-      <div className="px-4 pb-2 text-center">
-        <button
-          type="submit"
-          disabled={loading}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover disabled:opacity-60 sm:w-auto"
-        >
-          <Send className="h-4 w-4" />
-          {loading ? "Creating..." : "Create secure client link"}
-        </button>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-text-muted">
-          You&apos;ll get a secure client link you can send by text or email.
-        </p>
-      </div>
+      {!createdRequest ? (
+        <div className="px-4 pb-2 text-center">
+          <button
+            type="submit"
+            disabled={loading}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover disabled:opacity-60 sm:w-auto"
+          >
+            <Send className="h-4 w-4" />
+            {loading ? "Creating..." : "Create secure client link"}
+          </button>
+          <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-text-muted">
+            You&apos;ll get a secure client link you can send by text or email.
+          </p>
+        </div>
+      ) : null}
     </form>
   );
 }
