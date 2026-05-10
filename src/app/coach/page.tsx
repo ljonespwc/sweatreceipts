@@ -28,11 +28,15 @@ type TestimonialRequestRow = {
 function formatCompletion(completedAt: string | null) {
   if (!completedAt) return "Waiting on client";
 
+  return formatDate(completedAt);
+}
+
+function formatDate(date: string) {
   return new Intl.DateTimeFormat("en-US", {
     month: "short",
     day: "numeric",
     year: "numeric",
-  }).format(new Date(completedAt));
+  }).format(new Date(date));
 }
 
 function formatStoryAngle(proofJob: string) {
@@ -60,7 +64,7 @@ export default async function CoachPage() {
 
   return (
     <main className="mesh-blue min-h-screen bg-bg px-6 py-10">
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-5 rounded-[8px] border border-border bg-bg p-6 md:flex-row md:items-end md:justify-between md:p-8">
           <div>
             <p className="font-hand text-3xl font-bold leading-none text-primary">
@@ -87,15 +91,16 @@ export default async function CoachPage() {
             Recent requests
           </h2>
           {requests.length ? (
-            <div className="mt-5 overflow-hidden rounded-[8px] border border-border">
+            <div className="mt-5 overflow-x-auto rounded-[8px] border border-border">
               <table className="w-full border-collapse text-left text-sm">
                 <thead className="bg-surface text-text-muted">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Client</th>
                     <th className="px-4 py-3 font-semibold">Story angle</th>
+                    <th className="px-4 py-3 font-semibold">Link created</th>
                     <th className="px-4 py-3 font-semibold">Completed</th>
                     <th className="px-4 py-3 font-semibold">Client link</th>
-                    <th className="px-4 py-3 font-semibold">Result</th>
+                    <th className="px-4 py-3 font-semibold">Result/win</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -106,6 +111,9 @@ export default async function CoachPage() {
                       </td>
                       <td className="px-4 py-3 text-text-muted">
                         {formatStoryAngle(request.proof_job)}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-text-muted">
+                        {formatDate(request.created_at)}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 text-text-muted">
                         {formatCompletion(request.completed_at)}

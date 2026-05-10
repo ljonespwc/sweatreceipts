@@ -47,7 +47,7 @@ export default function CopyClientLinkButton({ token }: { token: string }) {
       className="inline-flex items-center gap-1.5 font-semibold text-primary hover:text-primary-hover"
     >
       {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-      {copied ? "Copied" : "Copy link"}
+      {copied ? "Copied" : "Copy"}
     </button>
   );
 }
