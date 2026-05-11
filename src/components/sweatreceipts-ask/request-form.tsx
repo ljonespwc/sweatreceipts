@@ -92,7 +92,6 @@ export default function RequestForm({
   );
   const [createdRequest, setCreatedRequest] = useState<CreatedRequest | null>(null);
   const [requestChangedAfterCreate, setRequestChangedAfterCreate] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [selectedMessageId, setSelectedMessageId] = useState("fresh-win");
   const [copiedMessageId, setCopiedMessageId] = useState("");
   const [error, setError] = useState("");
@@ -198,14 +197,13 @@ export default function RequestForm({
   const clientInterviewLabel = clientFirstName.trim()
     ? `${clientFirstName.trim()}'s interview`
     : "the client interview";
-  const askClientLabel = clientFirstName.trim() || "your client";
+  const sendClientLabel = clientFirstName.trim() || "your client";
 
   function clearCreatedRequestForChange() {
     setCreatedRequest((current) => {
       if (current) setRequestChangedAfterCreate(true);
       return null;
     });
-    setCopied(false);
     setError("");
   }
 
@@ -229,7 +227,6 @@ export default function RequestForm({
     event.preventDefault();
     setError("");
     setCreatedRequest(null);
-    setCopied(false);
     setRequestChangedAfterCreate(false);
     setLoading(true);
 
@@ -292,14 +289,6 @@ export default function RequestForm({
     }
 
     return didCopy;
-  }
-
-  async function copyClientUrl() {
-    if (!createdRequest) return;
-    if (await copyText(createdRequest.clientUrl)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
-    }
   }
 
   async function copyMessage(option: SendMessageOption) {
@@ -552,40 +541,25 @@ export default function RequestForm({
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="font-display text-2xl font-bold leading-tight">
-                    Client link created
+                    Client link and message created
                   </p>
                   <p className="mt-1 text-sm leading-6 text-text-muted-on-dark">
-                    Copy the secure link, or use one of the ready-to-send
-                    messages below.
+                    Choose a message below and send it by text or email. The
+                    plain link will stay available on your dashboard.
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={copyClientUrl}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
-              >
-                {copied ? (
-                  <Check className="h-4 w-4" />
-                ) : (
-                  <Copy className="h-4 w-4" />
-                )}
-                {copied ? "Copied" : "Copy link"}
-              </button>
             </div>
-            <p className="mt-4 break-all rounded-[8px] border border-white/10 bg-white/[0.06] px-3 py-2 text-sm text-text-muted-on-dark">
-              {createdRequest.clientUrl}
-            </p>
           </div>
 
           <div className="px-4 py-5 sm:px-5">
             <div className="max-w-2xl">
               <p className="font-display text-2xl font-bold text-text">
-                Want help asking {askClientLabel}?
+                Send {sendClientLabel} the right message
               </p>
               <p className="mt-2 text-sm leading-6 text-text-muted">
-                Pick a message that fits the moment. Each one already includes
-                the secure link.
+                Pick the version that fits the moment, then copy the full
+                message. Each one already includes the secure client link.
               </p>
             </div>
 
@@ -632,7 +606,7 @@ export default function RequestForm({
                   )}
                   {copiedMessageId === selectedMessage.id
                     ? "Copied"
-                    : "Copy message"}
+                    : "Copy message and link"}
                 </button>
               </div>
             ) : null}

@@ -132,7 +132,9 @@ Rules:
 - If the transcript does not support a claim, put it in missing_context instead of writing around it.
 - Keep drafts simple, human, and easy for a coach to review.
 - Make every section useful no matter which testimonial angle the coach selected.
-- Best usable lines must be verbatim or extremely close to the client's words.
+- Best usable lines should stay close to the client's words, but may lightly fix obvious typos, grammar, capitalization, and punctuation.
+- Best usable lines must not add details, claims, certainty, emotion, or polish that the client did not provide.
+- The full transcript remains the raw verbatim source. Best usable lines are cleaned pull quotes for coach review.
 - Best usable lines should prioritize specificity and usefulness, not just emotion.
 - Suggested uses should be practical, specific to this story, and easy for a coach to understand. Return 2 to 4 ideas, and pick only what fits this story.
 - Draft variations should give the coach different usable versions, not filler.
@@ -148,22 +150,22 @@ Return JSON only:
   "best_usable_lines": [
     {
       "label": "Best short quote",
-      "quote": "verbatim or near-verbatim client line",
+      "quote": "lightly cleaned client line",
       "why_it_works": "why this line is useful"
     },
     {
       "label": "Best specific-detail quote",
-      "quote": "verbatim or near-verbatim client line",
+      "quote": "lightly cleaned client line",
       "why_it_works": "why this line is useful"
     },
     {
       "label": "Best emotional quote",
-      "quote": "verbatim or near-verbatim client line",
+      "quote": "lightly cleaned client line",
       "why_it_works": "why this line is useful"
     },
     {
       "label": "Best before/after quote",
-      "quote": "verbatim or near-verbatim client line",
+      "quote": "lightly cleaned client line",
       "why_it_works": "why this line is useful"
     }
   ],

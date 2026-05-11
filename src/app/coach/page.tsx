@@ -71,7 +71,7 @@ export default async function CoachPage() {
               SweatReceipts Ask
             </p>
             <h1 className="mt-3 font-display text-4xl font-bold text-text">
-              Coach home
+              Your Dashboard
             </h1>
             <p className="mt-2 text-text-muted">
               Signed in as {coach.email}
