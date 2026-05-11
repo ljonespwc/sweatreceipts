@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
-const FROM_CONFIRMATION = "Lance <lance@send.sweatreceipts.com>";
 const FROM_NOTIFICATION = "SweatReceipts <notifications@send.sweatreceipts.com>";
 
 const CLIENT_COUNT_OPTIONS = new Set([
@@ -66,23 +66,6 @@ function stringArray(value: unknown) {
     : [];
 }
 
-function getConfirmationBody() {
-  return `Hey - Lance here.
-
-Thanks for raising your hand for the first 100.
-
-I'm reviewing these personally. If the SweatReceipts Ask is a fit for your coaching practice, I'll follow up within 24 hours and get you set up to test a new way to ask one client for a stronger testimonial.
-
-No credit card, no obligation. Just a real test with a real client win.
-
-If there is a specific client result you already have in mind, hit reply and tell me the short version.
-
-Lance
-Founder, SweatReceipts
-https://sweatreceipts.com
-`;
-}
-
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as First100ApplicationPayload;
@@ -116,8 +99,8 @@ export async function POST(request: Request) {
       );
     }
 
-    const supabase = await createClient();
-    const { error: insertError } = await supabase
+    const serviceSupabase = createServiceRoleClient();
+    const { error: insertError } = await serviceSupabase
       .from("first100_applications")
       .insert({
         email,
@@ -134,31 +117,47 @@ export async function POST(request: Request) {
     if (insertError) {
       console.error("[first-100] Supabase insert error:", insertError);
       return NextResponse.json(
-        { error: "Failed to save your application." },
+        { error: "Failed to save your access request." },
+        { status: 500 }
+      );
+    }
+
+    const { error: coachError } = await serviceSupabase
+      .from("coaches")
+      .upsert(
+        {
+          email,
+          access_status: "accepted",
+        },
+        { onConflict: "email" }
+      );
+
+    if (coachError) {
+      console.error("[first-100] coach upsert error:", coachError);
+      return NextResponse.json(
+        { error: "Failed to create coach access." },
+        { status: 500 }
+      );
+    }
+
+    const supabase = await createClient();
+    const requestUrl = new URL(request.url);
+    const { error: magicLinkError } = await supabase.auth.signInWithOtp({
+      email,
+      options: {
+        emailRedirectTo: `${requestUrl.origin}/auth/callback?next=/coach`,
+      },
+    });
+
+    if (magicLinkError) {
+      console.error("[first-100] magic link send error:", magicLinkError);
+      return NextResponse.json(
+        { error: "Access was created, but the sign-in email could not be sent." },
         { status: 500 }
       );
     }
 
     const resend = new Resend(process.env.RESEND_API_KEY);
-    const replyTo =
-      process.env.FOUNDER_NOTIFICATION_EMAIL || "lance@send.sweatreceipts.com";
-
-    try {
-      const { data, error } = await resend.emails.send({
-        from: FROM_CONFIRMATION,
-        to: email,
-        replyTo,
-        subject: "You're on the first 100 list",
-        text: getConfirmationBody(),
-      });
-      if (error) {
-        console.error("[first-100] confirmation Resend error:", error);
-      } else {
-        console.log("[first-100] confirmation sent, id:", data?.id);
-      }
-    } catch (err) {
-      console.error("[first-100] confirmation send threw:", err);
-    }
 
     try {
       const { data, error } = await resend.contacts.create({ email });
@@ -177,9 +176,9 @@ export async function POST(request: Request) {
         const { data, error } = await resend.emails.send({
           from: FROM_NOTIFICATION,
           to: founderEmail,
-          subject: `First 100 application: ${email}`,
+          subject: `First 100 access started: ${email}`,
           text: [
-            `${email} asked to join the first 100 for the SweatReceipts Ask.`,
+            `${email} got free access to SweatReceipts Ask.`,
             `Time: ${new Date().toISOString()}`,
             "",
             `Active clients: ${clientCount}`,
@@ -206,7 +205,7 @@ export async function POST(request: Request) {
   } catch (err) {
     console.error("[first-100] handler error:", err);
     return NextResponse.json(
-      { error: "Failed to join the first 100." },
+      { error: "Failed to start your free access." },
       { status: 500 }
     );
   }

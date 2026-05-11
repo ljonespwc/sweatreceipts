@@ -144,11 +144,11 @@ export default function First100ApplicationForm() {
           <Check className="h-6 w-6" />
         </div>
         <h2 className="mt-4 font-display text-2xl font-bold text-text">
-          You&apos;re on the list.
+          You&apos;re in.
         </h2>
         <p className="mt-2 text-base leading-relaxed text-text-muted">
-          I&apos;ll review your answers and follow up within 24 hours if the
-          SweatReceipts Ask is a fit for your coaching practice.
+          Check your email for a secure sign-in link. It should land you right
+          inside your coach home.
         </p>
       </div>
     );
@@ -280,7 +280,7 @@ export default function First100ApplicationForm() {
         )}
       </button>
       <p className="mt-3 text-center text-sm font-medium text-text-muted">
-        We&apos;ll follow up within 24 hours if it&apos;s a fit.
+        We&apos;ll email your secure sign-in link right away.
       </p>
     </form>
   );
