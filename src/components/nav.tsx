@@ -157,14 +157,14 @@ export default function Nav() {
 
           <Link
             href="/articles"
-            className="ml-auto inline-flex shrink-0 rounded-full px-1.5 py-2 font-hand text-xl font-bold leading-none text-primary transition-colors hover:bg-primary-light sm:px-4 sm:text-3xl"
+            className="ml-auto inline-flex shrink-0 rounded-full px-1.5 py-2 font-hand text-xl font-bold leading-none text-primary transition-colors hover:bg-primary-light sm:px-3 sm:text-2xl"
           >
             Must Reads
           </Link>
 
           <Link
             href={hasCoachSession ? "/coach" : "/coach/login"}
-            className="inline-flex shrink-0 whitespace-nowrap rounded-full px-2 py-2 text-[11px] font-semibold text-text-muted transition-colors hover:bg-surface hover:text-text sm:px-3 sm:text-sm"
+            className="inline-flex shrink-0 whitespace-nowrap rounded-full px-1.5 py-2 font-hand text-xl font-bold leading-none text-primary transition-colors hover:bg-primary-light sm:px-3 sm:text-2xl"
           >
             {hasCoachSession ? "Your Dashboard" : "Sign In"}
           </Link>
