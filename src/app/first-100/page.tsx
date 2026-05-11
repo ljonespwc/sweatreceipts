@@ -466,11 +466,11 @@ export default function First100Page() {
               </p>
               <div className="mt-6 rounded-[8px] border border-gold-callout-border/35 bg-gold-callout/75 p-5">
                 <p className="font-display text-xl font-bold text-text">
-                  Accepted coaches get free access.
+                  Free access starts right away.
                 </p>
                 <p className="mt-2 leading-7 text-text-muted">
-                  Answer four quick questions. If it is a fit, we will follow
-                  up within 24 hours and set you up with SweatReceipts Ask.
+                  Answer four quick questions and we&apos;ll email your secure
+                  sign-in link so you can open your coach home.
                 </p>
               </div>
             </div>
