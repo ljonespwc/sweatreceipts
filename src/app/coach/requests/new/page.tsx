@@ -30,15 +30,15 @@ export default async function NewRequestPage() {
           className="inline-flex items-center gap-2 rounded-full bg-bg/85 px-4 py-2 text-sm font-semibold text-text shadow-sm transition-colors hover:bg-white"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Coach Home
+          Back to Your Dashboard
         </Link>
         <div className="mt-6 overflow-hidden rounded-[8px] border border-border bg-bg shadow-[0_24px_80px_rgba(32,24,23,0.10)]">
           <header className="bg-bg px-5 pt-6 sm:px-7 md:px-8 md:pt-8">
             <p className="font-hand text-3xl font-bold leading-none text-primary">
-              SweatReceipts Ask
+              SweatReceipts
             </p>
             <h1 className="mt-3 max-w-4xl font-display text-4xl font-bold leading-tight text-text">
-              Capture the win while it&apos;s still fresh 🎉
+              Create a Client Story Request 🎉
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-text-muted">
               Choose the kind of proof you need, pick a few questions, and send your

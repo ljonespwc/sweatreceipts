@@ -68,7 +68,7 @@ export default async function CoachPage() {
         <div className="flex flex-col gap-5 rounded-[8px] border border-border bg-bg p-6 md:flex-row md:items-end md:justify-between md:p-8">
           <div>
             <p className="font-hand text-3xl font-bold leading-none text-primary">
-              SweatReceipts Ask
+              SweatReceipts
             </p>
             <h1 className="mt-3 font-display text-4xl font-bold text-text">
               Your Dashboard
@@ -82,7 +82,7 @@ export default async function CoachPage() {
             className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-white transition-colors hover:bg-primary-hover"
           >
             <Plus className="h-4 w-4" />
-            New Client Request
+            New Client Story Request
           </Link>
         </div>
 

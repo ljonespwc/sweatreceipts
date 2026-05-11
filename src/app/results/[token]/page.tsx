@@ -135,11 +135,11 @@ export default async function ResultPage({ params }: ResultPageProps) {
           className="inline-flex items-center gap-2 rounded-full bg-bg/85 px-4 py-2 text-sm font-semibold text-text shadow-sm transition-colors hover:bg-white"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Coach Home
+          Back to Your Dashboard
         </Link>
         <section className="mt-6 rounded-[8px] border border-border bg-bg p-6 shadow-[0_24px_80px_rgba(32,24,23,0.10)] md:p-8">
           <p className="font-hand text-3xl font-bold leading-none text-primary">
-            SweatReceipts Ask
+            SweatReceipts
           </p>
           <h1 className="mt-3 font-display text-4xl font-bold leading-tight md:text-5xl">
             {requestRow.client_first_name}&apos;s client story

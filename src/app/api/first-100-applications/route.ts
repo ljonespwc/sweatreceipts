@@ -197,7 +197,7 @@ export async function POST(request: Request) {
           to: founderEmail,
           subject: `First 100 access started: ${email}`,
           text: [
-            `${email} got free access to SweatReceipts Ask.`,
+            `${email} got free access to the Client Story Request inside SweatReceipts.`,
             `Time: ${new Date().toISOString()}`,
             "",
             `Active clients: ${clientCount}`,

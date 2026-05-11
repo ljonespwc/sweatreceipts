@@ -132,7 +132,7 @@ Current implementation source: [src/app/globals.css](src/app/globals.css).
 
 Use coral buttons with white text. Coral is the action color.
 
-Good: `Join the first 100`, `Try the SweatReceipts Ask`.
+Good: `Join the first 100`, `Try the Client Story Request`.
 
 ### Callouts And Blockquotes
 

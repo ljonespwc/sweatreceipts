@@ -1,11 +1,11 @@
-# SweatReceipts Ask Implementation Plan
+# SweatReceipts Client Story Request Implementation Plan
 
 Status: Phase 2 implementation plan; product refinement mostly complete  
 Last updated: 2026-05-10
 
 ## Purpose
 
-Build the first real SweatReceipts product wedge: a coach can ask one client for one stronger testimonial through a guided SweatReceipts Ask.
+Build the first real SweatReceipts product wedge: a coach can ask one client for one stronger testimonial through a guided Client Story Request workflow inside SweatReceipts.
 
 This plan is intentionally detailed so implementation can follow it closely without inventing architecture on the fly.
 
@@ -47,7 +47,7 @@ Working options:
 
 ## Guardrails
 
-- Keep the First 100 funnel and the SweatReceipts Ask tool as separate surfaces.
+- Keep the First 100 funnel and the Client Story Request workflow as separate surfaces.
 - Do not add a dashboard, billing, organization model, analytics suite, or embed/widget system in this phase.
 - Do not copy `conversion-help` wholesale. Borrow patterns only where they reduce risk.
 - Public marketing pages must not initialize auth.
@@ -671,7 +671,7 @@ To:
 
 Subject idea:
 
-- `Your SweatReceipts Ask is ready`
+- `Your SweatReceipts dashboard is ready`
 
 Body:
 

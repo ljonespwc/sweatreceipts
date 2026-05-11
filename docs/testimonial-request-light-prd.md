@@ -21,7 +21,7 @@ Implemented on 2026-05-05.
 
 ### Phase 2 testimonial request tool
 
-In progress as SweatReceipts Ask. The core coach request flow, public client interview, private result link, and result email are working locally. Current refinement work is focused on making the coach-facing result page more valuable after a client completes an interview.
+In progress as the Client Story Request workflow inside SweatReceipts. The core coach request flow, public client interview, private result link, and result email are working locally. Current refinement work is focused on making the coach-facing result page more valuable after a client completes an interview.
 
 ## 1. Summary
 
@@ -91,7 +91,7 @@ The route and CTA should stop saying `playbook`.
 
 Current route decision: `/first-100` (implemented).
 
-Current strongest tool/page naming candidate: **SweatReceipts Ask**.
+Current strongest tool/page naming direction: **Client Story Request** inside SweatReceipts.
 
 Working labels to consider:
 
@@ -111,7 +111,7 @@ Additional naming directions:
 - The Testimonial Ask
 - Proof Signal
 - Win to Words
-- The SweatReceipts Ask
+- Client Story Request
 - The Receipt Request
 - The First 100
 

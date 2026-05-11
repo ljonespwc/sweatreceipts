@@ -65,7 +65,7 @@ Pricing is TBD (working range: $29–$79/month — see PRD §8.10.1), so these n
 
 **What to run:**
 
-Start with product-led lead capture, not direct-to-signup. The current direction is the **First 100 / SweatReceipts Ask** funnel: invite 100 coaches to test a new way to ask one client for a stronger testimonial. No credit card, no obligation. This replaces the earlier PDF playbook idea.
+Start with product-led lead capture, not direct-to-signup. The current direction is the **First 100 / Client Story Request** funnel: invite 100 coaches to test a new way to ask one client for a stronger testimonial. No credit card, no obligation. This replaces the earlier PDF playbook idea.
 
 A later product-demo offer may still be useful:
 

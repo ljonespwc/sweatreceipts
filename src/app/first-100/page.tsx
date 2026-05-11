@@ -14,11 +14,11 @@ import First100ApplicationForm from "@/components/first-100/first-100-applicatio
 export const metadata: Metadata = {
   title: "Join the First 100 Coaches | SweatReceipts",
   description:
-    "Join the first 100 coaches getting free access to SweatReceipts Ask, a guided way to ask clients for stronger testimonial proof.",
+    "Join the first 100 coaches getting free access to the Client Story Request workflow inside SweatReceipts.",
   openGraph: {
     title: "Join the First 100 Coaches",
     description:
-      "Get free access to SweatReceipts Ask and turn one real client win into testimonial proof prospects can believe.",
+      "Get free access to the first SweatReceipts workflow and turn one real client win into testimonial proof prospects can believe.",
     url: "/first-100",
     siteName: "SweatReceipts",
   },
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 const flowSteps = [
   {
     icon: ClipboardList,
-    title: "Create a client request",
+    title: "Create a Client Story Request",
     copy: "Choose the story angle, pick the questions, and name the win while the details are still fresh.",
   },
   {
@@ -97,7 +97,7 @@ function ResultsPayoffPreview() {
       <div className="relative overflow-hidden rounded-[8px] border border-border bg-bg shadow-[0_26px_80px_rgba(32,24,23,0.18)]">
         <div className="border-b border-border bg-bg-dark px-5 py-5 text-text-on-dark">
           <p className="font-hand text-3xl font-bold leading-none text-primary-light">
-            SweatReceipts Ask
+            SweatReceipts
           </p>
           <h2 className="mt-3 font-display text-3xl font-bold leading-tight">
             Tina&apos;s client story
@@ -193,10 +193,10 @@ function ClientRequestPreview() {
       <div className="relative overflow-hidden rounded-[8px] border border-border bg-bg shadow-[0_26px_80px_rgba(32,24,23,0.18)]">
         <div className="border-b border-border bg-bg-dark px-5 py-5 text-text-on-dark">
           <p className="font-hand text-3xl font-bold leading-none text-primary-light">
-            SweatReceipts Ask
+            SweatReceipts
           </p>
           <h2 className="mt-3 font-display text-3xl font-bold leading-tight">
-            Create the client request
+            Create a Client Story Request
           </h2>
           <p className="mt-2 text-sm leading-6 text-text-muted-on-dark">
             Pick the angle, choose the prompts, and send one secure link.
@@ -281,7 +281,7 @@ export default function First100Page() {
                 Your client got the win. Now comes the hard part.
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl">
-                SweatReceipts Ask turns the testimonial ask into a guided client
+                The Client Story Request turns the testimonial ask into a guided client
                 conversation, so you get the story behind the result without
                 putting your client on the spot.
               </p>
@@ -346,7 +346,7 @@ export default function First100Page() {
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="font-hand text-3xl font-bold leading-none text-primary-light">
-              How SweatReceipts Ask works
+              How the Client Story Request works
             </p>
             <h2 className="mt-3 font-display text-[clamp(2.2rem,6vw,4.7rem)] font-black leading-none">
               One client win becomes proof you can actually use.
@@ -456,12 +456,12 @@ export default function First100Page() {
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
               <p className="font-display text-[clamp(2rem,5vw,3.6rem)] font-black leading-tight text-text">
-                Bring the win. SweatReceipts Ask will deliver a compelling story.
+                Bring the win. SweatReceipts will deliver a compelling story.
               </p>
               <p className="mt-5 text-lg leading-relaxed text-text-muted">
                 Maybe it&apos;s a new PR, a weight change, a consistency streak, a
                 pain-free workout, or a client who finally feels different in
-                their own body. If the win is real, SweatReceipts Ask helps you
+                their own body. If the win is real, SweatReceipts helps you
                 pull out the story prospects actually trust.
               </p>
               <div className="mt-6 rounded-[8px] border border-gold-callout-border/35 bg-gold-callout/75 p-5">
