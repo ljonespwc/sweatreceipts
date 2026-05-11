@@ -164,9 +164,16 @@ export default function Nav() {
 
           <Link
             href={hasCoachSession ? "/coach" : "/coach/login"}
-            className="inline-flex shrink-0 whitespace-nowrap rounded-full bg-primary px-2.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-primary-hover sm:px-4 sm:py-2.5 sm:text-sm"
+            className="inline-flex shrink-0 whitespace-nowrap rounded-full px-2 py-2 text-[11px] font-semibold text-text-muted transition-colors hover:bg-surface hover:text-text sm:px-3 sm:text-sm"
           >
             {hasCoachSession ? "Your Dashboard" : "Sign In"}
+          </Link>
+
+          <Link
+            href="/first-100"
+            className="inline-flex shrink-0 whitespace-nowrap rounded-full bg-primary px-2.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-primary-hover sm:px-4 sm:py-2.5 sm:text-sm"
+          >
+            Free testimonial tool
           </Link>
         </div>
 
