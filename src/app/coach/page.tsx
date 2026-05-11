@@ -141,7 +141,8 @@ export default async function CoachPage() {
           ) : (
             <div className="mt-5 rounded-[8px] border border-border bg-surface p-6">
               <p className="text-text-muted">
-                No requests yet. Create the first client link when you have a win to capture.
+                No testimonials yet. Create the first request when you have a
+                win to celebrate with your client.
               </p>
             </div>
           )}

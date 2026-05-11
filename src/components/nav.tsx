@@ -24,6 +24,7 @@ const foxStates = [
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [foxIndex, setFoxIndex] = useState(0);
+  const [hasCoachSession, setHasCoachSession] = useState(false);
   const rafRef = useRef(0);
 
   const updateFox = useCallback(() => {
@@ -94,6 +95,30 @@ export default function Nav() {
     };
   }, [updateFox]);
 
+  useEffect(() => {
+    let cancelled = false;
+
+    async function checkCoachSession() {
+      try {
+        const response = await fetch("/api/coach/session", {
+          cache: "no-store",
+        });
+        if (!response.ok) return;
+
+        const data = (await response.json()) as { acceptedCoach?: boolean };
+        if (!cancelled) setHasCoachSession(Boolean(data.acceptedCoach));
+      } catch {
+        // Keep the signed-out CTA if the session check is unavailable.
+      }
+    }
+
+    checkCoachSession();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const fox = foxStates[Math.min(foxIndex, foxStates.length - 1)];
   const currentIdx = Math.min(foxIndex, foxStates.length - 1);
 
@@ -138,10 +163,10 @@ export default function Nav() {
           </Link>
 
           <Link
-            href="/first-100"
+            href={hasCoachSession ? "/coach" : "/coach/login"}
             className="inline-flex shrink-0 whitespace-nowrap rounded-full bg-primary px-2.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-primary-hover sm:px-4 sm:py-2.5 sm:text-sm"
           >
-            Free testimonial tool
+            {hasCoachSession ? "Your Dashboard" : "Sign In"}
           </Link>
         </div>
 
