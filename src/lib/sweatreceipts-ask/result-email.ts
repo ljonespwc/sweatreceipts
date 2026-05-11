@@ -18,17 +18,17 @@ function getResultEmailBody({
 }: SendCoachResultEmailParams) {
   return `Hey ${coachName} -
 
-${clientFirstName} finished the SweatReceipts Ask for this win:
+${clientFirstName} finished their client story.
 
 ${resultOrWin}
 
-Here is the private result page:
+I pulled out the proof summary, testimonial copy, best lines, suggested uses, and the full transcript.
+
+Here is the private results page:
 ${resultUrl}
 
-You'll see the raw answers, the transcript, and a first polished draft.
-
 Lance
-SweatReceipts
+Co-founder, sweatreceipts.com
 `;
 }
 
@@ -47,7 +47,7 @@ export async function sendCoachResultEmail(params: SendCoachResultEmailParams) {
       from: FROM_RESULT,
       to: params.coachEmail,
       replyTo,
-      subject: `${params.clientFirstName}'s testimonial result is ready`,
+      subject: `New SweatReceipts story from ${params.clientFirstName}`,
       text: getResultEmailBody(params),
     });
 

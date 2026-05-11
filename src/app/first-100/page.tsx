@@ -277,7 +277,7 @@ export default function First100Page() {
               <p className="font-hand text-3xl font-bold text-primary sm:text-4xl">
                 Free access for the first 100 coaches
               </p>
-              <h1 className="mt-4 max-w-4xl break-words font-display text-[clamp(2.7rem,8vw,6.9rem)] font-black leading-[0.95] text-text">
+              <h1 className="mt-4 max-w-4xl break-words font-display text-[clamp(2.35rem,7vw,5.9rem)] font-black leading-[0.95] text-text">
                 Your client got the win. Now comes the hard part.
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl">
