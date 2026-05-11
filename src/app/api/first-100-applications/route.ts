@@ -66,6 +66,10 @@ function stringArray(value: unknown) {
     : [];
 }
 
+function isEmailRateLimitError(error: { code?: string; status?: number }) {
+  return error.code === "over_email_send_rate_limit" || error.status === 429;
+}
+
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as First100ApplicationPayload;
@@ -134,6 +138,11 @@ export async function POST(request: Request) {
 
     if (coachError) {
       console.error("[first-100] coach upsert error:", coachError);
+      await serviceSupabase
+        .from("first100_applications")
+        .delete()
+        .eq("email", email);
+
       return NextResponse.json(
         { error: "Failed to create coach access." },
         { status: 500 }
@@ -151,9 +160,19 @@ export async function POST(request: Request) {
 
     if (magicLinkError) {
       console.error("[first-100] magic link send error:", magicLinkError);
+      await serviceSupabase.from("coaches").delete().eq("email", email);
+      await serviceSupabase
+        .from("first100_applications")
+        .delete()
+        .eq("email", email);
+
       return NextResponse.json(
-        { error: "Access was created, but the sign-in email could not be sent." },
-        { status: 500 }
+        {
+          error: isEmailRateLimitError(magicLinkError)
+            ? "Supabase is temporarily limiting sign-in emails. Wait a few minutes, then try again."
+            : "The sign-in email could not be sent. Please try again.",
+        },
+        { status: isEmailRateLimitError(magicLinkError) ? 429 : 500 }
       );
     }
 
