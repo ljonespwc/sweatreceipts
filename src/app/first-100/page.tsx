@@ -470,7 +470,7 @@ export default function First100Page() {
                 </p>
                 <p className="mt-2 leading-7 text-text-muted">
                   Answer four quick questions and we&apos;ll email your secure
-                  sign-in link so you can open your coach home.
+                  sign-in link so you can open your new testimonials dashboard.
                 </p>
               </div>
             </div>
