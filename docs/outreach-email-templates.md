@@ -2,101 +2,124 @@
 
 Current Gmail draft templates for the local `/outreach` dashboard.
 
-These are first-touch, plain-text emails. No links, images, or attachments. The dashboard replaces `{firstName}` with the coach's first name and stores the selected `template_key`, subject, and body snapshot in `gmail_outreach` when drafts are created.
+These are first-touch, plain-text emails for the First 100 free-access CTA. The dashboard replaces `{firstName}` with the coach's first name and stores the selected `template_key`, subject, and body snapshot in `gmail_outreach` when drafts are created.
 
-## Founder Research
+## Client Win
 
 Template key: `founder_research`
 
-Subject: `Quick question about a client win`
+Subject: `Turn one client win into proof`
 
 ```text
 Hi {firstName},
 
 Quick note from my personal email. This isn't an automated campaign.
 
-I'm a software developer, and my wife is a PN-certified nutrition coach, so I'm close enough to this world to know client wins matter.
+I'm building SweatReceipts for fitness and nutrition coaches who already have client wins, but need an easier way to turn those wins into proof they can actually use.
 
-I'm looking for coaches who either already share client wins or have a few they haven't turned into useful proof yet.
+The first free workflow is called Client Story Request.
 
-If you have one client result in mind, I'd be happy to use an early version of my software to turn it into a downloadable testimonial card you can use on your website or in social posts.
+Instead of asking a client to "write a testimonial," you create a short guided request around one real win. Your client gets a secure link, answers naturally, and you get the story behind the result: what changed, why it mattered, best lines, and usable testimonial copy.
 
-In return, I'd love 15 minutes to ask how you collect testimonials, get permission, and decide what's worth sharing.
+I'm giving the first 100 coaches free access because the workflow only gets better when it's used on real client wins.
 
-Would that be useful?
+No credit card. You can use it once, or use it for 10 clients if you want to collect more stories.
+
+Get free access here:
+https://sweatreceipts.com/first-100
 
 Lance
+
+P.S. The whole point is to make the ask easier for both you and your client.
 ```
 
-## Free Asset
+## Awkward Ask
 
 Template key: `free_asset`
 
-Subject: `Want me to turn one client win into a case study?`
+Subject: `A less awkward way to ask for testimonials`
 
 ```text
 Hi {firstName},
 
 Quick note from my personal email. This isn't an automated campaign.
 
-I have a small offer that might be useful: if you have one client win in mind, I'll use an early version of my software to turn it into a downloadable testimonial card you can use on your website or in social posts.
+I'm building SweatReceipts because asking for testimonials can feel weird, even when the client is happy.
 
-That could mean leveling up something you're already sharing, or finally using a result that's been sitting in your notes, photos, texts, or memory.
+The client got the result. You know the story matters. But "Can you write me a testimonial?" can feel like homework for them and self-promotion for you.
 
-All I'd ask in return is 15 minutes to hear how you collect testimonials, ask for permission, and decide which client results are worth posting.
+So I built a free workflow called Client Story Request.
 
-Want me to make one for you?
+You choose one client win, send one secure link, and the client gets a guided conversation instead of a blank testimonial box. They can answer naturally, skip anything, and avoid trying to sound polished.
+
+I'm giving the first 100 coaches free access because the workflow only gets better when it's used on real client wins.
+
+No credit card. You can use it once, or use it for 10 clients if you want to collect more stories.
+
+Get free access here:
+https://sweatreceipts.com/first-100
 
 Lance
-SweatReceipts.com
+
+P.S. The whole point is to make the ask easier for both you and your client.
 ```
 
-## Unused Proof
+## Blank Box
 
 Template key: `unused_proof`
 
-Subject: `Are your best client wins easy to share?`
+Subject: `Your client should not have to write from scratch`
 
 ```text
 Hi {firstName},
 
 Quick note from my personal email. This isn't an automated campaign.
 
-One thing I'm trying to understand: most good coaches seem to have better client proof than their marketing actually shows.
+I'm building SweatReceipts for coaches who have real client wins sitting in texts, DMs, check-ins, photos, and memory.
 
-The wins happen, but turning them into a post, testimonial, or case study takes time and often gets pushed aside.
+The problem is usually not that clients are unwilling to help.
 
-If you have one result that deserves to be easier to share, I'd be happy to use an early version of my software to turn it into a downloadable testimonial card you can use on your website or in social posts.
+It's that a blank testimonial box makes people freeze.
 
-In return, I'd love 15 minutes to ask how you collect testimonials, get permission, and decide what's worth sharing.
+The first free workflow is Client Story Request. You create a request around one real client win, send a secure link, and your client answers guided questions like they're texting you. SweatReceipts pulls out the proof summary, useful lines, and testimonial copy from the conversation.
 
-Would that be useful?
+I'm giving the first 100 coaches free access because the workflow only gets better when it's used on real client wins.
+
+No credit card. You can use it once, or use it for 10 clients if you want to collect more stories.
+
+Get free access here:
+https://sweatreceipts.com/first-100
 
 Lance
+
+P.S. The whole point is to make the ask easier for both you and your client.
 ```
 
-## Coach Process
+## Better Proof
 
 Template key: `coach_process`
 
-Subject: `How do you collect client testimonials?`
+Subject: `Generic praise does not sell coaching`
 
 ```text
 Hi {firstName},
 
 Quick note from my personal email. This isn't an automated campaign.
 
-I'm trying to learn from coaches who already have client wins and a real process behind those results.
+I'm building SweatReceipts because the best fitness testimonials are not just nice quotes.
 
-I'm a software developer, and my wife is a PN-certified nutrition coach, so I'm close enough to this world to know client wins matter.
+They show the result, the starting point, the hesitation, the turning point, and why the coaching worked.
 
-I'm especially interested in how you collect testimonials, ask for permission, and decide which outcomes are worth sharing publicly.
+The first free workflow is Client Story Request. It helps you turn one real client win into a guided client conversation, then gives you back usable proof: a summary, stronger testimonial copy, best lines, suggested uses, and the full transcript.
 
-If you have one client result you'd be open to sharing, I'd be happy to use an early version of my software to turn it into a downloadable testimonial card you can use on your website or in social posts.
+I'm giving the first 100 coaches free access because the workflow only gets better when it's used on real client wins.
 
-In return, I'd love 15 minutes to hear what makes that process easy or annoying.
+No credit card. You can use it once, or use it for 10 clients if you want to collect more stories.
 
-Would you be open to that?
+Get free access here:
+https://sweatreceipts.com/first-100
 
 Lance
+
+P.S. The whole point is to make the ask easier for both you and your client.
 ```
