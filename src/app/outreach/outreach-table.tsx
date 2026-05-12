@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { type FormEvent } from "react";
 import type { DashboardCounts, OutreachCandidate, OutreachFilters } from "@/lib/pn-outreach/db";
 import { createTodaysGmailDrafts, sendNextDrafts, syncGmail } from "./actions";
 
@@ -122,7 +122,6 @@ export function OutreachTable({
   candidates,
   filters,
   counts,
-  filteredCount,
   returnTo,
   isGmailConnected,
   gmailNotice,
@@ -130,52 +129,27 @@ export function OutreachTable({
   candidates: OutreachCandidate[];
   filters: OutreachFilters;
   counts: DashboardCounts;
-  filteredCount: number;
   returnTo: string;
   isGmailConnected: boolean;
   gmailNotice?: { tone: "good" | "warn" | "bad"; text: string };
 }) {
-  const [selectedIds, setSelectedIds] = useState<Set<number>>(() => new Set());
-  const visibleIds = useMemo(() => candidates.map((candidate) => candidate.id), [candidates]);
-  const visibleSelectedCount = visibleIds.filter((id) => selectedIds.has(id)).length;
-  const allVisibleSelected = visibleIds.length > 0 && visibleSelectedCount === visibleIds.length;
-
-  function toggleCandidate(candidateId: number) {
-    setSelectedIds((current) => {
-      const next = new Set(current);
-      if (next.has(candidateId)) {
-        next.delete(candidateId);
-      } else {
-        next.add(candidateId);
-      }
-      return next;
-    });
-  }
-
-  function toggleVisible() {
-    setSelectedIds((current) => {
-      const next = new Set(current);
-      if (allVisibleSelected) {
-        for (const id of visibleIds) next.delete(id);
-      } else {
-        for (const id of visibleIds) next.add(id);
-      }
-      return next;
-    });
-  }
-
   function confirmGmailSync(event: FormEvent<HTMLFormElement>) {
     const ok = window.confirm("Read tracked Gmail threads to update Sent and Replied status? This only checks threads created from this dashboard.");
     if (!ok) event.preventDefault();
   }
 
   function confirmTodaysDrafts(event: FormEvent<HTMLFormElement>) {
+    if (!isGmailConnected) {
+      event.preventDefault();
+      return;
+    }
+
     const ok = window.confirm("Create up to 60 Gmail drafts for the next New + Live coaches? This will split the batch evenly across the four email versions. Nothing will be sent.");
     if (!ok) event.preventDefault();
   }
 
   function confirmSendNextDrafts(event: FormEvent<HTMLFormElement>) {
-    if (counts.unsentDrafts <= 0) {
+    if (!isGmailConnected || counts.unsentDrafts <= 0) {
       event.preventDefault();
       return;
     }
@@ -190,7 +164,7 @@ export function OutreachTable({
       <div className="flex h-14 items-center justify-between border-b border-slate-200 bg-white">
         <StatusTabs filters={filters} counts={counts} />
         <div className="flex items-center gap-3 px-4 text-sm text-slate-500">
-          {gmailNotice ? (
+          {gmailNotice && gmailNotice.text !== "Reconnect Gmail" ? (
             <span className={`rounded-full border px-2.5 py-1 text-xs font-bold ${
               gmailNotice.tone === "good"
                 ? "border-emerald-200 bg-emerald-50 text-emerald-800"
@@ -201,66 +175,50 @@ export function OutreachTable({
               {gmailNotice.text}
             </span>
           ) : null}
-          <span>
-            Showing <strong className="text-slate-800">{candidates.length}</strong> of <strong className="text-slate-800">{filteredCount}</strong>
-          </span>
-          <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">
-            {visibleSelectedCount} selected
-          </span>
-          {isGmailConnected ? (
-            <>
-              <form action={createTodaysGmailDrafts} onSubmit={confirmTodaysDrafts}>
-                <input type="hidden" name="returnTo" value={returnTo} />
-                <button
-                  title="Create up to 60 drafts for the next New + Live coaches, split evenly across the four templates. Nothing will be sent."
-                  className="h-9 rounded-md border border-amber-500 bg-amber-50 px-3 text-xs font-bold text-amber-900 transition hover:border-amber-600 hover:bg-amber-100"
-                >
-                  Create today&apos;s 60 drafts
-                </button>
-              </form>
-              <form action={sendNextDrafts} onSubmit={confirmSendNextDrafts}>
-                <input type="hidden" name="returnTo" value={returnTo} />
-                <button
-                  disabled={counts.unsentDrafts <= 0}
-                  title={counts.unsentDrafts > 0 ? `${counts.unsentDrafts} unsent drafts are waiting. Requires confirmation before sending.` : "No unsent Gmail drafts are waiting."}
-                  className="h-9 rounded-md border border-blue-600 bg-blue-600 px-3 text-xs font-bold text-white transition hover:border-blue-700 hover:bg-blue-700 disabled:border-slate-300 disabled:bg-slate-100 disabled:text-slate-400"
-                >
-                  Send next {Math.min(15, counts.unsentDrafts)} drafts
-                </button>
-              </form>
-              <form action={syncGmail} onSubmit={confirmGmailSync}>
-                <input type="hidden" name="returnTo" value={returnTo} />
-                <button
-                  title="Read tracked Gmail threads and update sent/replied status."
-                  className="h-9 rounded-md border border-teal-500 bg-teal-50 px-3 text-xs font-bold text-teal-900 transition hover:border-teal-600 hover:bg-teal-100"
-                >
-                  Sync Gmail
-                </button>
-              </form>
-            </>
-          ) : (
+          {!isGmailConnected ? (
             <a
               href="/outreach/gmail/start"
-              className="inline-flex h-9 items-center rounded-md border border-slate-300 bg-white px-3 text-xs font-bold text-slate-800 transition hover:border-blue-500 hover:text-blue-700"
+              className="inline-flex h-9 items-center rounded-md border border-amber-500 bg-amber-50 px-3 text-xs font-bold text-amber-900 transition hover:border-amber-600 hover:bg-amber-100"
             >
-              Connect Gmail
+              Reconnect Gmail
             </a>
-          )}
+          ) : null}
+          <form action={createTodaysGmailDrafts} onSubmit={confirmTodaysDrafts}>
+            <input type="hidden" name="returnTo" value={returnTo} />
+            <button
+              disabled={!isGmailConnected}
+              title={isGmailConnected ? "Create up to 60 drafts for the next New + Live coaches, split evenly across the four templates. Nothing will be sent." : "Reconnect Gmail before creating drafts."}
+              className="h-9 rounded-md border border-amber-500 bg-amber-50 px-3 text-xs font-bold text-amber-900 transition hover:border-amber-600 hover:bg-amber-100 disabled:border-slate-300 disabled:bg-slate-100 disabled:text-slate-400"
+            >
+              Create today&apos;s 60 drafts
+            </button>
+          </form>
+          <form action={sendNextDrafts} onSubmit={confirmSendNextDrafts}>
+            <input type="hidden" name="returnTo" value={returnTo} />
+            <button
+              disabled={!isGmailConnected || counts.unsentDrafts <= 0}
+              title={!isGmailConnected ? "Reconnect Gmail before sending drafts." : counts.unsentDrafts > 0 ? `${counts.unsentDrafts} unsent drafts are waiting. Requires confirmation before sending.` : "No unsent Gmail drafts are waiting."}
+              className="h-9 rounded-md border border-blue-600 bg-blue-600 px-3 text-xs font-bold text-white transition hover:border-blue-700 hover:bg-blue-700 disabled:border-slate-300 disabled:bg-slate-100 disabled:text-slate-400"
+            >
+              Send next {Math.min(15, counts.unsentDrafts)} drafts
+            </button>
+          </form>
+          <form action={syncGmail} onSubmit={confirmGmailSync}>
+            <input type="hidden" name="returnTo" value={returnTo} />
+            <button
+              disabled={!isGmailConnected}
+              title={isGmailConnected ? "Read tracked Gmail threads and update sent/replied status." : "Reconnect Gmail before syncing."}
+              className="h-9 rounded-md border border-teal-500 bg-teal-50 px-3 text-xs font-bold text-teal-900 transition hover:border-teal-600 hover:bg-teal-100 disabled:border-slate-300 disabled:bg-slate-100 disabled:text-slate-400"
+            >
+              Sync Gmail
+            </button>
+          </form>
         </div>
       </div>
 
       {candidates.length ? (
         <div className="min-h-0 overflow-hidden border-r border-slate-200 bg-white">
-          <div className="grid grid-cols-[44px_minmax(220px,1.1fr)_minmax(220px,1fr)_72px_150px_minmax(190px,0.9fr)_88px] border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.08em] text-slate-500">
-            <span>
-              <input
-                aria-label="Select all visible rows"
-                type="checkbox"
-                checked={allVisibleSelected}
-                onChange={toggleVisible}
-                className="h-4 w-4 rounded border-slate-300"
-              />
-            </span>
+          <div className="grid grid-cols-[minmax(220px,1.1fr)_minmax(220px,1fr)_72px_150px_minmax(190px,0.9fr)_88px] border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.08em] text-slate-500">
             <span>Coach</span>
             <span>Email</span>
             <span>Cert</span>
@@ -270,26 +228,14 @@ export function OutreachTable({
           </div>
           <div className="max-h-[calc(100vh-177px)] overflow-y-auto">
             {candidates.map((candidate) => {
-              const selected = selectedIds.has(candidate.id);
               const website = candidate.final_url ?? candidate.website;
               const status = displayStatus(candidate);
               return (
                 <div
                   id={`coach-${candidate.id}`}
                   key={candidate.id}
-                  className={`grid grid-cols-[44px_minmax(220px,1.1fr)_minmax(220px,1fr)_72px_150px_minmax(190px,0.9fr)_88px] items-center border-b border-slate-200 px-4 py-2.5 text-sm transition ${
-                    selected ? "bg-blue-50 shadow-[inset_3px_0_0_rgb(37_99_235)]" : "bg-white hover:bg-blue-50/55"
-                  }`}
+                  className="grid grid-cols-[minmax(220px,1.1fr)_minmax(220px,1fr)_72px_150px_minmax(190px,0.9fr)_88px] items-center border-b border-slate-200 bg-white px-4 py-2.5 text-sm transition hover:bg-blue-50/55"
                 >
-                  <span>
-                    <input
-                      aria-label={`Select ${candidate.name}`}
-                      type="checkbox"
-                      checked={selected}
-                      onChange={() => toggleCandidate(candidate.id)}
-                      className="h-4 w-4 rounded border-slate-300"
-                    />
-                  </span>
                   <span className="flex min-w-0 items-center gap-3">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-white">
                       {initials(candidate.name)}

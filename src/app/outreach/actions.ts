@@ -11,7 +11,7 @@ import {
 } from "@/lib/pn-outreach/db";
 import { checkWebsite } from "@/lib/pn-outreach/enrichment";
 import { DEFAULT_OUTREACH_EMAIL_TEMPLATE, OUTREACH_EMAIL_TEMPLATES } from "@/lib/pn-outreach/email-templates";
-import { createGmailDraftsForAssignments, isGmailConnected, sendNextGmailDrafts, syncTrackedGmailThreads } from "@/lib/pn-outreach/gmail";
+import { createGmailDraftsForAssignments, isGmailAuthError, isGmailConnected, sendNextGmailDrafts, syncTrackedGmailThreads } from "@/lib/pn-outreach/gmail";
 
 function formString(formData: FormData, key: string) {
   const value = formData.get(key);
@@ -64,6 +64,9 @@ export async function createTodaysGmailDrafts(formData: FormData) {
   try {
     result = await createGmailDraftsForAssignments(assignments);
   } catch (error) {
+    if (isGmailAuthError(error)) {
+      redirect(withGmailResult(returnTo, { gmail: "needs_auth" }));
+    }
     console.error(error);
     redirect(withGmailResult(returnTo, { gmailError: "draft_failed" }));
   }
@@ -83,6 +86,9 @@ export async function sendNextDrafts(formData: FormData) {
   try {
     result = await sendNextGmailDrafts(15);
   } catch (error) {
+    if (isGmailAuthError(error)) {
+      redirect(withGmailResult(returnTo, { gmail: "needs_auth" }));
+    }
     console.error(error);
     redirect(withGmailResult(returnTo, { gmailError: "send_failed" }));
   }
@@ -103,6 +109,9 @@ export async function syncGmail(formData: FormData) {
   try {
     result = await syncTrackedGmailThreads();
   } catch (error) {
+    if (isGmailAuthError(error)) {
+      redirect(withGmailResult(returnTo, { gmail: "needs_auth" }));
+    }
     console.error(error);
     redirect(withGmailResult(returnTo, { gmailError: "sync_failed" }));
   }

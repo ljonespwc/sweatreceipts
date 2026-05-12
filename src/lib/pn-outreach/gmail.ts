@@ -44,6 +44,10 @@ type TokenResponse = {
   error_description?: string;
 };
 
+export class GmailAuthError extends Error {
+  name = "GmailAuthError";
+}
+
 type DraftResponse = {
   id?: string;
   message?: {
@@ -103,7 +107,7 @@ async function writeToken(token: GmailToken) {
 
 function tokenFromResponse(response: TokenResponse, previous?: GmailToken | null): GmailToken {
   if (!response.access_token) {
-    throw new Error(response.error_description || response.error || "Missing Gmail access token.");
+    throw new GmailAuthError(response.error_description || response.error || "Missing Gmail access token.");
   }
 
   const expiresIn = response.expires_in ?? 3600;
@@ -142,7 +146,15 @@ export async function exchangeGmailCode(code: string, redirectUri: string) {
 
 export async function isGmailConnected() {
   const token = await readToken();
-  return Boolean(token?.access_token || token?.refresh_token);
+  if (!token?.access_token && !token?.refresh_token) return false;
+
+  try {
+    await getAccessToken();
+    return true;
+  } catch (error) {
+    if (isGmailAuthError(error)) return false;
+    throw error;
+  }
 }
 
 async function refreshAccessToken(token: GmailToken) {
@@ -163,7 +175,11 @@ async function refreshAccessToken(token: GmailToken) {
   });
   const payload = (await response.json()) as TokenResponse;
   if (!response.ok) {
-    throw new Error(payload.error_description || payload.error || "Gmail token refresh failed.");
+    const message = payload.error_description || payload.error || "Gmail token refresh failed.";
+    if (payload.error === "invalid_grant" || /expired|revoked/i.test(message)) {
+      throw new GmailAuthError(message);
+    }
+    throw new Error(message);
   }
 
   const refreshed = tokenFromResponse(payload, token);
@@ -173,9 +189,13 @@ async function refreshAccessToken(token: GmailToken) {
 
 async function getAccessToken() {
   const token = await readToken();
-  if (!token) throw new Error("Gmail is not connected.");
+  if (!token) throw new GmailAuthError("Gmail is not connected.");
   if (token.access_token && token.expires_at > Date.now()) return token.access_token;
   return refreshAccessToken(token);
+}
+
+export function isGmailAuthError(error: unknown) {
+  return error instanceof GmailAuthError;
 }
 
 function encodeHeader(value: string) {

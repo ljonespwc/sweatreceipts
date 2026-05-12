@@ -64,7 +64,7 @@ function gmailNotice(params: Record<string, string | string[] | undefined>) {
   const error = searchParam(params, "gmailError");
 
   if (gmail === "connected") return { tone: "good" as const, text: "Gmail connected" };
-  if (gmail === "needs_auth") return { tone: "warn" as const, text: "Connect Gmail first" };
+  if (gmail === "needs_auth") return { tone: "warn" as const, text: "Reconnect Gmail" };
   if (drafts === "created") {
     const noun = draftCount === 1 ? "draft" : "drafts";
     return { tone: "good" as const, text: `Created ${draftCount} Gmail ${noun}` };
@@ -214,7 +214,6 @@ export default async function OutreachPage({ searchParams }: PageProps) {
               candidates={data.candidates}
               filters={filters}
               counts={data.counts}
-              filteredCount={data.filteredCount}
               returnTo={returnTo}
               isGmailConnected={gmailConnected}
               gmailNotice={gmailNotice(params)}
