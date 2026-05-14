@@ -123,64 +123,37 @@
 
       .hero-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 360px;
-        gap: 28px;
-        align-items: end;
+        gap: 24px;
       }
 
-      .status-card {
-        border: 1px solid rgba(39, 28, 24, 0.14);
+      .plan-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        max-width: 980px;
+        margin-top: 24px;
+      }
+
+      .plan-note {
+        border: 1px solid rgba(39, 28, 24, 0.13);
         border-radius: 16px;
-        background: rgba(255, 255, 255, 0.76);
-        box-shadow: var(--shadow);
-        overflow: hidden;
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.78);
       }
 
-      .status-card .top {
-        display: flex;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 18px 18px 14px;
-        background: var(--charcoal);
-        color: #fffaf1;
-      }
-
-      .status-card .top span {
-        color: #e6d8ca;
-        font-size: 0.82rem;
-        font-weight: 800;
+      .plan-note span {
+        display: block;
+        margin-bottom: 7px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 900;
         text-transform: uppercase;
       }
 
-      .status-card .top strong {
+      .plan-note strong {
         display: block;
-        margin-top: 5px;
-        font-size: 1.1rem;
-      }
-
-      .status-card .body {
-        display: grid;
-        gap: 1px;
-        background: var(--line);
-      }
-
-      .stat-row {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 14px;
-        padding: 14px 18px;
-        background: rgba(255, 255, 255, 0.94);
-      }
-
-      .stat-row span {
-        color: var(--muted);
-        font-size: 0.9rem;
-        font-weight: 700;
-      }
-
-      .stat-row strong {
-        font-size: 1rem;
         font-weight: 950;
+        line-height: 1.25;
       }
 
       .nav-strip {
@@ -415,6 +388,94 @@
         font-weight: 900;
       }
 
+      .playbook-stack {
+        display: grid;
+        gap: 22px;
+      }
+
+      .playbook {
+        padding: 24px;
+      }
+
+      .playbook-head {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+        margin-bottom: 20px;
+      }
+
+      .playbook-head .rank {
+        width: 48px;
+        height: 48px;
+      }
+
+      .playbook-head h3 {
+        margin-bottom: 8px;
+        font-size: clamp(1.45rem, 2vw, 2rem);
+      }
+
+      .playbook-head p {
+        max-width: 920px;
+        color: var(--muted);
+      }
+
+      .playbook-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .playbook-block {
+        border: 1px solid rgba(39, 28, 24, 0.1);
+        border-radius: 14px;
+        padding: 16px;
+        background: #fffdf8;
+      }
+
+      .playbook-block.wide {
+        grid-column: span 2;
+      }
+
+      .playbook-block.full {
+        grid-column: 1 / -1;
+      }
+
+      .playbook-block h4 {
+        margin: 0 0 9px;
+        color: var(--ink);
+        font-size: 0.88rem;
+        font-weight: 950;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .playbook-block p {
+        color: var(--muted);
+      }
+
+      .compact-list {
+        margin-top: 0;
+      }
+
+      .message-bank {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .message-card {
+        border: 1px dashed rgba(39, 28, 24, 0.18);
+        border-radius: 12px;
+        padding: 13px;
+        background: rgba(247, 239, 226, 0.52);
+      }
+
+      .message-card strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
       .map {
         padding: 26px;
       }
@@ -535,11 +596,18 @@
 
       @media (max-width: 960px) {
         .hero-grid,
+        .plan-strip,
+        .playbook-grid,
+        .message-bank,
         .question-board,
         .grid-3,
         .grid-2,
         .source-grid {
           grid-template-columns: 1fr;
+        }
+
+        .playbook-block.wide {
+          grid-column: auto;
         }
 
         .section-head {
@@ -561,8 +629,7 @@
         }
 
         .panel,
-        .card,
-        .status-card {
+        .card {
           box-shadow: none;
         }
       }
@@ -573,57 +640,285 @@
       <div class="shell hero-grid">
         <div>
           <p class="eyebrow">Active GTM plan - May 14, 2026</p>
-          <h1>SweatReceipts GTM planning room</h1>
+          <h1>SweatReceipts GTM playbook</h1>
           <p class="lede">
-            The current go-to-market plan for the First 100 tester funnel and Client Story Request wedge. The strategy is simple:
-            get the right coaches to try the tool, learn fast from real client requests, and use that signal to shape paid tests,
-            content, and partnerships.
+            The near-term plan is to prove that coaches want a less awkward way to ask for stronger testimonials. Everything
+            points at the First 100 free tester funnel, then uses real coach/client behavior to decide what to build, publish,
+            advertise, and pitch next.
           </p>
         </div>
-        <aside class="status-card" aria-label="Current snapshot">
-          <div class="top">
-            <div>
-              <span>Current wedge</span>
-              <strong>Client Story Request</strong>
-            </div>
-            <div>
-              <span>Mode</span>
-              <strong>Validation</strong>
-            </div>
+        <div class="plan-strip" aria-label="Current GTM operating model">
+          <div class="plan-note">
+            <span>Primary motion</span>
+            <strong>Drive qualified coaches to First 100 access.</strong>
           </div>
-          <div class="body">
-            <div class="stat-row"><span>PN coach records</span><strong>10,192</strong></div>
-            <div class="stat-row"><span>Live enriched websites</span><strong>3,402</strong></div>
-            <div class="stat-row"><span>Tracked outreach sent</span><strong>319</strong></div>
-            <div class="stat-row"><span>Tracked replies</span><strong>1</strong></div>
+          <div class="plan-note">
+            <span>Core promise</span>
+            <strong>Less awkward for the coach, easier for the client, better proof.</strong>
           </div>
-        </aside>
+          <div class="plan-note">
+            <span>Learning loop</span>
+            <strong>Completed client interviews shape the next offer and message.</strong>
+          </div>
+        </div>
       </div>
     </header>
 
     <nav class="nav-strip" aria-label="Page sections">
       <div class="shell">
+        <a class="pill" href="#priorities">Playbooks</a>
         <a class="pill" href="#questions">Decisions</a>
         <a class="pill" href="#reality">Current Reality</a>
         <a class="pill" href="#thesis">Core Thesis</a>
         <a class="pill" href="#evidence">Evidence</a>
-        <a class="pill" href="#priorities">Priorities</a>
         <a class="pill" href="#scorecard">Tracking Notes</a>
         <a class="pill" href="#sources">Sources</a>
       </div>
     </nav>
 
     <main>
+      <section id="priorities">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Lead with this</p>
+              <h2>Priority playbooks</h2>
+            </div>
+            <p>
+              This is the operating plan. The decisions later in the document explain why these plays exist; this section says
+              what to actually do with them.
+            </p>
+          </div>
+
+          <div class="playbook-stack">
+            <article class="panel playbook">
+              <div class="playbook-head">
+                <span class="rank">1</span>
+                <div>
+                  <h3>First 100 access and activation</h3>
+                  <p>The main GTM motion is not cold email, a generic waitlist, or a paid beta. It is getting the right coach to request access, immediately try the Client Story Request tool, and send a real request to a real client.</p>
+                </div>
+              </div>
+              <div class="playbook-grid">
+                <div class="playbook-block">
+                  <h4>Who this is for</h4>
+                  <ul class="compact-list">
+                    <li>PN nutrition coaches, solo coaches, and online fitness coaches.</li>
+                    <li>Coaches with current clients and at least a few wins under their belt.</li>
+                    <li>Personal trainers as a language and search bridge, especially when the channel calls for it.</li>
+                  </ul>
+                </div>
+                <div class="playbook-block">
+                  <h4>Who this is not for yet</h4>
+                  <ul class="compact-list">
+                    <li>Gym owners as the primary ICP.</li>
+                    <li>Local-only trainers as the main target.</li>
+                    <li>Coaches with no clients unless the angle is explicitly cold-start proof.</li>
+                  </ul>
+                </div>
+                <div class="playbook-block">
+                  <h4>Offer</h4>
+                  <p>Free First 100 tester access. The CTA is direct: try the tool and ask one client for a stronger testimonial. No manual approval step, no waiting-room theater.</p>
+                </div>
+                <div class="playbook-block wide">
+                  <h4>Message</h4>
+                  <p>Lead with the pain: asking feels awkward, clients do not know what to say, and good wins vanish in DMs. SweatReceipts shows up after the problem is understood, not as a generic software pitch.</p>
+                </div>
+                <div class="playbook-block">
+                  <h4>Signals that matter</h4>
+                  <ul class="compact-list">
+                    <li>Coach requests access.</li>
+                    <li>Coach creates a client request.</li>
+                    <li>Client completes the interview.</li>
+                    <li>Coach expresses interest in the larger product.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel playbook">
+              <div class="playbook-head">
+                <span class="rank">2</span>
+                <div>
+                  <h3>Activation loop and product proof</h3>
+                  <p>The free tool has to do more than collect an application. It should create a small product experience that makes the bigger SweatReceipts promise obvious.</p>
+                </div>
+              </div>
+              <div class="playbook-grid">
+                <div class="playbook-block">
+                  <h4>Flow</h4>
+                  <ul class="compact-list">
+                    <li>Coach gets immediate access.</li>
+                    <li>Coach sends one testimonial request link.</li>
+                    <li>Client answers guided prompts on their phone.</li>
+                    <li>Coach receives usable testimonial output.</li>
+                  </ul>
+                </div>
+                <div class="playbook-block">
+                  <h4>Post-result moment</h4>
+                  <p>After the coach sees the result, invite interest in the fuller SweatReceipts suite: more requests, reusable proof, cards, case studies, and publishing workflows.</p>
+                </div>
+                <div class="playbook-block">
+                  <h4>Maybe later</h4>
+                  <p>A small paid card upsell can be tested later, but it is not the current GTM center. Do not let a tiny checkout idea distract from learning whether the testimonial request wedge matters.</p>
+                </div>
+                <div class="playbook-block full">
+                  <h4>What the experience should teach us</h4>
+                  <div class="message-bank">
+                    <div class="message-card"><strong>Does the ask feel better?</strong><p>Can coaches imagine sending this without cringing?</p></div>
+                    <div class="message-card"><strong>Do clients answer well?</strong><p>Do guided prompts create specific, useful language?</p></div>
+                    <div class="message-card"><strong>Does the result create pull?</strong><p>Does the coach want cards, hosted proof, or a fuller system afterward?</p></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel playbook">
+              <div class="playbook-head">
+                <span class="rank">3</span>
+                <div>
+                  <h3>Small Reddit and Meta tests</h3>
+                  <p>Paid ads are not a scaling machine yet. They are message validation: can the awkward-ask promise make a cold coach care enough to click and try the First 100 funnel?</p>
+                </div>
+              </div>
+              <div class="playbook-grid">
+                <div class="playbook-block">
+                  <h4>Destination</h4>
+                  <p>Send traffic to <code>/first-100</code>, not to the articles. The page has the real CTA and the product-led next step.</p>
+                </div>
+                <div class="playbook-block">
+                  <h4>Setup first</h4>
+                  <ul class="compact-list">
+                    <li>Meta pixel.</li>
+                    <li>Reddit pixel.</li>
+                    <li>PostHog events for the First 100 path.</li>
+                    <li>Clear event names for access request and request creation.</li>
+                  </ul>
+                </div>
+                <div class="playbook-block">
+                  <h4>Budget posture</h4>
+                  <p>Keep it small and deliberate. The here.now plans point to low-budget validation, not a big paid acquisition bet.</p>
+                </div>
+                <div class="playbook-block wide">
+                  <h4>Reddit play</h4>
+                  <p>Start with trainer-heavy communities where the testimonial pain already appears. Test plain-language promoted posts with the awkward ask, first testimonials, and transformation proof angles. Reddit should feel honest and useful, not polished.</p>
+                </div>
+                <div class="playbook-block">
+                  <h4>Meta play</h4>
+                  <p>Use visual, native-feeling creative: DM screenshots becoming proof, a before/after for the coach's marketing, and short Reels-style clips. Meta tests whether this problem can interrupt a coach mid-scroll.</p>
+                </div>
+                <div class="playbook-block full">
+                  <h4>Ad angle bank</h4>
+                  <div class="message-bank">
+                    <div class="message-card"><strong>Awkward ask</strong><p>Get client testimonials without making the ask feel weird.</p></div>
+                    <div class="message-card"><strong>Cold start</strong><p>New trainer with happy clients but no proof yet? Start with one better ask.</p></div>
+                    <div class="message-card"><strong>DM capture</strong><p>Your clients already say great things. Stop letting those wins die in your inbox.</p></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel playbook">
+              <div class="playbook-head">
+                <span class="rank">4</span>
+                <div>
+                  <h3>Content and SEO in Lance's voice</h3>
+                  <p>The content motion is not a corporate blog program. It is founder-led writing that helps coaches understand the testimonial problem and then points them at the First 100 tool.</p>
+                </div>
+              </div>
+              <div class="playbook-grid">
+                <div class="playbook-block">
+                  <h4>Current state</h4>
+                  <p>Two strong articles are already published. Keep the CTAs pointed at <code>/first-100</code>.</p>
+                </div>
+                <div class="playbook-block">
+                  <h4>Keyword posture</h4>
+                  <p>Use personal-trainer language where search matters, while still writing for the broader health, fitness, and nutrition coach audience.</p>
+                </div>
+                <div class="playbook-block">
+                  <h4>Voice rule</h4>
+                  <p>Sound like Lance: clear, specific, a little direct, and allergic to generic software-company sludge.</p>
+                </div>
+                <div class="playbook-block full">
+                  <h4>Content lanes</h4>
+                  <div class="message-bank">
+                    <div class="message-card"><strong>How to ask</strong><p>Less awkward testimonial requests, timing, and prompts that clients can actually answer.</p></div>
+                    <div class="message-card"><strong>What to ask</strong><p>Questions that reveal the coach's real value prop, not just vague praise.</p></div>
+                    <div class="message-card"><strong>Where proof goes</strong><p>Website, Instagram, Google Reviews, sales DMs, intake packets, and follow-up sequences.</p></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel playbook">
+              <div class="playbook-head">
+                <span class="rank">5</span>
+                <div>
+                  <h3>Creator and partner research</h3>
+                  <p>This is an important distribution path, but it needs research before outreach. The target is not random influencers; it is people who already educate personal trainers, online coaches, and health/fitness entrepreneurs.</p>
+                </div>
+              </div>
+              <div class="playbook-grid">
+                <div class="playbook-block">
+                  <h4>Immediate founder path</h4>
+                  <p>Lance handles former PN leaders/founders informally: ask what they think, whether the market feels real, and who they would refer or partner with.</p>
+                </div>
+                <div class="playbook-block">
+                  <h4>Research target</h4>
+                  <p>Find YouTube, Instagram, podcast, and educator audiences where trainers learn business growth, client acquisition, online coaching, and proof/testimonials.</p>
+                </div>
+                <div class="playbook-block">
+                  <h4>Partnership thesis</h4>
+                  <p>The strongest partner pitch is not "promote my app." It is "your coaches already need better proof; this gives them a practical way to ask and publish it."</p>
+                </div>
+                <div class="playbook-block wide">
+                  <h4>Creator-facing asset</h4>
+                  <p>Build this after target research. Likely format: a short deck or one-page HTML brief with the problem, audience, product flow, sample output, why their audience cares, and partnership options.</p>
+                </div>
+                <div class="playbook-block">
+                  <h4>Do not overdo yet</h4>
+                  <p>No formal PN partnership machinery in this document. Erin and Tim stay Lance-led and informal.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel playbook">
+              <div class="playbook-head">
+                <span class="rank">6</span>
+                <div>
+                  <h3>Manual PN outreach as a maintenance lane</h3>
+                  <p>This exists, but it is not the plan's center of gravity. Keep using it manually when useful, but do not let it dominate the GTM document or the week.</p>
+                </div>
+              </div>
+              <div class="playbook-grid">
+                <div class="playbook-block">
+                  <h4>Role</h4>
+                  <p>Support channel for learning, direct invitations, and occasional good-fit coaches.</p>
+                </div>
+                <div class="playbook-block">
+                  <h4>Rules</h4>
+                  <p>Personal Gmail, case-by-case personalization, First 100 link used directly, no reply-first dance.</p>
+                </div>
+                <div class="playbook-block">
+                  <h4>Boundary</h4>
+                  <p>No directory expansion right now. No outreach scoreboard in this plan. No pretending this is the main strategy.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section id="questions">
         <div class="shell">
           <div class="section-head">
             <div>
-              <p class="eyebrow">Start here</p>
+              <p class="eyebrow">Decision log</p>
               <h2>Resolved decisions</h2>
             </div>
             <p>
-              These are the working calls Lance made after reviewing the open questions. They replace the older April GTM plan
-              as the current operating direction.
+              These are the calls behind the playbooks above. Keep them visible so the plan stays grounded, but do not mistake
+              this list for the GTM plan itself.
             </p>
           </div>
 
@@ -701,7 +996,7 @@
                   <div class="question"><span class="num">11</span><p>The Tina origin story is useful, but it should be adapted by audience instead of treated as the only outreach frame.</p></div>
                   <div class="question"><span class="num">12</span><p>Use the <code>/first-100</code> link directly in ads, cold email, and outreach. Do not optimize for reply-first outreach.</p></div>
                   <div class="question"><span class="num">13</span><p>Personalization should stay flexible and case-by-case.</p></div>
-                  <div class="question"><span class="num">14</span><p>Continue manual PN outreach through the existing tool at roughly 60/day through personal Gmail, but treat it as a supporting activity, not the central strategy.</p></div>
+                  <div class="question"><span class="num">14</span><p>Continue manual PN outreach through the existing tool and personal Gmail when useful, but treat it as a supporting activity, not the central strategy.</p></div>
                   <div class="question"><span class="num">15</span><p>Continue using personal Gmail for this manual outreach path.</p></div>
                   <div class="question"><span class="num">16</span><p>Keep going down the PN coach path for now. Do not make broader directory expansion a priority yet.</p></div>
                 </div>
@@ -886,14 +1181,14 @@
                     <td>Optimize for coaches creating requests and clients completing interviews, not just form fills.</td>
                   </tr>
                   <tr>
-                    <td>PN outreach workbench</td>
-                    <td>10,192 scraped coaches, 3,402 live enriched websites, Gmail draft/send/sync tracking.</td>
-                    <td>Keep using PN manually through personal Gmail, but treat it as support activity instead of the core strategy.</td>
+                    <td>Manual PN outreach workbench</td>
+                    <td>The existing PN list and Gmail workflow are available for selective founder-led outreach.</td>
+                    <td>Keep this as a support lane. It should not steer the plan or become the center of gravity.</td>
                   </tr>
                   <tr>
-                    <td>Cold email variants</td>
-                    <td>319 sent, 1 tracked reply. Four Tina-origin variants, with the First 100 link now used directly.</td>
-                    <td>Low signal. Do not over-focus on cold outreach; use it for learning while other channels get sharper.</td>
+                    <td>Early cold email variants</td>
+                    <td>The first outreach pass produced weak signal. The First 100 link is now used directly.</td>
+                    <td>Do not over-focus on cold outreach; use it for learning while the stronger channels get sharper.</td>
                   </tr>
                   <tr>
                     <td>Must Reads</td>
@@ -946,71 +1241,6 @@
         </div>
       </section>
 
-      <section id="priorities">
-        <div class="shell">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">Current focus</p>
-              <h2>Priorities</h2>
-            </div>
-            <p>
-              These are not a timeline. They are the priority buckets implied by the decisions above.
-            </p>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width: 70px;">Rank</th>
-                  <th>Priority</th>
-                  <th>Why it matters</th>
-                  <th>Current operating note</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><span class="rank">1</span></td>
-                  <td>First 100 access and activation</td>
-                  <td>The current funnel is free tester access. The real signal starts when coaches create requests and clients complete interviews.</td>
-                  <td>Drive coaches to the form, give immediate access, and watch what they actually do.</td>
-                </tr>
-                <tr>
-                  <td><span class="rank">2</span></td>
-                  <td>Sharpen the activation loop</td>
-                  <td>The post-result moment is where interest in the larger SweatReceipts product can become real.</td>
-                  <td>Keep the full-suite interest prompt. The small paid card upsell remains a maybe, not a decision.</td>
-                </tr>
-                <tr>
-                  <td><span class="rank">3</span></td>
-                  <td>Small Reddit and Meta tests</td>
-                  <td>Paid tests can validate whether the awkward-ask promise gets attention outside Lance's direct network.</td>
-                  <td>Send traffic to <code>/first-100</code>. Set up Meta and Reddit pixels first, likely with PostHog support.</td>
-                </tr>
-                <tr>
-                  <td><span class="rank">4</span></td>
-                  <td>Content in Lance's voice</td>
-                  <td>The two published articles can support the funnel and paid tests without becoming a separate strategy maze.</td>
-                  <td>Keep CTAs pointed at <code>/first-100</code>. Add more content when it helps clarify the pain and promise.</td>
-                </tr>
-                <tr>
-                  <td><span class="rank">5</span></td>
-                  <td>Creator and partner research</td>
-                  <td>YouTube and Instagram educators for personal trainers/coaches could become an important distribution path.</td>
-                  <td>Research realistic partner targets, then decide what creator-facing asset is needed.</td>
-                </tr>
-                <tr>
-                  <td><span class="rank">6</span></td>
-                  <td>Manual PN outreach</td>
-                  <td>The tool and PN database exist, but current results are weak enough that it should not dominate the plan.</td>
-                  <td>Keep doing roughly 60/day through personal Gmail as a learning channel. Do not expand directories yet.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
       <section id="scorecard">
         <div class="shell">
           <div class="section-head">
@@ -1056,7 +1286,7 @@
             <a class="source" href="strategy.md"><strong>strategy.md</strong><span>Thesis, moats, distribution, long game.</span></a>
             <a class="source" href="gtm.md"><strong>gtm.md</strong><span>Superseded pointer to this active planning room.</span></a>
             <a class="source" href="testimonial-request-light-prd.md"><strong>testimonial PRD</strong><span>Current First 100 and Client Story Request wedge.</span></a>
-            <a class="source" href="outreach.md"><strong>outreach.md</strong><span>PN workbench, Gmail, enrichment, daily flow.</span></a>
+            <a class="source" href="outreach.md"><strong>outreach.md</strong><span>Manual outreach tooling, Gmail, enrichment, and operating notes.</span></a>
             <a class="source" href="copywriting.md"><strong>copywriting.md</strong><span>Voice, boundaries, outreach rules.</span></a>
             <a class="source" href="https://thorny-mustard-v9kj.here.now/"><strong>Keyword research</strong><span>SEO demand and testimonial keyword clusters.</span></a>
             <a class="source" href="https://rising-koan-rvhq.here.now/"><strong>Reddit research</strong><span>Coach jobs-to-be-done around testimonial collection.</span></a>
