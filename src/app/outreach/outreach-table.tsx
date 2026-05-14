@@ -1,8 +1,25 @@
-"use client";
-
-import { type FormEvent } from "react";
 import type { DashboardCounts, OutreachCandidate, OutreachFilters } from "@/lib/pn-outreach/db";
-import { createTodaysGmailDrafts, sendNextDrafts, syncGmail } from "./actions";
+import { OutreachGmailActions } from "./outreach-gmail-actions";
+
+export type OutreachTableCandidate = Pick<
+  OutreachCandidate,
+  | "id"
+  | "name"
+  | "business_name"
+  | "specialties"
+  | "email"
+  | "cert_level"
+  | "state"
+  | "country"
+  | "website"
+  | "website_status"
+  | "final_url"
+  | "checked_at"
+  | "outreach_status"
+  | "gmail_draft_created_at"
+  | "gmail_sent_at"
+  | "gmail_replied_at"
+>;
 
 const statusLabels: Record<string, string> = {
   new: "New",
@@ -50,7 +67,7 @@ function initials(name: string) {
 
 type PillTone = "neutral" | "good" | "warn" | "dark" | "bad";
 
-function statusTone(status: OutreachCandidate["outreach_status"]): PillTone {
+function statusTone(status: OutreachTableCandidate["outreach_status"]): PillTone {
   return status === "replied"
     ? "good"
     : status === "queued"
@@ -60,20 +77,20 @@ function statusTone(status: OutreachCandidate["outreach_status"]): PillTone {
         : "neutral";
 }
 
-function displayStatus(candidate: OutreachCandidate) {
+function displayStatus(candidate: OutreachTableCandidate) {
   if (candidate.gmail_replied_at) return { label: "Replied", tone: "good" as const };
   if (candidate.gmail_sent_at) return { label: "Sent", tone: "good" as const };
   if (candidate.gmail_draft_created_at) return { label: "Drafted", tone: "warn" as const };
   return { label: statusLabels[candidate.outreach_status], tone: statusTone(candidate.outreach_status) };
 }
 
-function websiteLabel(candidate: OutreachCandidate) {
+function websiteLabel(candidate: OutreachTableCandidate) {
   if (!candidate.checked_at) return "Unchecked";
   if (candidate.website_status === "live") return "Live";
   return "Dead/Failed";
 }
 
-function websiteTone(candidate: OutreachCandidate): "neutral" | "good" | "bad" {
+function websiteTone(candidate: OutreachTableCandidate): "neutral" | "good" | "bad" {
   if (candidate.website_status === "live") return "good";
   if (!candidate.checked_at) return "neutral";
   return "bad";
@@ -126,94 +143,23 @@ export function OutreachTable({
   isGmailConnected,
   gmailNotice,
 }: {
-  candidates: OutreachCandidate[];
+  candidates: OutreachTableCandidate[];
   filters: OutreachFilters;
   counts: DashboardCounts;
   returnTo: string;
   isGmailConnected: boolean;
   gmailNotice?: { tone: "good" | "warn" | "bad"; text: string };
 }) {
-  function confirmGmailSync(event: FormEvent<HTMLFormElement>) {
-    const ok = window.confirm("Read tracked Gmail threads to update Sent and Replied status? This only checks threads created from this dashboard.");
-    if (!ok) event.preventDefault();
-  }
-
-  function confirmTodaysDrafts(event: FormEvent<HTMLFormElement>) {
-    if (!isGmailConnected) {
-      event.preventDefault();
-      return;
-    }
-
-    const ok = window.confirm("Create up to 60 Gmail drafts for the next New + Live coaches? This will split the batch evenly across the four email versions. Nothing will be sent.");
-    if (!ok) event.preventDefault();
-  }
-
-  function confirmSendNextDrafts(event: FormEvent<HTMLFormElement>) {
-    if (!isGmailConnected || counts.unsentDrafts <= 0) {
-      event.preventDefault();
-      return;
-    }
-
-    const sendCount = Math.min(15, counts.unsentDrafts);
-    const ok = window.confirm(`Send the next ${sendCount} unsent Gmail drafts from your Gmail account? This will actually email those coaches.`);
-    if (!ok) event.preventDefault();
-  }
-
   return (
     <section className="min-w-0">
       <div className="flex h-14 items-center justify-between border-b border-slate-200 bg-white">
         <StatusTabs filters={filters} counts={counts} />
-        <div className="flex items-center gap-3 px-4 text-sm text-slate-500">
-          {gmailNotice && gmailNotice.text !== "Reconnect Gmail" ? (
-            <span className={`rounded-full border px-2.5 py-1 text-xs font-bold ${
-              gmailNotice.tone === "good"
-                ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                : gmailNotice.tone === "bad"
-                  ? "border-red-200 bg-red-50 text-red-700"
-                  : "border-amber-200 bg-amber-50 text-amber-800"
-            }`}>
-              {gmailNotice.text}
-            </span>
-          ) : null}
-          {!isGmailConnected ? (
-            <a
-              href="/outreach/gmail/start"
-              className="inline-flex h-9 items-center rounded-md border border-amber-500 bg-amber-50 px-3 text-xs font-bold text-amber-900 transition hover:border-amber-600 hover:bg-amber-100"
-            >
-              Reconnect Gmail
-            </a>
-          ) : null}
-          <form action={createTodaysGmailDrafts} onSubmit={confirmTodaysDrafts}>
-            <input type="hidden" name="returnTo" value={returnTo} />
-            <button
-              disabled={!isGmailConnected}
-              title={isGmailConnected ? "Create up to 60 drafts for the next New + Live coaches, split evenly across the four templates. Nothing will be sent." : "Reconnect Gmail before creating drafts."}
-              className="h-9 rounded-md border border-amber-500 bg-amber-50 px-3 text-xs font-bold text-amber-900 transition hover:border-amber-600 hover:bg-amber-100 disabled:border-slate-300 disabled:bg-slate-100 disabled:text-slate-400"
-            >
-              Create today&apos;s 60 drafts
-            </button>
-          </form>
-          <form action={sendNextDrafts} onSubmit={confirmSendNextDrafts}>
-            <input type="hidden" name="returnTo" value={returnTo} />
-            <button
-              disabled={!isGmailConnected || counts.unsentDrafts <= 0}
-              title={!isGmailConnected ? "Reconnect Gmail before sending drafts." : counts.unsentDrafts > 0 ? `${counts.unsentDrafts} unsent drafts are waiting. Requires confirmation before sending.` : "No unsent Gmail drafts are waiting."}
-              className="h-9 rounded-md border border-blue-600 bg-blue-600 px-3 text-xs font-bold text-white transition hover:border-blue-700 hover:bg-blue-700 disabled:border-slate-300 disabled:bg-slate-100 disabled:text-slate-400"
-            >
-              Send next {Math.min(15, counts.unsentDrafts)} drafts
-            </button>
-          </form>
-          <form action={syncGmail} onSubmit={confirmGmailSync}>
-            <input type="hidden" name="returnTo" value={returnTo} />
-            <button
-              disabled={!isGmailConnected}
-              title={isGmailConnected ? "Read tracked Gmail threads and update sent/replied status." : "Reconnect Gmail before syncing."}
-              className="h-9 rounded-md border border-teal-500 bg-teal-50 px-3 text-xs font-bold text-teal-900 transition hover:border-teal-600 hover:bg-teal-100 disabled:border-slate-300 disabled:bg-slate-100 disabled:text-slate-400"
-            >
-              Sync Gmail
-            </button>
-          </form>
-        </div>
+        <OutreachGmailActions
+          counts={counts}
+          returnTo={returnTo}
+          isGmailConnected={isGmailConnected}
+          gmailNotice={gmailNotice}
+        />
       </div>
 
       {candidates.length ? (

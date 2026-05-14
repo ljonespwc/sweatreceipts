@@ -14,6 +14,15 @@ Format:
 
 ---
 
+## 2026-05-14
+
+### Outreach dashboard browser stability — 13:39 PDT
+
+- Gmail draft/send actions were completing in the backend, but the in-app browser sometimes stayed stuck rendering or spinning afterward.
+- Stable local runbook: use `npm run build`, then `ENABLE_LOCAL_OUTREACH=true npm run start`, and open `http://127.0.0.1:3000/outreach?limit=100`.
+- Avoid `next dev` and avoid `localhost` for outreach sending sessions; `127.0.0.1` in production mode reloaded cleanly in repeated tests.
+- Gmail action buttons were also moved to plain POST routes with normal `303` redirects so completed actions land on visible success URLs instead of relying on flaky client-side server-action navigation.
+
 ## 2026-05-07
 
 ### SweatReceipts Ask tomorrow review notes — 22:17 PDT

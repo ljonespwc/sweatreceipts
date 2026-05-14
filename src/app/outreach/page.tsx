@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import {
   CERT_LEVELS,
   STATUSES,
@@ -9,7 +10,7 @@ import {
 } from "@/lib/pn-outreach/db";
 import { isGmailConnected } from "@/lib/pn-outreach/gmail";
 import { enrichNextBatch } from "./actions";
-import { OutreachTable } from "./outreach-table";
+import { OutreachTable, type OutreachTableCandidate } from "./outreach-table";
 
 export const dynamic = "force-dynamic";
 
@@ -176,9 +177,29 @@ function FilterRail({
 export default async function OutreachPage({ searchParams }: PageProps) {
   if (!isLocalOutreachEnabled()) notFound();
 
+  await connection();
+
   const params = await searchParams;
   const filters = readFilters(params);
   const data = getDashboardData(filters);
+  const tableCandidates: OutreachTableCandidate[] = data.candidates.map((candidate) => ({
+    id: candidate.id,
+    name: candidate.name,
+    business_name: candidate.business_name,
+    specialties: candidate.specialties,
+    email: candidate.email,
+    cert_level: candidate.cert_level,
+    state: candidate.state,
+    country: candidate.country,
+    website: candidate.website,
+    website_status: candidate.website_status,
+    final_url: candidate.final_url,
+    checked_at: candidate.checked_at,
+    outreach_status: candidate.outreach_status,
+    gmail_draft_created_at: candidate.gmail_draft_created_at,
+    gmail_sent_at: candidate.gmail_sent_at,
+    gmail_replied_at: candidate.gmail_replied_at,
+  }));
   const returnTo = returnToFrom(filters);
   const uncheckedCount = Math.max(0, data.counts.total - data.counts.enriched);
   const gmailConnected = await isGmailConnected();
@@ -211,7 +232,7 @@ export default async function OutreachPage({ searchParams }: PageProps) {
           <div className="grid h-[calc(100vh-72px)] min-h-[680px] grid-cols-[220px_minmax(900px,1fr)] overflow-hidden">
             <FilterRail filters={filters} data={data} />
             <OutreachTable
-              candidates={data.candidates}
+              candidates={tableCandidates}
               filters={filters}
               counts={data.counts}
               returnTo={returnTo}

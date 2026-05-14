@@ -134,17 +134,25 @@ If script and dashboard behavior drift, prefer making the shared helper clearer 
 Local dashboard route:
 
 ```text
-http://localhost:3000/outreach
+http://127.0.0.1:3000/outreach?limit=100
 ```
 
 It is local-only by default. It loads only in development unless `ENABLE_LOCAL_OUTREACH=true` is set.
+
+For Gmail drafting/sending sessions, run the dashboard in production mode locally instead of `next dev`:
+
+```bash
+npm run build
+ENABLE_LOCAL_OUTREACH=true npm run start
+```
+
+Use `127.0.0.1`, not `localhost`, in the in-app browser. This avoided the fragile Next dev renderer / stuck browser spinner behavior seen during Gmail draft and send actions.
 
 The dashboard shows:
 
 - Summary counts for shown candidates, unchecked websites, live sites, and failed/dead sites.
 - Filters for outreach status, cert level, website status, state, and visible limit.
 - Candidate rows with coach identity, email, cert level, location, website status, and outreach status.
-- Working checkboxes for selecting visible rows.
 - Per-coach actions:
   - None in the normal scan flow.
 - Batch actions:
@@ -159,6 +167,10 @@ Dashboard implementation:
 ```text
 src/app/outreach/page.tsx
 src/app/outreach/actions.ts
+src/app/outreach/gmail-actions.ts
+src/app/outreach/gmail/create-drafts/route.ts
+src/app/outreach/gmail/send-next/route.ts
+src/app/outreach/gmail/sync/route.ts
 src/app/outreach/export/route.ts
 src/lib/pn-outreach/db.ts
 src/lib/pn-outreach/enrichment.ts
