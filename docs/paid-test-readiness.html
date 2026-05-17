@@ -1,0 +1,1573 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SweatReceipts Paid Test Readiness</title>
+    <style>
+      :root {
+        --ink: #271c18;
+        --muted: #6d625c;
+        --paper: #fffaf1;
+        --paper-2: #f7efe2;
+        --surface: #ffffff;
+        --line: #dfd2bf;
+        --charcoal: #312927;
+        --coral: #dc6d52;
+        --gold: #f4bf57;
+        --sage: #5f8565;
+        --blue: #4e7897;
+        --rose: #f6ded7;
+        --mint: #e5efe3;
+        --sky: #e3edf4;
+        --shadow: 0 18px 55px rgba(39, 28, 24, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at top left, rgba(244, 191, 87, 0.2), transparent 32rem),
+          radial-gradient(circle at top right, rgba(78, 120, 151, 0.16), transparent 32rem),
+          linear-gradient(180deg, var(--paper), #f7eee2 48%, #fffaf1);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.58;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+        line-height: 1.08;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        max-width: 960px;
+        font-size: clamp(2.7rem, 6vw, 5.8rem);
+        font-weight: 950;
+      }
+
+      h2 {
+        font-size: clamp(1.9rem, 3.2vw, 3.2rem);
+        font-weight: 950;
+      }
+
+      h3 {
+        font-size: 1.2rem;
+        font-weight: 900;
+      }
+
+      h4 {
+        font-size: 0.95rem;
+        font-weight: 900;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      ul,
+      ol {
+        margin: 0;
+        padding-left: 1.2rem;
+      }
+
+      li + li {
+        margin-top: 0.45rem;
+      }
+
+      code {
+        border: 1px solid rgba(39, 28, 24, 0.12);
+        border-radius: 6px;
+        padding: 1px 5px;
+        background: rgba(255, 250, 241, 0.78);
+        color: var(--ink);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.9em;
+        font-weight: 800;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid rgba(39, 28, 24, 0.12);
+        padding: 13px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      td {
+        color: var(--ink);
+        font-size: 0.96rem;
+      }
+
+      .shell {
+        width: min(1160px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .hero {
+        padding: 58px 0 28px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        flex: 0 0 48px;
+        width: 48px;
+        height: 12px;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 6px 6px, var(--coral) 0 6px, transparent 6px),
+          radial-gradient(circle at 24px 6px, var(--gold) 0 6px, transparent 6px),
+          radial-gradient(circle at 42px 6px, var(--sage) 0 6px, transparent 6px);
+      }
+
+      .lede {
+        max-width: 780px;
+        margin-top: 22px;
+        color: var(--muted);
+        font-size: 1.14rem;
+      }
+
+      .hero-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 26px;
+      }
+
+      .mini-card {
+        border: 1px solid rgba(39, 28, 24, 0.13);
+        border-radius: 12px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.76);
+      }
+
+      .mini-card span {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-size: 0.76rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .mini-card strong {
+        display: block;
+        font-size: 1rem;
+        line-height: 1.25;
+      }
+
+      .nav-strip {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-top: 1px solid rgba(39, 28, 24, 0.12);
+        border-bottom: 1px solid rgba(39, 28, 24, 0.12);
+        background: rgba(255, 250, 241, 0.92);
+        backdrop-filter: blur(14px);
+      }
+
+      .nav-strip .shell {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 0;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        border: 1px solid rgba(39, 28, 24, 0.16);
+        border-radius: 999px;
+        padding: 7px 13px;
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      section {
+        padding: 50px 0;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 22px;
+        margin-bottom: 22px;
+      }
+
+      .section-head p {
+        max-width: 540px;
+        color: var(--muted);
+      }
+
+      .panel {
+        border: 1px solid rgba(39, 28, 24, 0.14);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.82);
+        box-shadow: var(--shadow);
+      }
+
+      .callout {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 22px;
+        border: 1px solid rgba(95, 133, 101, 0.28);
+        border-radius: 14px;
+        padding: 22px;
+        background: linear-gradient(135deg, rgba(229, 239, 227, 0.95), rgba(255, 255, 255, 0.84));
+      }
+
+      .callout strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 1.35rem;
+        line-height: 1.15;
+      }
+
+      .callout p {
+        color: var(--muted);
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        border: 1px solid rgba(39, 28, 24, 0.13);
+        border-radius: 12px;
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.78);
+      }
+
+      .card h3 {
+        margin-bottom: 10px;
+      }
+
+      .card p,
+      .card li {
+        color: var(--muted);
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 5px 10px;
+        background: var(--rose);
+        color: var(--ink);
+        font-size: 0.78rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .tag.blue {
+        background: var(--sky);
+      }
+
+      .tag.green {
+        background: var(--mint);
+      }
+
+      .tag.gold {
+        background: rgba(244, 191, 87, 0.32);
+      }
+
+      .stack {
+        display: grid;
+        gap: 16px;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid rgba(39, 28, 24, 0.13);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.82);
+      }
+
+      .checklist {
+        display: grid;
+        gap: 12px;
+      }
+
+      .check {
+        display: grid;
+        grid-template-columns: 30px minmax(0, 1fr);
+        gap: 12px;
+        border: 1px solid rgba(39, 28, 24, 0.12);
+        border-radius: 12px;
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.78);
+      }
+
+      .box {
+        width: 22px;
+        height: 22px;
+        border: 2px solid var(--sage);
+        border-radius: 5px;
+        background: rgba(229, 239, 227, 0.8);
+      }
+
+      .check strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .check p {
+        color: var(--muted);
+      }
+
+      .setup-flow {
+        display: grid;
+        gap: 18px;
+      }
+
+      .setup-panel {
+        border: 1px solid rgba(39, 28, 24, 0.14);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.82);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .setup-panel > header {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        border-bottom: 1px solid rgba(39, 28, 24, 0.11);
+        padding: 20px;
+        background: rgba(247, 239, 226, 0.72);
+      }
+
+      .setup-panel > header p {
+        max-width: 560px;
+        color: var(--muted);
+      }
+
+      .setup-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 18px;
+        padding: 20px;
+      }
+
+      .setup-steps {
+        counter-reset: setup;
+        display: grid;
+        gap: 10px;
+      }
+
+      .setup-step {
+        counter-increment: setup;
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 12px;
+        border: 1px solid rgba(39, 28, 24, 0.1);
+        border-radius: 12px;
+        padding: 13px;
+        background: rgba(255, 250, 241, 0.62);
+      }
+
+      .setup-step::before {
+        content: counter(setup);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        background: var(--charcoal);
+        color: #fffaf1;
+        font-size: 0.86rem;
+        font-weight: 900;
+      }
+
+      .setup-step strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .setup-step p {
+        color: var(--muted);
+      }
+
+      .handoff {
+        display: grid;
+        gap: 12px;
+      }
+
+      .handoff-box {
+        border: 1px solid rgba(39, 28, 24, 0.12);
+        border-radius: 12px;
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.74);
+      }
+
+      .handoff-box h4 {
+        margin-bottom: 8px;
+      }
+
+      .handoff-box p,
+      .handoff-box li {
+        color: var(--muted);
+      }
+
+      .creative {
+        display: grid;
+        gap: 14px;
+      }
+
+      .creative-card {
+        border: 1px solid rgba(39, 28, 24, 0.13);
+        border-radius: 12px;
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.78);
+      }
+
+      .creative-card header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .creative-card h3 {
+        max-width: 740px;
+      }
+
+      .copy-box {
+        margin-top: 12px;
+        border-left: 4px solid var(--coral);
+        padding: 12px 14px;
+        background: rgba(246, 222, 215, 0.58);
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .source-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .source {
+        display: block;
+        border: 1px solid rgba(39, 28, 24, 0.13);
+        border-radius: 12px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.78);
+        text-decoration: none;
+      }
+
+      .source strong {
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .source span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .footer {
+        padding: 34px 0 52px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 880px) {
+        .hero-strip,
+        .grid-2,
+        .grid-3,
+        .source-grid,
+        .callout,
+        .setup-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .section-head {
+          display: block;
+        }
+
+        .setup-panel > header {
+          display: block;
+        }
+
+        .setup-panel > header p {
+          margin-top: 10px;
+        }
+
+        .section-head p {
+          margin-top: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="shell">
+        <p class="eyebrow">Paid-test readiness</p>
+        <h1>Reddit + Meta paid test checklist for SweatReceipts</h1>
+        <p class="lede">
+          This is the simple operating document for the first tiny paid tests. The goal is not to build an ad machine. The goal is to prove whether a cold fitness coach cares about the less awkward testimonial ask enough to click, request access, and create one real client story request.
+        </p>
+        <div class="hero-strip" aria-label="Paid test summary">
+          <div class="mini-card">
+            <span>Destination</span>
+            <strong><code>/first-100</code>, not articles or the homepage.</strong>
+          </div>
+          <div class="mini-card">
+            <span>Primary offer</span>
+            <strong>Free First 100 access to the Client Story Request.</strong>
+          </div>
+          <div class="mini-card">
+            <span>Core angle</span>
+            <strong>Ask for testimonials without making it weird.</strong>
+          </div>
+          <div class="mini-card">
+            <span>Budget posture</span>
+            <strong>Tiny validation spend, not scaling spend.</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-strip" aria-label="Page sections">
+      <div class="shell">
+        <a class="pill" href="#readiness">Readiness</a>
+        <a class="pill" href="#tracking">Tracking</a>
+        <a class="pill" href="#setup">Setup Steps</a>
+        <a class="pill" href="#events">Events</a>
+        <a class="pill" href="#reddit">Reddit</a>
+        <a class="pill" href="#meta">Meta</a>
+        <a class="pill" href="#creative">Creative</a>
+        <a class="pill" href="#budget">Budget</a>
+        <a class="pill" href="#blockers">Blockers</a>
+        <a class="pill" href="#sources">Sources</a>
+      </div>
+    </nav>
+
+    <main>
+      <section id="readiness">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Launch rule</p>
+              <h2>Do not spend until these are green</h2>
+            </div>
+            <p>
+              The first paid test should be boring operationally. If a coach clicks, submits the First 100 form, creates a client request, or completes a later step, you should know where that came from.
+            </p>
+          </div>
+
+          <div class="callout">
+            <div>
+              <strong>The paid test question</strong>
+              <p>Can Reddit or Meta put the awkward-testimonial-ask problem in front of the right coach cheaply enough to create real product usage?</p>
+            </div>
+            <div>
+              <strong>What counts as useful signal</strong>
+              <p>Clicks are not enough. The useful sequence is ad click, <code>/first-100</code> landing, First 100 application, coach request created, client interview completed, and larger-product interest. The first spend can be judged directionally, but the deeper steps matter more than cheap traffic.</p>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top: 18px;">
+            <article class="card">
+              <h3>Must be true before launch</h3>
+              <ul>
+                <li><code>/first-100</code> works cleanly on mobile and desktop.</li>
+                <li>UTMs are saved with the application, which the current API already supports.</li>
+                <li>Meta Pixel, Reddit Pixel, and PostHog are either installed or deliberately deferred with a written reason.</li>
+                <li>A simple privacy policy exists and discloses analytics and ad measurement.</li>
+                <li>Conversion events are verified in the platform test tools before the ads go live.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>What this test is not</h3>
+              <ul>
+                <li>Not a CAC test.</li>
+                <li>Not a retargeting system.</li>
+                <li>Not proof that paid can scale.</li>
+                <li>Not a reason to add dashboards, attribution modeling, or automation.</li>
+                <li>Not a replacement for founder-led learning.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Minimum viable result</h3>
+              <ul>
+                <li>At least one channel produces clicks from the right audience.</li>
+                <li>At least one angle produces First 100 applications or clear form-start intent.</li>
+                <li>You can see which ad, audience, and platform created each application.</li>
+                <li>You can tell whether the problem is creative, landing page, or activation.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="tracking">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Tracking stack</p>
+              <h2>Pixels tell platforms. PostHog tells you.</h2>
+            </div>
+            <p>
+              The ad pixels are for platform optimization and platform reporting. PostHog is for understanding the real funnel after the click. Keep both jobs separate.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tool</th>
+                  <th>What it is for</th>
+                  <th>What to send</th>
+                  <th>What not to send</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Meta Pixel</strong></td>
+                  <td>Facebook and Instagram ad delivery, remarketing, and conversion reporting.</td>
+                  <td><code>PageView</code> on pages, <code>Lead</code> on successful First 100 application.</td>
+                  <td>Client health details, raw testimonial answers, private interview content, or form answers as event properties.</td>
+                </tr>
+                <tr>
+                  <td><strong>Reddit Pixel</strong></td>
+                  <td>Reddit ad measurement, optimization, and later retargeting.</td>
+                  <td><code>PageVisit</code> from base pixel and <code>Lead</code> on successful First 100 application.</td>
+                  <td>Custom event sprawl. Reddit supports custom events, but keep custom analysis in PostHog for now.</td>
+                </tr>
+                <tr>
+                  <td><strong>PostHog</strong></td>
+                  <td>Product funnel understanding across landing, application, coach activation, client interview, and interest.</td>
+                  <td>Clear product events with UTM, platform, campaign, ad angle, and non-sensitive funnel properties.</td>
+                  <td>Too many click events, full transcripts, private client data, or anything you would not want in an analytics tool.</td>
+                </tr>
+                <tr>
+                  <td><strong>Supabase</strong></td>
+                  <td>Source of truth for actual applications, coaches, testimonial requests, interviews, and results.</td>
+                  <td>The real application and product data already needed for the workflow.</td>
+                  <td>Do not turn Supabase into a manual ad reporting dashboard.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="setup">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Beginner setup walkthrough</p>
+              <h2>What to click before the first dollar is spent</h2>
+            </div>
+            <p>
+              Do this in order. The ad accounts can exist before the code is installed, but no campaign should launch until the test events show up in each platform.
+            </p>
+          </div>
+
+          <div class="callout" style="margin-bottom: 18px;">
+            <div>
+              <strong>The simple order</strong>
+              <p>PostHog first, then pixels, then test events, then campaigns. PostHog helps you see the whole funnel. Meta and Reddit pixels help their ad platforms understand the one conversion you care about.</p>
+            </div>
+            <div>
+              <strong>What you hand to Codex</strong>
+              <p>Do not paste secret tokens into docs. Put keys in <code>.env.local</code> or Vercel env vars. The safe handoff is: PostHog project key + host, Meta Pixel ID, Reddit Pixel ID, and whether you want pixels on all public pages or only the paid-test funnel.</p>
+            </div>
+          </div>
+
+          <div class="setup-flow">
+            <article class="setup-panel">
+              <header>
+                <div>
+                  <span class="tag green">Step 1</span>
+                  <h3 style="margin-top: 10px;">Set up PostHog</h3>
+                </div>
+                <p>PostHog is where you answer: did paid traffic actually move through the SweatReceipts funnel, or did it just click and vanish?</p>
+              </header>
+              <div class="setup-grid">
+                <div class="setup-steps">
+                  <div class="setup-step">
+                    <div>
+                      <strong>Create the account and project.</strong>
+                      <p>Go to <a href="https://app.posthog.com/">PostHog</a>, create an account, and create one project for SweatReceipts. Use the normal cloud project unless you have a specific reason to self-host.</p>
+                    </div>
+                  </div>
+                  <div class="setup-step">
+                    <div>
+                      <strong>Copy the project key and host.</strong>
+                      <p>In Project Settings, copy the project API key and the API host. For a US cloud project, the host often looks like <code>https://us.i.posthog.com</code>.</p>
+                    </div>
+                  </div>
+                  <div class="setup-step">
+                    <div>
+                      <strong>Add env vars.</strong>
+                      <p>Add <code>NEXT_PUBLIC_POSTHOG_TOKEN</code> and <code>NEXT_PUBLIC_POSTHOG_HOST</code> locally and in Vercel. These are public client-side values, but they still belong in env vars so the code stays clean.</p>
+                    </div>
+                  </div>
+                  <div class="setup-step">
+                    <div>
+                      <strong>Install the SDK in the app.</strong>
+                      <p>PostHog's current Next.js docs use <code>posthog-js</code> and <code>instrumentation-client.ts</code> for client setup. Keep autocapture restrained and rely on the named events in this document for the paid test.</p>
+                    </div>
+                  </div>
+                  <div class="setup-step">
+                    <div>
+                      <strong>Send one test event.</strong>
+                      <p>Visit <code>/first-100</code> with a test UTM URL and confirm <code>first100_page_viewed</code> appears in PostHog's activity feed or live events view.</p>
+                    </div>
+                  </div>
+                  <div class="setup-step">
+                    <div>
+                      <strong>Build one funnel.</strong>
+                      <p>Use the event order: <code>first100_page_viewed</code> -> <code>first100_form_started</code> -> <code>first100_application_submitted</code> -> <code>coach_request_created</code> -> <code>client_interview_completed</code>.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="handoff">
+                  <div class="handoff-box">
+                    <h4>Settings to avoid for now</h4>
+                    <ul>
+                      <li>Do not enable session replay on private client interview/result pages yet.</li>
+                      <li>Do not send full emails, client names, interview transcripts, photos, or health details as analytics properties.</li>
+                      <li>Do not turn on a huge autocapture-based dashboard. The named funnel is enough.</li>
+                    </ul>
+                  </div>
+                  <div class="handoff-box">
+                    <h4>Done when</h4>
+                    <p>A test visit with UTM values appears in PostHog, a test application appears as <code>first100_application_submitted</code>, and you can filter those events by <code>utm_source</code>, <code>utm_campaign</code>, and <code>utm_content</code>.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="setup-panel">
+              <header>
+                <div>
+                  <span class="tag">Step 2</span>
+                  <h3 style="margin-top: 10px;">Set up Meta Pixel</h3>
+                </div>
+                <p>Meta Pixel is for Facebook and Instagram ads. It tells Meta that someone landed on the site and, after a successful form submission, became a lead.</p>
+              </header>
+              <div class="setup-grid">
+                <div class="setup-steps">
+                  <div class="setup-step">
+                    <div>
+                      <strong>Open Meta Business tools.</strong>
+                      <p>Go to <a href="https://business.facebook.com/">Meta Business Suite</a> or Ads Manager. Confirm you have a Business Portfolio, an ad account, billing, a Facebook Page, and ideally the Instagram account connected.</p>
+                    </div>
+                  </div>
+                  <div class="setup-step">
+                    <div>
+                      <strong>Create the pixel/dataset.</strong>
+                      <p>Go to Events Manager, choose Connect Data, choose Web, and create a pixel/dataset for <code>sweatreceipts.com</code>. Meta may call the same object a dataset now; the dataset ID and pixel ID are the thing Codex needs.</p>
+                    </div>
+                  </div>
+                  <div class="setup-step">
+                    <div>
+                      <strong>Choose manual install.</strong>
+                      <p>Select manual setup unless a clean Next/Vercel integration is available and you intentionally choose it. Copy the Pixel ID, not a screenshot of the code.</p>
+                    </div>
+                  </div>
+                  <div class="setup-step">
+                    <div>
+                      <strong>Add the Pixel ID to env vars.</strong>
+                      <p>Use something like <code>NEXT_PUBLIC_META_PIXEL_ID</code>. The code should fire <code>PageView</code> on public pages and <code>Lead</code> only after the First 100 API returns success.</p>
+                    </div>
+                  </div>
+                  <div class="setup-step">
+                    <div>
+                      <strong>Install Meta Pixel Helper.</strong>
+                      <p>Use the Chrome extension to visit the live <code>/first-100</code> page. You should see a <code>PageView</code>. Submit a test application and confirm <code>Lead</code>.</p>
+                    </div>
+                  </div>
+                  <div class="setup-step">
+                    <div>
+                      <strong>Verify in Events Manager.</strong>
+                      <p>Use Test Events in Meta Events Manager. Open the production URL from the test tool, submit a test application, and wait for <code>PageView</code> and <code>Lead</code> to appear.</p>
+                    </div>
+                  </div>
+                  <div class="setup-step">
+                    <div>
+                      <strong>Create the first campaign only after events work.</strong>
+                      <p>Use a website traffic or leads/conversions objective depending on what Meta allows with the fresh pixel. Use the <code>Lead</code> event as the conversion once it is selectable.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="handoff">
+                  <div class="handoff-box">
+                    <h4>Beginner translation</h4>
+                    <p><strong>Pixel</strong> means browser tracking code. <strong>Event</strong> means an action like page view or lead. <strong>Dataset</strong> is Meta's newer container for event data. <strong>CAPI</strong> means server-side tracking, which is useful later but not the first thing to build.</p>
+                  </div>
+                  <div class="handoff-box">
+                    <h4>Done when</h4>
+                    <p>Meta Events Manager shows recent <code>PageView</code> and <code>Lead</code> events from <code>sweatreceipts.com</code>, Pixel Helper agrees, and the test lead also exists in Supabase/PostHog.</p>
+                  </div>
+                  <div class="handoff-box">
+                    <h4>Common confusing thing</h4>
+                    <p>Meta can show events in Events Manager before Ads Manager is ready to optimize for them. If <code>Lead</code> fires correctly but looks unavailable at campaign setup, give it time and keep the first campaign simple.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="setup-panel">
+              <header>
+                <div>
+                  <span class="tag blue">Step 3</span>
+                  <h3 style="margin-top: 10px;">Set up Reddit Pixel</h3>
+                </div>
+                <p>Reddit Pixel is for Reddit ad measurement and, later, retargeting. The first job is just seeing landing-page visits and successful First 100 leads.</p>
+              </header>
+              <div class="setup-grid">
+                <div class="setup-steps">
+                  <div class="setup-step">
+                    <div>
+                      <strong>Create the Reddit Ads account.</strong>
+                      <p>Go to <a href="https://ads.reddit.com/">ads.reddit.com</a>, create or open the advertiser account, add business details, and add billing.</p>
+                    </div>
+                  </div>
+                  <div class="setup-step">
+                    <div>
+                      <strong>Create the pixel.</strong>
+                      <p>In Reddit Ads Manager, go to Events Manager or Pixel Configuration and create a Reddit Pixel for SweatReceipts. Copy the Pixel ID.</p>
+                    </div>
+                  </div>
+                  <div class="setup-step">
+                    <div>
+                      <strong>Add the Pixel ID to env vars.</strong>
+                      <p>Use something like <code>NEXT_PUBLIC_REDDIT_PIXEL_ID</code>. The code should load the base pixel on public pages and fire <code>Lead</code> after successful First 100 application.</p>
+                    </div>
+                  </div>
+                  <div class="setup-step">
+                    <div>
+                      <strong>Install Reddit Pixel Helper.</strong>
+                      <p>Visit the live <code>/first-100</code> page. The helper should show the base page event. Submit a test application and confirm the lead event appears.</p>
+                    </div>
+                  </div>
+                  <div class="setup-step">
+                    <div>
+                      <strong>Check Events Manager.</strong>
+                      <p>Use Reddit's Events Manager or event testing flow to confirm the same events. Reddit can show raw pixel events that are not necessarily ad-attributed, so use UTMs and PostHog too.</p>
+                    </div>
+                  </div>
+                  <div class="setup-step">
+                    <div>
+                      <strong>Create the first campaign.</strong>
+                      <p>For the first test, choose Traffic if the pixel is too new for conversion optimization. Choose Conversions later when <code>Lead</code> is reliable and there is enough event volume.</p>
+                    </div>
+                  </div>
+                  <div class="setup-step">
+                    <div>
+                      <strong>Set targeting and budget.</strong>
+                      <p>Start Canada/US, test trainer/coach communities, interests, or keywords, and avoid an audience so small it cannot deliver. Use a small daily or lifetime budget and let it run long enough to learn.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="handoff">
+                  <div class="handoff-box">
+                    <h4>Beginner translation</h4>
+                    <p><strong>Community targeting</strong> means people active in specific subreddits. <strong>Interest targeting</strong> is broader. <strong>Keyword targeting</strong> follows topics people are discussing. Start with a small number of clear tests instead of blending everything together.</p>
+                  </div>
+                  <div class="handoff-box">
+                    <h4>Done when</h4>
+                    <p>Reddit Pixel Helper sees the base event on <code>/first-100</code>, a test form submission fires <code>Lead</code>, and the same test application has <code>utm_source=reddit</code> saved in Supabase/PostHog.</p>
+                  </div>
+                  <div class="handoff-box">
+                    <h4>Comment plan</h4>
+                    <p>Before launch, write the first reply Lance would post if someone asks, "Is this just another testimonial tool?" Reddit rewards useful human answers. It punishes vague brand voice.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="setup-panel">
+              <header>
+                <div>
+                  <span class="tag gold">Step 4</span>
+                  <h3 style="margin-top: 10px;">Final pre-launch test</h3>
+                </div>
+                <p>Run this once per platform before launching. If any row fails, fix tracking before buying traffic.</p>
+              </header>
+              <div class="table-wrap" style="border: 0; border-radius: 0;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Test</th>
+                      <th>URL or action</th>
+                      <th>Where it should appear</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Meta landing visit</td>
+                      <td><code>/first-100?utm_source=meta&amp;utm_medium=paid_social&amp;utm_campaign=first100_paid_test_may2026&amp;utm_content=test_meta_setup</code></td>
+                      <td>Meta Pixel Helper, Meta Test Events, PostHog <code>first100_page_viewed</code>.</td>
+                    </tr>
+                    <tr>
+                      <td>Meta lead</td>
+                      <td>Submit a test First 100 application from the Meta UTM URL.</td>
+                      <td>Meta <code>Lead</code>, PostHog <code>first100_application_submitted</code>, Supabase application row with Meta UTMs.</td>
+                    </tr>
+                    <tr>
+                      <td>Reddit landing visit</td>
+                      <td><code>/first-100?utm_source=reddit&amp;utm_medium=paid_social&amp;utm_campaign=first100_paid_test_may2026&amp;utm_content=test_reddit_setup</code></td>
+                      <td>Reddit Pixel Helper, Reddit Events Manager, PostHog <code>first100_page_viewed</code>.</td>
+                    </tr>
+                    <tr>
+                      <td>Reddit lead</td>
+                      <td>Submit a test First 100 application from the Reddit UTM URL.</td>
+                      <td>Reddit <code>Lead</code>, PostHog <code>first100_application_submitted</code>, Supabase application row with Reddit UTMs.</td>
+                    </tr>
+                    <tr>
+                      <td>Activation sanity check</td>
+                      <td>Use the magic link, create a coach request, start a client interview test.</td>
+                      <td>PostHog <code>coach_request_created</code> and <code>client_interview_started</code>. Ad platforms do not need these yet.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="events">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Event plan</p>
+              <h2>The smallest useful event taxonomy</h2>
+            </div>
+            <p>
+              This is enough to understand the paid test without creating an analytics project. Use consistent snake_case names in PostHog and simple standard events in ad platforms.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Moment</th>
+                  <th>PostHog event</th>
+                  <th>Meta</th>
+                  <th>Reddit</th>
+                  <th>Core properties</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>First 100 page viewed from paid traffic</td>
+                  <td><code>first100_page_viewed</code></td>
+                  <td><code>PageView</code></td>
+                  <td><code>PageVisit</code></td>
+                  <td><code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_content</code>, <code>landing_path</code></td>
+                </tr>
+                <tr>
+                  <td>Visitor starts interacting with the form</td>
+                  <td><code>first100_form_started</code></td>
+                  <td>None</td>
+                  <td>None</td>
+                  <td><code>first_field</code>, UTM values, <code>platform</code></td>
+                </tr>
+                <tr>
+                  <td>First 100 application succeeds</td>
+                  <td><code>first100_application_submitted</code></td>
+                  <td><code>Lead</code></td>
+                  <td><code>Lead</code></td>
+                  <td><code>client_count</code>, <code>destination_count</code>, <code>pain_values</code>, UTM values</td>
+                </tr>
+                <tr>
+                  <td>Coach creates a testimonial request</td>
+                  <td><code>coach_request_created</code></td>
+                  <td>None for first test</td>
+                  <td>None for first test</td>
+                  <td><code>request_type</code>, <code>coach_id</code>, original UTM values if available</td>
+                </tr>
+                <tr>
+                  <td>Client starts the guided interview</td>
+                  <td><code>client_interview_started</code></td>
+                  <td>None</td>
+                  <td>None</td>
+                  <td><code>request_type</code>, <code>question_count</code>, <code>coach_id</code></td>
+                </tr>
+                <tr>
+                  <td>Client completes the interview</td>
+                  <td><code>client_interview_completed</code></td>
+                  <td>None for first test</td>
+                  <td>None for first test</td>
+                  <td><code>answer_count</code>, <code>request_type</code>, <code>coach_id</code></td>
+                </tr>
+                <tr>
+                  <td>Coach clicks larger-product interest</td>
+                  <td><code>larger_product_interest_clicked</code></td>
+                  <td>None for first test</td>
+                  <td>None for first test</td>
+                  <td><code>result_token</code> or safe result id, <code>coach_id</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2" style="margin-top: 18px;">
+            <article class="card">
+              <h3>Implementation note</h3>
+              <p>Do not fire ad-platform conversion events on button click. Fire them only after the API returns success. A failed form submit is useful in PostHog, but it is not a paid conversion.</p>
+            </article>
+            <article class="card">
+              <h3>Identity note</h3>
+              <p>For PostHog, identify a coach after login or access creation using an internal coach id when possible. Do not send raw email addresses to Meta or Reddit. Keep ad pixels as simple as possible.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="reddit">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Reddit setup</p>
+              <h2>Reddit should feel like a useful post, not a glossy ad</h2>
+            </div>
+            <p>
+              Reddit is the channel for plain-language problem validation. Use it to test whether the pain sounds real in trainer and coach communities.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>Technical setup</h3>
+              <ul>
+                <li>Create or confirm Reddit Ads account, billing, and access.</li>
+                <li>Create the Reddit Pixel in Events Manager.</li>
+                <li>Install base pixel on every public page, with special attention to <code>/first-100</code>.</li>
+                <li>Fire <code>Lead</code> only after the First 100 API succeeds.</li>
+                <li>Use Reddit Pixel Helper and Events Manager to verify events before launch.</li>
+                <li>Use UTMs on every ad URL. Do not rely only on Reddit Ads Manager attribution.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Campaign setup</h3>
+              <ul>
+                <li>Start with Traffic if conversion volume is too low for Reddit to learn from.</li>
+                <li>Move to Conversions only after the pixel is verified and the landing flow has some event volume.</li>
+                <li>Test community, interest, and keyword targeting, but do not make the audience so narrow that it cannot deliver.</li>
+                <li>Use free-form/text and simple image ads first.</li>
+                <li>Have a comment plan. Reddit ads can create public replies, and ignoring them makes the brand feel absent.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="table-wrap" style="margin-top: 18px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reddit test lane</th>
+                  <th>Audience idea</th>
+                  <th>Angle</th>
+                  <th>Creative style</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Awkward ask</td>
+                  <td>Personal trainer, nutrition coach, online coaching, fitness business communities and keywords.</td>
+                  <td>Asking for a testimonial feels weird even when the client is happy.</td>
+                  <td>Free-form post with a founder tone and one clear CTA.</td>
+                </tr>
+                <tr>
+                  <td>First proof</td>
+                  <td>Newer trainers or solo coaches with clients but weak public proof.</td>
+                  <td>Your first useful testimonial should not start with a blank text box.</td>
+                  <td>Text post or simple image with a before/after copy example.</td>
+                </tr>
+                <tr>
+                  <td>DM capture</td>
+                  <td>Coaches talking about Instagram, client wins, and social proof.</td>
+                  <td>The best client proof is already in DMs and check-ins. Capture it while it is fresh.</td>
+                  <td>Native screenshot-style mockup with names/details fictionalized.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="meta">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Meta setup</p>
+              <h2>Meta needs visual proof fast</h2>
+            </div>
+            <p>
+              Meta is the channel for interrupting a coach mid-scroll with a visual version of the same pain. It should feel like a coach workflow moment, not generic SaaS.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>Technical setup</h3>
+              <ul>
+                <li>Create or confirm Meta Business access, ad account, Facebook Page, Instagram account, billing, and domain ownership.</li>
+                <li>Create the Meta Pixel or dataset in Events Manager.</li>
+                <li>Install the pixel base code on public pages.</li>
+                <li>Fire <code>Lead</code> after a successful First 100 application.</li>
+                <li>Verify <code>PageView</code> and <code>Lead</code> with Meta Pixel Helper and Events Manager Test Events.</li>
+                <li>Defer Conversions API until the browser pixel is working and there is enough spend to justify deduplication work.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Campaign setup</h3>
+              <ul>
+                <li>Use website traffic or leads/conversions depending on whether Meta recognizes the Lead event cleanly.</li>
+                <li>Keep targeting broad enough: Canada and US, fitness coaches, personal trainers, online coaches, nutrition coaches, and related interests.</li>
+                <li>Use placements broadly at first if creative has correct crops.</li>
+                <li>Upload at least a 9:16 vertical asset and a 1:1 square asset for each core angle.</li>
+                <li>Watch comments and hide/report spam, but do not over-moderate honest confusion. Confusion is learning.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="table-wrap" style="margin-top: 18px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Meta test lane</th>
+                  <th>Visual</th>
+                  <th>Hook</th>
+                  <th>CTA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>DM to proof</td>
+                  <td>Fictionalized client DM turning into a clean testimonial card.</td>
+                  <td>Your client already said the useful part. Do not let it die in a DM.</td>
+                  <td>Try the Client Story Request.</td>
+                </tr>
+                <tr>
+                  <td>Blank box problem</td>
+                  <td>Blank testimonial form beside guided questions and a stronger answer.</td>
+                  <td>Stop asking happy clients to write a testimonial from scratch.</td>
+                  <td>Get help asking one client.</td>
+                </tr>
+                <tr>
+                  <td>Fresh win timing</td>
+                  <td>Coach notes after a milestone: PR, consistency streak, inches lost, pain-free run, stronger habit.</td>
+                  <td>The best time to ask is right after the win. The hard part is knowing what to ask.</td>
+                  <td>Join the First 100.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="creative">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Creative bank</p>
+              <h2>First ad ideas to make real</h2>
+            </div>
+            <p>
+              These are draftable starting points. Keep claims simple, avoid body-shaming, avoid sensitive personal-attribute language, and do not use real client screenshots without explicit permission.
+            </p>
+          </div>
+
+          <div class="creative">
+            <article class="creative-card">
+              <header>
+                <h3>Reddit 1: The awkward ask</h3>
+                <span class="tag">Free-form post</span>
+              </header>
+              <p><strong>Why it fits Reddit:</strong> It names a real operational problem without sounding like a polished ad.</p>
+              <div class="copy-box">You know testimonials matter. The weird part is asking without making your client feel like they have homework. I built a small tool that helps a coach ask one client a few better questions, while the win is still fresh.</div>
+              <p style="margin-top: 10px;"><strong>CTA:</strong> Try the free First 100 version.</p>
+            </article>
+
+            <article class="creative-card">
+              <header>
+                <h3>Reddit 2: The weak testimonial</h3>
+                <span class="tag blue">Text or image</span>
+              </header>
+              <p><strong>Why it fits Reddit:</strong> Coaches recognize the vague quote problem immediately.</p>
+              <div class="copy-box">"Great coach, highly recommend" is nice. It does not tell a future client what changed. SweatReceipts helps you ask the questions that get the actual story: what was hard, what changed, what they can do now, and why it mattered.</div>
+              <p style="margin-top: 10px;"><strong>CTA:</strong> Ask one better question.</p>
+            </article>
+
+            <article class="creative-card">
+              <header>
+                <h3>Reddit 3: First testimonial for newer trainers</h3>
+                <span class="tag green">Plain text</span>
+              </header>
+              <p><strong>Why it fits Reddit:</strong> Newer coaches often need proof but feel awkward asking for it.</p>
+              <div class="copy-box">If you have even one client win, you have the start of a testimonial. The problem is not the result. The problem is turning that result into words you can actually use.</div>
+              <p style="margin-top: 10px;"><strong>CTA:</strong> Join the First 100 coaches testing the Client Story Request.</p>
+            </article>
+
+            <article class="creative-card">
+              <header>
+                <h3>Meta 1: DM becomes proof</h3>
+                <span class="tag gold">9:16 video</span>
+              </header>
+              <p><strong>Visual:</strong> A fictional client DM slides into frame, then becomes a polished proof card. Keep it coach-business focused, not body-image focused.</p>
+              <div class="copy-box">Your clients already say the good stuff. SweatReceipts helps you ask at the right moment and turn one client win into proof you can actually share.</div>
+              <p style="margin-top: 10px;"><strong>CTA:</strong> Join the First 100.</p>
+            </article>
+
+            <article class="creative-card">
+              <header>
+                <h3>Meta 2: Stop sending the blank box</h3>
+                <span class="tag">Square + vertical</span>
+              </header>
+              <p><strong>Visual:</strong> Split screen: "Can you write me a testimonial?" on one side, guided client questions on the other.</p>
+              <div class="copy-box">Happy clients are usually willing to help. They just do not know what to say. Ask better questions and get a stronger story back.</div>
+              <p style="margin-top: 10px;"><strong>CTA:</strong> Get help asking one client.</p>
+            </article>
+
+            <article class="creative-card">
+              <header>
+                <h3>Meta 3: The fresh win timer</h3>
+                <span class="tag blue">Reels-style</span>
+              </header>
+              <p><strong>Visual:</strong> A coach after a session: notes, check-in, client milestone, then the Client Story Request link.</p>
+              <div class="copy-box">The win is fresh right now. Next week, the details get fuzzy. SweatReceipts helps you capture the story while it still sounds real.</div>
+              <p style="margin-top: 10px;"><strong>CTA:</strong> Try the Client Story Request.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="budget">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Budget and readout</p>
+              <h2>Treat the first spend like research</h2>
+            </div>
+            <p>
+              Tiny budget means directional learning only. The win is not a perfect number. The win is knowing what to fix next.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <h3>Stage 0: $0</h3>
+              <ul>
+                <li>Install and verify tracking.</li>
+                <li>QA <code>/first-100</code> on mobile.</li>
+                <li>Run test submissions with UTM links.</li>
+                <li>Confirm platform events appear where expected.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Stage 1: $150-$300 total</h3>
+              <ul>
+                <li>Run Reddit and Meta separately for 5-10 days.</li>
+                <li>Use 2-3 angles per platform.</li>
+                <li>Keep daily spend modest enough that a broken setup is not expensive.</li>
+                <li>Do not change ads every few hours.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Stage 2: only if signal exists</h3>
+              <ul>
+                <li>Keep the best angle live.</li>
+                <li>Make one landing-page improvement based on observed dropoff.</li>
+                <li>Add one new creative variant, not ten.</li>
+                <li>Consider CAPI only if conversion tracking gaps become real.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="table-wrap" style="margin-top: 18px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>If this happens</th>
+                  <th>Likely meaning</th>
+                  <th>Next move</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Low impressions</td>
+                  <td>Audience too narrow, bid too low, or creative/platform approval issue.</td>
+                  <td>Broaden targeting or use platform bid guidance. Check policy status.</td>
+                </tr>
+                <tr>
+                  <td>Impressions but weak clicks</td>
+                  <td>Creative or hook is not interrupting the right person.</td>
+                  <td>Rewrite the first line and change the visual. Keep destination the same.</td>
+                </tr>
+                <tr>
+                  <td>Clicks but no form starts</td>
+                  <td>Landing-page promise mismatch or weak above-the-fold clarity.</td>
+                  <td>Tighten <code>/first-100</code> headline, CTA, and proof around the same ad angle.</td>
+                </tr>
+                <tr>
+                  <td>Form starts but no submissions</td>
+                  <td>Form friction, unclear value, or too much effort for cold traffic.</td>
+                  <td>Review form length, mobile usability, and promise before changing ad targeting.</td>
+                </tr>
+                <tr>
+                  <td>Applications but no request creation</td>
+                  <td>Lead quality or activation flow problem.</td>
+                  <td>Inspect the magic-link/access path and coach onboarding before buying more clicks.</td>
+                </tr>
+                <tr>
+                  <td>Requests but no client completions</td>
+                  <td>The coach ask, client link, or interview experience is the bottleneck.</td>
+                  <td>Study the request copy and client interview start/completion events.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="blockers">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Exact blockers</p>
+              <h2>The paid-test launch checklist</h2>
+            </div>
+            <p>
+              This is the practical todo list. Green means spend can start. Yellow means acceptable only if you consciously accept the limitation.
+            </p>
+          </div>
+
+          <div class="checklist">
+            <div class="check">
+              <div class="box" aria-hidden="true"></div>
+              <div>
+                <strong>Privacy policy exists and is linked from public pages.</strong>
+                <p>Current repo search did not show a public privacy page. Pixels and analytics should not go live before a simple policy says what is collected, why, and how someone can contact you.</p>
+              </div>
+            </div>
+            <div class="check">
+              <div class="box" aria-hidden="true"></div>
+              <div>
+                <strong>Meta Pixel is created, installed, and verified.</strong>
+                <p>Verify <code>PageView</code> and <code>Lead</code> in Events Manager Test Events and Meta Pixel Helper. Use the successful First 100 application as the only launch conversion.</p>
+              </div>
+            </div>
+            <div class="check">
+              <div class="box" aria-hidden="true"></div>
+              <div>
+                <strong>Reddit Pixel is created, installed, and verified.</strong>
+                <p>Verify base page visits and the First 100 <code>Lead</code> event with Reddit Pixel Helper and Events Manager.</p>
+              </div>
+            </div>
+            <div class="check">
+              <div class="box" aria-hidden="true"></div>
+              <div>
+                <strong>PostHog project decision is made.</strong>
+                <p>Recommendation: install PostHog now if you are spending on Reddit and Meta, because platform pixels will not explain activation. Keep the event list tiny.</p>
+              </div>
+            </div>
+            <div class="check">
+              <div class="box" aria-hidden="true"></div>
+              <div>
+                <strong>UTM naming is locked.</strong>
+                <p>Use <code>utm_source=reddit</code> or <code>utm_source=meta</code>, <code>utm_medium=paid_social</code>, <code>utm_campaign=first100_paid_test_may2026</code>, and <code>utm_content</code> for the exact angle and creative.</p>
+              </div>
+            </div>
+            <div class="check">
+              <div class="box" aria-hidden="true"></div>
+              <div>
+                <strong><code>/first-100</code> is QA'd with paid URLs.</strong>
+                <p>Open real UTM links on mobile and desktop. Submit a test application. Confirm Supabase stores the UTM values, PostHog receives the event, and both ad platforms see the conversion.</p>
+              </div>
+            </div>
+            <div class="check">
+              <div class="box" aria-hidden="true"></div>
+              <div>
+                <strong>Three Reddit creatives and three Meta creatives are ready.</strong>
+                <p>Do not launch with one ad and pretend it tested the channel. Test message angles, not a whole ad system.</p>
+              </div>
+            </div>
+            <div class="check">
+              <div class="box" aria-hidden="true"></div>
+              <div>
+                <strong>Comment and reply posture is written down.</strong>
+                <p>For Reddit especially, decide when Lance replies, what he says, and when to ignore. Helpful, specific, founder-human replies are part of the test.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="implementation">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Build sequence</p>
+              <h2>Smallest clean implementation path</h2>
+            </div>
+            <p>
+              This is not a request to build it all right now. It is the order that keeps setup understandable if and when implementation starts.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Step</th>
+                  <th>What changes</th>
+                  <th>Done when</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Add privacy page and footer link.</td>
+                  <td>Public pages disclose analytics/ad measurement in plain English.</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Add a tiny analytics helper for PostHog plus optional ad-pixel calls.</td>
+                  <td>One readable place owns event names and UTM properties.</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Install PostHog client setup using the current Next.js-supported path.</td>
+                  <td><code>first100_page_viewed</code> and test events appear in PostHog.</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>Add Meta and Reddit base pixels using env vars for pixel IDs.</td>
+                  <td>Base page events appear in each platform's test tool.</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>Fire successful First 100 conversion events after API success.</td>
+                  <td>Meta and Reddit receive one conversion per successful application.</td>
+                </tr>
+                <tr>
+                  <td>6</td>
+                  <td>Add PostHog events to request creation, interview start/completion, and larger-product interest.</td>
+                  <td>A basic funnel can show paid traffic through activation.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2" style="margin-top: 18px;">
+            <article class="card">
+              <h3>Do not build yet</h3>
+              <ul>
+                <li>Automated reports.</li>
+                <li>Attribution model debates.</li>
+                <li>Retargeting audiences.</li>
+                <li>Conversions API for both platforms.</li>
+                <li>A dashboard inside the app.</li>
+                <li>More than the core event list above.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Likely first code touchpoints</h3>
+              <ul>
+                <li><code>src/app/layout.tsx</code> for global script or provider placement.</li>
+                <li><code>instrumentation-client.ts</code> if using PostHog's current Next.js setup path.</li>
+                <li><code>src/components/first-100/first-100-application-form.tsx</code> for form-start and application-success events.</li>
+                <li><code>src/app/api/coach/testimonial-requests/route.ts</code> for request-created server event.</li>
+                <li><code>src/app/api/interview/[token]/start/route.ts</code> and message/completion routes for client-interview events.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="sources">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Source map</p>
+              <h2>Official references checked</h2>
+            </div>
+            <p>
+              Use these when implementation starts. Platform interfaces change, so verify in the actual accounts before launch.
+            </p>
+          </div>
+
+          <div class="source-grid">
+            <a class="source" href="go-to-market-planning.html"><strong>GTM planning room</strong><span>Current SweatReceipts paid-test posture and First 100 destination.</span></a>
+            <a class="source" href="testimonial-request-light-prd.md"><strong>First 100 PRD</strong><span>Implemented funnel, UTM capture, and Client Story Request wedge.</span></a>
+            <a class="source" href="copywriting.md"><strong>Copywriting guide</strong><span>Voice, ad copy boundaries, and awkward-ask positioning.</span></a>
+            <a class="source" href="https://business.reddithelp.com/articles/Knowledge/supported-conversion-events"><strong>Reddit conversion events</strong><span>Supported events, pixel/CAPI options, verification guidance.</span></a>
+            <a class="source" href="https://www.business.reddit.com/learning-hub/articles/how-reddit-ads-work-for-smbs"><strong>Reddit ads setup</strong><span>Objectives, readiness checklist, pixel/CAPI, UTMs, attribution, comments.</span></a>
+            <a class="source" href="https://www.business.reddit.com/blog/reddit-ads-best-practices-strategy"><strong>Reddit strategy</strong><span>Objectives, budgets, bidding, targeting, creative testing.</span></a>
+            <a class="source" href="https://www.facebook.com/help/messenger-app/952192354843755"><strong>Meta pixel setup</strong><span>Pixel creation, base code, events, Conversions API option.</span></a>
+            <a class="source" href="https://www.facebook.com/business/help/AboutConversionsAPI"><strong>Meta Conversions API</strong><span>Server-side data connection for measurement and optimization.</span></a>
+            <a class="source" href="https://www.facebook.com/business/ads/ad-creative"><strong>Meta creative</strong><span>Placement, format, and visual-message guidance.</span></a>
+            <a class="source" href="https://posthog.com/docs/libraries/next-js"><strong>PostHog Next.js</strong><span>Current Next.js client/server setup and event capture examples.</span></a>
+            <a class="source" href="https://www.business.reddit.com/policies/cookies"><strong>Reddit cookie notice</strong><span>Reddit advertising pixel and cookie disclosure context.</span></a>
+            <a class="source" href="https://www.facebook.com/legal/terms/businesstools/preview"><strong>Meta Business Tools Terms</strong><span>Business Tool Data terms and disclosure implications.</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell">
+        <p>Rule of thumb: if tracking is unclear, pause spend. If tracking is clean and the message still fails, you learned something useful without building the wrong machine.</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SweatReceipts Partner Brief</title>
+    <style>
+      :root {
+        --ink: #201817;
+        --muted: #6a5a57;
+        --paper: #fcf8f7;
+        --paper-warm: #fffaf1;
+        --surface: #ffffff;
+        --line: #e9ddda;
+        --coral: #ef3f3f;
+        --yellow: #f6e3bd;
+        --yellow-line: #d9a23d;
+        --green: #e5f4e8;
+        --green-line: #4f9467;
+        --blue: #e3edf4;
+        --blue-line: #4e7897;
+        --shadow: 0 18px 50px rgba(32, 24, 23, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 8% 0%, rgba(246, 227, 189, 0.72), transparent 30rem),
+          radial-gradient(circle at 100% 10%, rgba(227, 237, 244, 0.9), transparent 28rem),
+          radial-gradient(circle at 20% 100%, rgba(229, 244, 232, 0.75), transparent 26rem),
+          linear-gradient(180deg, var(--paper), var(--paper-warm) 42%, var(--paper));
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.58;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .memo {
+        width: min(920px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 28px 0 64px;
+      }
+
+      .topline {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(32, 24, 23, 0.12);
+        padding-bottom: 14px;
+        color: var(--muted);
+        font-size: 0.84rem;
+        font-weight: 750;
+      }
+
+      .topline b {
+        color: var(--ink);
+      }
+
+      header {
+        padding: 42px 0 30px;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 16px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 46px;
+        height: 10px;
+        border-radius: 999px;
+        background:
+          radial-gradient(circle at 5px 5px, var(--yellow-line) 0 5px, transparent 5px),
+          radial-gradient(circle at 23px 5px, var(--green-line) 0 5px, transparent 5px),
+          radial-gradient(circle at 41px 5px, var(--blue-line) 0 5px, transparent 5px);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.08;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        max-width: 860px;
+        font-size: clamp(2.5rem, 7vw, 5rem);
+        font-weight: 950;
+      }
+
+      h2 {
+        font-size: clamp(1.6rem, 3vw, 2.35rem);
+        font-weight: 950;
+      }
+
+      h3 {
+        font-size: 1.05rem;
+        font-weight: 900;
+      }
+
+      .subhead {
+        max-width: 780px;
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 1.13rem;
+      }
+
+      .thesis {
+        display: grid;
+        gap: 14px;
+        margin-top: 26px;
+        border: 1px solid rgba(78, 120, 151, 0.28);
+        border-radius: 8px;
+        background: rgba(227, 237, 244, 0.7);
+        padding: 20px;
+      }
+
+      .thesis p {
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      section {
+        border-top: 1px solid rgba(32, 24, 23, 0.1);
+        padding: 34px 0;
+      }
+
+      .section-kicker {
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .section-copy {
+        max-width: 760px;
+        margin-top: 10px;
+        color: var(--muted);
+      }
+
+      .bullet-list {
+        display: grid;
+        gap: 11px;
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .bullet-list li {
+        position: relative;
+        padding-left: 24px;
+        color: var(--ink);
+      }
+
+      .bullet-list li::before {
+        content: "";
+        position: absolute;
+        top: 0.7em;
+        left: 2px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--green-line);
+      }
+
+      .plain-table {
+        width: 100%;
+        margin-top: 18px;
+        border-collapse: collapse;
+        overflow: hidden;
+        border: 1px solid rgba(32, 24, 23, 0.14);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.82);
+        box-shadow: var(--shadow);
+      }
+
+      .plain-table th,
+      .plain-table td {
+        border-bottom: 1px solid rgba(32, 24, 23, 0.09);
+        padding: 13px 14px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .plain-table th {
+        background: rgba(255, 250, 241, 0.88);
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .plain-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .plain-table .num {
+        font-variant-numeric: tabular-nums;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .callout {
+        margin-top: 18px;
+        border: 1px solid rgba(217, 162, 61, 0.55);
+        border-radius: 8px;
+        background: rgba(246, 227, 189, 0.8);
+        padding: 18px;
+      }
+
+      .callout p {
+        color: var(--ink);
+        font-weight: 750;
+      }
+
+      .split-table {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .bucket {
+        border: 1px solid rgba(32, 24, 23, 0.14);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.82);
+        padding: 18px;
+      }
+
+      .bucket.hosted {
+        border-color: rgba(79, 148, 103, 0.35);
+        background: rgba(229, 244, 232, 0.72);
+      }
+
+      .bucket.portable {
+        border-color: rgba(78, 120, 151, 0.3);
+        background: rgba(227, 237, 244, 0.72);
+      }
+
+      .bucket ul {
+        display: grid;
+        gap: 7px;
+        margin: 12px 0 0;
+        padding-left: 18px;
+        color: var(--muted);
+      }
+
+      .formula {
+        margin-top: 18px;
+        border: 1px solid rgba(32, 24, 23, 0.14);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.78);
+        padding: 18px;
+        font-size: clamp(1.1rem, 2.4vw, 1.55rem);
+        font-weight: 950;
+      }
+
+      .compat {
+        display: grid;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .compat-row {
+        display: grid;
+        grid-template-columns: 190px 1fr;
+        gap: 14px;
+        border-bottom: 1px solid rgba(32, 24, 23, 0.08);
+        padding-bottom: 10px;
+      }
+
+      .compat-row:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .compat-row b {
+        font-size: 0.95rem;
+      }
+
+      .compat-row p {
+        color: var(--muted);
+      }
+
+      .founder-note {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+        border: 1px solid rgba(78, 120, 151, 0.26);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.78);
+        padding: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .founder-note p {
+        color: var(--muted);
+      }
+
+      .founder-note b {
+        color: var(--ink);
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        border-radius: 999px;
+        padding: 10px 18px;
+        font-weight: 850;
+        text-decoration: none;
+      }
+
+      .button.primary {
+        background: var(--coral);
+        color: #ffffff;
+      }
+
+      .button.secondary {
+        border: 1px solid rgba(32, 24, 23, 0.16);
+        background: rgba(255, 255, 255, 0.82);
+      }
+
+      .ask-box {
+        border: 1px solid rgba(79, 148, 103, 0.36);
+        border-radius: 8px;
+        background:
+          radial-gradient(circle at 100% 0%, rgba(227, 237, 244, 0.8), transparent 20rem),
+          rgba(229, 244, 232, 0.74);
+        padding: 22px;
+      }
+
+      .ask-box h2 {
+        max-width: 700px;
+      }
+
+      .ask-box p {
+        max-width: 760px;
+        margin-top: 12px;
+        color: var(--muted);
+      }
+
+      footer {
+        border-top: 1px solid rgba(32, 24, 23, 0.1);
+        padding-top: 18px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 720px) {
+        .memo {
+          width: min(100% - 24px, 920px);
+          padding-top: 18px;
+        }
+
+        header {
+          padding-top: 32px;
+        }
+
+        h1 {
+          font-size: clamp(2.25rem, 13vw, 3.3rem);
+        }
+
+        .split-table,
+        .compat-row {
+          grid-template-columns: 1fr;
+        }
+
+        .plain-table {
+          display: block;
+          overflow-x: auto;
+          white-space: nowrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="memo">
+      <div class="topline">
+        <p><b>Private partner brief</b> | SweatReceipts | May 2026</p>
+        <p>For Lance + Tina review before any creator outreach</p>
+      </div>
+
+      <header>
+        <p class="eyebrow">Creator partner opportunity</p>
+        <h1>Fitness coaches are sitting on proof they are not using.</h1>
+        <p class="subhead">
+          SweatReceipts turns one real client result into testimonials, case studies, social proof,
+          and hosted website assets coaches can keep using to win the next client.
+        </p>
+
+        <div class="thesis">
+          <h3>The one-page thesis</h3>
+          <p>
+            Coaches already produce the raw material that sells their business: client transformations.
+            But that proof is trapped in DMs, camera rolls, spreadsheets, coaching apps, and half-finished
+            Canva posts. SweatReceipts turns that raw material into a marketing asset library.
+          </p>
+          <p>
+            For the right creator, this is not a sponsored post. It is a recurring SaaS revenue opportunity
+            attached to a problem their audience already has.
+          </p>
+        </div>
+      </header>
+
+      <section>
+        <p class="section-kicker">The pain</p>
+        <h2>The pain your coaches already feel.</h2>
+        <p class="section-copy">
+          This is not a new behavior to teach from scratch. Fitness coaches already know client proof matters.
+          The gap is that collecting it, shaping it, and publishing it takes too much friction.
+        </p>
+        <ul class="bullet-list">
+          <li>Asking clients for testimonials feels awkward, even when the client is happy.</li>
+          <li>The best client wins disappear in DMs, texts, camera rolls, check-ins, and memory.</li>
+          <li>Every transformation post becomes another 30-60 minutes in Canva.</li>
+          <li>Generic praise does not sell coaching. Prospects need numbers, story, context, and client voice.</li>
+        </ul>
+      </section>
+
+      <section>
+        <p class="section-kicker">The product</p>
+        <h2>One client win becomes a proof library.</h2>
+        <div class="formula">Client result -> guided story request -> reusable proof assets</div>
+        <p class="section-copy">
+          The live wedge is Client Story Request: a less awkward way for a coach to ask one client for a
+          stronger testimonial. The full platform turns the result into a library of assets.
+        </p>
+        <table class="plain-table">
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th>What it does</th>
+              <th>Why it matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Transformation card</b></td>
+              <td>Downloadable social image in platform-ready formats.</td>
+              <td>Fast activation. Proof the coach can post immediately.</td>
+            </tr>
+            <tr>
+              <td><b>Quote card</b></td>
+              <td>Client lines extracted and rendered as share-ready assets.</td>
+              <td>Keeps proof cadence alive between bigger transformation posts.</td>
+            </tr>
+            <tr>
+              <td><b>Case study page</b></td>
+              <td>Hosted story page embedded on the coach's own domain.</td>
+              <td>Deep proof for DMs, sales calls, booking pages, and serious prospects.</td>
+            </tr>
+            <tr>
+              <td><b>Wall of Love</b></td>
+              <td>Hosted aggregate results page on the coach's site.</td>
+              <td>The primary conversion destination. Value compounds with every client win.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <p class="section-kicker">The business case</p>
+        <h2>This can become a real recurring revenue line.</h2>
+        <p class="section-copy">
+          Pricing is still being validated, but the working range in the product docs is $29-$79/month.
+          The table below uses a $60 blended ARPU assumption to show the partner-scale opportunity.
+        </p>
+        <table class="plain-table">
+          <thead>
+            <tr>
+              <th>Paying coaches</th>
+              <th>Blended ARPU</th>
+              <th>MRR</th>
+              <th>ARR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">100</td>
+              <td class="num">$60</td>
+              <td class="num">$6,000</td>
+              <td class="num">$72,000</td>
+            </tr>
+            <tr>
+              <td class="num">500</td>
+              <td class="num">$60</td>
+              <td class="num">$30,000</td>
+              <td class="num">$360,000</td>
+            </tr>
+            <tr>
+              <td class="num">1,000</td>
+              <td class="num">$60</td>
+              <td class="num">$60,000</td>
+              <td class="num">$720,000</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout">
+          <p>
+            A creator who can drive 1,000 paying coaches is not promoting a tool.
+            They are helping build a category.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <p class="section-kicker">Retention</p>
+        <h2>Downloaded assets activate. Hosted assets retain.</h2>
+        <div class="split-table">
+          <div class="bucket portable">
+            <h3>Portable assets</h3>
+            <ul>
+              <li>Transformation cards</li>
+              <li>Quote cards</li>
+              <li>Copied testimonial lines</li>
+              <li>Useful immediately, even if the coach leaves later</li>
+            </ul>
+          </div>
+          <div class="bucket hosted">
+            <h3>Hosted assets</h3>
+            <ul>
+              <li>Case study pages</li>
+              <li>Wall of Love</li>
+              <li>Embedded on the coach's own website</li>
+              <li>Served by SweatReceipts infrastructure</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <p>
+            The more proof a coach publishes on their own site, the harder it becomes to leave.
+            Downloaded cards make the product feel useful. Hosted proof makes the subscription matter.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <p class="section-kicker">Partner fit</p>
+        <h2>This fits what fitness business educators already teach.</h2>
+        <p class="section-copy">
+          The best partners are not generic fitness influencers. They are educators who already teach coaches
+          how to get clients, use proof, build trust, create content, start better DMs, or turn member results
+          into referrals.
+        </p>
+        <ul class="bullet-list">
+          <li>You already teach coaches to use client results as proof.</li>
+          <li>SweatReceipts gives them the capture and publishing layer.</li>
+          <li>The first workflow solves the awkward testimonial ask.</li>
+          <li>The full product becomes a marketing asset library that can retain.</li>
+        </ul>
+      </section>
+
+      <section>
+        <p class="section-kicker">Who's behind this</p>
+        <h2>Built by a product marketer who understands coaches, conversion, and AI.</h2>
+        <div class="founder-note">
+          <p>
+            <b>SweatReceipts is built by Lance Jones, former product marketing leader at Precision Nutrition.</b>
+            Lance helped bring marketing technology and AI into the heart of PN, working close to the exact
+            coach market this product is designed for.
+          </p>
+          <p>
+            He has spent 20 years leading product marketing, conversion, and growth work across Intuit,
+            TurboTax, Adobe, and Precision Nutrition. That matters because SweatReceipts is not just an
+            AI content tool. The assets are designed around conversion principles: proof, specificity,
+            objection handling, social trust, and the moment a prospect decides whether a coach feels credible.
+          </p>
+          <p>
+            The goal is simple: take the proof a coach already earned and turn it into marketing that looks
+            professional enough to help them win the next client.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <p class="section-kicker">Software stack</p>
+        <h2>It does not replace the tools your coaches already use.</h2>
+        <p class="section-copy">
+          SweatReceipts is not a coaching app, CRM, gym management platform, programming tool, scheduler,
+          or payment system. It sits after the result happens.
+        </p>
+        <div class="compat">
+          <div class="compat-row">
+            <b>Trainerize / TrueCoach / QuickCoach</b>
+            <p>Help coaches deliver coaching, track work, and manage clients.</p>
+          </div>
+          <div class="compat-row">
+            <b>Kilo / PushPress / gym CRM</b>
+            <p>Help operators run the business, capture leads, schedule, bill, and report.</p>
+          </div>
+          <div class="compat-row">
+            <b>SweatReceipts</b>
+            <p>Turns real client outcomes into testimonial proof, case studies, and hosted conversion assets.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="section-kicker">Current status</p>
+        <h2>The wedge is live. The bigger platform is the opportunity.</h2>
+        <p class="section-copy">
+          Client Story Request is live for the First 100 coaches. It helps a coach ask one client for a
+          stronger story without putting the client on the spot. The broader platform vision is the hosted
+          proof library: transformation cards, quote cards, case study pages, and Wall of Love.
+        </p>
+        <div class="links">
+          <a class="button primary" href="https://sweatreceipts.com/first-100">Review the First 100 workflow</a>
+          <a class="button secondary" href="https://sweatreceipts.com/">See the current homepage</a>
+        </div>
+      </section>
+
+      <section>
+        <div class="ask-box">
+          <p class="section-kicker">The ask</p>
+          <h2>Would this help your coaches?</h2>
+          <p>
+            If yes, the next step is not a one-off sponsored post. It is a partner conversation:
+            what would make this useful enough for your audience, what proof would you need to see,
+            and whether a recurring partner relationship makes sense.
+          </p>
+          <div class="links">
+            <a class="button primary" href="mailto:hello@sweatreceipts.com?subject=SweatReceipts%20partner%20brief">Talk partner fit</a>
+            <a class="button secondary" href="https://sweatreceipts.com/first-100">Try the live wedge</a>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          Private review draft. Not for public distribution. No outreach triggered.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

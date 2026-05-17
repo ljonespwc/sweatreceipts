@@ -8,6 +8,7 @@ Authoritative reference material for the SweatReceipts product. Start here.
 | [mindset.md](mindset.md) | Lance's non-negotiable guidelines for how AI agents work on this project. Read before proposing or building anything — overrides generic best practices. |
 | [strategy.md](strategy.md) | Thesis, market opportunity, distribution, partnerships, competitive positioning, long-term vision. Consult for positioning, business-model, and high-level go-to-market questions. |
 | [go-to-market-planning.html](go-to-market-planning.html) | Current GTM operating plan — the active HTML planning room with resolved decisions first, then evidence, priorities, and tracking boundaries. Use this first for near-term GTM planning. |
+| [paid-test-readiness.html](paid-test-readiness.html) | Single-reference checklist and beginner setup walkthrough for tiny Reddit + Meta paid tests: pixels, PostHog events, UTM naming, creative angles, launch blockers, and budget posture. |
 | [gtm.md](gtm.md) | Superseded pointer to the active HTML planning room. Kept only so older links do not drift into a stale strategy document. |
 | [copywriting.md](copywriting.md) | SweatReceipts voice, messaging principles, headline patterns, CTA guidance, and words to avoid. Consult before writing landing pages, ads, blog CTAs, emails, or other marketing copy. |
 | [outreach.md](outreach.md) | Local PN directory scraping, website enrichment, outreach dashboard, daily batches, CSV export, and future Resend outreach notes. Consult before changing outreach tooling. |
