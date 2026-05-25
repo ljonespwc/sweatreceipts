@@ -71,6 +71,13 @@ function isEmailRateLimitError(error: { code?: string; status?: number }) {
   return error.code === "over_email_send_rate_limit" || error.status === 429;
 }
 
+function accessStartedSubject(sourcePath: string | null, email: string) {
+  if (sourcePath === "/pn-coaches") return `PN coach access started: ${email}`;
+  if (sourcePath === "/first-100") return `First 100 access started: ${email}`;
+
+  return `SweatReceipts access started: ${email}`;
+}
+
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as First100ApplicationPayload;
@@ -194,10 +201,11 @@ export async function POST(request: Request) {
     const founderEmail = process.env.FOUNDER_NOTIFICATION_EMAIL;
     if (founderEmail) {
       try {
+        const sourcePath = optionalString(body.sourcePath);
         const { data, error } = await resend.emails.send({
           from: FROM_NOTIFICATION,
           to: founderEmail,
-          subject: `First 100 access started: ${email}`,
+          subject: accessStartedSubject(sourcePath, email),
           text: [
             `${email} got free access to the Client Story Request inside SweatReceipts.`,
             `Time: ${new Date().toISOString()}`,
@@ -206,7 +214,7 @@ export async function POST(request: Request) {
             `Current testimonial destinations: ${testimonialDestinations.join(", ")}`,
             `Hardest part: ${testimonialPains.join(", ")}`,
             `Would make asking easier: ${askPromptSignals.join(", ")}`,
-            `Source path: ${optionalString(body.sourcePath) || "unknown"}`,
+            `Source path: ${sourcePath || "unknown"}`,
             `UTM source: ${optionalString(body.utmSource) || "none"}`,
             `UTM medium: ${optionalString(body.utmMedium) || "none"}`,
             `UTM campaign: ${optionalString(body.utmCampaign) || "none"}`,

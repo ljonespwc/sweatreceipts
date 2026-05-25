@@ -20,7 +20,7 @@ function getResultEmailBody({
 
 ${clientFirstName} finished their client story.
 
-${resultOrWin}
+"${resultOrWin}"
 
 I pulled out the proof summary, testimonial copy, best lines, suggested uses, and the full transcript.
 
