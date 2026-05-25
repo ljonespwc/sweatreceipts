@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  AlertCircle,
   ArrowLeft,
   FileText,
   MessageSquare,
@@ -327,27 +326,6 @@ export default async function ResultPage({ params }: ResultPageProps) {
           </section>
         ) : null}
 
-        {missingContext.length ? (
-          <section className="mt-6 rounded-[8px] border border-gold-callout-border/45 bg-gold-callout/75 p-5 shadow-sm md:p-6">
-            <div className="flex items-center gap-3">
-              <AlertCircle className="h-5 w-5 text-primary" />
-              <h2 className="font-display text-2xl font-bold">
-                Worth clarifying before you publish
-              </h2>
-            </div>
-            <div className="mt-4 grid gap-3">
-              {missingContext.map((item) => (
-                <p
-                  key={`${item.question_id}-${item.note}`}
-                  className="rounded-[8px] border border-gold-callout-border/35 bg-bg/80 p-4 leading-7 text-text-muted"
-                >
-                  {item.note}
-                </p>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
         <section className="mt-6 rounded-[8px] border border-border bg-surface/80 p-5 shadow-sm md:p-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
@@ -391,6 +369,34 @@ export default async function ResultPage({ params }: ResultPageProps) {
             ))}
           </div>
         </section>
+
+        {missingContext.length ? (
+          <section className="mt-6 rounded-[8px] border border-border bg-bg p-5 shadow-sm md:p-6">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-primary shadow-sm">
+                  <FileText className="h-5 w-5" />
+                </span>
+                <h2 className="font-display text-2xl font-bold">
+                  Helpful context to add if you have it
+                </h2>
+              </div>
+              <p className="text-sm font-semibold text-text-muted">
+                Optional notes for light editing.
+              </p>
+            </div>
+            <div className="mt-4 grid gap-3">
+              {missingContext.map((item) => (
+                <p
+                  key={`${item.question_id}-${item.note}`}
+                  className="rounded-[8px] border border-border bg-surface/70 p-4 leading-7 text-text-muted"
+                >
+                  {item.note}
+                </p>
+              ))}
+            </div>
+          </section>
+        ) : null}
       </div>
     </main>
   );
