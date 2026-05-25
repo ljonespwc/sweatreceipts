@@ -301,7 +301,7 @@ export default function First100Page() {
             <div>
               <ClientRequestPreview />
               <p className="mt-4 text-center text-xs font-semibold text-text-muted">
-                This is a mock-up of the actual page.
+                This is a simplified version of the actual page.
               </p>
             </div>
           </div>
@@ -445,7 +445,7 @@ export default function First100Page() {
           <div>
             <ResultsPayoffPreview />
             <p className="mt-4 text-center text-xs font-semibold text-text-muted">
-              This is a mock-up of the actual page.
+              This is a simplified version of the actual page.
             </p>
           </div>
         </div>

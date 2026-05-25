@@ -43,7 +43,41 @@ function optionClass(active: boolean) {
   }`;
 }
 
-export default function First100ApplicationForm() {
+type ApplicationFormVariant = "first100" | "pn";
+
+type First100ApplicationFormProps = {
+  variant?: ApplicationFormVariant;
+};
+
+const formCopyByVariant: Record<
+  ApplicationFormVariant,
+  {
+    incompleteError: string;
+    emailId: string;
+    successCopy: string;
+    footerCopy: string;
+  }
+> = {
+  first100: {
+    incompleteError: "Please answer each question before joining the first 100.",
+    emailId: "first-100-email",
+    successCopy:
+      "Check your email for a secure sign-in link. It should land you right inside your coach home.",
+    footerCopy: "We'll email your secure sign-in link right away.",
+  },
+  pn: {
+    incompleteError: "Please answer each question before requesting access.",
+    emailId: "pn-coach-email",
+    successCopy:
+      "Check your email for a secure sign-in link. It should land you right inside your coach home.",
+    footerCopy: "We'll email your secure PN coach access link right away.",
+  },
+};
+
+export default function First100ApplicationForm({
+  variant = "first100",
+}: First100ApplicationFormProps) {
+  const formCopy = formCopyByVariant[variant];
   const [email, setEmail] = useState("");
   const [clientCount, setClientCount] = useState("");
   const [testimonialDestinations, setTestimonialDestinations] = useState<
@@ -97,7 +131,7 @@ export default function First100ApplicationForm() {
       askPromptSignals.length === 0
     ) {
       setStatus("error");
-      setErrorMsg("Please answer each question before joining the first 100.");
+      setErrorMsg(formCopy.incompleteError);
       return;
     }
 
@@ -148,8 +182,7 @@ export default function First100ApplicationForm() {
           You&apos;re in.
         </h2>
         <p className="mt-2 text-base leading-relaxed text-text-muted">
-          Check your email for a secure sign-in link. It should land you right
-          inside your coach home.
+          {formCopy.successCopy}
         </p>
       </div>
     );
@@ -162,13 +195,13 @@ export default function First100ApplicationForm() {
     >
       <div>
         <label
-          htmlFor="first-100-email"
+          htmlFor={formCopy.emailId}
           className="text-sm font-bold uppercase tracking-[0.08em] text-primary"
         >
           Start with your email
         </label>
         <input
-          id="first-100-email"
+          id={formCopy.emailId}
           type="email"
           value={email}
           onChange={(event) => {
@@ -281,7 +314,7 @@ export default function First100ApplicationForm() {
         )}
       </button>
       <p className="mt-3 text-center text-sm font-medium text-text-muted">
-        We&apos;ll email your secure sign-in link right away.
+        {formCopy.footerCopy}
       </p>
     </form>
   );

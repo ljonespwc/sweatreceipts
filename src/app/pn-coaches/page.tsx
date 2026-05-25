@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Free Access for PN Coaches",
     description:
-      "Get free access to the first SweatReceipts workflow and turn one real client win into testimonial proof prospects can believe.",
+      "PN coaches can turn one real client win into testimonial proof prospects can believe.",
     url: "/pn-coaches",
     siteName: "SweatReceipts",
   },
@@ -86,6 +86,12 @@ const testimonialPainPoints = [
     title: "Video is usually too big an ask",
     copy: "Clients worry about how they look, what to say, or whether it will feel scripted.",
   },
+];
+
+const pnCoachSignals = [
+  "Habit change clients can actually describe.",
+  "Confidence, consistency, and identity shifts beyond the metric.",
+  "Client language that feels specific, human, and believable.",
 ];
 
 function ResultsPayoffPreview() {
@@ -259,7 +265,7 @@ function ClientRequestPreview() {
   );
 }
 
-export default function First100Page() {
+export default function PNCoachesPage() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-bg text-text">
       <section className="relative overflow-hidden bg-bg mesh-blue px-6 pb-16 pt-8 lg:pb-20">
@@ -275,19 +281,20 @@ export default function First100Page() {
           <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_520px] lg:items-center">
             <div>
               <p className="font-hand text-3xl font-bold text-primary sm:text-4xl">
-                Free access for the first 100 coaches
+                Free access for PN coaches
               </p>
               <h1 className="mt-4 max-w-4xl break-words font-display text-[clamp(2.35rem,7vw,5.9rem)] font-black leading-[0.95] text-text">
-                Your client got the win. Now comes the hard part.
+                Turn real client wins into proof you can use.
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl">
-                The Client Story Request turns the testimonial ask into a guided client
-                conversation, so you get the story behind the result without
-                putting your client on the spot.
+                SweatReceipts helps PN coaches make the testimonial ask easier
+                for both coach and client. Instead of handing a client a blank
+                box, you send one guided Client Story Request and get back
+                usable proof from the conversation.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
-                  href="#first-100-application"
+                  href="#pn-coach-access"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover"
                 >
                   Get free access
@@ -301,12 +308,42 @@ export default function First100Page() {
             <div>
               <ClientRequestPreview />
               <p className="mt-4 text-center text-xs font-semibold text-text-muted">
-                This is a mock-up of the actual page.
+                This is a simplified version of the actual page.
               </p>
             </div>
           </div>
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-bg" />
+      </section>
+
+      <section className="px-6 pb-8 pt-10 lg:pb-12 lg:pt-14">
+        <div className="mx-auto max-w-6xl rounded-[8px] border border-[oklch(56%_0.13_245)] bg-[oklch(96%_0.025_240)] p-5 md:p-8 lg:p-10">
+          <p className="text-center font-hand text-3xl font-bold leading-none text-primary">
+            Built with PN-style coaching in mind
+          </p>
+          <h2 className="mt-5 max-w-5xl font-display text-[clamp(2rem,5vw,3.8rem)] font-black leading-tight text-text">
+            For coaches who care about the story behind the result.
+          </h2>
+          <div className="mt-7 grid gap-7 lg:grid-cols-[minmax(0,0.45fr)_minmax(0,0.55fr)] lg:items-start">
+            <p className="max-w-xl text-lg leading-relaxed text-text-muted">
+              PN coaches already do the hard part: helping clients change
+              habits, build confidence, and create results that are deeper than
+              a before-and-after photo. SweatReceipts is designed to help
+              capture those stories without making the client feel put on the
+              spot.
+            </p>
+            <div className="space-y-4">
+              {pnCoachSignals.map((item) => (
+                <div key={item} className="flex items-start gap-3">
+                  <CheckCircle2 className="mt-1 h-5 w-5 flex-none text-sage" />
+                  <p className="text-base font-semibold leading-7 text-text">
+                    {item}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="px-6 pb-14 pt-10 lg:pb-20 lg:pt-14">
@@ -445,7 +482,7 @@ export default function First100Page() {
           <div>
             <ResultsPayoffPreview />
             <p className="mt-4 text-center text-xs font-semibold text-text-muted">
-              This is a mock-up of the actual page.
+              This is a simplified version of the actual page.
             </p>
           </div>
         </div>
@@ -466,17 +503,18 @@ export default function First100Page() {
               </p>
               <div className="mt-6 rounded-[8px] border border-gold-callout-border/35 bg-gold-callout/75 p-5">
                 <p className="font-display text-xl font-bold text-text">
-                  Free access starts right away.
+                  Get your PN coach access link.
                 </p>
                 <p className="mt-2 leading-7 text-text-muted">
                   Answer four quick questions and we&apos;ll email your secure
-                  sign-in link so you can open your new testimonials dashboard.
+                  sign-in link so you can try the Client Story Request with a
+                  real client win.
                 </p>
               </div>
             </div>
 
-            <div id="first-100-application">
-              <First100ApplicationForm />
+            <div id="pn-coach-access">
+              <First100ApplicationForm variant="pn" />
             </div>
           </div>
         </div>
