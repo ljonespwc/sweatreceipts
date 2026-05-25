@@ -40,7 +40,9 @@ type GetInterviewDecisionParams = {
 };
 
 function getQuestionText(request: ClientSafeInterviewRequest, index: number) {
-  return request.selected_questions[index]?.text || "";
+  const question = request.selected_questions[index];
+
+  return question?.clientText || question?.text || "";
 }
 
 function parseGeminiDecision(rawText: string): GeminiDecision | null {
@@ -210,7 +212,7 @@ If action is "complete", the message should feel like a satisfying wrap-up, not 
 
 export async function getFirstAssistantMessage(request: ClientSafeInterviewRequest) {
   const coachLabel = request.coach_business_name || request.coach_name;
-  const firstQuestion = request.selected_questions[0]?.text;
+  const firstQuestion = getQuestionText(request, 0);
 
   if (!firstQuestion) {
     throw new Error("No selected interview question is available.");
