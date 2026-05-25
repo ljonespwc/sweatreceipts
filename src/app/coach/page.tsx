@@ -78,7 +78,7 @@ export default async function CoachPage() {
             </p>
           </div>
           <Link
-            href="/coach/requests/new"
+            href="/coach/requests/new?fresh=1"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-white transition-colors hover:bg-primary-hover"
           >
             <Plus className="h-4 w-4" />

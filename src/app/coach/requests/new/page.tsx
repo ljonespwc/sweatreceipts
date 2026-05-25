@@ -13,7 +13,16 @@ export const metadata: Metadata = {
   title: "New Client Link | SweatReceipts",
 };
 
-export default async function NewRequestPage() {
+type NewRequestPageProps = {
+  searchParams: Promise<{
+    fresh?: string;
+  }>;
+};
+
+export default async function NewRequestPage({
+  searchParams,
+}: NewRequestPageProps) {
+  const { fresh } = await searchParams;
   const supabase = await createClient();
   const user = await getAuthenticatedUser(supabase);
 
@@ -50,6 +59,7 @@ export default async function NewRequestPage() {
             <RequestForm
               defaultCoachName={coach.name || ""}
               defaultBusinessName={coach.business_name || ""}
+              freshStart={fresh === "1"}
             />
           </section>
         </div>

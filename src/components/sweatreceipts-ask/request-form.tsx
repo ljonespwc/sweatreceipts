@@ -23,6 +23,7 @@ type SendMessageOption = {
 type RequestFormProps = {
   defaultCoachName: string;
   defaultBusinessName: string;
+  freshStart?: boolean;
 };
 
 type RequestFormDraft = {
@@ -79,6 +80,7 @@ function createSendMessageOptions({
 export default function RequestForm({
   defaultCoachName,
   defaultBusinessName,
+  freshStart = false,
 }: RequestFormProps) {
   const [coachName, setCoachName] = useState(defaultCoachName);
   const [coachBusinessName, setCoachBusinessName] = useState(defaultBusinessName);
@@ -125,6 +127,21 @@ export default function RequestForm({
 
       setCoachName(draft.coachName || defaultCoachName);
       setCoachBusinessName(draft.coachBusinessName || defaultBusinessName);
+
+      if (freshStart) {
+        setClientFirstName("");
+        setResultOrWin("");
+        setIntroNote("");
+        setProofJobId(defaultProofJobId);
+        setSelectedQuestionIds(
+          proofJobs[0].suggestedQuestions.map((question) => question.id)
+        );
+        setCreatedRequest(null);
+        setSelectedMessageId("fresh-win");
+        setRequestChangedAfterCreate(false);
+        return;
+      }
+
       setClientFirstName(draft.clientFirstName || "");
       setResultOrWin(draft.resultOrWin || "");
       setIntroNote(draft.introNote || "");
@@ -141,7 +158,7 @@ export default function RequestForm({
     } finally {
       loadedDraftRef.current = true;
     }
-  }, [defaultBusinessName, defaultCoachName]);
+  }, [defaultBusinessName, defaultCoachName, freshStart]);
 
   useEffect(() => {
     if (!loadedDraftRef.current) return;
