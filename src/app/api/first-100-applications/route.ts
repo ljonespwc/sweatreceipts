@@ -47,6 +47,7 @@ type First100ApplicationPayload = {
   utmSource?: unknown;
   utmMedium?: unknown;
   utmCampaign?: unknown;
+  utmContent?: unknown;
 };
 
 function isEmail(value: unknown): value is string {
@@ -116,6 +117,7 @@ export async function POST(request: Request) {
         utm_source: optionalString(body.utmSource),
         utm_medium: optionalString(body.utmMedium),
         utm_campaign: optionalString(body.utmCampaign),
+        utm_content: optionalString(body.utmContent),
       });
 
     if (insertError) {
@@ -208,6 +210,7 @@ export async function POST(request: Request) {
             `UTM source: ${optionalString(body.utmSource) || "none"}`,
             `UTM medium: ${optionalString(body.utmMedium) || "none"}`,
             `UTM campaign: ${optionalString(body.utmCampaign) || "none"}`,
+            `UTM content: ${optionalString(body.utmContent) || "none"}`,
           ].join("\n"),
         });
         if (error) {
