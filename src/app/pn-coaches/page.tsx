@@ -397,18 +397,21 @@ export default function PNCoachesPage() {
               return (
                 <div
                   key={step.title}
-                  className="rounded-[8px] border border-border-dark bg-surface-dark p-5"
+                  className="relative overflow-hidden rounded-[8px] border border-primary-light/35 bg-[oklch(26%_0.07_28)] p-5 shadow-[0_18px_46px_rgba(0,0,0,0.28)]"
                 >
+                  <div className="absolute inset-x-0 top-0 h-1 bg-primary-light" />
                   <div className="flex items-center justify-between gap-4">
-                    <Icon className="h-5 w-5 text-primary-light" />
-                    <span className="text-sm font-bold text-text-muted-on-dark">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-[8px] bg-primary-light/14 ring-1 ring-primary-light/25">
+                      <Icon className="h-5 w-5 text-primary-light" />
+                    </div>
+                    <span className="rounded-full bg-white/8 px-2.5 py-1 text-xs font-bold text-text-on-dark">
                       0{index + 1}
                     </span>
                   </div>
                   <h3 className="mt-5 font-display text-2xl font-bold leading-tight">
                     {step.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-6 text-text-muted-on-dark">
+                  <p className="mt-3 text-sm leading-6 text-[oklch(82%_0.025_35)]">
                     {step.copy}
                   </p>
                 </div>
@@ -422,7 +425,7 @@ export default function PNCoachesPage() {
         <div className="relative z-10 mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <div>
             <p className="font-display text-[clamp(2rem,5vw,4rem)] font-black leading-tight text-text">
-              Your client does not get a blank testimonial form.
+              A conversation, not a blank form.
             </p>
             <p className="mt-5 text-lg leading-relaxed text-text-muted">
               The link opens a short guided chat with your AI assistant. Your
