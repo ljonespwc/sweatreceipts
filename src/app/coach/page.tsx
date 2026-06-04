@@ -28,9 +28,15 @@ type TestimonialRequestRow = {
 };
 
 function formatCompletion(completedAt: string | null) {
-  if (!completedAt) return "Waiting on client";
+  if (!completedAt) return "Pending";
 
   return formatDate(completedAt);
+}
+
+function formatPendingResult(resultOrWin: string) {
+  if (resultOrWin.length <= 25) return resultOrWin;
+
+  return `${resultOrWin.slice(0, 25).trimEnd()}...`;
 }
 
 function formatDate(date: string) {
@@ -134,7 +140,9 @@ export default async function CoachPage() {
                             View
                           </Link>
                         ) : (
-                          request.result_or_win
+                          <span title={request.result_or_win}>
+                            {formatPendingResult(request.result_or_win)}
+                          </span>
                         )}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 text-text-muted">

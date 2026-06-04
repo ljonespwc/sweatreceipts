@@ -9,7 +9,30 @@ import type {
 import { isClientInterviewToken } from "@/lib/sweatreceipts-ask/tokens";
 
 export const metadata: Metadata = {
-  title: "Client Interview | SweatReceipts",
+  title: "A few quick questions from your coach",
+  description:
+    "Open this short guided conversation and answer in your own words.",
+  openGraph: {
+    title: "A few quick questions from your coach",
+    description:
+      "Open this short guided conversation and answer in your own words.",
+    images: [
+      {
+        url: "/images/client-interview-og.png",
+        width: 1200,
+        height: 630,
+        alt: "A calm guided conversation preview",
+        type: "image/png",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "A few quick questions from your coach",
+    description:
+      "Open this short guided conversation and answer in your own words.",
+    images: ["/images/client-interview-og.png"],
+  },
 };
 
 type InterviewPageProps = {
