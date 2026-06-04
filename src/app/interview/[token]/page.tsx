@@ -27,12 +27,12 @@ export default async function InterviewPage({ params }: InterviewPageProps) {
   const { data: request } = await supabase
     .from("testimonial_requests")
     .select(
-      "id, client_token, coach_name, coach_business_name, client_first_name, result_or_win, intro_note, selected_questions, status"
+      "id, client_token, coach_name, coach_business_name, client_first_name, result_or_win, intro_note, selected_questions, status, archived_at"
     )
     .eq("client_token", token)
     .maybeSingle();
 
-  if (!request) notFound();
+  if (!request || request.archived_at) notFound();
 
   const { data: session } = await supabase
     .from("client_interview_sessions")

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Plus } from "lucide-react";
+import ArchiveRequestButton from "@/components/sweatreceipts-ask/archive-request-button";
 import CopyClientLinkButton from "@/components/sweatreceipts-ask/copy-client-link-button";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -23,6 +24,7 @@ type TestimonialRequestRow = {
   result_token: string | null;
   completed_at: string | null;
   created_at: string;
+  archived_at: string | null;
 };
 
 function formatCompletion(completedAt: string | null) {
@@ -55,8 +57,9 @@ export default async function CoachPage() {
   const { data } = await supabase
     .from("testimonial_requests")
     .select(
-      "id, client_first_name, result_or_win, proof_job, client_token, result_token, completed_at, created_at"
+      "id, client_first_name, result_or_win, proof_job, client_token, result_token, completed_at, created_at, archived_at"
     )
+    .is("archived_at", null)
     .order("created_at", { ascending: false })
     .limit(10);
 
@@ -101,6 +104,7 @@ export default async function CoachPage() {
                     <th className="px-4 py-3 font-semibold">Completed</th>
                     <th className="px-4 py-3 font-semibold">Client link</th>
                     <th className="px-4 py-3 font-semibold">Result/win</th>
+                    <th className="px-4 py-3 font-semibold">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -131,6 +135,13 @@ export default async function CoachPage() {
                           </Link>
                         ) : (
                           request.result_or_win
+                        )}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-text-muted">
+                        {request.result_token ? (
+                          <span aria-label="No row actions">-</span>
+                        ) : (
+                          <ArchiveRequestButton requestId={request.id} />
                         )}
                       </td>
                     </tr>

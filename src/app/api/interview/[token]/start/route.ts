@@ -41,7 +41,7 @@ export async function POST(
   const { data: requestRow, error: requestError } = await supabase
     .from("testimonial_requests")
     .select(
-      "id, client_token, coach_name, coach_business_name, client_first_name, result_or_win, intro_note, selected_questions, status"
+      "id, client_token, coach_name, coach_business_name, client_first_name, result_or_win, intro_note, selected_questions, status, archived_at"
     )
     .eq("client_token", token)
     .maybeSingle();
@@ -51,7 +51,7 @@ export async function POST(
     return NextResponse.json({ error: "Could not load interview." }, { status: 500 });
   }
 
-  if (!requestRow) {
+  if (!requestRow || requestRow.archived_at) {
     return NextResponse.json({ error: "Not found." }, { status: 404 });
   }
 

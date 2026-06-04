@@ -34,7 +34,7 @@ export async function processInterviewMessage({
   const { data: requestRow, error: requestError } = await supabase
     .from("testimonial_requests")
     .select(
-      "id, coach_id, client_token, result_token, coach_name, coach_business_name, client_first_name, result_or_win, intro_note, selected_questions, status"
+      "id, coach_id, client_token, result_token, coach_name, coach_business_name, client_first_name, result_or_win, intro_note, selected_questions, status, archived_at"
     )
     .eq("client_token", token)
     .maybeSingle();
@@ -45,6 +45,10 @@ export async function processInterviewMessage({
   }
 
   if (!requestRow) {
+    throw new Error("Not found.");
+  }
+
+  if (requestRow.archived_at) {
     throw new Error("Not found.");
   }
 

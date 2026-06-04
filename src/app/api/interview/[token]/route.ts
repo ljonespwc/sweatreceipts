@@ -24,7 +24,7 @@ export async function GET(
   const { data: request, error } = await supabase
     .from("testimonial_requests")
     .select(
-      "id, client_token, coach_name, coach_business_name, client_first_name, result_or_win, intro_note, selected_questions, status"
+      "id, client_token, coach_name, coach_business_name, client_first_name, result_or_win, intro_note, selected_questions, status, archived_at"
     )
     .eq("client_token", token)
     .maybeSingle();
@@ -34,7 +34,7 @@ export async function GET(
     return NextResponse.json({ error: "Could not load interview." }, { status: 500 });
   }
 
-  if (!request) {
+  if (!request || request.archived_at) {
     return NextResponse.json({ error: "Not found." }, { status: 404 });
   }
 
