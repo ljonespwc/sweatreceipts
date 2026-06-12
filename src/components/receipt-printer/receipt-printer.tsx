@@ -49,6 +49,8 @@ type FormState = {
   punchline: string;
   beforePhoto?: string;
   afterPhoto?: string;
+  beforePhotoLandscape?: boolean;
+  afterPhotoLandscape?: boolean;
 };
 
 // Demo data (the landing-page Jess fixture) so the first paint is the
@@ -104,6 +106,15 @@ function toPayload(form: FormState): ReceiptPayload {
     punchline: form.punchline.trim() || undefined,
     beforePhoto: form.beforePhoto,
     afterPhoto: form.afterPhoto,
+    // Stack the story-format photo pair only when both photos are landscape —
+    // portrait shots keep the side-by-side slots that fit them.
+    stackPhotos:
+      form.beforePhoto &&
+      form.afterPhoto &&
+      form.beforePhotoLandscape &&
+      form.afterPhotoLandscape
+        ? true
+        : undefined,
   };
 }
 
@@ -140,8 +151,12 @@ export default function ReceiptPrinter() {
     setPhotoError(null);
     if (!file) return;
     try {
-      const dataUrl = await downscalePhoto(file);
-      setForm((prev) => ({ ...prev, [field]: dataUrl }));
+      const { dataUrl, landscape } = await downscalePhoto(file);
+      setForm((prev) => ({
+        ...prev,
+        [field]: dataUrl,
+        [`${field}Landscape`]: landscape,
+      }));
     } catch (err) {
       setPhotoError(err instanceof Error ? err.message : "Couldn't read that image.");
     }
@@ -444,7 +459,11 @@ export default function ReceiptPrinter() {
                 value={form.beforePhoto}
                 onSelect={(file) => handlePhoto("beforePhoto", file)}
                 onClear={() =>
-                  setForm((prev) => ({ ...prev, beforePhoto: undefined }))
+                  setForm((prev) => ({
+                    ...prev,
+                    beforePhoto: undefined,
+                    beforePhotoLandscape: undefined,
+                  }))
                 }
               />
               <PhotoInput
@@ -452,7 +471,11 @@ export default function ReceiptPrinter() {
                 value={form.afterPhoto}
                 onSelect={(file) => handlePhoto("afterPhoto", file)}
                 onClear={() =>
-                  setForm((prev) => ({ ...prev, afterPhoto: undefined }))
+                  setForm((prev) => ({
+                    ...prev,
+                    afterPhoto: undefined,
+                    afterPhotoLandscape: undefined,
+                  }))
                 }
               />
             </div>

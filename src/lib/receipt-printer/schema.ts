@@ -32,6 +32,8 @@ export type ReceiptPayload = {
   /* Photos — data URLs, downscaled client-side before upload */
   beforePhoto?: string;
   afterPhoto?: string;
+  /** Story format: stack the photo pair (set when both photos are landscape). */
+  stackPhotos?: boolean;
 };
 
 export type RenderJob = {
@@ -125,6 +127,7 @@ export function parsePayload(input: unknown): ReceiptPayload | null {
     punchline: optionalStr(raw.punchline, MAX_SHORT),
     beforePhoto,
     afterPhoto,
+    stackPhotos: raw.stackPhotos === true ? true : undefined,
   };
 }
 

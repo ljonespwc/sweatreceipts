@@ -116,6 +116,10 @@ export type TransformationCardClient = {
   quoteLabel?: string; // default "In her words"
   photoBeforeLabel?: string; // default "16 weeks earlier"
   photoAfterLabel?: string; // default "today"
+  /** Story format: stack the photo pair vertically. Set by the Receipt
+      Printer when both uploaded photos are landscape — wide stacked slots
+      fit them; portrait shots keep the side-by-side default. */
+  stackPhotos?: boolean;
   supportingMetrics?: { label: string; value: string }[]; // default Weight / Body fat / Waist trio
 };
 
@@ -240,7 +244,8 @@ export default function TransformationCard({
       </h1>
 
       {/* Photo pair — white glass frame. On story, the pair flexes to
-          absorb the extra vertical space (portrait photos). */}
+          absorb the extra vertical space, and stacks when the photos
+          are landscape (client.stackPhotos). */}
       <div
         className="sg-glass sg-glass-lg"
         style={{
@@ -248,6 +253,7 @@ export default function TransformationCard({
           minHeight: story ? 720 : undefined,
           padding: 12,
           display: "flex",
+          flexDirection: story && client.stackPhotos ? "column" : "row",
           gap: 10,
         }}
       >
