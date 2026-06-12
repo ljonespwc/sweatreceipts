@@ -108,7 +108,11 @@ export type QuoteCardClient = {
   attributionMeta: string;
   quoteCardBefore: string;
   quoteCardEmphasis: string;
-  metrics: {
+  /** Pre-composed attribution metrics line. When present it replaces
+      the deadlift/weight/body-fat string built from `metrics` —
+      used by the Receipt Printer, where the hero metric is arbitrary. */
+  metricsLine?: string;
+  metrics?: {
     deadliftBefore: string;
     deadliftAfter: string;
     deadliftUnit: string;
@@ -121,12 +125,21 @@ export default function QuoteCard({
   theme,
   coach,
   client,
+  format = "square",
+  watermark = false,
 }: {
   theme: QuoteTheme;
   coach: Coach;
   client: QuoteCardClient;
+  /** "square" = 1080×1080 (default). "story" = 1080×1920 vertical —
+      same composition with more air and a larger quote. */
+  format?: "square" | "story";
+  /** Free-tier render: footer becomes the non-removable
+      "Made with SweatReceipts" line instead of the coach domain. */
+  watermark?: boolean;
 }) {
   const p = quotePalette(theme.mode);
+  const story = format === "story";
 
   return (
     <div
@@ -134,9 +147,9 @@ export default function QuoteCard({
       style={
         {
           width: 1080,
-          height: 1080,
+          height: story ? 1920 : 1080,
           borderRadius: 0,
-          padding: 56,
+          padding: story ? 64 : 56,
           display: "flex",
           flexDirection: "column",
           overflow: "hidden",
@@ -168,11 +181,12 @@ export default function QuoteCard({
           before={client.quoteCardBefore}
           emphasis={client.quoteCardEmphasis}
           quoteMarkOpacity={p.quoteMarkOpacity}
+          fontSize={story ? 58 : 50}
         />
       </div>
 
       <Attribution client={client} p={p} />
-      <Footer domain={coach.domain} p={p} />
+      <Footer domain={coach.domain} watermark={watermark} p={p} />
     </div>
   );
 }
@@ -228,10 +242,12 @@ function QuoteBlock({
   before,
   emphasis,
   quoteMarkOpacity,
+  fontSize,
 }: {
   before: string;
   emphasis: string;
   quoteMarkOpacity: number;
+  fontSize: number;
 }) {
   return (
     <div style={{ position: "relative", paddingTop: 40 }}>
@@ -265,7 +281,7 @@ function QuoteBlock({
             "bright spot" on the dark gradient backdrop. */}
         <p
           style={{
-            fontSize: 50,
+            fontSize,
             fontWeight: 600,
             lineHeight: 1.22,
             letterSpacing: "-0.02em",
@@ -283,6 +299,12 @@ function QuoteBlock({
 }
 
 function Attribution({ client, p }: { client: QuoteCardClient; p: QuotePalette }) {
+  const metricsLine =
+    client.metricsLine ??
+    (client.metrics
+      ? `Deadlift ${client.metrics.deadliftBefore} → ${client.metrics.deadliftAfter} ${client.metrics.deadliftUnit}  ·  Weight ${client.metrics.weightChange}  ·  Body fat ${client.metrics.bodyFatRange}`
+      : null);
+
   return (
     <div style={{ marginTop: 32 }}>
       <div
@@ -304,24 +326,32 @@ function Attribution({ client, p }: { client: QuoteCardClient; p: QuotePalette }
       >
         {client.attributionMeta}
       </div>
-      <div
-        className="sg-tnum"
-        style={{
-          fontSize: 14,
-          color: p.subtle,
-          marginTop: 12,
-          letterSpacing: "0.01em",
-        }}
-      >
-        Deadlift {client.metrics.deadliftBefore} → {client.metrics.deadliftAfter}{" "}
-        {client.metrics.deadliftUnit}  ·  Weight {client.metrics.weightChange}  ·
-        {" "}Body fat {client.metrics.bodyFatRange}
-      </div>
+      {metricsLine ? (
+        <div
+          className="sg-tnum"
+          style={{
+            fontSize: 14,
+            color: p.subtle,
+            marginTop: 12,
+            letterSpacing: "0.01em",
+          }}
+        >
+          {metricsLine}
+        </div>
+      ) : null}
     </div>
   );
 }
 
-function Footer({ domain, p }: { domain: string; p: QuotePalette }) {
+function Footer({
+  domain,
+  watermark,
+  p,
+}: {
+  domain: string;
+  watermark: boolean;
+  p: QuotePalette;
+}) {
   return (
     <footer
       style={{
@@ -339,16 +369,16 @@ function Footer({ domain, p }: { domain: string; p: QuotePalette }) {
           letterSpacing: "0.04em",
         }}
       >
-        {domain}
+        {watermark ? "Made with SweatReceipts" : domain}
       </span>
       <span
         style={{
-          fontSize: 10,
-          color: p.subtleSoft,
+          fontSize: watermark ? 11 : 10,
+          color: watermark ? p.subtle : p.subtleSoft,
           letterSpacing: "0.04em",
         }}
       >
-        Powered by SweatReceipts
+        {watermark ? "sweatreceipts.com" : "Powered by SweatReceipts"}
       </span>
     </footer>
   );

@@ -1,0 +1,699 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import TransformationCard, {
+  cardThemes,
+} from "@/components/mockups/transformation-card";
+import QuoteCard, { quoteThemes } from "@/components/mockups/quote-card";
+import {
+  toCoach,
+  toQuoteClient,
+  toTransformationClient,
+} from "@/lib/receipt-printer/map";
+import type {
+  ReceiptCardType,
+  ReceiptFormat,
+  ReceiptPayload,
+} from "@/lib/receipt-printer/schema";
+import ScaledCardPreview from "./scaled-card-preview";
+import { downscalePhoto } from "./downscale";
+
+/* ============================================
+   THE RECEIPT PRINTER
+   --------------------------------------------
+   Free public card maker: one form drives a live
+   (deliberately down-scaled) preview of both
+   portable cards; downloads are watermarked,
+   server-rendered PNGs behind an email gate.
+   Nothing the coach types is stored.
+   ============================================ */
+
+const UNLOCK_KEY = "sr-receipt-printer-unlocked";
+
+type SupportingRow = { label: string; value: string };
+
+type FormState = {
+  brand: string;
+  tagline: string;
+  clientName: string;
+  program: string;
+  duration: string;
+  headline: string;
+  heroLabel: string;
+  heroBefore: string;
+  heroAfter: string;
+  heroUnit: string;
+  supporting: SupportingRow[];
+  quote: string;
+  punchline: string;
+  beforePhoto?: string;
+  afterPhoto?: string;
+};
+
+// Demo data (the landing-page Jess fixture) so the first paint is the
+// finished product, not an empty template.
+const DEMO: FormState = {
+  brand: "Rivera Strength Co.",
+  tagline: "Strength coaching for women returning to training.",
+  clientName: "Jess M.",
+  program: "Return to Strong",
+  duration: "16 weeks",
+  headline: "Gained 110 lb on her deadlift and lost 19 lb in 16 weeks.",
+  heroLabel: "Deadlift",
+  heroBefore: "95",
+  heroAfter: "205",
+  heroUnit: "lb",
+  supporting: [
+    { label: "Weight", value: "−19 lb" },
+    { label: "Body fat", value: "31% → 23%" },
+    { label: "Waist", value: "−5 in" },
+  ],
+  quote:
+    "Maya started with where I was. We tracked everything, and the numbers actually changed.",
+  punchline: "My body came with me.",
+};
+
+const NATIVE = {
+  square: { width: 1080, height: 1080, maxPreview: 480 },
+  story: { width: 1080, height: 1920, maxPreview: 330 },
+} as const;
+
+const inputClass =
+  "w-full rounded-full border border-border bg-white px-4 py-2.5 text-sm text-text outline-none transition-shadow placeholder:text-text-muted/60 focus:ring-2 focus:ring-primary/40";
+const labelClass = "mb-1.5 block text-sm font-semibold text-text";
+const sectionLabelClass =
+  "text-sm font-bold uppercase tracking-[0.08em] text-primary";
+
+function toPayload(form: FormState): ReceiptPayload {
+  return {
+    brand: form.brand.trim(),
+    tagline: form.tagline.trim() || undefined,
+    clientName: form.clientName.trim(),
+    program: form.program.trim(),
+    duration: form.duration.trim(),
+    headline: form.headline.trim(),
+    heroLabel: form.heroLabel.trim(),
+    heroBefore: form.heroBefore.trim(),
+    heroAfter: form.heroAfter.trim(),
+    heroUnit: form.heroUnit.trim() || undefined,
+    supporting: form.supporting
+      .map((m) => ({ label: m.label.trim(), value: m.value.trim() }))
+      .filter((m) => m.label && m.value),
+    quote: form.quote.trim(),
+    punchline: form.punchline.trim() || undefined,
+    beforePhoto: form.beforePhoto,
+    afterPhoto: form.afterPhoto,
+  };
+}
+
+export default function ReceiptPrinter() {
+  const [form, setForm] = useState<FormState>(DEMO);
+  const [card, setCard] = useState<ReceiptCardType>("transformation");
+  const [format, setFormat] = useState<ReceiptFormat>("square");
+  const [themeSlug, setThemeSlug] = useState(cardThemes[0].slug);
+
+  const [unlocked, setUnlocked] = useState(false);
+  const [gateOpen, setGateOpen] = useState(false);
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [photoError, setPhotoError] = useState<string | null>(null);
+  const [downloaded, setDownloaded] = useState(false);
+
+  useEffect(() => {
+    setUnlocked(localStorage.getItem(UNLOCK_KEY) === "1");
+  }, []);
+
+  const set = (field: keyof FormState) => (value: string) =>
+    setForm((prev) => ({ ...prev, [field]: value }));
+
+  const setSupporting = (index: number, key: keyof SupportingRow, value: string) =>
+    setForm((prev) => ({
+      ...prev,
+      supporting: prev.supporting.map((row, i) =>
+        i === index ? { ...row, [key]: value } : row
+      ),
+    }));
+
+  async function handlePhoto(field: "beforePhoto" | "afterPhoto", file: File | undefined) {
+    setPhotoError(null);
+    if (!file) return;
+    try {
+      const dataUrl = await downscalePhoto(file);
+      setForm((prev) => ({ ...prev, [field]: dataUrl }));
+    } catch (err) {
+      setPhotoError(err instanceof Error ? err.message : "Couldn't read that image.");
+    }
+  }
+
+  const payload = toPayload(form);
+  const requiredMissing =
+    !payload.brand ||
+    !payload.clientName ||
+    !payload.program ||
+    !payload.duration ||
+    !payload.headline ||
+    !payload.heroLabel ||
+    !payload.heroBefore ||
+    !payload.heroAfter ||
+    !payload.quote;
+
+  const coach = toCoach(payload);
+  const native = NATIVE[format];
+  const theme = cardThemes.find((t) => t.slug === themeSlug) ?? cardThemes[0];
+  const quoteTheme =
+    quoteThemes.find((t) => t.slug === themeSlug) ?? quoteThemes[0];
+
+  async function runExport() {
+    setBusy(true);
+    setError(null);
+    try {
+      const response = await fetch("/api/print/export", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ payload, card, format, theme: themeSlug }),
+      });
+      if (!response.ok) {
+        const data = (await response.json().catch(() => null)) as
+          | { error?: string }
+          | null;
+        setError(data?.error ?? "The printer jammed. Please try again.");
+        return;
+      }
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `receipt-${card}-${format}.png`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setDownloaded(true);
+    } catch {
+      setError("The printer jammed. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function handleDownloadClick() {
+    setError(null);
+    if (requiredMissing) {
+      setError("Fill in the starred fields first — the card needs them.");
+      return;
+    }
+    if (!unlocked) {
+      setGateOpen(true);
+      return;
+    }
+    void runExport();
+  }
+
+  async function submitEmail(event: React.FormEvent) {
+    event.preventDefault();
+    setBusy(true);
+    setError(null);
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const response = await fetch("/api/print/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email,
+          cardType: card,
+          format,
+          sourcePath: "/print",
+          utmSource: params.get("utm_source"),
+          utmMedium: params.get("utm_medium"),
+          utmCampaign: params.get("utm_campaign"),
+          utmContent: params.get("utm_content"),
+        }),
+      });
+      if (!response.ok) {
+        const data = (await response.json().catch(() => null)) as
+          | { error?: string }
+          | null;
+        setError(data?.error ?? "Something went wrong. Please try again.");
+        setBusy(false);
+        return;
+      }
+      localStorage.setItem(UNLOCK_KEY, "1");
+      setUnlocked(true);
+      setGateOpen(false);
+      await runExport();
+    } catch {
+      setError("Something went wrong. Please try again.");
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div>
+      {/* Hero */}
+      <div className="max-w-2xl">
+        <p className={sectionLabelClass}>Free tool</p>
+        <h1 className="mt-2 font-display text-4xl font-extrabold text-text sm:text-5xl">
+          The Receipt Printer
+        </h1>
+        <p className="mt-4 text-lg leading-relaxed text-text-muted">
+          Turn one client win into share-ready proof. Type the result, pick a
+          look, and download polished transformation and quote cards for
+          Instagram and Stories. Free, no login.
+        </p>
+      </div>
+
+      <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:items-start">
+        {/* ---------------- Form ---------------- */}
+        <form
+          className="space-y-10"
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleDownloadClick();
+          }}
+        >
+          <section>
+            <h2 className={sectionLabelClass}>Your business</h2>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <Field label="Business name *">
+                <input
+                  className={inputClass}
+                  value={form.brand}
+                  onChange={(e) => set("brand")(e.target.value)}
+                  maxLength={80}
+                />
+              </Field>
+              <Field label="Tagline">
+                <input
+                  className={inputClass}
+                  value={form.tagline}
+                  onChange={(e) => set("tagline")(e.target.value)}
+                  maxLength={80}
+                />
+              </Field>
+            </div>
+          </section>
+
+          <section>
+            <h2 className={sectionLabelClass}>The client</h2>
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              <Field label="First name *" hint="First name + initial">
+                <input
+                  className={inputClass}
+                  value={form.clientName}
+                  onChange={(e) => set("clientName")(e.target.value)}
+                  placeholder="Jess M."
+                  maxLength={80}
+                />
+              </Field>
+              <Field label="Program *">
+                <input
+                  className={inputClass}
+                  value={form.program}
+                  onChange={(e) => set("program")(e.target.value)}
+                  maxLength={80}
+                />
+              </Field>
+              <Field label="How long? *">
+                <input
+                  className={inputClass}
+                  value={form.duration}
+                  onChange={(e) => set("duration")(e.target.value)}
+                  placeholder="16 weeks"
+                  maxLength={40}
+                />
+              </Field>
+            </div>
+          </section>
+
+          <section>
+            <h2 className={sectionLabelClass}>The result</h2>
+            <div className="mt-4 space-y-4">
+              <Field
+                label="Headline *"
+                hint="One sentence. Lead with the most impressive number."
+              >
+                <input
+                  className={inputClass}
+                  value={form.headline}
+                  onChange={(e) => set("headline")(e.target.value)}
+                  maxLength={160}
+                />
+              </Field>
+              <div>
+                <span className={labelClass}>Hero metric *</span>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  <input
+                    className={inputClass}
+                    value={form.heroLabel}
+                    onChange={(e) => set("heroLabel")(e.target.value)}
+                    placeholder="Deadlift"
+                    aria-label="Hero metric name"
+                    maxLength={40}
+                  />
+                  <input
+                    className={inputClass}
+                    value={form.heroBefore}
+                    onChange={(e) => set("heroBefore")(e.target.value)}
+                    placeholder="Before · 95"
+                    aria-label="Hero metric before"
+                    maxLength={20}
+                  />
+                  <input
+                    className={inputClass}
+                    value={form.heroAfter}
+                    onChange={(e) => set("heroAfter")(e.target.value)}
+                    placeholder="After · 205"
+                    aria-label="Hero metric after"
+                    maxLength={20}
+                  />
+                  <input
+                    className={inputClass}
+                    value={form.heroUnit}
+                    onChange={(e) => set("heroUnit")(e.target.value)}
+                    placeholder="Unit · lb"
+                    aria-label="Hero metric unit"
+                    maxLength={20}
+                  />
+                </div>
+              </div>
+              <div>
+                <span className={labelClass}>Supporting numbers</span>
+                <p className="mb-2 text-sm text-text-muted">
+                  Up to three. Leave rows blank to drop them from the card.
+                </p>
+                <div className="space-y-2">
+                  {form.supporting.map((row, i) => (
+                    <div key={i} className="grid grid-cols-2 gap-3">
+                      <input
+                        className={inputClass}
+                        value={row.label}
+                        onChange={(e) => setSupporting(i, "label", e.target.value)}
+                        placeholder="Weight"
+                        aria-label={`Supporting metric ${i + 1} name`}
+                        maxLength={40}
+                      />
+                      <input
+                        className={inputClass}
+                        value={row.value}
+                        onChange={(e) => setSupporting(i, "value", e.target.value)}
+                        placeholder="−19 lb"
+                        aria-label={`Supporting metric ${i + 1} value`}
+                        maxLength={40}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2 className={sectionLabelClass}>In their words</h2>
+            <div className="mt-4 space-y-4">
+              <Field label="Client quote *" hint="One or two sentences, in their voice.">
+                <textarea
+                  className={`${inputClass} min-h-24 rounded-[16px]`}
+                  value={form.quote}
+                  onChange={(e) => set("quote")(e.target.value)}
+                  maxLength={320}
+                />
+              </Field>
+              <Field
+                label="Punchline"
+                hint="A short closing line — it becomes the emphasized ending on the quote card."
+              >
+                <input
+                  className={inputClass}
+                  value={form.punchline}
+                  onChange={(e) => set("punchline")(e.target.value)}
+                  maxLength={80}
+                />
+              </Field>
+            </div>
+          </section>
+
+          <section>
+            <h2 className={sectionLabelClass}>Photos (optional)</h2>
+            <p className="mt-2 text-sm text-text-muted">
+              Before and after, for the transformation card. Skip them and the
+              card uses clean labeled placeholders instead.
+            </p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <PhotoInput
+                label="Before photo"
+                value={form.beforePhoto}
+                onSelect={(file) => handlePhoto("beforePhoto", file)}
+                onClear={() =>
+                  setForm((prev) => ({ ...prev, beforePhoto: undefined }))
+                }
+              />
+              <PhotoInput
+                label="After photo"
+                value={form.afterPhoto}
+                onSelect={(file) => handlePhoto("afterPhoto", file)}
+                onClear={() =>
+                  setForm((prev) => ({ ...prev, afterPhoto: undefined }))
+                }
+              />
+            </div>
+            {photoError ? (
+              <p className="mt-3 text-sm font-medium text-primary">{photoError}</p>
+            ) : null}
+            <div className="mt-4 rounded-[8px] border border-gold-callout-border bg-gold-callout px-4 py-3 text-sm text-text">
+              Photos are resized on your device and rendered straight onto the
+              card. We don&rsquo;t store your client&rsquo;s data or photos —
+              close the tab and it&rsquo;s gone.
+            </div>
+          </section>
+        </form>
+
+        {/* ---------------- Preview + download ---------------- */}
+        <div className="flex flex-col items-center gap-5 lg:sticky lg:top-24">
+          <Segmented
+            options={[
+              { value: "transformation", label: "Transformation card" },
+              { value: "quote", label: "Quote card" },
+            ]}
+            value={card}
+            onChange={(v) => setCard(v as ReceiptCardType)}
+          />
+          <Segmented
+            options={[
+              { value: "square", label: "Square · 1080×1080" },
+              { value: "story", label: "Story · 1080×1920" },
+            ]}
+            value={format}
+            onChange={(v) => setFormat(v as ReceiptFormat)}
+          />
+
+          <ScaledCardPreview
+            nativeWidth={native.width}
+            nativeHeight={native.height}
+            maxWidth={native.maxPreview}
+          >
+            {card === "transformation" ? (
+              <TransformationCard
+                theme={theme}
+                coach={coach}
+                client={toTransformationClient(payload)}
+                format={format}
+                watermark
+              />
+            ) : (
+              <QuoteCard
+                theme={quoteTheme}
+                coach={coach}
+                client={toQuoteClient(payload)}
+                format={format}
+                watermark
+              />
+            )}
+          </ScaledCardPreview>
+
+          {/* Theme swatches */}
+          <div className="flex items-center gap-2.5">
+            {cardThemes.map((t) => {
+              const isActive = t.slug === themeSlug;
+              return (
+                <button
+                  key={t.slug}
+                  type="button"
+                  onClick={() => setThemeSlug(t.slug)}
+                  aria-label={t.label}
+                  aria-pressed={isActive}
+                  className={`flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-200 ${
+                    isActive ? "scale-110" : "hover:scale-105"
+                  }`}
+                >
+                  <span
+                    className={`block h-7 w-7 rounded-full transition-all duration-200 ${
+                      isActive ? "ring-2 ring-text/30 ring-offset-2 ring-offset-bg" : ""
+                    }`}
+                    style={{
+                      background: `linear-gradient(135deg, ${t.start} 0%, ${t.end} 100%)`,
+                    }}
+                  />
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-sm font-semibold text-text">{theme.label}</p>
+
+          <button
+            type="button"
+            onClick={handleDownloadClick}
+            disabled={busy}
+            className="inline-flex w-full max-w-sm items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-semibold text-white transition-all hover:bg-primary-hover active:scale-[0.98] disabled:opacity-70"
+          >
+            {busy ? "Printing…" : "Download PNG"}
+          </button>
+          <p className="text-xs text-text-muted">
+            Full-size PNG · watermarked · yours to post forever
+          </p>
+
+          {error ? (
+            <p className="max-w-sm text-center text-sm font-medium text-primary">
+              {error}
+            </p>
+          ) : null}
+
+          {gateOpen && !unlocked ? (
+            <form
+              onSubmit={submitEmail}
+              className="w-full max-w-sm rounded-[8px] border border-gold-callout-border bg-gold-callout p-5"
+            >
+              <p className="font-display text-lg font-bold text-text">
+                Where should we send your receipts?
+              </p>
+              <p className="mt-1 text-sm text-text-muted">
+                Drop your email once and download as many cards as you like.
+              </p>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@yourcoachingbiz.com"
+                className={`${inputClass} mt-3`}
+              />
+              <button
+                type="submit"
+                disabled={busy}
+                className="mt-3 inline-flex w-full items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-primary-hover disabled:opacity-70"
+              >
+                {busy ? "Printing…" : "Unlock downloads"}
+              </button>
+            </form>
+          ) : null}
+
+          {downloaded ? (
+            <div className="w-full max-w-sm rounded-[8px] border border-gold-callout-border bg-gold-callout p-5">
+              <p className="font-display text-lg font-bold text-text">
+                That took two minutes.
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-text-muted">
+                Imagine every client win turned into cards, a case study page,
+                and a wall of love — without the watermark, in your branding.
+              </p>
+              <Link
+                href="/first-100"
+                className="mt-3 inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+              >
+                Join the first 100
+              </Link>
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Field({
+  label,
+  hint,
+  children,
+}: {
+  label: string;
+  hint?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <label className="block">
+      <span className={labelClass}>{label}</span>
+      {children}
+      {hint ? <span className="mt-1 block text-xs text-text-muted">{hint}</span> : null}
+    </label>
+  );
+}
+
+function Segmented({
+  options,
+  value,
+  onChange,
+}: {
+  options: { value: string; label: string }[];
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div className="flex rounded-full border border-border bg-white p-1">
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          onClick={() => onChange(option.value)}
+          aria-pressed={option.value === value}
+          className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
+            option.value === value
+              ? "bg-primary text-white"
+              : "text-text-muted hover:text-text"
+          }`}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function PhotoInput({
+  label,
+  value,
+  onSelect,
+  onClear,
+}: {
+  label: string;
+  value?: string;
+  onSelect: (file: File | undefined) => void;
+  onClear: () => void;
+}) {
+  return (
+    <div>
+      <span className={labelClass}>{label}</span>
+      {value ? (
+        <div className="relative h-32 overflow-hidden rounded-[8px] border border-border">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={value} alt="" className="h-full w-full object-cover" />
+          <button
+            type="button"
+            onClick={onClear}
+            className="absolute right-2 top-2 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-text shadow hover:bg-white"
+          >
+            Remove
+          </button>
+        </div>
+      ) : (
+        <label className="flex h-32 cursor-pointer items-center justify-center rounded-[8px] border border-dashed border-border bg-white text-sm text-text-muted transition-colors hover:border-primary/50 hover:text-text">
+          Tap to add a photo
+          <input
+            type="file"
+            accept="image/*"
+            className="sr-only"
+            onChange={(e) => onSelect(e.target.files?.[0])}
+          />
+        </label>
+      )}
+    </div>
+  );
+}

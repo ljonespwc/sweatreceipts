@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Archivo, Caveat } from "next/font/google";
+import { Bricolage_Grotesque, Archivo, Caveat, Geist } from "next/font/google";
 import "./globals.css";
 import "./mockups/sage-glass.css";
 
@@ -21,6 +21,16 @@ const caveat = Caveat({
   variable: "--font-caveat",
   subsets: ["latin"],
   weight: ["400", "600", "700"],
+  display: "swap",
+});
+
+// The sage-glass card system (.sg-body) renders in --font-geist. Without
+// this, cards fall back to each viewer's system font — and the server-side
+// Receipt Printer PNG render would not match the browser preview.
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -63,7 +73,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${archivo.variable} ${caveat.variable} antialiased`}
+      className={`${bricolage.variable} ${archivo.variable} ${caveat.variable} ${geist.variable} antialiased`}
     >
       <body className="min-h-screen flex flex-col overflow-x-hidden">
         {children}

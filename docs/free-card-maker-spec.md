@@ -1,9 +1,8 @@
-# Free Card Maker — Spec
+# The Receipt Printer — Spec
 
-**Status:** Draft for Lance's review. Name TBD (candidates in §9).
-**Working title:** Free Card Maker.
+**Status:** Approved and built (first pass). Name decided: **The Receipt Printer**, at `/print`.
 
-A free, public, no-login tool at sweatreceipts.com that turns one form into a mini asset library: a Transformation Card and a Quote Card, each in Instagram Square (1080×1080) and Story Vertical (1080×1920), across the existing 8 themes — with a baked-in SweatReceipts watermark. Preview is instant and ungated; downloading the PNGs requires an email.
+A free, public, no-login tool at sweatreceipts.com/print that turns one form into a mini asset library: a Transformation Card and a Quote Card, each in Instagram Square (1080×1080) and Story Vertical (1080×1920), across the existing 8 themes — with a baked-in SweatReceipts watermark. Preview is instant and ungated; downloading the PNGs requires an email.
 
 **Why it exists:** every downloaded card is a watermarked ad posted into coach-adjacent feeds, and every download is a captured lead. It demos the core product promise ("one transformation → multiple assets") in two minutes, and the rendering pipeline it forces us to build is the same one the paid MVP needs.
 
@@ -12,7 +11,7 @@ A free, public, no-login tool at sweatreceipts.com that turns one form into a mi
 ## 1. User flow
 
 1. Coach lands on the tool page (top-nav link + blog CTAs point here).
-2. Fills a single form (§3). A live, watermarked preview updates as they type — both card types, with a format toggle (Square / Story) and the existing theme picker.
+2. Fills a single form (§3). A live, watermarked preview updates as they type — both card types, with a format toggle (Square / Story) and the existing theme picker. The preview is **deliberately down-scaled** (CSS-transform scale, ≤480px wide) so a screenshot of it is never a usable substitute for the PNG — the only full-size pixels come from the watermarked server render.
 3. Clicks **Download** → email gate (one field + consent line). Submitting unlocks downloads for this browser (localStorage flag; no magic link, no account).
 4. Server renders the selected card/format/theme to a pixel-perfect PNG (§5) and the browser downloads it. They can download any combination (card type × format × theme) without re-entering email.
 5. Post-download upsell panel: "That took 2 minutes. Want it without the watermark, with your logo and colors, plus a hosted case study page? → first-100 CTA."
@@ -78,13 +77,34 @@ The cards use `backdrop-filter` glass, oklch colors, and mask-composite borders 
 
 **Quality gate (Lance's condition):** before this ships, render the full matrix — 2 card types × 2 formats × 8 themes = 32 PNGs — with and without photos, and eyeball every one against the browser preview. Exact dimensions, crisp glass, correct fonts, no clipping. If Chromium-on-Vercel fights us on binary size or duration, fallback is a hosted browser service (e.g. Browserless) behind the same API route — same screenshots, zero code-shape change. We do not fall back to Satori for these cards.
 
-**New dependencies:** `puppeteer-core`, `@sparticuz/chromium`. Nothing else.
+First-pass verification (local, production build): 10 representative renders across both cards, both formats, light + dark themes, with/without photos — all pixel-exact at 1080×1080 / 1080×1920, ~2s per render warm. The full 32-render matrix still needs a pass on a real Vercel deploy before launch.
+
+**New dependencies:** `puppeteer-core`, `@sparticuz/chromium`. Nothing else. (`CHROMIUM_EXECUTABLE_PATH` env var overrides the bundled binary for local dev if ever needed. On Vercel, give the export function headroom — `maxDuration` is set to 60 in the route; bump function memory in the dashboard if renders are slow.)
 
 ## 6. Email gate
 
 - Preview: ungated. Download: gated behind one email field.
-- On submit: insert into a new `free_card_leads` table (email, card_type, formats_downloaded, source_path, utm_* — same column conventions as `first100_applications`), create a Resend contact, optional founder notification email (reuse the pattern from `api/first-100-applications/route.ts`, minus the magic link and coach upsert — this is lead capture, not auth).
+- On submit: insert into a new `free_card_leads` table (email, card_type, format, source_path, utm_* — same column conventions as `first100_applications`), create a Resend contact, optional founder notification email (reuse the pattern from `api/first-100-applications/route.ts`, minus the magic link and coach upsert — this is lead capture, not auth).
 - Unlock is a localStorage flag; we don't verify the email. Friction stays near zero and the list is what matters.
+
+Run once in Supabase before launch:
+
+```sql
+create table free_card_leads (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  email text not null,
+  card_type text,
+  format text,
+  source_path text,
+  utm_source text,
+  utm_medium text,
+  utm_campaign text,
+  utm_content text
+);
+alter table free_card_leads enable row level security;
+-- No policies: only the service-role key writes/reads this table.
+```
 
 ## 7. Abuse guards
 
@@ -96,18 +116,20 @@ The cards use `backdrop-filter` glass, oklch colors, and mask-composite borders 
 ## 8. Code layout — what's touched, what isn't
 
 **New (all isolated):**
-- `src/app/free-cards/page.tsx` — form + live preview (rename path when name lands)
-- `src/app/free-cards/render/[token]/page.tsx` — bare render route
-- `src/app/api/free-cards/export/route.ts` — Chromium screenshot endpoint
-- `src/app/api/free-cards/lead/route.ts` — email capture
-- `src/lib/free-cards/` — payload schema/codec, Redis helpers, rate limit, image downscale util
+- `src/app/print/page.tsx` + `src/components/receipt-printer/` — form, live scaled preview, email gate, photo downscale
+- `src/app/print/render/[token]/page.tsx` — bare render route (noindex, token-gated, 5-min TTL)
+- `src/app/api/print/export/route.ts` — Chromium screenshot endpoint
+- `src/app/api/print/lead/route.ts` — email capture
+- `src/lib/receipt-printer/` — payload schema, payload→card-prop mapping, Redis helper, render-job store, rate limit
 
 **Touched (surgically, backward-compatible):**
 - `transformation-card.tsx` / `quote-card.tsx` — two kinds of additive, optional props with defaults preserving current behavior, so `/mockups/*` and the landing carousel render byte-identically:
   1. Generalize hardcoded fixture strings: hero-metric label ("Deadlift"), quote label ("In her words" — also gendered; should be parametrized anyway), photo fallback labels ("16 weeks earlier"), and the fixed Weight/Body-fat/Waist strip → optional `{label, value}[]`.
   2. `format?: "square" | "story"` — the Story layout is a real re-composition (stacked photo pair, repositioned metrics), not a resize. Default `"square"`.
   3. `watermark?: boolean` — swaps the footer to the non-removable free-tier line.
-- Top nav + blog CTA: one link each.
+- `src/app/layout.tsx` — loads Geist as `--font-geist`. The sage-glass card system always referenced this variable but nothing defined it, so cards silently fell back to each viewer's system font; defining it also guarantees the server PNG render matches the browser preview on every device.
+- `next.config.ts` — `serverExternalPackages` for the Chromium packages.
+- Top nav + blog CTA links: deferred until Lance decides placement (nav is already full).
 
 **Reused as-is:** `sage-glass.css`, theme definitions, `theme-picker.tsx`, Supabase service-role client, Resend setup, first-100 CTA components.
 
@@ -115,15 +137,9 @@ The cards use `backdrop-filter` glass, oklch colors, and mask-composite borders 
 
 **Infra:** one Supabase table (`free_card_leads`), Redis keys under `freecard:*`, two env-var reuses (Upstash, Resend), zero new services unless the Browserless fallback is needed.
 
-## 9. Name candidates
+## 9. Name
 
-The tool needs a name coaches can say when they share it ("I made this with ___"). Candidates, with suggested URL path:
-
-1. **The Receipt Printer** — `/print`. Strongest brand tie; turns the metaphor into a verb ("printed a receipt for Jess's 16 weeks"). Recommended.
-2. **Show Your Receipts** — `/receipts`. Campaign-flavored; the phrase already lives in internet culture, which helps sharing ("show me the receipts").
-3. **Proof Cards** — `/proof`. Plain and descriptive; "social proof" is coach vocabulary.
-4. **Win Cards** — `/wins`. Matches how coaches already talk ("client wins").
-5. **No sub-brand** — `/free` or `/card-maker`, "the SweatReceipts card maker." Safest, least shareable.
+**Decided: The Receipt Printer**, at `/print` ("printed a receipt for Jess's 16 weeks"). Runners-up for the record: Show Your Receipts (`/receipts`), Proof Cards (`/proof`), Win Cards (`/wins`), no sub-brand (`/free`).
 
 ## 10. Build order
 
