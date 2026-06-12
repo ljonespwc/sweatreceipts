@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   // Receipt Printer PNG export — keep the headless-Chromium binary and
   // its driver out of the server bundle.
   serverExternalPackages: ["@sparticuz/chromium", "puppeteer-core"],
+  // File tracing misses the compressed browser in bin/ (it's loaded via fs,
+  // not require), so the deployed function 500s without this.
+  outputFileTracingIncludes: {
+    "/api/print/export": ["./node_modules/@sparticuz/chromium/bin/**/*"],
+  },
   images: {
     remotePatterns: [
       {
