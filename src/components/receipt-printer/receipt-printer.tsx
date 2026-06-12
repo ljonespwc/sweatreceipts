@@ -36,6 +36,7 @@ type SupportingRow = { label: string; value: string };
 type FormState = {
   brand: string;
   tagline: string;
+  logo?: string;
   clientName: string;
   program: string;
   duration: string;
@@ -46,7 +47,6 @@ type FormState = {
   heroUnit: string;
   supporting: SupportingRow[];
   quote: string;
-  punchline: string;
   beforePhoto?: string;
   afterPhoto?: string;
   beforePhotoLandscape?: boolean;
@@ -73,7 +73,6 @@ const DEMO: FormState = {
   ],
   quote:
     "Maya started with where I was. We tracked everything, and the numbers actually changed.",
-  punchline: "My body came with me.",
 };
 
 const NATIVE = {
@@ -82,17 +81,22 @@ const NATIVE = {
 } as const;
 
 const inputClass =
-  "w-full rounded-full border border-border bg-white px-4 py-2.5 text-sm text-text outline-none transition-shadow placeholder:text-text-muted/60 focus:ring-2 focus:ring-primary/40";
+  "w-full rounded-[10px] border border-border bg-white px-4 py-2.5 text-sm text-text outline-none transition-shadow placeholder:text-text-muted/60 focus:ring-2 focus:ring-primary/40";
 const labelClass = "mb-1.5 block text-sm font-semibold text-text";
 const sectionLabelClass =
   "text-sm font-bold uppercase tracking-[0.08em] text-primary";
+// Soft shaded panel per form group, so the form scans as a few short
+// steps instead of one long column of fields.
+const sectionClass =
+  "rounded-[8px] border border-border/60 bg-white/50 p-5 sm:p-6";
 
 function toPayload(form: FormState): ReceiptPayload {
   return {
     brand: form.brand.trim(),
     tagline: form.tagline.trim() || undefined,
+    logo: form.logo,
     clientName: form.clientName.trim(),
-    program: form.program.trim(),
+    program: form.program.trim() || undefined,
     duration: form.duration.trim(),
     headline: form.headline.trim(),
     heroLabel: form.heroLabel.trim(),
@@ -103,7 +107,6 @@ function toPayload(form: FormState): ReceiptPayload {
       .map((m) => ({ label: m.label.trim(), value: m.value.trim() }))
       .filter((m) => m.label && m.value),
     quote: form.quote.trim(),
-    punchline: form.punchline.trim() || undefined,
     beforePhoto: form.beforePhoto,
     afterPhoto: form.afterPhoto,
     // Stack the story-format photo pair only when both photos are landscape —
@@ -130,6 +133,7 @@ export default function ReceiptPrinter() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [photoError, setPhotoError] = useState<string | null>(null);
+  const [logoError, setLogoError] = useState<string | null>(null);
   const [downloaded, setDownloaded] = useState(false);
 
   useEffect(() => {
@@ -162,11 +166,22 @@ export default function ReceiptPrinter() {
     }
   }
 
+  async function handleLogo(file: File | undefined) {
+    setLogoError(null);
+    if (!file) return;
+    try {
+      // Logos render at ~48px in the card header — 320px is plenty.
+      const { dataUrl } = await downscalePhoto(file, 320);
+      setForm((prev) => ({ ...prev, logo: dataUrl }));
+    } catch (err) {
+      setLogoError(err instanceof Error ? err.message : "Couldn't read that image.");
+    }
+  }
+
   const payload = toPayload(form);
   const requiredMissing =
     !payload.brand ||
     !payload.clientName ||
-    !payload.program ||
     !payload.duration ||
     !payload.headline ||
     !payload.heroLabel ||
@@ -215,6 +230,15 @@ export default function ReceiptPrinter() {
     setError(null);
     if (requiredMissing) {
       setError("Fill in the starred fields first — the card needs them.");
+      return;
+    }
+    if (
+      card === "transformation" &&
+      (!payload.beforePhoto || !payload.afterPhoto)
+    ) {
+      setError(
+        "Add before and after photos — the transformation card needs the real thing."
+      );
       return;
     }
     if (!unlocked) {
@@ -266,8 +290,7 @@ export default function ReceiptPrinter() {
     <div>
       {/* Hero */}
       <div className="max-w-2xl">
-        <p className={sectionLabelClass}>Free tool</p>
-        <h1 className="mt-2 font-display text-4xl font-extrabold text-text sm:text-5xl">
+        <h1 className="font-display text-4xl font-extrabold text-text sm:text-5xl">
           The Receipt Printer
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-text-muted">
@@ -280,13 +303,13 @@ export default function ReceiptPrinter() {
       <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:items-start">
         {/* ---------------- Form ---------------- */}
         <form
-          className="space-y-10"
+          className="space-y-5"
           onSubmit={(e) => {
             e.preventDefault();
             handleDownloadClick();
           }}
         >
-          <section>
+          <section className={sectionClass}>
             <h2 className={sectionLabelClass}>Your business</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <Field label="Business name *">
@@ -306,9 +329,26 @@ export default function ReceiptPrinter() {
                 />
               </Field>
             </div>
+            <div className="mt-4">
+              <PhotoInput
+                label="Logo"
+                hint="Optional — replaces the initials block on the card."
+                compact
+                value={form.logo}
+                onSelect={handleLogo}
+                onClear={() =>
+                  setForm((prev) => ({ ...prev, logo: undefined }))
+                }
+              />
+              {logoError ? (
+                <p className="mt-2 text-sm font-medium text-primary">
+                  {logoError}
+                </p>
+              ) : null}
+            </div>
           </section>
 
-          <section>
+          <section className={sectionClass}>
             <h2 className={sectionLabelClass}>The client</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               <Field label="First name *" hint="First name + initial">
@@ -320,7 +360,7 @@ export default function ReceiptPrinter() {
                   maxLength={80}
                 />
               </Field>
-              <Field label="Program *">
+              <Field label="Program">
                 <input
                   className={inputClass}
                   value={form.program}
@@ -340,7 +380,7 @@ export default function ReceiptPrinter() {
             </div>
           </section>
 
-          <section>
+          <section className={sectionClass}>
             <h2 className={sectionLabelClass}>The result</h2>
             <div className="mt-4 space-y-4">
               <Field
@@ -392,9 +432,10 @@ export default function ReceiptPrinter() {
                 </div>
               </div>
               <div>
-                <span className={labelClass}>Supporting numbers</span>
+                <span className={labelClass}>Proof points</span>
                 <p className="mb-2 text-sm text-text-muted">
-                  Up to three. Leave rows blank to drop them from the card.
+                  Numbers or short notes — up to three. Leave rows blank to
+                  drop them from the card.
                 </p>
                 <div className="space-y-2">
                   {form.supporting.map((row, i) => (
@@ -404,7 +445,7 @@ export default function ReceiptPrinter() {
                         value={row.label}
                         onChange={(e) => setSupporting(i, "label", e.target.value)}
                         placeholder="Weight"
-                        aria-label={`Supporting metric ${i + 1} name`}
+                        aria-label={`Proof point ${i + 1} name`}
                         maxLength={40}
                       />
                       <input
@@ -412,7 +453,7 @@ export default function ReceiptPrinter() {
                         value={row.value}
                         onChange={(e) => setSupporting(i, "value", e.target.value)}
                         placeholder="−19 lb"
-                        aria-label={`Supporting metric ${i + 1} value`}
+                        aria-label={`Proof point ${i + 1} value`}
                         maxLength={40}
                       />
                     </div>
@@ -422,40 +463,29 @@ export default function ReceiptPrinter() {
             </div>
           </section>
 
-          <section>
+          <section className={sectionClass}>
             <h2 className={sectionLabelClass}>In their words</h2>
             <div className="mt-4 space-y-4">
               <Field label="Client quote *" hint="One or two sentences, in their voice.">
                 <textarea
-                  className={`${inputClass} min-h-24 rounded-[16px]`}
+                  className={`${inputClass} min-h-24`}
                   value={form.quote}
                   onChange={(e) => set("quote")(e.target.value)}
                   maxLength={320}
                 />
               </Field>
-              <Field
-                label="Punchline"
-                hint="A short closing line — it becomes the emphasized ending on the quote card."
-              >
-                <input
-                  className={inputClass}
-                  value={form.punchline}
-                  onChange={(e) => set("punchline")(e.target.value)}
-                  maxLength={80}
-                />
-              </Field>
             </div>
           </section>
 
-          <section>
-            <h2 className={sectionLabelClass}>Photos (optional)</h2>
+          <section className={sectionClass}>
+            <h2 className={sectionLabelClass}>Photos</h2>
             <p className="mt-2 text-sm text-text-muted">
-              Before and after, for the transformation card. Skip them and the
-              card uses clean labeled placeholders instead.
+              Before and after — required for the transformation card. The
+              quote card doesn&rsquo;t use them.
             </p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <PhotoInput
-                label="Before photo"
+                label="Before photo *"
                 value={form.beforePhoto}
                 onSelect={(file) => handlePhoto("beforePhoto", file)}
                 onClear={() =>
@@ -467,7 +497,7 @@ export default function ReceiptPrinter() {
                 }
               />
               <PhotoInput
-                label="After photo"
+                label="After photo *"
                 value={form.afterPhoto}
                 onSelect={(file) => handlePhoto("afterPhoto", file)}
                 onClear={() =>
@@ -660,14 +690,14 @@ function Segmented({
   onChange: (value: string) => void;
 }) {
   return (
-    <div className="flex rounded-full border border-border bg-white p-1">
+    <div className="flex rounded-[10px] border border-border bg-white p-1">
       {options.map((option) => (
         <button
           key={option.value}
           type="button"
           onClick={() => onChange(option.value)}
           aria-pressed={option.value === value}
-          className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
+          className={`rounded-[7px] px-4 py-1.5 text-sm font-semibold transition-colors ${
             option.value === value
               ? "bg-primary text-white"
               : "text-text-muted hover:text-text"
@@ -682,22 +712,36 @@ function Segmented({
 
 function PhotoInput({
   label,
+  hint,
+  compact = false,
   value,
   onSelect,
   onClear,
 }: {
   label: string;
+  hint?: string;
+  /** Shorter drop zone, image shown contained — for logos. */
+  compact?: boolean;
   value?: string;
   onSelect: (file: File | undefined) => void;
   onClear: () => void;
 }) {
+  const height = compact ? "h-20" : "h-32";
   return (
     <div>
       <span className={labelClass}>{label}</span>
       {value ? (
-        <div className="relative h-32 overflow-hidden rounded-[8px] border border-border">
+        <div
+          className={`relative ${height} overflow-hidden rounded-[8px] border border-border ${
+            compact ? "bg-white p-2" : ""
+          }`}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={value} alt="" className="h-full w-full object-cover" />
+          <img
+            src={value}
+            alt=""
+            className={`h-full w-full ${compact ? "object-contain" : "object-cover"}`}
+          />
           <button
             type="button"
             onClick={onClear}
@@ -707,8 +751,10 @@ function PhotoInput({
           </button>
         </div>
       ) : (
-        <label className="flex h-32 cursor-pointer items-center justify-center rounded-[8px] border border-dashed border-border bg-white text-sm text-text-muted transition-colors hover:border-primary/50 hover:text-text">
-          Tap to add a photo
+        <label
+          className={`flex ${height} cursor-pointer items-center justify-center rounded-[8px] border border-dashed border-border bg-white text-sm text-text-muted transition-colors hover:border-primary/50 hover:text-text`}
+        >
+          {compact ? "Tap to add a logo" : "Tap to add a photo"}
           <input
             type="file"
             accept="image/*"
@@ -717,6 +763,9 @@ function PhotoInput({
           />
         </label>
       )}
+      {hint ? (
+        <span className="mt-1 block text-xs text-text-muted">{hint}</span>
+      ) : null}
     </div>
   );
 }

@@ -12,6 +12,8 @@
 export type Coach = {
   brand: string;
   monogram: string;
+  /** Optional logo (data URL in the Receipt Printer) — replaces the monogram block. */
+  logo?: string;
   tagline: string;
   domain: string;
   location: string;

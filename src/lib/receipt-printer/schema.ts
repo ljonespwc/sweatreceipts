@@ -14,9 +14,11 @@ export type ReceiptPayload = {
   /* Coach */
   brand: string;
   tagline?: string;
+  /** Optional logo — data URL, downscaled client-side like the photos. */
+  logo?: string;
   /* Client */
   clientName: string;
-  program: string;
+  program?: string;
   /** Free text, e.g. "16 weeks" — drives "16 weeks earlier" photo labels. */
   duration: string;
   /* Result */
@@ -28,7 +30,6 @@ export type ReceiptPayload = {
   supporting: { label: string; value: string }[];
   /* Words */
   quote: string;
-  punchline?: string;
   /* Photos — data URLs, downscaled client-side before upload */
   beforePhoto?: string;
   afterPhoto?: string;
@@ -80,7 +81,6 @@ export function parsePayload(input: unknown): ReceiptPayload | null {
 
   const brand = str(raw.brand, MAX_SHORT);
   const clientName = str(raw.clientName, MAX_SHORT);
-  const program = str(raw.program, MAX_SHORT);
   const duration = str(raw.duration, 40);
   const headline = str(raw.headline, MAX_HEADLINE);
   const heroLabel = str(raw.heroLabel, 40);
@@ -89,7 +89,7 @@ export function parsePayload(input: unknown): ReceiptPayload | null {
   const quote = str(raw.quote, MAX_QUOTE);
 
   if (
-    !brand || !clientName || !program || !duration ||
+    !brand || !clientName || !duration ||
     !headline || !heroLabel || !heroBefore || !heroAfter || !quote
   ) {
     return null;
@@ -109,13 +109,15 @@ export function parsePayload(input: unknown): ReceiptPayload | null {
 
   const beforePhoto = photo(raw.beforePhoto);
   const afterPhoto = photo(raw.afterPhoto);
-  if (beforePhoto === null || afterPhoto === null) return null;
+  const logo = photo(raw.logo);
+  if (beforePhoto === null || afterPhoto === null || logo === null) return null;
 
   return {
     brand,
     tagline: optionalStr(raw.tagline, MAX_SHORT),
+    logo,
     clientName,
-    program,
+    program: optionalStr(raw.program, MAX_SHORT),
     duration,
     headline,
     heroLabel,
@@ -124,7 +126,6 @@ export function parsePayload(input: unknown): ReceiptPayload | null {
     heroUnit: optionalStr(raw.heroUnit, 20),
     supporting,
     quote,
-    punchline: optionalStr(raw.punchline, MAX_SHORT),
     beforePhoto,
     afterPhoto,
     stackPhotos: raw.stackPhotos === true ? true : undefined,

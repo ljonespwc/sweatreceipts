@@ -186,23 +186,39 @@ export default function TransformationCard({
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <div
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: 10,
-              background: "var(--sg-graphite)",
-              color: "white",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontWeight: 700,
-              fontSize: 18,
-              letterSpacing: "-0.02em",
-            }}
-          >
-            {coach.monogram}
-          </div>
+          {coach.logo ? (
+            // Logo arrives as a data URL from the Receipt Printer — next/image
+            // rejects those, so render a plain <img> (same as PhotoSlot).
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={coach.logo}
+              alt={coach.brand}
+              style={{
+                height: 48,
+                maxWidth: 200,
+                objectFit: "contain",
+                display: "block",
+              }}
+            />
+          ) : (
+            <div
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: 10,
+                background: "var(--sg-graphite)",
+                color: "white",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontWeight: 700,
+                fontSize: 18,
+                letterSpacing: "-0.02em",
+              }}
+            >
+              {coach.monogram}
+            </div>
+          )}
           <div>
             <div
               style={{
@@ -347,11 +363,13 @@ export default function TransformationCard({
         </div>
       )}
 
-      {/* Footer */}
+      {/* Footer. Watermark mode: sit just under the proof strip instead of
+          pinned to the bottom edge, so cropping it off visibly cuts the
+          composition. Coach mode keeps the bottom-anchored layout. */}
       <footer
         style={{
-          marginTop: "auto",
-          paddingTop: 20,
+          marginTop: watermark ? 0 : "auto",
+          paddingTop: watermark ? 26 : 20,
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",

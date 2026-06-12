@@ -23,6 +23,7 @@ export function toCoach(payload: ReceiptPayload): Coach {
   return {
     brand: payload.brand,
     monogram: monogram(payload.brand),
+    logo: payload.logo,
     tagline: payload.tagline ?? "",
     // Unused by the two portable cards — required by the shared Coach type.
     domain: "",
@@ -37,7 +38,9 @@ export function toTransformationClient(
 ): TransformationCardClient {
   return {
     name: payload.clientName,
-    programLong: `${payload.duration} · ${payload.program}`,
+    programLong: payload.program
+      ? `${payload.duration} · ${payload.program}`
+      : payload.duration,
     cardEditorialHeadline: payload.headline,
     transformationCardQuote: payload.quote,
     beforePhoto: payload.beforePhoto,
@@ -70,11 +73,11 @@ export function toQuoteClient(payload: ReceiptPayload): QuoteCardClient {
 
   return {
     name: payload.clientName,
-    attributionMeta: `${payload.program} · ${payload.duration}`,
-    // Trailing space matches the fixture convention — the emphasis span
-    // is appended directly after `quoteCardBefore`.
-    quoteCardBefore: payload.punchline ? `${payload.quote} ` : payload.quote,
-    quoteCardEmphasis: payload.punchline ?? "",
+    attributionMeta: payload.program
+      ? `${payload.program} · ${payload.duration}`
+      : payload.duration,
+    quoteCardBefore: payload.quote,
+    quoteCardEmphasis: "",
     metricsLine: [heroPart, ...supportingParts].join("  ·  "),
   };
 }

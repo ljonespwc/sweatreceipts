@@ -16,7 +16,10 @@ export type DownscaledPhoto = {
   landscape: boolean;
 };
 
-export async function downscalePhoto(file: File): Promise<DownscaledPhoto> {
+export async function downscalePhoto(
+  file: File,
+  maxDimension: number = MAX_DIMENSION
+): Promise<DownscaledPhoto> {
   const url = URL.createObjectURL(file);
   try {
     const img = new Image();
@@ -27,7 +30,7 @@ export async function downscalePhoto(file: File): Promise<DownscaledPhoto> {
       img.src = url;
     });
 
-    const scale = Math.min(1, MAX_DIMENSION / Math.max(img.width, img.height));
+    const scale = Math.min(1, maxDimension / Math.max(img.width, img.height));
     const canvas = document.createElement("canvas");
     canvas.width = Math.max(1, Math.round(img.width * scale));
     canvas.height = Math.max(1, Math.round(img.height * scale));
