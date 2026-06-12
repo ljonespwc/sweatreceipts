@@ -14,7 +14,12 @@ Format:
 
 ---
 
-## 2026-05-14
+## 2026-06-12
+
+### Receipt Printer shipped end to end — 16:01 PDT
+
+- Six PRs merged today (#1–#6): the free card maker went from broken email gate to fully working production tool — lead capture (`free_card_leads` + Resend), Chromium PNG export on Vercel (binary tracing fix), Upstash render-job handoff, full-Geist font (tofu arrow fix), orientation-adaptive story photo layout, logo upload, optional program, "Proof points" rename, punchline removed, required photos, raised watermarks, de-pilled form with shaded section groups, field caps + font step-down + character counters, named missing-field validation with rings, "Start fresh" button, dark-theme logo chip, descriptive download filenames.
+- Next up: **blank empty-state preview.** After "Start fresh", the preview card should be completely blank — no gray photo placeholders, no orphaned hero arrow, no empty glass panels. Card elements appear progressively as their fields get content: brand header when the brand is typed, hero metric (and arrow) when the numbers exist, photo frame when the first photo is uploaded (one slot or both — decide during build), proof strip when a proof point is filled, and so on. The card should build itself in front of the coach instead of showing empty scaffolding.
 
 ### Outreach dashboard browser stability — 13:39 PDT
 
