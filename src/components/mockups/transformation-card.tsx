@@ -123,6 +123,15 @@ export type TransformationCardClient = {
   supportingMetrics?: { label: string; value: string }[]; // default Weight / Body fat / Waist trio
 };
 
+/** Deterministic step-down so long content shrinks instead of overflowing.
+    Pure function of character count — the live preview and the server PNG
+    render compute identical sizes. */
+function fitSize(base: number, length: number, comfortable: number): number {
+  if (length <= comfortable) return base;
+  if (length <= comfortable * 1.4) return Math.round(base * 0.85);
+  return Math.round(base * 0.72);
+}
+
 export default function TransformationCard({
   theme,
   coach,
@@ -187,19 +196,33 @@ export default function TransformationCard({
       >
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           {coach.logo ? (
-            // Logo arrives as a data URL from the Receipt Printer — next/image
-            // rejects those, so render a plain <img> (same as PhotoSlot).
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={coach.logo}
-              alt={coach.brand}
-              style={{
-                height: 48,
-                maxWidth: 200,
-                objectFit: "contain",
-                display: "block",
-              }}
-            />
+            // Dark themes seat the logo on a white glass chip so dark
+            // logo artwork stays legible against the gradient.
+            <div
+              style={
+                theme.mode === "dark"
+                  ? {
+                      background: "oklch(100% 0 0 / 0.92)",
+                      borderRadius: 10,
+                      padding: "6px 10px",
+                    }
+                  : undefined
+              }
+            >
+              {/* Logo arrives as a data URL from the Receipt Printer — next/image
+                  rejects those, so render a plain <img> (same as PhotoSlot). */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={coach.logo}
+                alt={coach.brand}
+                style={{
+                  height: theme.mode === "dark" ? 40 : 48,
+                  maxWidth: 200,
+                  objectFit: "contain",
+                  display: "block",
+                }}
+              />
+            </div>
           ) : (
             <div
               style={{
@@ -246,7 +269,11 @@ export default function TransformationCard({
       {/* Editorial headline — rendered on every theme */}
       <h1
         style={{
-          fontSize: story ? 54 : 44,
+          fontSize: fitSize(
+            story ? 54 : 44,
+            client.cardEditorialHeadline.length,
+            60
+          ),
           fontWeight: 700,
           letterSpacing: "-0.025em",
           lineHeight: 1.08,
@@ -303,7 +330,12 @@ export default function TransformationCard({
             before={client.metrics.deadliftBefore}
             after={client.metrics.deadliftAfter}
             unit={client.metrics.deadliftUnit}
-            size={story ? 110 : 92}
+            size={fitSize(
+              story ? 110 : 92,
+              client.metrics.deadliftBefore.length +
+                client.metrics.deadliftAfter.length,
+              7
+            )}
             p={p}
           />
         </div>
@@ -328,7 +360,11 @@ export default function TransformationCard({
           </span>
           <p
             style={{
-              fontSize: story ? 24 : 20,
+              fontSize: fitSize(
+                story ? 24 : 20,
+                client.transformationCardQuote.length,
+                140
+              ),
               fontStyle: "italic",
               color: p.primary,
               lineHeight: 1.4,
