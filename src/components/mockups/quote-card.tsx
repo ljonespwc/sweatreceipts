@@ -195,23 +195,39 @@ function CoachHeader({ coach, p }: { coach: Coach; p: QuotePalette }) {
   return (
     <header style={{ display: "flex", alignItems: "center", marginBottom: 0 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        <div
-          style={{
-            width: 44,
-            height: 44,
-            borderRadius: 10,
-            background: "var(--sg-graphite)",
-            color: "white",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontWeight: 700,
-            fontSize: 18,
-            letterSpacing: "-0.02em",
-          }}
-        >
-          {coach.monogram}
-        </div>
+        {coach.logo ? (
+          // Logo arrives as a data URL from the Receipt Printer — next/image
+          // rejects those, so render a plain <img>.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={coach.logo}
+            alt={coach.brand}
+            style={{
+              height: 48,
+              maxWidth: 200,
+              objectFit: "contain",
+              display: "block",
+            }}
+          />
+        ) : (
+          <div
+            style={{
+              width: 44,
+              height: 44,
+              borderRadius: 10,
+              background: "var(--sg-graphite)",
+              color: "white",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontWeight: 700,
+              fontSize: 18,
+              letterSpacing: "-0.02em",
+            }}
+          >
+            {coach.monogram}
+          </div>
+        )}
         <div>
           <div
             style={{
@@ -357,6 +373,9 @@ function Footer({
       style={{
         marginTop: "auto",
         paddingTop: 24,
+        // Watermark mode: lift off the bottom edge so cropping the
+        // watermark visibly cuts the composition.
+        marginBottom: watermark ? 36 : 0,
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
