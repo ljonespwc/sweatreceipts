@@ -109,18 +109,44 @@ export type TransformationCardClient = {
     bodyFatRange: string;
     waistChange: string;
   };
+  /* Optional overrides used by the Receipt Printer (free tool).
+     Each one defaults to the original mockup string, so existing
+     fixture-driven consumers render unchanged. */
+  heroMetricLabel?: string; // default "Deadlift"
+  quoteLabel?: string; // default "In her words"
+  photoBeforeLabel?: string; // default "16 weeks earlier"
+  photoAfterLabel?: string; // default "today"
+  supportingMetrics?: { label: string; value: string }[]; // default Weight / Body fat / Waist trio
 };
 
 export default function TransformationCard({
   theme,
   coach,
   client,
+  format = "square",
+  watermark = false,
 }: {
   theme: CardTheme;
   coach: Coach;
   client: TransformationCardClient;
+  /** "square" = 1080×1080 (default, original layout).
+      "story"  = 1080×1920 vertical — same width, photos absorb the
+      extra height and the name/metric + quote columns stack. */
+  format?: "square" | "story";
+  /** Free-tier render: footer becomes the non-removable
+      "Made with SweatReceipts" line instead of the coach domain. */
+  watermark?: boolean;
 }) {
   const p = sagePalette(theme.mode);
+  const story = format === "story";
+
+  const beforeLabel = client.photoBeforeLabel ?? "16 weeks earlier";
+  const afterLabel = client.photoAfterLabel ?? "today";
+  const supporting = client.supportingMetrics ?? [
+    { label: "Weight", value: client.metrics.weightChange },
+    { label: "Body fat", value: client.metrics.bodyFatRange },
+    { label: "Waist", value: client.metrics.waistChange },
+  ];
 
   return (
     <div
@@ -128,9 +154,9 @@ export default function TransformationCard({
       style={
         {
           width: 1080,
-          height: 1080,
+          height: story ? 1920 : 1080,
           borderRadius: 0,
-          padding: 56,
+          padding: story ? 64 : 56,
           display: "flex",
           flexDirection: "column",
           overflow: "hidden",
@@ -200,7 +226,7 @@ export default function TransformationCard({
       {/* Editorial headline — rendered on every theme */}
       <h1
         style={{
-          fontSize: 44,
+          fontSize: story ? 54 : 44,
           fontWeight: 700,
           letterSpacing: "-0.025em",
           lineHeight: 1.08,
@@ -213,11 +239,13 @@ export default function TransformationCard({
         {client.cardEditorialHeadline}
       </h1>
 
-      {/* Photo pair — white glass frame */}
+      {/* Photo pair — white glass frame. On story, the pair flexes to
+          absorb the extra vertical space (portrait photos). */}
       <div
         className="sg-glass sg-glass-lg"
         style={{
-          flex: "0 0 420px",
+          flex: story ? "1 1 auto" : "0 0 420px",
+          minHeight: story ? 720 : undefined,
           padding: 12,
           display: "flex",
           gap: 10,
@@ -225,32 +253,35 @@ export default function TransformationCard({
       >
         <PhotoSlot
           src={client.beforePhoto}
-          alt={`${client.name}, 16 weeks earlier`}
-          fallbackLabel={`${client.name}\n16 weeks earlier`}
+          alt={`${client.name}, ${beforeLabel}`}
+          fallbackLabel={`${client.name}\n${beforeLabel}`}
         />
         <PhotoSlot
           src={client.afterPhoto}
-          alt={`${client.name}, today`}
-          fallbackLabel={`${client.name}\ntoday`}
+          alt={`${client.name}, ${afterLabel}`}
+          fallbackLabel={`${client.name}\n${afterLabel}`}
         />
       </div>
 
-      {/* Two-column: name + hero metric (left) · pull quote (right) */}
+      {/* Square: name + hero metric (left) · pull quote (right).
+          Story: the two blocks stack full-width. */}
       <div
         style={{
-          marginTop: 20,
+          marginTop: story ? 28 : 20,
           display: "grid",
-          gridTemplateColumns: "1.1fr 0.9fr",
-          gap: 40,
+          gridTemplateColumns: story ? "1fr" : "1.1fr 0.9fr",
+          gap: story ? 28 : 40,
           alignItems: "flex-start",
         }}
       >
         <div>
           <NameProgram name={client.name} program={client.programLong} p={p} />
           <HeroMetric
+            label={client.heroMetricLabel ?? "Deadlift"}
             before={client.metrics.deadliftBefore}
             after={client.metrics.deadliftAfter}
             unit={client.metrics.deadliftUnit}
+            size={story ? 110 : 92}
             p={p}
           />
         </div>
@@ -271,11 +302,11 @@ export default function TransformationCard({
               color: "var(--sg-accent)",
             }}
           >
-            In her words
+            {client.quoteLabel ?? "In her words"}
           </span>
           <p
             style={{
-              fontSize: 20,
+              fontSize: story ? 24 : 20,
               fontStyle: "italic",
               color: p.primary,
               lineHeight: 1.4,
@@ -290,22 +321,25 @@ export default function TransformationCard({
       </div>
 
       {/* Supporting metrics — thin glass strip */}
-      <div
-        className="sg-glass"
-        style={{
-          marginTop: 20,
-          padding: "18px 24px",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        <SupportMetric label="Weight" value={client.metrics.weightChange} />
-        <div className="sg-hairline-v" />
-        <SupportMetric label="Body fat" value={client.metrics.bodyFatRange} />
-        <div className="sg-hairline-v" />
-        <SupportMetric label="Waist" value={client.metrics.waistChange} />
-      </div>
+      {supporting.length > 0 && (
+        <div
+          className="sg-glass"
+          style={{
+            marginTop: story ? 28 : 20,
+            padding: "18px 24px",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          {supporting.map((m, i) => (
+            <span key={m.label} style={{ display: "contents" }}>
+              {i > 0 && <div className="sg-hairline-v" />}
+              <SupportMetric label={m.label} value={m.value} />
+            </span>
+          ))}
+        </div>
+      )}
 
       {/* Footer */}
       <footer
@@ -324,16 +358,16 @@ export default function TransformationCard({
             letterSpacing: "0.04em",
           }}
         >
-          {coach.domain}
+          {watermark ? "Made with SweatReceipts" : coach.domain}
         </span>
         <span
           style={{
-            fontSize: 10,
-            color: p.subtleSoft,
+            fontSize: watermark ? 11 : 10,
+            color: watermark ? p.subtle : p.subtleSoft,
             letterSpacing: "0.04em",
           }}
         >
-          Powered by SweatReceipts
+          {watermark ? "sweatreceipts.com" : "Powered by SweatReceipts"}
         </span>
       </footer>
     </div>
@@ -375,14 +409,18 @@ function NameProgram({
 }
 
 function HeroMetric({
+  label,
   before,
   after,
   unit,
+  size,
   p,
 }: {
+  label: string;
   before: string;
   after: string;
   unit: string;
+  size: number;
   p: SagePalette;
 }) {
   return (
@@ -397,7 +435,7 @@ function HeroMetric({
           marginBottom: 6,
         }}
       >
-        Deadlift
+        {label}
       </div>
       <div
         style={{
@@ -410,7 +448,7 @@ function HeroMetric({
         <span
           className="sg-tnum"
           style={{
-            fontSize: 92,
+            fontSize: size,
             fontWeight: 700,
             letterSpacing: "-0.04em",
             lineHeight: 0.95,
@@ -499,6 +537,10 @@ function PhotoSlot({
     );
   }
 
+  // Receipt Printer photos arrive as data:/blob: URLs, which next/image
+  // rejects — render those through a plain <img> instead.
+  const ephemeral = src.startsWith("data:") || src.startsWith("blob:");
+
   return (
     <div
       style={{
@@ -509,17 +551,33 @@ function PhotoSlot({
         background: "oklch(88% 0.005 240)", // matches placeholder bg during load
       }}
     >
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes="(max-width: 600px) 220px, 470px"
-        style={{
-          objectFit: "cover",
-          objectPosition: "center",
-        }}
-        priority
-      />
+      {ephemeral ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={src}
+          alt={alt}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "center",
+          }}
+        />
+      ) : (
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes="(max-width: 600px) 220px, 470px"
+          style={{
+            objectFit: "cover",
+            objectPosition: "center",
+          }}
+          priority
+        />
+      )}
       {/* Inset outline — subtle edge against the glass mat */}
       <div
         aria-hidden
