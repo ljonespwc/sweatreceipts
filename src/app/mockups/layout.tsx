@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import localFont from "next/font/local";
 // sage-glass.css is loaded globally in the root layout so the mockup
 // components can also render inside the landing-page carousel modal.
 
-const geist = Geist({
+// Same full-glyph Geist as the root layout — the Google Fonts latin
+// subset lacks → (U+2192), which the exported cards rely on.
+const geist = localFont({
+  src: "../../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
   variable: "--font-geist",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "100 900",
   display: "swap",
 });
 

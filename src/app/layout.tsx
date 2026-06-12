@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Archivo, Caveat, Geist } from "next/font/google";
+import { Bricolage_Grotesque, Archivo, Caveat } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./mockups/sage-glass.css";
 
@@ -27,10 +28,13 @@ const caveat = Caveat({
 // The sage-glass card system (.sg-body) renders in --font-geist. Without
 // this, cards fall back to each viewer's system font — and the server-side
 // Receipt Printer PNG render would not match the browser preview.
-const geist = Geist({
+// Loaded from the geist npm package, not next/font/google: Google's latin
+// subset drops → (U+2192), which has no fallback in headless Chromium and
+// exported as tofu between the cards' hero numbers.
+const geist = localFont({
+  src: "../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
   variable: "--font-geist",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "100 900",
   display: "swap",
 });
 
