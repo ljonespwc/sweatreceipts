@@ -10,7 +10,13 @@
 const MAX_DIMENSION = 800;
 const JPEG_QUALITY = 0.82;
 
-export async function downscalePhoto(file: File): Promise<string> {
+export type DownscaledPhoto = {
+  dataUrl: string;
+  /** Natural orientation — drives the story-format stacked photo layout. */
+  landscape: boolean;
+};
+
+export async function downscalePhoto(file: File): Promise<DownscaledPhoto> {
   const url = URL.createObjectURL(file);
   try {
     const img = new Image();
@@ -29,7 +35,10 @@ export async function downscalePhoto(file: File): Promise<string> {
     if (!ctx) throw new Error("Couldn't process the image in this browser.");
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-    return canvas.toDataURL("image/jpeg", JPEG_QUALITY);
+    return {
+      dataUrl: canvas.toDataURL("image/jpeg", JPEG_QUALITY),
+      landscape: img.width > img.height,
+    };
   } finally {
     URL.revokeObjectURL(url);
   }

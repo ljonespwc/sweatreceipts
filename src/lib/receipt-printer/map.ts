@@ -42,6 +42,7 @@ export function toTransformationClient(
     transformationCardQuote: payload.quote,
     beforePhoto: payload.beforePhoto,
     afterPhoto: payload.afterPhoto,
+    stackPhotos: payload.stackPhotos,
     metrics: {
       deadliftBefore: payload.heroBefore,
       deadliftAfter: payload.heroAfter,
