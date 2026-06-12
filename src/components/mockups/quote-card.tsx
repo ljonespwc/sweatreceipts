@@ -166,7 +166,7 @@ export default function QuoteCard({
         } as React.CSSProperties
       }
     >
-      <CoachHeader coach={coach} p={p} />
+      <CoachHeader coach={coach} p={p} dark={theme.mode === "dark"} />
 
       {/* Quote region — fills remaining vertical space, centers quote block */}
       <div
@@ -181,7 +181,11 @@ export default function QuoteCard({
           before={client.quoteCardBefore}
           emphasis={client.quoteCardEmphasis}
           quoteMarkOpacity={p.quoteMarkOpacity}
-          fontSize={story ? 58 : 50}
+          fontSize={fitSize(
+            story ? 58 : 50,
+            client.quoteCardBefore.length + client.quoteCardEmphasis.length,
+            120
+          )}
         />
       </div>
 
@@ -191,24 +195,55 @@ export default function QuoteCard({
   );
 }
 
-function CoachHeader({ coach, p }: { coach: Coach; p: QuotePalette }) {
+/** Deterministic step-down so long quotes shrink instead of overflowing.
+    Pure function of character count — the live preview and the server PNG
+    render compute identical sizes. */
+function fitSize(base: number, length: number, comfortable: number): number {
+  if (length <= comfortable) return base;
+  if (length <= comfortable * 1.4) return Math.round(base * 0.85);
+  return Math.round(base * 0.72);
+}
+
+function CoachHeader({
+  coach,
+  p,
+  dark = false,
+}: {
+  coach: Coach;
+  p: QuotePalette;
+  dark?: boolean;
+}) {
   return (
     <header style={{ display: "flex", alignItems: "center", marginBottom: 0 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
         {coach.logo ? (
-          // Logo arrives as a data URL from the Receipt Printer — next/image
-          // rejects those, so render a plain <img>.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={coach.logo}
-            alt={coach.brand}
-            style={{
-              height: 48,
-              maxWidth: 200,
-              objectFit: "contain",
-              display: "block",
-            }}
-          />
+          // Dark themes seat the logo on a white glass chip so dark
+          // logo artwork stays legible against the gradient.
+          <div
+            style={
+              dark
+                ? {
+                    background: "oklch(100% 0 0 / 0.92)",
+                    borderRadius: 10,
+                    padding: "6px 10px",
+                  }
+                : undefined
+            }
+          >
+            {/* Logo arrives as a data URL from the Receipt Printer — next/image
+                rejects those, so render a plain <img>. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={coach.logo}
+              alt={coach.brand}
+              style={{
+                height: dark ? 40 : 48,
+                maxWidth: 200,
+                objectFit: "contain",
+                display: "block",
+              }}
+            />
+          </div>
         ) : (
           <div
             style={{

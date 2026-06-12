@@ -11,10 +11,11 @@ import {
   toQuoteClient,
   toTransformationClient,
 } from "@/lib/receipt-printer/map";
-import type {
-  ReceiptCardType,
-  ReceiptFormat,
-  ReceiptPayload,
+import {
+  FIELD_MAX,
+  type ReceiptCardType,
+  type ReceiptFormat,
+  type ReceiptPayload,
 } from "@/lib/receipt-printer/schema";
 import ScaledCardPreview from "./scaled-card-preview";
 import { downscalePhoto } from "./downscale";
@@ -74,6 +75,38 @@ const DEMO: FormState = {
   quote:
     "Maya started with where I was. We tracked everything, and the numbers actually changed.",
 };
+
+const EMPTY: FormState = {
+  brand: "",
+  tagline: "",
+  clientName: "",
+  program: "",
+  duration: "",
+  headline: "",
+  heroLabel: "",
+  heroBefore: "",
+  heroAfter: "",
+  heroUnit: "",
+  supporting: [
+    { label: "", value: "" },
+    { label: "", value: "" },
+    { label: "", value: "" },
+  ],
+  quote: "",
+};
+
+// Starred fields, in page order — drives the "what's missing" message
+// and the field highlights when a download is attempted too early.
+const REQUIRED: { key: keyof FormState; label: string }[] = [
+  { key: "brand", label: "your business name" },
+  { key: "clientName", label: "the client's first name" },
+  { key: "duration", label: "how long it took" },
+  { key: "headline", label: "a headline" },
+  { key: "heroLabel", label: "the hero metric name" },
+  { key: "heroBefore", label: "the hero metric's before value" },
+  { key: "heroAfter", label: "the hero metric's after value" },
+  { key: "quote", label: "the client quote" },
+];
 
 const NATIVE = {
   square: { width: 1080, height: 1080, maxPreview: 480 },
@@ -135,6 +168,22 @@ export default function ReceiptPrinter() {
   const [photoError, setPhotoError] = useState<string | null>(null);
   const [logoError, setLogoError] = useState<string | null>(null);
   const [downloaded, setDownloaded] = useState(false);
+  // Set on a too-early download attempt; empty starred fields get a ring
+  // until they're filled.
+  const [showMissing, setShowMissing] = useState(false);
+
+  const ringIfMissing = (value: string) =>
+    showMissing && !value.trim()
+      ? " border-primary ring-2 ring-primary/40"
+      : "";
+
+  function startFresh() {
+    setForm(EMPTY);
+    setShowMissing(false);
+    setError(null);
+    setPhotoError(null);
+    setLogoError(null);
+  }
 
   useEffect(() => {
     setUnlocked(localStorage.getItem(UNLOCK_KEY) === "1");
@@ -179,16 +228,6 @@ export default function ReceiptPrinter() {
   }
 
   const payload = toPayload(form);
-  const requiredMissing =
-    !payload.brand ||
-    !payload.clientName ||
-    !payload.duration ||
-    !payload.headline ||
-    !payload.heroLabel ||
-    !payload.heroBefore ||
-    !payload.heroAfter ||
-    !payload.quote;
-
   const coach = toCoach(payload);
   const native = NATIVE[format];
   const theme = cardThemes.find((t) => t.slug === themeSlug) ?? cardThemes[0];
@@ -215,7 +254,12 @@ export default function ReceiptPrinter() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `receipt-${card}-${format}.png`;
+      // The server names the file after the client + card + theme;
+      // a.download overrides Content-Disposition, so read it back out.
+      const disposition = response.headers.get("Content-Disposition") ?? "";
+      a.download =
+        /filename="([^"]+)"/.exec(disposition)?.[1] ??
+        `receipt-${card}-${format}.png`;
       a.click();
       URL.revokeObjectURL(url);
       setDownloaded(true);
@@ -228,8 +272,12 @@ export default function ReceiptPrinter() {
 
   function handleDownloadClick() {
     setError(null);
-    if (requiredMissing) {
-      setError("Fill in the starred fields first — the card needs them.");
+    const missing = REQUIRED.find(
+      (r) => !(form[r.key] as string).trim()
+    );
+    if (missing) {
+      setShowMissing(true);
+      setError(`Add ${missing.label} first — the card needs it.`);
       return;
     }
     if (
@@ -310,23 +358,34 @@ export default function ReceiptPrinter() {
           }}
         >
           <section className={sectionClass}>
-            <h2 className={sectionLabelClass}>Your business</h2>
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className={sectionLabelClass}>Your business</h2>
+              <button
+                type="button"
+                onClick={startFresh}
+                className="text-sm font-semibold text-primary hover:underline"
+              >
+                Start fresh — clear the example
+              </button>
+            </div>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <Field label="Business name *">
                 <input
-                  className={inputClass}
+                  className={inputClass + ringIfMissing(form.brand)}
                   value={form.brand}
                   onChange={(e) => set("brand")(e.target.value)}
-                  maxLength={80}
+                  maxLength={FIELD_MAX.brand}
                 />
+                <CharCount value={form.brand} max={FIELD_MAX.brand} />
               </Field>
               <Field label="Tagline">
                 <input
                   className={inputClass}
                   value={form.tagline}
                   onChange={(e) => set("tagline")(e.target.value)}
-                  maxLength={80}
+                  maxLength={FIELD_MAX.tagline}
                 />
+                <CharCount value={form.tagline} max={FIELD_MAX.tagline} />
               </Field>
             </div>
             <div className="mt-4">
@@ -353,11 +412,11 @@ export default function ReceiptPrinter() {
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               <Field label="First name *" hint="First name + initial">
                 <input
-                  className={inputClass}
+                  className={inputClass + ringIfMissing(form.clientName)}
                   value={form.clientName}
                   onChange={(e) => set("clientName")(e.target.value)}
                   placeholder="Jess M."
-                  maxLength={80}
+                  maxLength={FIELD_MAX.clientName}
                 />
               </Field>
               <Field label="Program">
@@ -365,16 +424,16 @@ export default function ReceiptPrinter() {
                   className={inputClass}
                   value={form.program}
                   onChange={(e) => set("program")(e.target.value)}
-                  maxLength={80}
+                  maxLength={FIELD_MAX.program}
                 />
               </Field>
               <Field label="How long? *">
                 <input
-                  className={inputClass}
+                  className={inputClass + ringIfMissing(form.duration)}
                   value={form.duration}
                   onChange={(e) => set("duration")(e.target.value)}
                   placeholder="16 weeks"
-                  maxLength={40}
+                  maxLength={FIELD_MAX.duration}
                 />
               </Field>
             </div>
@@ -388,38 +447,39 @@ export default function ReceiptPrinter() {
                 hint="One sentence. Lead with the most impressive number."
               >
                 <input
-                  className={inputClass}
+                  className={inputClass + ringIfMissing(form.headline)}
                   value={form.headline}
                   onChange={(e) => set("headline")(e.target.value)}
-                  maxLength={160}
+                  maxLength={FIELD_MAX.headline}
                 />
+                <CharCount value={form.headline} max={FIELD_MAX.headline} />
               </Field>
               <div>
                 <span className={labelClass}>Hero metric *</span>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                   <input
-                    className={inputClass}
+                    className={inputClass + ringIfMissing(form.heroLabel)}
                     value={form.heroLabel}
                     onChange={(e) => set("heroLabel")(e.target.value)}
                     placeholder="Deadlift"
                     aria-label="Hero metric name"
-                    maxLength={40}
+                    maxLength={FIELD_MAX.heroLabel}
                   />
                   <input
-                    className={inputClass}
+                    className={inputClass + ringIfMissing(form.heroBefore)}
                     value={form.heroBefore}
                     onChange={(e) => set("heroBefore")(e.target.value)}
                     placeholder="Before · 95"
                     aria-label="Hero metric before"
-                    maxLength={20}
+                    maxLength={FIELD_MAX.heroValue}
                   />
                   <input
-                    className={inputClass}
+                    className={inputClass + ringIfMissing(form.heroAfter)}
                     value={form.heroAfter}
                     onChange={(e) => set("heroAfter")(e.target.value)}
                     placeholder="After · 205"
                     aria-label="Hero metric after"
-                    maxLength={20}
+                    maxLength={FIELD_MAX.heroValue}
                   />
                   <input
                     className={inputClass}
@@ -427,7 +487,7 @@ export default function ReceiptPrinter() {
                     onChange={(e) => set("heroUnit")(e.target.value)}
                     placeholder="Unit · lb"
                     aria-label="Hero metric unit"
-                    maxLength={20}
+                    maxLength={FIELD_MAX.heroUnit}
                   />
                 </div>
               </div>
@@ -446,7 +506,7 @@ export default function ReceiptPrinter() {
                         onChange={(e) => setSupporting(i, "label", e.target.value)}
                         placeholder="Weight"
                         aria-label={`Proof point ${i + 1} name`}
-                        maxLength={40}
+                        maxLength={FIELD_MAX.supporting}
                       />
                       <input
                         className={inputClass}
@@ -454,7 +514,7 @@ export default function ReceiptPrinter() {
                         onChange={(e) => setSupporting(i, "value", e.target.value)}
                         placeholder="−19 lb"
                         aria-label={`Proof point ${i + 1} value`}
-                        maxLength={40}
+                        maxLength={FIELD_MAX.supporting}
                       />
                     </div>
                   ))}
@@ -468,11 +528,12 @@ export default function ReceiptPrinter() {
             <div className="mt-4 space-y-4">
               <Field label="Client quote *" hint="One or two sentences, in their voice.">
                 <textarea
-                  className={`${inputClass} min-h-24`}
+                  className={`${inputClass} min-h-24${ringIfMissing(form.quote)}`}
                   value={form.quote}
                   onChange={(e) => set("quote")(e.target.value)}
-                  maxLength={320}
+                  maxLength={FIELD_MAX.quote}
                 />
+                <CharCount value={form.quote} max={FIELD_MAX.quote} />
               </Field>
             </div>
           </section>
@@ -481,7 +542,8 @@ export default function ReceiptPrinter() {
             <h2 className={sectionLabelClass}>Photos</h2>
             <p className="mt-2 text-sm text-text-muted">
               Before and after — required for the transformation card. The
-              quote card doesn&rsquo;t use them.
+              quote card doesn&rsquo;t use them. Two portrait or two landscape
+              shots work best; the layout adapts automatically.
             </p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <PhotoInput
@@ -659,6 +721,16 @@ export default function ReceiptPrinter() {
         </div>
       </div>
     </div>
+  );
+}
+
+/** Quiet character counter — only appears once the field is 80% full. */
+function CharCount({ value, max }: { value: string; max: number }) {
+  if (value.length < max * 0.8) return null;
+  return (
+    <span className="mt-1 block text-right text-xs text-text-muted">
+      {value.length}/{max}
+    </span>
   );
 }
 

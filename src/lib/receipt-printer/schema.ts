@@ -44,9 +44,23 @@ export type RenderJob = {
   theme: string;
 };
 
-const MAX_SHORT = 80;
-const MAX_HEADLINE = 160;
-const MAX_QUOTE = 320;
+/** Per-field caps, sized to what the fixed 1080px cards can visually absorb
+    (derived from worst-case test renders — see PR #6). The form mirrors these
+    in its maxLength attributes. */
+export const FIELD_MAX = {
+  brand: 50,
+  tagline: 60,
+  clientName: 24,
+  program: 40,
+  duration: 20,
+  headline: 110,
+  heroLabel: 24,
+  heroValue: 8,
+  heroUnit: 12,
+  supporting: 30,
+  quote: 240,
+} as const;
+
 // ~480KB of base64 ≈ 360KB of JPEG — generous for an 800px photo, and two
 // photos plus text stay under Upstash's 1MB request cap.
 const MAX_PHOTO = 480_000;
@@ -79,14 +93,14 @@ export function parsePayload(input: unknown): ReceiptPayload | null {
   if (typeof input !== "object" || input === null) return null;
   const raw = input as Record<string, unknown>;
 
-  const brand = str(raw.brand, MAX_SHORT);
-  const clientName = str(raw.clientName, MAX_SHORT);
-  const duration = str(raw.duration, 40);
-  const headline = str(raw.headline, MAX_HEADLINE);
-  const heroLabel = str(raw.heroLabel, 40);
-  const heroBefore = str(raw.heroBefore, 20);
-  const heroAfter = str(raw.heroAfter, 20);
-  const quote = str(raw.quote, MAX_QUOTE);
+  const brand = str(raw.brand, FIELD_MAX.brand);
+  const clientName = str(raw.clientName, FIELD_MAX.clientName);
+  const duration = str(raw.duration, FIELD_MAX.duration);
+  const headline = str(raw.headline, FIELD_MAX.headline);
+  const heroLabel = str(raw.heroLabel, FIELD_MAX.heroLabel);
+  const heroBefore = str(raw.heroBefore, FIELD_MAX.heroValue);
+  const heroAfter = str(raw.heroAfter, FIELD_MAX.heroValue);
+  const quote = str(raw.quote, FIELD_MAX.quote);
 
   if (
     !brand || !clientName || !duration ||
@@ -100,8 +114,8 @@ export function parsePayload(input: unknown): ReceiptPayload | null {
         .slice(0, 3)
         .map((m) => {
           const item = m as Record<string, unknown>;
-          const label = str(item?.label, 40);
-          const value = str(item?.value, 40);
+          const label = str(item?.label, FIELD_MAX.supporting);
+          const value = str(item?.value, FIELD_MAX.supporting);
           return label && value ? { label, value } : null;
         })
         .filter((m): m is { label: string; value: string } => m !== null)
@@ -114,16 +128,16 @@ export function parsePayload(input: unknown): ReceiptPayload | null {
 
   return {
     brand,
-    tagline: optionalStr(raw.tagline, MAX_SHORT),
+    tagline: optionalStr(raw.tagline, FIELD_MAX.tagline),
     logo,
     clientName,
-    program: optionalStr(raw.program, MAX_SHORT),
+    program: optionalStr(raw.program, FIELD_MAX.program),
     duration,
     headline,
     heroLabel,
     heroBefore,
     heroAfter,
-    heroUnit: optionalStr(raw.heroUnit, 20),
+    heroUnit: optionalStr(raw.heroUnit, FIELD_MAX.heroUnit),
     supporting,
     quote,
     beforePhoto,
