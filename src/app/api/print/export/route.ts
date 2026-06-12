@@ -88,6 +88,13 @@ export async function POST(request: Request) {
 
     const page = await browser.newPage();
     await page.setViewport({ width, height, deviceScaleFactor: 1 });
+    // Forward the caller's cookies so the internal render navigation works
+    // on protected Vercel preview deployments (carries _vercel_jwt).
+    // Same-origin only; a no-op in production.
+    const cookie = request.headers.get("cookie");
+    if (cookie) {
+      await page.setExtraHTTPHeaders({ cookie });
+    }
     await page.goto(`${origin}/print/render/${token}`, {
       waitUntil: "networkidle0",
       timeout: 30_000,
