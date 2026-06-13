@@ -175,6 +175,12 @@ export default function TransformationCard({
   const hasLeftColumn = hasNameBlock || hasHero;
   const hasQuote = Boolean(client.transformationCardQuote);
   const hasGrid = hasLeftColumn || hasQuote;
+  // Nothing but the (always-on) photo frame — i.e. a freshly cleared card.
+  // In square format the frame is a fixed height, so without this it sits
+  // pinned to the top; center it vertically instead.
+  const cardEmpty =
+    !hasHeader && !hasHeadline && !hasGrid && supporting.length === 0;
+  const centerFrame = cardEmpty && !story;
 
   return (
     <div
@@ -321,6 +327,9 @@ export default function TransformationCard({
         style={{
           flex: story ? "1 1 auto" : "0 0 420px",
           minHeight: story ? 720 : undefined,
+          // Empty square card: auto margins center the frame vertically.
+          marginTop: centerFrame ? "auto" : undefined,
+          marginBottom: centerFrame ? "auto" : undefined,
           padding: 12,
           display: "flex",
           flexDirection: story && client.stackPhotos ? "column" : "row",
@@ -449,7 +458,10 @@ export default function TransformationCard({
           keeps the domain + "Powered by" pair. */}
       <footer
         style={{
-          marginTop: "auto",
+          // When the frame is centered the footer drops its auto top-margin
+          // so the frame's own auto margins do the centering and the footer
+          // still rests at the bottom.
+          marginTop: centerFrame ? 0 : "auto",
           paddingTop: watermark ? 26 : 20,
           marginBottom: watermark ? 36 : 0,
           display: "flex",
