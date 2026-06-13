@@ -168,7 +168,6 @@ export default function TransformationCard({
   const heroLabel = client.heroMetricLabel ?? "Deadlift";
   const hasHeader = Boolean(coach.logo || coach.brand);
   const hasHeadline = Boolean(client.cardEditorialHeadline);
-  const hasPhotos = Boolean(client.beforePhoto || client.afterPhoto);
   const hasHero = Boolean(
     heroLabel || client.metrics.deadliftBefore || client.metrics.deadliftAfter
   );
@@ -312,11 +311,11 @@ export default function TransformationCard({
       </h1>
       )}
 
-      {/* Photo pair — white glass frame. Hidden until the coach adds at
-          least one photo; the partner slot then shows a labeled placeholder
-          to prompt the pair. On story, the pair flexes to absorb the extra
+      {/* Photo pair — white glass frame. Always rendered on the
+          transformation card: real photos when present, labeled gray
+          placeholders otherwise, so the card keeps its shape while the
+          coach fills it in. On story, the pair flexes to absorb the extra
           vertical space, and stacks when the photos are landscape. */}
-      {hasPhotos && (
       <div
         className="sg-glass sg-glass-lg"
         style={{
@@ -331,15 +330,14 @@ export default function TransformationCard({
         <PhotoSlot
           src={client.beforePhoto}
           alt={`${client.name}, ${beforeLabel}`}
-          fallbackLabel={`${client.name}\n${beforeLabel}`}
+          fallbackLabel={client.name ? `${client.name}\n${beforeLabel}` : beforeLabel}
         />
         <PhotoSlot
           src={client.afterPhoto}
           alt={`${client.name}, ${afterLabel}`}
-          fallbackLabel={`${client.name}\n${afterLabel}`}
+          fallbackLabel={client.name ? `${client.name}\n${afterLabel}` : afterLabel}
         />
       </div>
-      )}
 
       {/* Square: name + hero metric (left) · pull quote (right).
           Story: the two blocks stack full-width. Each side appears only

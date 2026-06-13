@@ -74,6 +74,12 @@ const DEMO: FormState = {
   ],
   quote:
     "Maya started with where I was. We tracked everything, and the numbers actually changed.",
+  // Bundled sample before/after (same shots the landing-page mockup uses) so
+  // first load is a complete, polished card. Both portrait → side by side.
+  beforePhoto: "/images/mockups/before-deadlift.png",
+  afterPhoto: "/images/mockups/after-deadlift.png",
+  beforePhotoLandscape: false,
+  afterPhotoLandscape: false,
 };
 
 const EMPTY: FormState = {
@@ -365,14 +371,27 @@ export default function ReceiptPrinter() {
           }}
         >
           <section className={sectionClass}>
-            <div className="flex items-baseline justify-between gap-4">
+            <div className="flex items-center justify-between gap-3">
               <h2 className={sectionLabelClass}>Your business</h2>
               <button
                 type="button"
                 onClick={startFresh}
-                className="text-sm font-semibold text-primary hover:underline"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-1.5 text-xs font-semibold text-text-muted shadow-sm transition-colors hover:border-primary/40 hover:bg-primary-light hover:text-primary"
               >
-                Start fresh — clear the example
+                <svg
+                  aria-hidden
+                  viewBox="0 0 24 24"
+                  className="h-3.5 w-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                Clear the example
               </button>
             </div>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
