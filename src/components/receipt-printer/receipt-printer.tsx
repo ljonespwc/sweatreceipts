@@ -616,23 +616,7 @@ export default function ReceiptPrinter() {
 
         {/* ---------------- Preview + download ---------------- */}
         <div className="flex flex-col items-center gap-5 lg:sticky lg:top-24">
-          <Segmented
-            options={[
-              { value: "transformation", label: "Transformation card" },
-              { value: "quote", label: "Quote card" },
-            ]}
-            value={card}
-            onChange={(v) => setCard(v as ReceiptCardType)}
-          />
-          <Segmented
-            options={[
-              { value: "square", label: "Square · 1080×1080" },
-              { value: "story", label: "Story · 1080×1920" },
-            ]}
-            value={format}
-            onChange={(v) => setFormat(v as ReceiptFormat)}
-          />
-
+          {/* Preview card — the hero of the column, leads the layout */}
           <ScaledCardPreview
             nativeWidth={native.width}
             nativeHeight={native.height}
@@ -686,6 +670,14 @@ export default function ReceiptPrinter() {
           </div>
           <p className="text-sm font-semibold text-text">{theme.label}</p>
 
+          {/* Card type + format — one unified control */}
+          <CardControls
+            card={card}
+            format={format}
+            onCard={setCard}
+            onFormat={setFormat}
+          />
+
           <button
             type="button"
             onClick={handleDownloadClick}
@@ -695,7 +687,8 @@ export default function ReceiptPrinter() {
             {busy ? "Printing…" : "Download PNG"}
           </button>
           <p className="text-xs text-text-muted">
-            Full-size PNG · watermarked · yours to post forever
+            {format === "square" ? "Square · 1080×1080" : "Story · 1080×1920"} ·
+            watermarked PNG · yours to post forever
           </p>
 
           {error ? (
@@ -784,32 +777,74 @@ function Field({
   );
 }
 
-function Segmented({
-  options,
-  value,
-  onChange,
+/** Card type + format in one control. Card type is a labeled segment;
+    format is a pair of shape icons (square / tall rectangle). Exact pixel
+    dimensions live in the caption under the Download button. */
+function CardControls({
+  card,
+  format,
+  onCard,
+  onFormat,
 }: {
-  options: { value: string; label: string }[];
-  value: string;
-  onChange: (value: string) => void;
+  card: ReceiptCardType;
+  format: ReceiptFormat;
+  onCard: (value: ReceiptCardType) => void;
+  onFormat: (value: ReceiptFormat) => void;
 }) {
+  const seg = (active: boolean) =>
+    `rounded-[7px] px-3.5 py-1.5 text-sm font-semibold transition-colors ${
+      active ? "bg-primary text-white" : "text-text-muted hover:text-text"
+    }`;
+  const iconBtn = (active: boolean) =>
+    `flex items-center justify-center rounded-[7px] p-2 transition-colors ${
+      active ? "bg-primary text-white" : "text-text-muted hover:text-text"
+    }`;
+
   return (
-    <div className="flex rounded-[10px] border border-border bg-white p-1">
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          onClick={() => onChange(option.value)}
-          aria-pressed={option.value === value}
-          className={`rounded-[7px] px-4 py-1.5 text-sm font-semibold transition-colors ${
-            option.value === value
-              ? "bg-primary text-white"
-              : "text-text-muted hover:text-text"
-          }`}
-        >
-          {option.label}
-        </button>
-      ))}
+    <div className="flex items-center gap-1 rounded-[10px] border border-border bg-white p-1 shadow-sm">
+      <button
+        type="button"
+        aria-pressed={card === "transformation"}
+        onClick={() => onCard("transformation")}
+        className={seg(card === "transformation")}
+      >
+        Transformation
+      </button>
+      <button
+        type="button"
+        aria-pressed={card === "quote"}
+        onClick={() => onCard("quote")}
+        className={seg(card === "quote")}
+      >
+        Quote
+      </button>
+
+      <span aria-hidden className="mx-0.5 h-5 w-px bg-border" />
+
+      <button
+        type="button"
+        aria-label="Square format · 1080×1080"
+        title="Square · 1080×1080"
+        aria-pressed={format === "square"}
+        onClick={() => onFormat("square")}
+        className={iconBtn(format === "square")}
+      >
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+          <rect x="4" y="4" width="16" height="16" rx="2.5" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        aria-label="Story format · 1080×1920"
+        title="Story · 1080×1920"
+        aria-pressed={format === "story"}
+        onClick={() => onFormat("story")}
+        className={iconBtn(format === "story")}
+      >
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+          <rect x="7" y="3" width="10" height="18" rx="2.5" />
+        </svg>
+      </button>
     </div>
   );
 }
