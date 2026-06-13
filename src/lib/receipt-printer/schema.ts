@@ -78,8 +78,11 @@ function optionalStr(value: unknown, max: number): string | undefined {
 
 function photo(value: unknown): string | undefined | null {
   if (value === undefined || value === null || value === "") return undefined;
+  if (typeof value !== "string") return null;
+  // Bundled sample photos shown on first load are referenced by path (same
+  // origin, served statically) rather than uploaded as data URLs.
+  if (/^\/images\/mockups\/[\w-]+\.(png|jpe?g|webp)$/.test(value)) return value;
   if (
-    typeof value !== "string" ||
     value.length > MAX_PHOTO ||
     !/^data:image\/(jpeg|png|webp);base64,/.test(value)
   ) {
