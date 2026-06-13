@@ -26,7 +26,7 @@ export async function downscalePhoto(
     await new Promise<void>((resolve, reject) => {
       img.onload = () => resolve();
       img.onerror = () =>
-        reject(new Error("That image couldn't be read — try a JPG or PNG."));
+        reject(new Error("That image couldn't be read. Try a JPG or PNG."));
       img.src = url;
     });
 
