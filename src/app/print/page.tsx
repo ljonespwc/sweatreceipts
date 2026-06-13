@@ -5,11 +5,11 @@ import ReceiptPrinter from "@/components/receipt-printer/receipt-printer";
 export const metadata: Metadata = {
   title: "The Receipt Printer: Free Transformation Card Maker | SweatReceipts",
   description:
-    "Turn one client win into share-ready proof. Type the result, pick a look, download polished transformation and quote cards for Instagram and Stories. Free, no login.",
+    "Turn any client win into share-ready proof. Add the details, pick a look, and download polished transformation and quote cards for social platforms. Free, no login.",
   openGraph: {
     title: "The Receipt Printer: Free Transformation Card Maker",
     description:
-      "Turn one client win into share-ready proof. Polished transformation and quote cards for Instagram and Stories. Free, no login.",
+      "Turn any client win into share-ready proof. Polished transformation and quote cards for social platforms. Free, no login.",
     url: "/print",
   },
 };

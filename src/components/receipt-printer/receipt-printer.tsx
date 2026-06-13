@@ -368,9 +368,9 @@ export default function ReceiptPrinter() {
           The Receipt Printer
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-text-muted">
-          Turn one client win into share-ready proof. Type the result, pick a
-          look, and download polished transformation and quote cards for
-          Instagram and Stories. Free, no login.
+          Turn any client win into share-ready proof. Add the details, pick a
+          look, and download polished transformation and quote cards for social
+          platforms. Free, no login.
         </p>
       </div>
 
