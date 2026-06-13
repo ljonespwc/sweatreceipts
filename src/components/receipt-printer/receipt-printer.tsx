@@ -368,9 +368,9 @@ export default function ReceiptPrinter() {
           The Receipt Printer
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-text-muted">
-          Turn one client win into share-ready proof. Type the result, pick a
-          look, and download polished transformation and quote cards for
-          Instagram and Stories. Free, no login.
+          Turn any client win into share-ready proof. Add the details, pick a
+          look, and download polished transformation and quote cards for social
+          platforms. Free, no login.
         </p>
       </div>
 
@@ -509,7 +509,7 @@ export default function ReceiptPrinter() {
                     className={inputClass + ringIfMissing(form.heroBefore)}
                     value={form.heroBefore}
                     onChange={(e) => set("heroBefore")(e.target.value)}
-                    placeholder="Before · 95"
+                    placeholder="95"
                     aria-label="Hero metric before"
                     maxLength={FIELD_MAX.heroValue}
                   />
@@ -517,7 +517,7 @@ export default function ReceiptPrinter() {
                     className={inputClass + ringIfMissing(form.heroAfter)}
                     value={form.heroAfter}
                     onChange={(e) => set("heroAfter")(e.target.value)}
-                    placeholder="After · 205"
+                    placeholder="205"
                     aria-label="Hero metric after"
                     maxLength={FIELD_MAX.heroValue}
                   />
@@ -525,7 +525,7 @@ export default function ReceiptPrinter() {
                     className={inputClass}
                     value={form.heroUnit}
                     onChange={(e) => set("heroUnit")(e.target.value)}
-                    placeholder="Unit · lb"
+                    placeholder="lb"
                     aria-label="Hero metric unit"
                     maxLength={FIELD_MAX.heroUnit}
                   />
