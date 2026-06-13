@@ -21,13 +21,18 @@ const foxStates = [
   { image: "/images/fox-cta.png", width: 246, height: 514, text: "Let's go!", bubble: "bg-[oklch(85%_0.06_150/0.4)]" },
 ];
 
-export default function Nav() {
+export default function Nav({ showFox = false }: { showFox?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [foxIndex, setFoxIndex] = useState(0);
   const [hasCoachSession, setHasCoachSession] = useState(false);
   const rafRef = useRef(0);
 
   const updateFox = useCallback(() => {
+    setScrolled(window.scrollY > 40);
+    // The fox + tab are home-page-only. Elsewhere we still track `scrolled`
+    // (for the bar's bottom border) but skip all the section/pose work.
+    if (!showFox) return;
+
     // Only count sections that are actually visible to the user. The
     // mockup modals keep their children mounted in a closed <dialog>
     // (display: none) — and the hosted-page modals contain <section>
@@ -58,8 +63,7 @@ export default function Nav() {
     }
 
     setFoxIndex((prev) => (prev !== current ? current : prev));
-    setScrolled(window.scrollY > 40);
-  }, []);
+  }, [showFox]);
 
   useEffect(() => {
     function scheduleUpdate() {
@@ -133,14 +137,16 @@ export default function Nav() {
         }`}
       />
 
-      {/* Tab that drops down from the nav — desktop only */}
-      <div
-        className={`absolute left-1/2 top-[64px] hidden -translate-x-1/2 transition-all duration-300 lg:block ${
-          scrolled ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        <div className="h-[46px] w-[300px] rounded-b-2xl border border-t-0 border-[oklch(82%_0.015_25)] bg-bg" />
-      </div>
+      {/* Tab that drops down from the nav — home page only, desktop only */}
+      {showFox && (
+        <div
+          className={`absolute left-1/2 top-[64px] hidden -translate-x-1/2 transition-all duration-300 lg:block ${
+            scrolled ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <div className="h-[46px] w-[300px] rounded-b-2xl border border-t-0 border-[oklch(82%_0.015_25)] bg-bg" />
+        </div>
+      )}
 
       {/* Nav content row */}
       <nav className="relative">
@@ -177,7 +183,8 @@ export default function Nav() {
           </Link>
         </div>
 
-        {/* Fox + caption in the tab — desktop only, side by side */}
+        {/* Fox + caption in the tab — home page only, desktop only */}
+        {showFox && (
         <div
           className={`pointer-events-none absolute left-1/2 top-[10px] hidden -translate-x-1/2 items-center gap-1 transition-opacity duration-300 lg:flex ${
             scrolled ? "opacity-100" : "opacity-0"
@@ -204,6 +211,7 @@ export default function Nav() {
             {fox.text}
           </span>
         </div>
+        )}
       </nav>
     </div>
   );
