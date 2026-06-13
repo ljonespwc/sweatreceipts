@@ -183,6 +183,11 @@ export default function ReceiptPrinter() {
       ? " border-primary ring-2 ring-primary/40"
       : "";
 
+  // Photos are required only on the transformation card, so they only flag
+  // red there — never on the quote card.
+  const photoMissing = (value?: string) =>
+    showMissing && card === "transformation" && !value;
+
   function startFresh() {
     setForm(EMPTY);
     setShowMissing(false);
@@ -285,20 +290,19 @@ export default function ReceiptPrinter() {
 
   function handleDownloadClick() {
     setError(null);
-    const missing = REQUIRED.find(
-      (r) => !(form[r.key] as string).trim()
-    );
-    if (missing) {
-      setShowMissing(true);
-      setError(`Add ${missing.label} first — the card needs it.`);
-      return;
-    }
-    if (
+    const missingField = REQUIRED.find((r) => !(form[r.key] as string).trim());
+    const photosMissing =
       card === "transformation" &&
-      (!payload.beforePhoto || !payload.afterPhoto)
-    ) {
+      (!payload.beforePhoto || !payload.afterPhoto);
+
+    // Flag every gap at once — required text fields and (on the
+    // transformation card) the before/after photos all light up together.
+    if (missingField || photosMissing) {
+      setShowMissing(true);
       setError(
-        "Add before and after photos — the transformation card needs the real thing."
+        missingField
+          ? `Add ${missingField.label} first — the card needs it.`
+          : "Add before and after photos — the transformation card needs the real thing."
       );
       return;
     }
@@ -574,6 +578,7 @@ export default function ReceiptPrinter() {
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <PhotoInput
                 label="Before photo *"
+                missing={photoMissing(form.beforePhoto)}
                 value={form.beforePhoto}
                 onSelect={(file) => handlePhoto("beforePhoto", file)}
                 onClear={() =>
@@ -586,6 +591,7 @@ export default function ReceiptPrinter() {
               />
               <PhotoInput
                 label="After photo *"
+                missing={photoMissing(form.afterPhoto)}
                 value={form.afterPhoto}
                 onSelect={(file) => handlePhoto("afterPhoto", file)}
                 onClear={() =>
@@ -812,6 +818,7 @@ function PhotoInput({
   label,
   hint,
   compact = false,
+  missing = false,
   value,
   onSelect,
   onClear,
@@ -820,6 +827,8 @@ function PhotoInput({
   hint?: string;
   /** Shorter drop zone, image shown contained — for logos. */
   compact?: boolean;
+  /** Outline the empty drop zone red (required photo flagged on download). */
+  missing?: boolean;
   value?: string;
   onSelect: (file: File | undefined) => void;
   onClear: () => void;
@@ -850,7 +859,11 @@ function PhotoInput({
         </div>
       ) : (
         <label
-          className={`flex ${height} cursor-pointer items-center justify-center rounded-[8px] border border-dashed border-border bg-white text-sm text-text-muted transition-colors hover:border-primary/50 hover:text-text`}
+          className={`flex ${height} cursor-pointer items-center justify-center rounded-[8px] border border-dashed bg-white text-sm transition-colors hover:border-primary/50 hover:text-text ${
+            missing
+              ? "border-primary text-primary ring-2 ring-primary/40"
+              : "border-border text-text-muted"
+          }`}
         >
           {compact ? "Tap to add a logo" : "Tap to add a photo"}
           <input
