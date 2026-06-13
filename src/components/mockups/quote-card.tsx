@@ -432,32 +432,45 @@ function Footer({
       style={{
         marginTop: "auto",
         paddingTop: 24,
-        // Watermark mode: lift off the bottom edge so cropping the
-        // watermark visibly cuts the composition.
+        // Lift off the bottom edge in watermark mode.
         marginBottom: watermark ? 36 : 0,
         display: "flex",
-        justifyContent: "space-between",
+        justifyContent: watermark ? "flex-end" : "space-between",
         alignItems: "center",
       }}
     >
-      <span
-        style={{
-          fontSize: 11,
-          color: p.subtle,
-          letterSpacing: "0.04em",
-        }}
-      >
-        {watermark ? "Made with SweatReceipts" : domain}
-      </span>
-      <span
-        style={{
-          fontSize: watermark ? 11 : 10,
-          color: watermark ? p.subtle : p.subtleSoft,
-          letterSpacing: "0.04em",
-        }}
-      >
-        {watermark ? "sweatreceipts.com" : "Powered by SweatReceipts"}
-      </span>
+      {watermark ? (
+        <span
+          style={{
+            fontSize: 11,
+            color: p.subtle,
+            letterSpacing: "0.04em",
+          }}
+        >
+          Made with sweatreceipts.com
+        </span>
+      ) : (
+        <>
+          <span
+            style={{
+              fontSize: 11,
+              color: p.subtle,
+              letterSpacing: "0.04em",
+            }}
+          >
+            {domain}
+          </span>
+          <span
+            style={{
+              fontSize: 10,
+              color: p.subtleSoft,
+              letterSpacing: "0.04em",
+            }}
+          >
+            Powered by SweatReceipts
+          </span>
+        </>
+      )}
     </footer>
   );
 }

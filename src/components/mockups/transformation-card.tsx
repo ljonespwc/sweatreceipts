@@ -176,9 +176,6 @@ export default function TransformationCard({
   const hasLeftColumn = hasNameBlock || hasHero;
   const hasQuote = Boolean(client.transformationCardQuote);
   const hasGrid = hasLeftColumn || hasQuote;
-  const hasSupporting = supporting.length > 0;
-  const hasAnyContent =
-    hasHeader || hasHeadline || hasPhotos || hasGrid || hasSupporting;
 
   return (
     <div
@@ -448,38 +445,52 @@ export default function TransformationCard({
         </div>
       )}
 
-      {/* Footer. Watermark mode: sit just under the proof strip instead of
-          pinned to the bottom edge, so cropping it off visibly cuts the
-          composition. On a still-empty card, drop it to the bottom so the
-          lone mark reads as a clean canvas rather than floating up top.
-          Coach mode keeps the bottom-anchored layout. */}
+      {/* Footer. Always anchored to the bottom (lifted off the edge in
+          watermark mode) so the mark never floats up on a partial card.
+          Watermark mode shows a single right-aligned brand line; coach mode
+          keeps the domain + "Powered by" pair. */}
       <footer
         style={{
-          marginTop: watermark && hasAnyContent ? 0 : "auto",
+          marginTop: "auto",
           paddingTop: watermark ? 26 : 20,
+          marginBottom: watermark ? 36 : 0,
           display: "flex",
-          justifyContent: "space-between",
+          justifyContent: watermark ? "flex-end" : "space-between",
           alignItems: "center",
         }}
       >
-        <span
-          style={{
-            fontSize: 11,
-            color: p.subtle,
-            letterSpacing: "0.04em",
-          }}
-        >
-          {watermark ? "Made with SweatReceipts" : coach.domain}
-        </span>
-        <span
-          style={{
-            fontSize: watermark ? 11 : 10,
-            color: watermark ? p.subtle : p.subtleSoft,
-            letterSpacing: "0.04em",
-          }}
-        >
-          {watermark ? "sweatreceipts.com" : "Powered by SweatReceipts"}
-        </span>
+        {watermark ? (
+          <span
+            style={{
+              fontSize: 11,
+              color: p.subtle,
+              letterSpacing: "0.04em",
+            }}
+          >
+            Made with sweatreceipts.com
+          </span>
+        ) : (
+          <>
+            <span
+              style={{
+                fontSize: 11,
+                color: p.subtle,
+                letterSpacing: "0.04em",
+              }}
+            >
+              {coach.domain}
+            </span>
+            <span
+              style={{
+                fontSize: 10,
+                color: p.subtleSoft,
+                letterSpacing: "0.04em",
+              }}
+            >
+              Powered by SweatReceipts
+            </span>
+          </>
+        )}
       </footer>
     </div>
   );
