@@ -119,6 +119,15 @@ const NATIVE = {
   story: { width: 1080, height: 1920, maxPreview: 330 },
 } as const;
 
+// Distinct placeholder examples per proof-point row — varied so they read
+// as suggestions ("Weight / Body fat / Waist") rather than the same word
+// three times.
+const PROOF_EXAMPLES = [
+  { label: "Weight", value: "−19 lb" },
+  { label: "Body fat", value: "31% → 23%" },
+  { label: "Waist", value: "−5 in" },
+] as const;
+
 const inputClass =
   "w-full rounded-[10px] border border-border bg-white px-4 py-2.5 text-sm text-text outline-none transition-shadow placeholder:text-text-muted/60 focus:ring-2 focus:ring-primary/40";
 const labelClass = "mb-1.5 block text-sm font-semibold text-text";
@@ -301,8 +310,8 @@ export default function ReceiptPrinter() {
       setShowMissing(true);
       setError(
         missingField
-          ? `Add ${missingField.label} first — the card needs it.`
-          : "Add before and after photos — the transformation card needs the real thing."
+          ? `Add ${missingField.label} first.`
+          : "Add before and after photos for the transformation card."
       );
       return;
     }
@@ -421,7 +430,6 @@ export default function ReceiptPrinter() {
             <div className="mt-4">
               <PhotoInput
                 label="Logo"
-                hint="Optional — replaces the initials block on the card."
                 compact
                 value={form.logo}
                 onSelect={handleLogo}
@@ -440,7 +448,7 @@ export default function ReceiptPrinter() {
           <section className={sectionClass}>
             <h2 className={sectionLabelClass}>The client</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
-              <Field label="First name *" hint="First name + initial">
+              <Field label="First name *">
                 <input
                   className={inputClass + ringIfMissing(form.clientName)}
                   value={form.clientName}
@@ -454,6 +462,7 @@ export default function ReceiptPrinter() {
                   className={inputClass}
                   value={form.program}
                   onChange={(e) => set("program")(e.target.value)}
+                  placeholder="Return to Strong"
                   maxLength={FIELD_MAX.program}
                 />
               </Field>
@@ -480,6 +489,7 @@ export default function ReceiptPrinter() {
                   className={inputClass + ringIfMissing(form.headline)}
                   value={form.headline}
                   onChange={(e) => set("headline")(e.target.value)}
+                  placeholder="Lost 19 lb and doubled her deadlift"
                   maxLength={FIELD_MAX.headline}
                 />
                 <CharCount value={form.headline} max={FIELD_MAX.headline} />
@@ -524,8 +534,8 @@ export default function ReceiptPrinter() {
               <div>
                 <span className={labelClass}>Proof points</span>
                 <p className="mb-2 text-sm text-text-muted">
-                  Numbers or short notes — up to three. Leave rows blank to
-                  drop them from the card.
+                  Up to three numbers or short notes. Leave any blank to drop
+                  them from the card.
                 </p>
                 <div className="space-y-2">
                   {form.supporting.map((row, i) => (
@@ -534,7 +544,7 @@ export default function ReceiptPrinter() {
                         className={inputClass}
                         value={row.label}
                         onChange={(e) => setSupporting(i, "label", e.target.value)}
-                        placeholder="Weight"
+                        placeholder={PROOF_EXAMPLES[i]?.label ?? "Metric"}
                         aria-label={`Proof point ${i + 1} name`}
                         maxLength={FIELD_MAX.supporting}
                       />
@@ -542,7 +552,7 @@ export default function ReceiptPrinter() {
                         className={inputClass}
                         value={row.value}
                         onChange={(e) => setSupporting(i, "value", e.target.value)}
-                        placeholder="−19 lb"
+                        placeholder={PROOF_EXAMPLES[i]?.value ?? "Result"}
                         aria-label={`Proof point ${i + 1} value`}
                         maxLength={FIELD_MAX.supporting}
                       />
@@ -571,9 +581,9 @@ export default function ReceiptPrinter() {
           <section className={sectionClass}>
             <h2 className={sectionLabelClass}>Photos</h2>
             <p className="mt-2 text-sm text-text-muted">
-              Before and after — required for the transformation card. The
-              quote card doesn&rsquo;t use them. Two portrait or two landscape
-              shots work best; the layout adapts automatically.
+              Before and after, required for the transformation card. The quote
+              card doesn&rsquo;t use them. Two portrait or two landscape shots
+              work best, and the layout adapts automatically.
             </p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <PhotoInput
@@ -608,8 +618,8 @@ export default function ReceiptPrinter() {
             ) : null}
             <div className="mt-4 rounded-[8px] border border-gold-callout-border bg-gold-callout px-4 py-3 text-sm text-text">
               Photos are resized on your device and rendered straight onto the
-              card. We don&rsquo;t store your client&rsquo;s data or photos —
-              close the tab and it&rsquo;s gone.
+              card. We don&rsquo;t store your client&rsquo;s data or photos.
+              Close the tab and it&rsquo;s gone.
             </div>
           </section>
         </form>
@@ -733,7 +743,7 @@ export default function ReceiptPrinter() {
               </p>
               <p className="mt-1 text-sm leading-relaxed text-text-muted">
                 Imagine every client win turned into cards, a case study page,
-                and a wall of love — without the watermark, in your branding.
+                and a wall of love, without the watermark and in your branding.
               </p>
               <Link
                 href="/first-100"
@@ -770,9 +780,15 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className={labelClass}>{label}</span>
+      <span className="mb-1.5 block">
+        <span className="block text-sm font-semibold text-text">{label}</span>
+        {hint ? (
+          <span className="mt-0.5 block text-xs font-normal text-text-muted">
+            {hint}
+          </span>
+        ) : null}
+      </span>
       {children}
-      {hint ? <span className="mt-1 block text-xs text-text-muted">{hint}</span> : null}
     </label>
   );
 }
