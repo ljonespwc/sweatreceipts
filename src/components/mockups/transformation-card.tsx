@@ -161,6 +161,25 @@ export default function TransformationCard({
     { label: "Waist", value: client.metrics.waistChange },
   ];
 
+  // Progressive reveal: each element renders only once its source has
+  // content, so a freshly cleared form shows a blank card that fills in as
+  // the coach types — no placeholder scaffolding, no orphaned arrow. Full
+  // data (fixtures, validated exports) renders every element, unchanged.
+  const heroLabel = client.heroMetricLabel ?? "Deadlift";
+  const hasHeader = Boolean(coach.logo || coach.brand);
+  const hasHeadline = Boolean(client.cardEditorialHeadline);
+  const hasPhotos = Boolean(client.beforePhoto || client.afterPhoto);
+  const hasHero = Boolean(
+    heroLabel || client.metrics.deadliftBefore || client.metrics.deadliftAfter
+  );
+  const hasNameBlock = Boolean(client.name || client.programLong);
+  const hasLeftColumn = hasNameBlock || hasHero;
+  const hasQuote = Boolean(client.transformationCardQuote);
+  const hasGrid = hasLeftColumn || hasQuote;
+  const hasSupporting = supporting.length > 0;
+  const hasAnyContent =
+    hasHeader || hasHeadline || hasPhotos || hasGrid || hasSupporting;
+
   return (
     <div
       className="sg-gradient sg-body"
@@ -187,6 +206,7 @@ export default function TransformationCard({
       }
     >
       {/* Coach brand header */}
+      {hasHeader && (
       <header
         style={{
           display: "flex",
@@ -242,31 +262,39 @@ export default function TransformationCard({
               {coach.monogram}
             </div>
           )}
-          <div>
-            <div
-              style={{
-                fontSize: 16,
-                fontWeight: 600,
-                letterSpacing: "-0.01em",
-                color: p.primary,
-              }}
-            >
-              {coach.brand}
+          {(coach.brand || coach.tagline) && (
+            <div>
+              {coach.brand && (
+                <div
+                  style={{
+                    fontSize: 16,
+                    fontWeight: 600,
+                    letterSpacing: "-0.01em",
+                    color: p.primary,
+                  }}
+                >
+                  {coach.brand}
+                </div>
+              )}
+              {coach.tagline && (
+                <div
+                  style={{
+                    fontSize: 12,
+                    color: p.subtle,
+                    marginTop: 1,
+                  }}
+                >
+                  {coach.tagline}
+                </div>
+              )}
             </div>
-            <div
-              style={{
-                fontSize: 12,
-                color: p.subtle,
-                marginTop: 1,
-              }}
-            >
-              {coach.tagline}
-            </div>
-          </div>
+          )}
         </div>
       </header>
+      )}
 
-      {/* Editorial headline — rendered on every theme */}
+      {/* Editorial headline */}
+      {hasHeadline && (
       <h1
         style={{
           fontSize: fitSize(
@@ -285,10 +313,13 @@ export default function TransformationCard({
       >
         {client.cardEditorialHeadline}
       </h1>
+      )}
 
-      {/* Photo pair — white glass frame. On story, the pair flexes to
-          absorb the extra vertical space, and stacks when the photos
-          are landscape (client.stackPhotos). */}
+      {/* Photo pair — white glass frame. Hidden until the coach adds at
+          least one photo; the partner slot then shows a labeled placeholder
+          to prompt the pair. On story, the pair flexes to absorb the extra
+          vertical space, and stacks when the photos are landscape. */}
+      {hasPhotos && (
       <div
         className="sg-glass sg-glass-lg"
         style={{
@@ -311,72 +342,90 @@ export default function TransformationCard({
           fallbackLabel={`${client.name}\n${afterLabel}`}
         />
       </div>
+      )}
 
       {/* Square: name + hero metric (left) · pull quote (right).
-          Story: the two blocks stack full-width. */}
+          Story: the two blocks stack full-width. Each side appears only
+          when it has content; with one side filled the grid collapses to a
+          single column so there's no empty cell. */}
+      {hasGrid && (
       <div
         style={{
           marginTop: story ? 28 : 20,
           display: "grid",
-          gridTemplateColumns: story ? "1fr" : "1.1fr 0.9fr",
+          gridTemplateColumns:
+            story || !(hasLeftColumn && hasQuote) ? "1fr" : "1.1fr 0.9fr",
           gap: story ? 28 : 40,
           alignItems: "flex-start",
         }}
       >
-        <div>
-          <NameProgram name={client.name} program={client.programLong} p={p} />
-          <HeroMetric
-            label={client.heroMetricLabel ?? "Deadlift"}
-            before={client.metrics.deadliftBefore}
-            after={client.metrics.deadliftAfter}
-            unit={client.metrics.deadliftUnit}
-            size={fitSize(
-              story ? 110 : 92,
-              client.metrics.deadliftBefore.length +
-                client.metrics.deadliftAfter.length,
-              7
+        {hasLeftColumn && (
+          <div>
+            {hasNameBlock && (
+              <NameProgram
+                name={client.name}
+                program={client.programLong}
+                p={p}
+              />
             )}
-            p={p}
-          />
-        </div>
-        <div
-          style={{
-            paddingTop: 4,
-            display: "flex",
-            flexDirection: "column",
-            gap: 10,
-          }}
-        >
-          <span
+            {hasHero && (
+              <HeroMetric
+                label={heroLabel}
+                before={client.metrics.deadliftBefore}
+                after={client.metrics.deadliftAfter}
+                unit={client.metrics.deadliftUnit}
+                size={fitSize(
+                  story ? 110 : 92,
+                  client.metrics.deadliftBefore.length +
+                    client.metrics.deadliftAfter.length,
+                  7
+                )}
+                p={p}
+              />
+            )}
+          </div>
+        )}
+        {hasQuote && (
+          <div
             style={{
-              fontSize: 10,
-              fontWeight: 600,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "var(--sg-accent)",
+              paddingTop: 4,
+              display: "flex",
+              flexDirection: "column",
+              gap: 10,
             }}
           >
-            {client.quoteLabel ?? "In her words"}
-          </span>
-          <p
-            style={{
-              fontSize: fitSize(
-                story ? 24 : 20,
-                client.transformationCardQuote.length,
-                140
-              ),
-              fontStyle: "italic",
-              color: p.primary,
-              lineHeight: 1.4,
-              fontWeight: 400,
-              margin: 0,
-              letterSpacing: "-0.005em",
-            }}
-          >
-            &ldquo;{client.transformationCardQuote}&rdquo;
-          </p>
-        </div>
+            <span
+              style={{
+                fontSize: 10,
+                fontWeight: 600,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "var(--sg-accent)",
+              }}
+            >
+              {client.quoteLabel ?? "In her words"}
+            </span>
+            <p
+              style={{
+                fontSize: fitSize(
+                  story ? 24 : 20,
+                  client.transformationCardQuote.length,
+                  140
+                ),
+                fontStyle: "italic",
+                color: p.primary,
+                lineHeight: 1.4,
+                fontWeight: 400,
+                margin: 0,
+                letterSpacing: "-0.005em",
+              }}
+            >
+              &ldquo;{client.transformationCardQuote}&rdquo;
+            </p>
+          </div>
+        )}
       </div>
+      )}
 
       {/* Supporting metrics — thin glass strip */}
       {supporting.length > 0 && (
@@ -401,10 +450,12 @@ export default function TransformationCard({
 
       {/* Footer. Watermark mode: sit just under the proof strip instead of
           pinned to the bottom edge, so cropping it off visibly cuts the
-          composition. Coach mode keeps the bottom-anchored layout. */}
+          composition. On a still-empty card, drop it to the bottom so the
+          lone mark reads as a clean canvas rather than floating up top.
+          Coach mode keeps the bottom-anchored layout. */}
       <footer
         style={{
-          marginTop: watermark ? 0 : "auto",
+          marginTop: watermark && hasAnyContent ? 0 : "auto",
           paddingTop: watermark ? 26 : 20,
           display: "flex",
           justifyContent: "space-between",
@@ -445,25 +496,29 @@ function NameProgram({
 }) {
   return (
     <div>
-      <div
-        style={{
-          fontSize: 24,
-          fontWeight: 700,
-          letterSpacing: "-0.02em",
-          color: p.primary,
-        }}
-      >
-        {name}
-      </div>
-      <div
-        style={{
-          fontSize: 14,
-          color: p.muted,
-          marginTop: 2,
-        }}
-      >
-        {program}
-      </div>
+      {name && (
+        <div
+          style={{
+            fontSize: 24,
+            fontWeight: 700,
+            letterSpacing: "-0.02em",
+            color: p.primary,
+          }}
+        >
+          {name}
+        </div>
+      )}
+      {program && (
+        <div
+          style={{
+            fontSize: 14,
+            color: p.muted,
+            marginTop: 2,
+          }}
+        >
+          {program}
+        </div>
+      )}
     </div>
   );
 }
@@ -483,20 +538,25 @@ function HeroMetric({
   size: number;
   p: SagePalette;
 }) {
+  // Arrow only joins two present values — never dangles on a half-filled
+  // metric during the progressive preview.
+  const value = before && after ? `${before} → ${after}` : `${before}${after}`;
   return (
     <div style={{ marginTop: 14 }}>
-      <div
-        style={{
-          fontSize: 11,
-          fontWeight: 600,
-          letterSpacing: "0.12em",
-          textTransform: "uppercase",
-          color: p.subtle,
-          marginBottom: 6,
-        }}
-      >
-        {label}
-      </div>
+      {label && (
+        <div
+          style={{
+            fontSize: 11,
+            fontWeight: 600,
+            letterSpacing: "0.12em",
+            textTransform: "uppercase",
+            color: p.subtle,
+            marginBottom: 6,
+          }}
+        >
+          {label}
+        </div>
+      )}
       <div
         style={{
           display: "flex",
@@ -515,18 +575,20 @@ function HeroMetric({
             color: p.primary,
           }}
         >
-          {before} → {after}
+          {value}
         </span>
-        <span
-          style={{
-            fontSize: 20,
-            fontWeight: 500,
-            color: p.muted,
-            letterSpacing: "-0.01em",
-          }}
-        >
-          {unit}
-        </span>
+        {unit && (
+          <span
+            style={{
+              fontSize: 20,
+              fontWeight: 500,
+              color: p.muted,
+              letterSpacing: "-0.01em",
+            }}
+          >
+            {unit}
+          </span>
+        )}
       </div>
     </div>
   );

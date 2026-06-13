@@ -141,6 +141,16 @@ export default function QuoteCard({
   const p = quotePalette(theme.mode);
   const story = format === "story";
 
+  // Progressive reveal: elements appear only once their source has content,
+  // so a cleared form shows a blank card that fills in as the coach types —
+  // no empty glass panel, no orphaned attribution. Full data (fixtures,
+  // validated exports) renders every element, unchanged.
+  const hasHeader = Boolean(coach.logo || coach.brand);
+  const hasQuote = Boolean(client.quoteCardBefore || client.quoteCardEmphasis);
+  const hasAttribution = Boolean(
+    client.name || client.attributionMeta || client.metricsLine
+  );
+
   return (
     <div
       className="sg-gradient sg-body"
@@ -166,7 +176,9 @@ export default function QuoteCard({
         } as React.CSSProperties
       }
     >
-      <CoachHeader coach={coach} p={p} dark={theme.mode === "dark"} />
+      {hasHeader && (
+        <CoachHeader coach={coach} p={p} dark={theme.mode === "dark"} />
+      )}
 
       {/* Quote region — fills remaining vertical space, centers quote block */}
       <div
@@ -177,19 +189,21 @@ export default function QuoteCard({
           justifyContent: "center",
         }}
       >
-        <QuoteBlock
-          before={client.quoteCardBefore}
-          emphasis={client.quoteCardEmphasis}
-          quoteMarkOpacity={p.quoteMarkOpacity}
-          fontSize={fitSize(
-            story ? 58 : 50,
-            client.quoteCardBefore.length + client.quoteCardEmphasis.length,
-            120
-          )}
-        />
+        {hasQuote && (
+          <QuoteBlock
+            before={client.quoteCardBefore}
+            emphasis={client.quoteCardEmphasis}
+            quoteMarkOpacity={p.quoteMarkOpacity}
+            fontSize={fitSize(
+              story ? 58 : 50,
+              client.quoteCardBefore.length + client.quoteCardEmphasis.length,
+              120
+            )}
+          />
+        )}
       </div>
 
-      <Attribution client={client} p={p} />
+      {hasAttribution && <Attribution client={client} p={p} />}
       <Footer domain={coach.domain} watermark={watermark} p={p} />
     </div>
   );
@@ -263,27 +277,33 @@ function CoachHeader({
             {coach.monogram}
           </div>
         )}
-        <div>
-          <div
-            style={{
-              fontSize: 16,
-              fontWeight: 600,
-              letterSpacing: "-0.01em",
-              color: p.primary,
-            }}
-          >
-            {coach.brand}
+        {(coach.brand || coach.tagline) && (
+          <div>
+            {coach.brand && (
+              <div
+                style={{
+                  fontSize: 16,
+                  fontWeight: 600,
+                  letterSpacing: "-0.01em",
+                  color: p.primary,
+                }}
+              >
+                {coach.brand}
+              </div>
+            )}
+            {coach.tagline && (
+              <div
+                style={{
+                  fontSize: 12,
+                  color: p.subtle,
+                  marginTop: 1,
+                }}
+              >
+                {coach.tagline}
+              </div>
+            )}
           </div>
-          <div
-            style={{
-              fontSize: 12,
-              color: p.subtle,
-              marginTop: 1,
-            }}
-          >
-            {coach.tagline}
-          </div>
-        </div>
+        )}
       </div>
     </header>
   );
@@ -358,25 +378,29 @@ function Attribution({ client, p }: { client: QuoteCardClient; p: QuotePalette }
 
   return (
     <div style={{ marginTop: 32 }}>
-      <div
-        style={{
-          fontSize: 22,
-          fontWeight: 700,
-          letterSpacing: "-0.02em",
-          color: p.primary,
-        }}
-      >
-        {client.name}
-      </div>
-      <div
-        style={{
-          fontSize: 14,
-          color: p.muted,
-          marginTop: 2,
-        }}
-      >
-        {client.attributionMeta}
-      </div>
+      {client.name && (
+        <div
+          style={{
+            fontSize: 22,
+            fontWeight: 700,
+            letterSpacing: "-0.02em",
+            color: p.primary,
+          }}
+        >
+          {client.name}
+        </div>
+      )}
+      {client.attributionMeta && (
+        <div
+          style={{
+            fontSize: 14,
+            color: p.muted,
+            marginTop: 2,
+          }}
+        >
+          {client.attributionMeta}
+        </div>
+      )}
       {metricsLine ? (
         <div
           className="sg-tnum"
