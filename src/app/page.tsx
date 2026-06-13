@@ -122,7 +122,7 @@ export default function Home() {
 
   return (
     <>
-      <Nav />
+      <Nav showFox />
 
       {/* ====== HERO (stats-led) ====== */}
       <section className="relative overflow-hidden bg-bg mesh-blue px-6 pt-40 pb-16 lg:pt-48 lg:pb-20">
