@@ -189,22 +189,29 @@ export default function ReceiptPrinter() {
     setUnlocked(localStorage.getItem(UNLOCK_KEY) === "1");
   }, []);
 
-  const set = (field: keyof FormState) => (value: string) =>
+  // Any edit dismisses a stale download error (e.g. "add before and after
+  // photos") so it can't linger after the coach has fixed the gap.
+  const set = (field: keyof FormState) => (value: string) => {
+    setError(null);
     setForm((prev) => ({ ...prev, [field]: value }));
+  };
 
-  const setSupporting = (index: number, key: keyof SupportingRow, value: string) =>
+  const setSupporting = (index: number, key: keyof SupportingRow, value: string) => {
+    setError(null);
     setForm((prev) => ({
       ...prev,
       supporting: prev.supporting.map((row, i) =>
         i === index ? { ...row, [key]: value } : row
       ),
     }));
+  };
 
   async function handlePhoto(field: "beforePhoto" | "afterPhoto", file: File | undefined) {
     setPhotoError(null);
     if (!file) return;
     try {
       const { dataUrl, landscape } = await downscalePhoto(file);
+      setError(null);
       setForm((prev) => ({
         ...prev,
         [field]: dataUrl,
