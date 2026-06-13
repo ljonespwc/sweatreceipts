@@ -509,7 +509,7 @@ export default function ReceiptPrinter() {
                     className={inputClass + ringIfMissing(form.heroBefore)}
                     value={form.heroBefore}
                     onChange={(e) => set("heroBefore")(e.target.value)}
-                    placeholder="Before · 95"
+                    placeholder="95"
                     aria-label="Hero metric before"
                     maxLength={FIELD_MAX.heroValue}
                   />
@@ -517,7 +517,7 @@ export default function ReceiptPrinter() {
                     className={inputClass + ringIfMissing(form.heroAfter)}
                     value={form.heroAfter}
                     onChange={(e) => set("heroAfter")(e.target.value)}
-                    placeholder="After · 205"
+                    placeholder="205"
                     aria-label="Hero metric after"
                     maxLength={FIELD_MAX.heroValue}
                   />
@@ -525,7 +525,7 @@ export default function ReceiptPrinter() {
                     className={inputClass}
                     value={form.heroUnit}
                     onChange={(e) => set("heroUnit")(e.target.value)}
-                    placeholder="Unit · lb"
+                    placeholder="lb"
                     aria-label="Hero metric unit"
                     maxLength={FIELD_MAX.heroUnit}
                   />
