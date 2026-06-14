@@ -755,6 +755,7 @@ export default function ReceiptPrinter({
               <First100ApplicationForm
                 onSuccess={handleSurveySuccess}
                 submitLabel="Get my card"
+                sourcePath={`/receipt-printer?card=${card}&format=${format}`}
               />
             </div>
           </div>
