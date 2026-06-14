@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
+import Nav from "@/components/nav";
 import ArchiveRequestButton from "@/components/sweatreceipts-ask/archive-request-button";
 import CopyClientLinkButton from "@/components/sweatreceipts-ask/copy-client-link-button";
 import { createClient } from "@/lib/supabase/server";
@@ -72,13 +73,11 @@ export default async function CoachPage() {
   const requests = (data || []) as TestimonialRequestRow[];
 
   return (
-    <main className="mesh-blue min-h-screen bg-bg px-6 py-10">
+    <main className="mesh-blue min-h-screen bg-bg px-6 pb-16 pt-28">
+      <Nav />
       <div className="mx-auto max-w-6xl">
         <div className="rounded-[8px] border border-border bg-bg p-6 md:p-8">
-          <p className="font-hand text-3xl font-bold leading-none text-primary">
-            SweatReceipts
-          </p>
-          <h1 className="mt-3 font-display text-4xl font-bold text-text">
+          <h1 className="font-display text-4xl font-bold text-text">
             Your Dashboard
           </h1>
           <p className="mt-2 text-text-muted">Signed in as {coach.email}</p>
@@ -197,12 +196,12 @@ export default async function CoachPage() {
 
         <section className="mt-6 rounded-[8px] border border-gold-callout-border/50 bg-gold-callout/40 p-5 md:p-6">
           <p className="font-display text-lg font-bold text-text">
-            More is coming to SweatReceipts
+            There&apos;s more coming
           </p>
-          <p className="mt-2 max-w-2xl text-sm leading-7 text-text-muted">
-            The full platform turns each client win into a whole library:
-            hosted case study pages, a wall of love, and watermark-free cards
-            in your own branding. We&apos;ll let you know as it rolls out.
+          <p className="mt-2 max-w-prose text-sm leading-7 text-text-muted">
+            The full SweatReceipts platform turns each client win into hosted
+            case study pages, a wall of love, and watermark-free cards in your
+            own branding. We&apos;ll let you know as it rolls out.
           </p>
         </section>
       </div>
