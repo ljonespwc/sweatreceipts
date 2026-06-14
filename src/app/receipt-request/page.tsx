@@ -33,7 +33,7 @@ const flowSteps = [
   {
     icon: ClipboardList,
     title: "Create a Receipt Request",
-    copy: "Choose the story angle, pick the questions, and name the win while the details are still fresh.",
+    copy: "Choose the testimonial angle, pick the questions, and name the win while the details are still fresh.",
   },
   {
     icon: Link2,
@@ -105,7 +105,7 @@ function ResultsPayoffPreview() {
             SweatReceipts
           </p>
           <h2 className="mt-3 font-display text-3xl font-bold leading-tight">
-            Tina&apos;s client story
+            Tina&apos;s testimonial
           </h2>
           <p className="mt-2 text-sm leading-6 text-text-muted-on-dark">
             One client conversation turned into proof a coach can actually use.
@@ -220,7 +220,7 @@ function ClientRequestPreview() {
             </div>
             <div className="rounded-[8px] border border-sage/35 bg-sage-light p-4">
               <p className="text-xs font-bold uppercase text-[oklch(42%_0.12_150)]">
-                Story angle
+                Testimonial angle
               </p>
               <p className="mt-2 font-display text-2xl font-bold text-text">
                 A fresh win
