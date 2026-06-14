@@ -25,7 +25,11 @@ export default function Nav({ showFox = false }: { showFox?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [foxIndex, setFoxIndex] = useState(0);
   const [hasCoachSession, setHasCoachSession] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const rafRef = useRef(0);
+  const toolsRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   const updateFox = useCallback(() => {
     setScrolled(window.scrollY > 40);
@@ -123,6 +127,28 @@ export default function Nav({ showFox = false }: { showFox?: boolean }) {
     };
   }, []);
 
+  // Close the Free tools dropdown / mobile menu on outside click or Escape.
+  useEffect(() => {
+    if (!toolsOpen && !menuOpen) return;
+    function onPointerDown(event: MouseEvent) {
+      const target = event.target as Node;
+      if (toolsRef.current && !toolsRef.current.contains(target)) setToolsOpen(false);
+      if (menuRef.current && !menuRef.current.contains(target)) setMenuOpen(false);
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setToolsOpen(false);
+        setMenuOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [toolsOpen, menuOpen]);
+
   const fox = foxStates[Math.min(foxIndex, foxStates.length - 1)];
   const currentIdx = Math.min(foxIndex, foxStates.length - 1);
 
@@ -161,26 +187,164 @@ export default function Nav({ showFox = false }: { showFox?: boolean }) {
             className="h-auto w-[160px] shrink-0 select-none"
           />
 
-          <Link
-            href="/articles"
-            className="ml-auto inline-flex shrink-0 rounded-full px-1.5 py-2 font-hand text-xl font-bold leading-none text-primary transition-colors hover:bg-primary-light sm:px-3 sm:text-2xl"
-          >
-            Must Reads
-          </Link>
+          {/* Tablet / desktop inline nav */}
+          <div className="ml-auto hidden items-center gap-1.5 sm:flex sm:gap-2">
+            <Link
+              href="/articles"
+              className="inline-flex shrink-0 rounded-full px-1.5 py-2 font-hand text-xl font-bold leading-none text-primary transition-colors hover:bg-primary-light sm:px-3 sm:text-2xl"
+            >
+              Must Reads
+            </Link>
 
-          <Link
-            href={hasCoachSession ? "/coach" : "/coach/login"}
-            className="inline-flex shrink-0 whitespace-nowrap rounded-full px-1.5 py-2 font-hand text-xl font-bold leading-none text-primary transition-colors hover:bg-primary-light sm:px-3 sm:text-2xl"
-          >
-            {hasCoachSession ? "Your Dashboard" : "Sign In"}
-          </Link>
+            <Link
+              href={hasCoachSession ? "/coach" : "/coach/login"}
+              className="inline-flex shrink-0 whitespace-nowrap rounded-full px-1.5 py-2 font-hand text-xl font-bold leading-none text-primary transition-colors hover:bg-primary-light sm:px-3 sm:text-2xl"
+            >
+              {hasCoachSession ? "Your Dashboard" : "Sign In"}
+            </Link>
 
-          <Link
-            href="/first-100"
-            className="inline-flex shrink-0 whitespace-nowrap rounded-full bg-primary px-2.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-primary-hover sm:px-4 sm:py-2.5 sm:text-sm"
-          >
-            The Receipt Request
-          </Link>
+            <div ref={toolsRef} className="relative shrink-0">
+              <button
+                type="button"
+                onClick={() => setToolsOpen((open) => !open)}
+                aria-haspopup="menu"
+                aria-expanded={toolsOpen}
+                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-primary px-2.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-primary-hover sm:px-4 sm:py-2.5 sm:text-sm"
+              >
+                Free tools
+                <svg
+                  aria-hidden
+                  viewBox="0 0 24 24"
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    toolsOpen ? "rotate-180" : ""
+                  }`}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+
+              {toolsOpen && (
+                <div
+                  role="menu"
+                  className="absolute right-0 top-[calc(100%+10px)] w-64 overflow-hidden rounded-[12px] border border-border bg-bg shadow-[0_12px_32px_oklch(30%_0.02_240/0.16)]"
+                >
+                  <Link
+                    href="/print"
+                    role="menuitem"
+                    onClick={() => setToolsOpen(false)}
+                    className="block px-4 py-3 transition-colors hover:bg-primary-light"
+                  >
+                    <span className="block text-sm font-semibold text-text">
+                      The Receipt Printer
+                    </span>
+                    <span className="mt-0.5 block text-xs text-text-muted">
+                      Make a transformation card now
+                    </span>
+                  </Link>
+                  <Link
+                    href="/first-100"
+                    role="menuitem"
+                    onClick={() => setToolsOpen(false)}
+                    className="block border-t border-border/60 px-4 py-3 transition-colors hover:bg-primary-light"
+                  >
+                    <span className="block text-sm font-semibold text-text">
+                      The Receipt Request
+                    </span>
+                    <span className="mt-0.5 block text-xs text-text-muted">
+                      Let your client tell the story
+                    </span>
+                  </Link>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Mobile menu — the inline links don't fit on a phone */}
+          <div ref={menuRef} className="relative ml-auto sm:hidden">
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-haspopup="menu"
+              aria-expanded={menuOpen}
+              aria-label="Menu"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-primary transition-colors hover:bg-primary-light"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-6 w-6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                {menuOpen ? (
+                  <path d="M6 6l12 12M18 6L6 18" />
+                ) : (
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                )}
+              </svg>
+            </button>
+
+            {menuOpen && (
+              <div
+                role="menu"
+                className="absolute right-0 top-[calc(100%+8px)] w-64 overflow-hidden rounded-[12px] border border-border bg-bg shadow-[0_12px_32px_oklch(30%_0.02_240/0.16)]"
+              >
+                <p className="px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-[0.08em] text-text-muted">
+                  Free tools
+                </p>
+                <Link
+                  href="/print"
+                  role="menuitem"
+                  onClick={() => setMenuOpen(false)}
+                  className="block px-4 py-2.5 transition-colors hover:bg-primary-light"
+                >
+                  <span className="block text-sm font-semibold text-text">
+                    The Receipt Printer
+                  </span>
+                  <span className="mt-0.5 block text-xs text-text-muted">
+                    Make a transformation card now
+                  </span>
+                </Link>
+                <Link
+                  href="/first-100"
+                  role="menuitem"
+                  onClick={() => setMenuOpen(false)}
+                  className="block px-4 py-2.5 transition-colors hover:bg-primary-light"
+                >
+                  <span className="block text-sm font-semibold text-text">
+                    The Receipt Request
+                  </span>
+                  <span className="mt-0.5 block text-xs text-text-muted">
+                    Let your client tell the story
+                  </span>
+                </Link>
+                <div className="my-1 border-t border-border/60" />
+                <Link
+                  href="/articles"
+                  role="menuitem"
+                  onClick={() => setMenuOpen(false)}
+                  className="block px-4 py-2.5 text-sm font-semibold text-text transition-colors hover:bg-primary-light"
+                >
+                  Must Reads
+                </Link>
+                <Link
+                  href={hasCoachSession ? "/coach" : "/coach/login"}
+                  role="menuitem"
+                  onClick={() => setMenuOpen(false)}
+                  className="block px-4 py-2.5 text-sm font-semibold text-text transition-colors hover:bg-primary-light"
+                >
+                  {hasCoachSession ? "Your Dashboard" : "Sign In"}
+                </Link>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Fox + caption in the tab — home page only, desktop only */}
