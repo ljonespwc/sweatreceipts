@@ -11,6 +11,7 @@ import MockupPlaceholder from "@/components/mockup-placeholder";
 import MockupModal from "@/components/mockup-modal";
 import StepIcon from "@/components/step-icon";
 import FounderLetter from "@/components/founder-letter";
+import FreeAccessModal from "@/components/free-tools/free-access-modal";
 import CarouselCardPicker from "@/components/carousel-card-picker";
 import CarouselBrowserFrame from "@/components/carousel-browser-frame";
 import TransformationCard, {
@@ -157,6 +158,15 @@ export default function Home() {
               <p className="text-text font-semibold text-xl">
                 Fitness testimonials are different.
               </p>
+              <div className="pt-1">
+                <a
+                  href="#free-tools"
+                  className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-white px-5 py-2.5 text-sm font-semibold text-primary shadow-sm transition-colors hover:border-primary/60 hover:bg-primary-light"
+                >
+                  Try the free tools
+                  <span aria-hidden>↓</span>
+                </a>
+              </div>
             </div>
 
             {/* Right: coaching checklist */}
@@ -702,39 +712,100 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ====== FINAL CTA ====== */}
-      <section id="first-100-cta" className="relative overflow-hidden bg-bg mesh-gold px-6 py-16 lg:py-24">
-        <div className="relative mx-auto max-w-4xl">
+      {/* ====== FREE TOOLS ====== */}
+      <section id="free-tools" className="relative overflow-hidden bg-bg mesh-gold px-6 py-16 lg:py-24">
+        <div className="relative mx-auto max-w-5xl">
           <ScrollReveal delay={100}>
             <div className="text-center">
-              <p className="font-display text-[clamp(1.25rem,3vw,1.75rem)] font-bold text-text">
-                While we&apos;re building the full platform,
-                <br />
-                we&apos;re giving 100 coaches free access to the first workflow
-                inside SweatReceipts: The Receipt Request.
+              <p className="font-hand text-3xl font-bold text-primary sm:text-4xl">
+                Start free, right now
               </p>
-              <div className="relative mx-auto mt-8 flex max-w-lg justify-center">
-                <div className="flex min-w-0 flex-col items-center gap-5">
-                  <Link
-                    href="/receipt-request"
-                    className="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3 text-base font-semibold text-white transition-all hover:bg-primary-hover active:scale-[0.98]"
-                  >
-                    Get free access to a better way to ask
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => setLetterOpen(true)}
-                    className="inline-block text-base font-medium text-text underline decoration-primary/50 decoration-2 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
-                  >
-                    (Where we stand on AI in coaching →)
-                  </button>
-                </div>
-                <div className="pointer-events-none absolute left-[calc(50%+170px)] top-1/2 hidden -translate-y-1/2 sm:block">
-                  <Image src="/images/fox-cta.png" alt="" width={246} height={514} loading="eager" className="h-auto w-[72px] select-none" />
-                </div>
-              </div>
+              <h2 className="mt-3 font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text">
+                Two free tools, one signup.
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-text-muted">
+                Make proof from a win you already have, or get the win you
+                don&apos;t have yet. No credit card.
+              </p>
             </div>
           </ScrollReveal>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <ScrollReveal delay={150}>
+              <div className="flex h-full flex-col overflow-hidden rounded-[8px] border border-border bg-bg shadow-[0_14px_34px_rgba(32,24,23,0.08)]">
+                <div className="flex h-48 items-center justify-center bg-gold-callout/60 px-6">
+                  <Image
+                    src="/images/cards-fan.png"
+                    alt="A fan of finished transformation cards"
+                    width={898}
+                    height={417}
+                    className="h-auto w-[230px] select-none drop-shadow-[0_12px_24px_rgba(32,24,23,0.18)]"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="font-display text-2xl font-bold text-text">
+                    The Receipt Printer
+                  </p>
+                  <p className="mt-2 flex-1 leading-relaxed text-text-muted">
+                    Turn a client win into share-ready transformation and quote
+                    cards in under two minutes. No login.
+                  </p>
+                  <Link
+                    href="/print"
+                    className="mt-5 inline-flex w-fit items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+                  >
+                    Try it free
+                  </Link>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={200}>
+              <div className="flex h-full flex-col overflow-hidden rounded-[8px] border border-border bg-bg shadow-[0_14px_34px_rgba(32,24,23,0.08)]">
+                <div className="flex h-48 flex-col justify-center gap-2.5 bg-sage-light px-6">
+                  <div className="max-w-[82%] self-start rounded-[14px] rounded-bl-sm bg-white px-4 py-2.5 text-sm font-semibold leading-snug text-text shadow-sm">
+                    What made this win feel like a big deal for you?
+                  </div>
+                  <div className="max-w-[82%] self-end rounded-[14px] rounded-br-sm bg-primary px-4 py-2.5 text-sm font-semibold leading-snug text-white shadow-sm">
+                    Honestly? I finally trust the work I&apos;m putting in.
+                  </div>
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="font-display text-2xl font-bold text-text">
+                    The Receipt Request
+                  </p>
+                  <p className="mt-2 flex-1 leading-relaxed text-text-muted">
+                    Send one link and an AI assistant interviews your client,
+                    then hands you usable proof — quotes, summary, and best
+                    lines.
+                  </p>
+                  <Link
+                    href="/receipt-request"
+                    className="mt-5 inline-flex w-fit items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+                  >
+                    Try it free
+                  </Link>
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+
+          <div className="relative mx-auto mt-12 flex max-w-lg flex-col items-center gap-5 text-center">
+            <FreeAccessModal
+              triggerLabel="Get free access to both tools"
+              triggerClassName="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3 text-base font-semibold text-white transition-all hover:bg-primary-hover active:scale-[0.98]"
+            />
+            <button
+              type="button"
+              onClick={() => setLetterOpen(true)}
+              className="inline-block text-base font-medium text-text underline decoration-primary/50 decoration-2 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+            >
+              (Where we stand on AI in coaching →)
+            </button>
+            <div className="pointer-events-none absolute left-[calc(50%+210px)] top-1/2 hidden -translate-y-1/2 lg:block">
+              <Image src="/images/fox-cta.png" alt="" width={246} height={514} loading="eager" className="h-auto w-[72px] select-none" />
+            </div>
+          </div>
         </div>
       </section>
 
