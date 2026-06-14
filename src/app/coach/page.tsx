@@ -112,7 +112,7 @@ export default async function CoachPage() {
             </span>
             <div className="min-w-0">
               <p className="font-display text-xl font-bold text-text">
-                Make a card
+                Make a free card
               </p>
               <p className="mt-1 text-sm leading-6 text-text-muted">
                 Turn a win into a share-ready card with The Receipt Printer.

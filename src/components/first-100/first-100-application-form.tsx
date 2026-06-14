@@ -52,6 +52,10 @@ type First100ApplicationFormProps = {
   onSuccess?: () => void;
   /** Override the submit button label (e.g. "Get my card" in the Printer). */
   submitLabel?: string;
+  /** Override the recorded source path. The Printer passes the card + format
+      as a query (e.g. "/receipt-printer?card=transformation&format=square")
+      so the lead carries that context without a schema change. */
+  sourcePath?: string;
 };
 
 const formCopyByVariant: Record<
@@ -83,6 +87,7 @@ export default function First100ApplicationForm({
   variant = "first100",
   onSuccess,
   submitLabel,
+  sourcePath,
 }: First100ApplicationFormProps) {
   const formCopy = formCopyByVariant[variant];
   const [email, setEmail] = useState("");
@@ -155,7 +160,7 @@ export default function First100ApplicationForm({
           testimonialDestinations,
           testimonialPain: testimonialPains,
           askPromptSignal: askPromptSignals,
-          sourcePath: window.location.pathname,
+          sourcePath: sourcePath ?? window.location.pathname,
           utmSource: params.get("utm_source"),
           utmMedium: params.get("utm_medium"),
           utmCampaign: params.get("utm_campaign"),

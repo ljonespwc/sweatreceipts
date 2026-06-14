@@ -72,9 +72,12 @@ function isEmailRateLimitError(error: { code?: string; status?: number }) {
 }
 
 function accessStartedSubject(sourcePath: string | null, email: string) {
-  if (sourcePath === "/pn-coaches") return `PN coach access started: ${email}`;
-  if (sourcePath === "/receipt-request")
+  if (sourcePath?.startsWith("/pn-coaches"))
+    return `PN coach access started: ${email}`;
+  if (sourcePath?.startsWith("/receipt-request"))
     return `Receipt Request access started: ${email}`;
+  if (sourcePath?.startsWith("/receipt-printer"))
+    return `Receipt Printer access started: ${email}`;
 
   return `SweatReceipts access started: ${email}`;
 }

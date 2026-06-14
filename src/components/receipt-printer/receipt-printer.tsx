@@ -714,7 +714,7 @@ export default function ReceiptPrinter({
                 href="/receipt-request"
                 className="mt-3 inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
               >
-                Try The Receipt Request
+                Get free access
               </Link>
             </div>
           ) : null}
@@ -755,6 +755,7 @@ export default function ReceiptPrinter({
               <First100ApplicationForm
                 onSuccess={handleSurveySuccess}
                 submitLabel="Get my card"
+                sourcePath={`/receipt-printer?card=${card}&format=${format}`}
               />
             </div>
           </div>

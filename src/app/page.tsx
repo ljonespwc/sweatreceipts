@@ -251,7 +251,7 @@ export default function Home() {
                     href="/receipt-request"
                     className="mt-5 inline-flex w-fit items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
                   >
-                    Try it free
+                    Get free access
                   </Link>
                 </div>
               </div>
@@ -285,7 +285,7 @@ export default function Home() {
                     href="/receipt-printer"
                     className="mt-5 inline-flex w-fit items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
                   >
-                    Try it free
+                    Make a free card
                   </Link>
                 </div>
               </div>
