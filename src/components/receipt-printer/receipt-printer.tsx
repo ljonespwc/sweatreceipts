@@ -746,7 +746,7 @@ export default function ReceiptPrinter() {
                 and a wall of love, without the watermark and in your branding.
               </p>
               <Link
-                href="/first-100"
+                href="/receipt-request"
                 className="mt-3 inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
               >
                 Join the first 100

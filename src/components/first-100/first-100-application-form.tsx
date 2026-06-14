@@ -59,7 +59,7 @@ const formCopyByVariant: Record<
   }
 > = {
   first100: {
-    incompleteError: "Please answer each question before joining the first 100.",
+    incompleteError: "Please answer each question to get free access.",
     emailId: "first-100-email",
     successCopy:
       "Check your email for a secure sign-in link. It should land you right inside your coach home.",

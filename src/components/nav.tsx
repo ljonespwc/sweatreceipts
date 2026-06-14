@@ -247,7 +247,7 @@ export default function Nav({ showFox = false }: { showFox?: boolean }) {
                     </span>
                   </Link>
                   <Link
-                    href="/first-100"
+                    href="/receipt-request"
                     role="menuitem"
                     onClick={() => setToolsOpen(false)}
                     className="block border-t border-border/60 px-4 py-3 transition-colors hover:bg-primary-light"
@@ -313,7 +313,7 @@ export default function Nav({ showFox = false }: { showFox?: boolean }) {
                   </span>
                 </Link>
                 <Link
-                  href="/first-100"
+                  href="/receipt-request"
                   role="menuitem"
                   onClick={() => setMenuOpen(false)}
                   className="block px-4 py-2.5 transition-colors hover:bg-primary-light"
