@@ -234,7 +234,7 @@ export default function Nav({ showFox = false }: { showFox?: boolean }) {
                   className="absolute right-0 top-[calc(100%+10px)] w-64 overflow-hidden rounded-[12px] border border-border bg-bg shadow-[0_12px_32px_oklch(30%_0.02_240/0.16)]"
                 >
                   <Link
-                    href="/print"
+                    href="/receipt-printer"
                     role="menuitem"
                     onClick={() => setToolsOpen(false)}
                     className="block px-4 py-3 transition-colors hover:bg-primary-light"
@@ -300,7 +300,7 @@ export default function Nav({ showFox = false }: { showFox?: boolean }) {
                   Free tools
                 </p>
                 <Link
-                  href="/print"
+                  href="/receipt-printer"
                   role="menuitem"
                   onClick={() => setMenuOpen(false)}
                   className="block px-4 py-2.5 transition-colors hover:bg-primary-light"
