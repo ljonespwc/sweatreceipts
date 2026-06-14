@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: "The Receipt Printer: Free Transformation Card Maker",
     description:
       "Turn any client win into share-ready proof. Polished transformation and quote cards for social platforms. Free, no login.",
-    url: "/print",
+    url: "/receipt-printer",
   },
 };
 

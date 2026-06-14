@@ -751,7 +751,7 @@ export default function Home() {
                     cards in under two minutes. No login.
                   </p>
                   <Link
-                    href="/print"
+                    href="/receipt-printer"
                     className="mt-5 inline-flex w-fit items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
                   >
                     Try it free

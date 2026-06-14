@@ -335,7 +335,7 @@ export default function ReceiptPrinter() {
           email,
           cardType: card,
           format,
-          sourcePath: "/print",
+          sourcePath: "/receipt-printer",
           utmSource: params.get("utm_source"),
           utmMedium: params.get("utm_medium"),
           utmCampaign: params.get("utm_campaign"),

@@ -2,10 +2,13 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
-  // The Receipt Request landing moved off the scarcity-framed /first-100 URL.
+  // Free-tool URLs made parallel: /receipt-request and /receipt-printer.
+  // Old URLs 301 to the new ones. (/print is exact-match, so the internal
+  // /print/render screenshot route and /api/print/* are unaffected.)
   async redirects() {
     return [
       { source: "/first-100", destination: "/receipt-request", permanent: true },
+      { source: "/print", destination: "/receipt-printer", permanent: true },
     ];
   },
   // Receipt Printer PNG export — keep the headless-Chromium binary and
