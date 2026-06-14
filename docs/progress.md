@@ -14,6 +14,21 @@ Format:
 
 ---
 
+## 2026-06-14
+
+### Free-tools UX streamlined into one lead-gen funnel
+
+- Reframed the two free tools (The Receipt Printer + The Receipt Request) as a single, consistent lead-gen funnel. The tools are lead gen: every coach who touches either one becomes a surveyed, magic-link-verified lead. The full-platform pitch is banked for later. Shipped as six small PRs (#23-#27).
+- **Phase 1 (#23):** Preserved the current platform-pitch home page at an unlinked `/platform` route (free-tools section + orphaned CTA stripped), banked for when the full platform ships.
+- **Phase 2 (#24):** New lead-gen home at `/` — compressed proof narrative (83%/29% hook, why proof matters, the typical-testimonial trio) pivoting into the two tools as the hub, a "one win, a week of content" section, and the survey as the universal entry.
+- **Phase 3 (#25):** Unified the Printer gate behind the same four-question survey + email as the Receipt Request. At download, a modal collects the survey, then the card downloads immediately (magic link still validates the email in the background); logged-in/unlocked sessions skip it. Retired `/api/print/lead` (the `free_card_leads` path); the survey path is the single lead store. `First100ApplicationForm` gained optional `onSuccess` + `submitLabel` props.
+- **Phase 4 (#25):** Consistent nav on every public surface — added the shared nav to the blog (catalog + articles) and `/pn-coaches`, ending the blog's navigational island; logo now links home; renamed "Must Reads" -> "The Playbook" everywhere user-facing; restyled the text nav links to read as navigation. Client interview / render / mockups / outreach intentionally excluded.
+- **Phase 5 (#26):** Tidied the coach dashboard — the two actions lead, the "more coming" strip shrank to a one-liner, the requests table kept as-is.
+- **Phase 6 (#27):** Consolidated CTA verbs — the Printer entry CTA is "Make a free card" everywhere; the logged-out Receipt Request CTA is "Get free access". Kept the in-app "Request a story", the "Download PNG" function button, and the "Get free access to both tools" survey label.
+- **Printer lead enrichment (#27):** Printer-download leads carry the card type + format through `source_path` (e.g. `/receipt-printer?card=transformation&format=square`) — no schema change — and printer signups now get a labeled founder-notification subject ("Receipt Printer access started").
+- **Decisions made:** home tone = compressed narrative (story-driven, not bare tool-first); the new home *is* the free-tools hub; Printer gate fires at download (option B), not before the tool; "The Playbook" chosen as the blog name; lead store unified (no separate `free_card_leads`).
+- **Deferred on purpose:** session-on-submit (a coach still clicks the magic link to get a session — keeps the email-validation guarantee); entitlement/paid-tier gating (no paid tier yet); explicit `card_type`/`format` columns on `first100_applications` (source_path carries it instead).
+
 ## 2026-06-12
 
 ### Receipt Printer shipped end to end — 16:01 PDT
