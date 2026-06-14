@@ -19,6 +19,7 @@ import {
 } from "@/lib/receipt-printer/schema";
 import ScaledCardPreview from "./scaled-card-preview";
 import { downscalePhoto } from "./downscale";
+import { useCoachSession } from "@/lib/use-coach-session";
 
 /* ============================================
    THE RECEIPT PRINTER
@@ -216,6 +217,13 @@ export default function ReceiptPrinter({
   useEffect(() => {
     setUnlocked(localStorage.getItem(UNLOCK_KEY) === "1");
   }, []);
+
+  // A coach who already has an account (verified email on file) skips the
+  // download email gate — we already have their email.
+  const loggedIn = useCoachSession();
+  useEffect(() => {
+    if (loggedIn) setUnlocked(true);
+  }, [loggedIn]);
 
   // Any edit dismisses a stale download error (e.g. "add before and after
   // photos") so it can't linger after the coach has fixed the gap.

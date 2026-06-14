@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { X } from "lucide-react";
 import First100ApplicationForm from "@/components/first-100/first-100-application-form";
+import { useCoachSession } from "@/lib/use-coach-session";
 
 /* ============================================
    FREE ACCESS MODAL
@@ -30,6 +32,7 @@ export default function FreeAccessModal({
   triggerClassName: string;
 }) {
   const [open, setOpen] = useState(false);
+  const loggedIn = useCoachSession();
 
   useEffect(() => {
     if (!open) return;
@@ -44,6 +47,16 @@ export default function FreeAccessModal({
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
+
+  // An accepted coach already has access — send them to the dashboard
+  // instead of re-asking the survey.
+  if (loggedIn) {
+    return (
+      <Link href="/coach" className={triggerClassName}>
+        Go to your dashboard
+      </Link>
+    );
+  }
 
   return (
     <>

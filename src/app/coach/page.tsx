@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Plus } from "lucide-react";
+import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
 import ArchiveRequestButton from "@/components/sweatreceipts-ask/archive-request-button";
 import CopyClientLinkButton from "@/components/sweatreceipts-ask/copy-client-link-button";
 import { createClient } from "@/lib/supabase/server";
@@ -74,24 +74,52 @@ export default async function CoachPage() {
   return (
     <main className="mesh-blue min-h-screen bg-bg px-6 py-10">
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-5 rounded-[8px] border border-border bg-bg p-6 md:flex-row md:items-end md:justify-between md:p-8">
-          <div>
-            <p className="font-hand text-3xl font-bold leading-none text-primary">
-              SweatReceipts
-            </p>
-            <h1 className="mt-3 font-display text-4xl font-bold text-text">
-              Your Dashboard
-            </h1>
-            <p className="mt-2 text-text-muted">
-              Signed in as {coach.email}
-            </p>
-          </div>
+        <div className="rounded-[8px] border border-border bg-bg p-6 md:p-8">
+          <p className="font-hand text-3xl font-bold leading-none text-primary">
+            SweatReceipts
+          </p>
+          <h1 className="mt-3 font-display text-4xl font-bold text-text">
+            Your Dashboard
+          </h1>
+          <p className="mt-2 text-text-muted">Signed in as {coach.email}</p>
+        </div>
+
+        {/* Both free tools, one tap away */}
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <Link
             href="/coach/requests/new?fresh=1"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-white transition-colors hover:bg-primary-hover"
+            className="group flex items-center gap-4 rounded-[8px] border border-border bg-bg p-5 transition-all hover:border-primary/40 hover:shadow-[0_14px_34px_rgba(32,24,23,0.08)]"
           >
-            <Plus className="h-4 w-4" />
-            New Receipt Request
+            <span className="flex h-12 w-12 flex-none items-center justify-center rounded-[10px] bg-sage-light text-sage">
+              <MessageCircle className="h-6 w-6" />
+            </span>
+            <div className="min-w-0">
+              <p className="font-display text-xl font-bold text-text">
+                Request a story
+              </p>
+              <p className="mt-1 text-sm leading-6 text-text-muted">
+                Send a client one link and get usable proof back.
+              </p>
+            </div>
+            <ArrowRight className="ml-auto h-5 w-5 flex-none text-text-muted transition-colors group-hover:text-primary" />
+          </Link>
+
+          <Link
+            href="/receipt-printer"
+            className="group flex items-center gap-4 rounded-[8px] border border-border bg-bg p-5 transition-all hover:border-primary/40 hover:shadow-[0_14px_34px_rgba(32,24,23,0.08)]"
+          >
+            <span className="flex h-12 w-12 flex-none items-center justify-center rounded-[10px] bg-gold-callout/70 text-primary">
+              <Sparkles className="h-6 w-6" />
+            </span>
+            <div className="min-w-0">
+              <p className="font-display text-xl font-bold text-text">
+                Make a card
+              </p>
+              <p className="mt-1 text-sm leading-6 text-text-muted">
+                Turn a win into a share-ready card with The Receipt Printer.
+              </p>
+            </div>
+            <ArrowRight className="ml-auto h-5 w-5 flex-none text-text-muted transition-colors group-hover:text-primary" />
           </Link>
         </div>
 
@@ -165,6 +193,17 @@ export default async function CoachPage() {
               </p>
             </div>
           )}
+        </section>
+
+        <section className="mt-6 rounded-[8px] border border-gold-callout-border/50 bg-gold-callout/40 p-5 md:p-6">
+          <p className="font-display text-lg font-bold text-text">
+            More is coming to SweatReceipts
+          </p>
+          <p className="mt-2 max-w-2xl text-sm leading-7 text-text-muted">
+            The full platform turns each client win into a whole library:
+            hosted case study pages, a wall of love, and watermark-free cards
+            in your own branding. We&apos;ll let you know as it rolls out.
+          </p>
         </section>
       </div>
     </main>
