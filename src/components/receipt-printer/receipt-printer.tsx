@@ -362,19 +362,7 @@ export default function ReceiptPrinter() {
 
   return (
     <div>
-      {/* Hero */}
-      <div className="max-w-2xl">
-        <h1 className="font-display text-4xl font-extrabold text-text sm:text-5xl">
-          The Receipt Printer
-        </h1>
-        <p className="mt-4 text-lg leading-relaxed text-text-muted">
-          Turn any client win into share-ready proof. Add the details, pick a
-          look, and download polished transformation and quote cards for social
-          platforms. Free, no login.
-        </p>
-      </div>
-
-      <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:items-start">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:items-start">
         {/* ---------------- Form ---------------- */}
         <form
           className="space-y-5"
