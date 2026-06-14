@@ -716,7 +716,7 @@ export default function Home() {
               <div className="relative mx-auto mt-8 flex max-w-lg justify-center">
                 <div className="flex min-w-0 flex-col items-center gap-5">
                   <Link
-                    href="/first-100"
+                    href="/receipt-request"
                     className="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3 text-base font-semibold text-white transition-all hover:bg-primary-hover active:scale-[0.98]"
                   >
                     Get free access to a better way to ask

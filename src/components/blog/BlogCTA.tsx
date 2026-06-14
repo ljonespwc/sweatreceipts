@@ -43,7 +43,7 @@ export default function BlogCTA({
             for stronger testimonials.
           </p>
           <Link
-            href="/first-100"
+            href="/receipt-request"
             className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
           >
             Join the first 100

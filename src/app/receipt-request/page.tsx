@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowRight,
   CheckCircle2,
   ClipboardList,
   FileText,
@@ -10,16 +11,21 @@ import {
   Sparkles,
 } from "lucide-react";
 import First100ApplicationForm from "@/components/first-100/first-100-application-form";
+import { createClient } from "@/lib/supabase/server";
+import {
+  getAcceptedCoachForUser,
+  getAuthenticatedUser,
+} from "@/lib/sweatreceipts-ask/coach-access";
 
 export const metadata: Metadata = {
-  title: "Join the First 100 Coaches | SweatReceipts",
+  title: "The Receipt Request | SweatReceipts",
   description:
-    "Join the first 100 coaches getting free access to The Receipt Request inside SweatReceipts.",
+    "Get free access to The Receipt Request inside SweatReceipts — turn one real client win into testimonial proof prospects can believe.",
   openGraph: {
-    title: "Join the First 100 Coaches",
+    title: "The Receipt Request",
     description:
-      "Get free access to the first SweatReceipts workflow and turn one real client win into testimonial proof prospects can believe.",
-    url: "/first-100",
+      "Turn the testimonial ask into a guided client conversation. Get free access to The Receipt Request inside SweatReceipts.",
+    url: "/receipt-request",
     siteName: "SweatReceipts",
   },
 };
@@ -259,7 +265,20 @@ function ClientRequestPreview() {
   );
 }
 
-export default function First100Page() {
+export default async function ReceiptRequestPage() {
+  // Session-aware: a coach who already has access skips the signup and is
+  // pointed straight to their dashboard. If auth is unavailable for any
+  // reason, fall back to the signed-out signup view rather than erroring.
+  let coach: Awaited<ReturnType<typeof getAcceptedCoachForUser>> | null = null;
+  try {
+    const supabase = await createClient();
+    const user = await getAuthenticatedUser(supabase);
+    coach = user ? await getAcceptedCoachForUser(supabase, user) : null;
+  } catch {
+    coach = null;
+  }
+  const firstName = coach?.name?.trim().split(/\s+/)[0] ?? null;
+
   return (
     <main className="min-h-screen overflow-x-hidden bg-bg text-text">
       <section className="relative overflow-hidden bg-bg mesh-blue px-6 pb-16 pt-8 lg:pb-20">
@@ -275,7 +294,7 @@ export default function First100Page() {
           <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_520px] lg:items-center">
             <div>
               <p className="font-hand text-3xl font-bold text-primary sm:text-4xl">
-                Free access for the first 100 coaches
+                Free access to The Receipt Request
               </p>
               <h1 className="mt-4 max-w-4xl break-words font-display text-[clamp(2.35rem,7vw,5.9rem)] font-black leading-[0.95] text-text">
                 Your client got the win. Now comes the hard part.
@@ -286,12 +305,22 @@ export default function First100Page() {
                 putting your client on the spot.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a
-                  href="#first-100-application"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover"
-                >
-                  Get free access
-                </a>
+                {coach ? (
+                  <Link
+                    href="/coach"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover"
+                  >
+                    Go to your dashboard
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                ) : (
+                  <a
+                    href="#get-access"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover"
+                  >
+                    Get free access
+                  </a>
+                )}
                 <p className="text-sm font-semibold text-text-muted">
                   No credit card. No obligation. Bring your client wins.
                 </p>
@@ -469,17 +498,40 @@ export default function First100Page() {
               </p>
               <div className="mt-6 rounded-[8px] border border-gold-callout-border/35 bg-gold-callout/75 p-5">
                 <p className="font-display text-xl font-bold text-text">
-                  Free access starts right away.
+                  {coach ? "You already have access." : "Free access starts right away."}
                 </p>
                 <p className="mt-2 leading-7 text-text-muted">
-                  Answer four quick questions and we&apos;ll email your secure
-                  sign-in link so you can open your new testimonials dashboard.
+                  {coach
+                    ? "Head to your dashboard to create a Receipt Request and turn a client win into usable proof."
+                    : "Answer four quick questions and we'll email your secure sign-in link so you can open your new testimonials dashboard."}
                 </p>
               </div>
             </div>
 
-            <div id="first-100-application">
-              <First100ApplicationForm />
+            <div id="get-access">
+              {coach ? (
+                <div className="rounded-[8px] border border-border bg-bg p-6 shadow-sm md:p-8">
+                  <p className="font-hand text-2xl font-bold text-primary">
+                    {firstName ? `Welcome back, ${firstName}.` : "Welcome back."}
+                  </p>
+                  <p className="mt-3 font-display text-2xl font-bold leading-tight text-text">
+                    You&apos;re already in.
+                  </p>
+                  <p className="mt-3 leading-7 text-text-muted">
+                    Your testimonials dashboard is ready. Create a Receipt
+                    Request and turn a client win into usable proof.
+                  </p>
+                  <Link
+                    href="/coach"
+                    className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover"
+                  >
+                    Go to your dashboard
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              ) : (
+                <First100ApplicationForm />
+              )}
             </div>
           </div>
         </div>

@@ -73,7 +73,8 @@ function isEmailRateLimitError(error: { code?: string; status?: number }) {
 
 function accessStartedSubject(sourcePath: string | null, email: string) {
   if (sourcePath === "/pn-coaches") return `PN coach access started: ${email}`;
-  if (sourcePath === "/first-100") return `First 100 access started: ${email}`;
+  if (sourcePath === "/receipt-request")
+    return `Receipt Request access started: ${email}`;
 
   return `SweatReceipts access started: ${email}`;
 }
@@ -106,7 +107,7 @@ export async function POST(request: Request) {
       askPromptSignals.some((value) => !ASK_PROMPT_OPTIONS.has(value))
     ) {
       return NextResponse.json(
-        { error: "Please answer each first-100 question." },
+        { error: "Please answer each question." },
         { status: 400 }
       );
     }
