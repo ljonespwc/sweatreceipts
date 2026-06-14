@@ -32,7 +32,7 @@ export default function ArticleCard({ article }: { article: ArticleWithLikes }) 
       ) : (
         <div className="mesh-green flex aspect-[1200/630] items-center justify-center px-6">
           <span className="font-hand text-3xl font-bold text-primary">
-            Must Read
+            The Playbook
           </span>
         </div>
       )}

@@ -32,7 +32,7 @@ export default async function AdminLoginPage() {
           Article admin
         </h1>
         <p className="mt-2 text-text-muted">
-          Sign in to create and edit SweatReceipts Must Reads.
+          Sign in to create and edit The SweatReceipts Playbook.
         </p>
         <div className="mt-7">
           <AdminLoginForm />
