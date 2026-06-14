@@ -83,6 +83,49 @@ export default async function CoachPage() {
           <p className="text-sm text-text-muted">Signed in as {coach.email}</p>
         </div>
 
+        {/* First-run orientation — only while the coach has no testimonials yet.
+            Explains the two tools before dropping them into the actions. */}
+        {requests.length === 0 ? (
+          <section className="mt-6 rounded-[8px] border border-gold-callout-border/50 bg-gold-callout/40 p-5 md:p-6">
+            <p className="font-hand text-2xl font-bold text-primary">
+              Welcome to SweatReceipts
+            </p>
+            <p className="mt-1 font-display text-xl font-bold text-text">
+              Two free tools, one job: turn client wins into proof.
+            </p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <div className="flex items-start gap-3">
+                <span className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-sage-light text-sage">
+                  <MessageCircle className="h-5 w-5" />
+                </span>
+                <p className="text-sm leading-6 text-text-muted">
+                  <span className="font-semibold text-text">
+                    Request a testimonial
+                  </span>{" "}
+                  — send a client one link. An AI assistant interviews them in a
+                  low-pressure chat, and you get usable proof back: the summary,
+                  the best lines, and ready-to-use copy.
+                </p>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-gold-callout/70 text-primary">
+                  <Sparkles className="h-5 w-5" />
+                </span>
+                <p className="text-sm leading-6 text-text-muted">
+                  <span className="font-semibold text-text">
+                    Make a free card
+                  </span>{" "}
+                  — drop in a win and download a polished, share-ready card for
+                  social platforms. No design work, no Canva.
+                </p>
+              </div>
+            </div>
+            <p className="mt-4 text-sm font-semibold text-text">
+              Start with either one below.
+            </p>
+          </section>
+        ) : null}
+
         {/* Both free tools, one tap away — the dashboard leads with the two actions */}
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <Link
@@ -94,7 +137,7 @@ export default async function CoachPage() {
             </span>
             <div className="min-w-0">
               <p className="font-display text-xl font-bold text-text">
-                Request a story
+                Request a testimonial
               </p>
               <p className="mt-1 text-sm leading-6 text-text-muted">
                 Send a client one link and get usable proof back.
@@ -132,7 +175,7 @@ export default async function CoachPage() {
                 <thead className="bg-surface text-text-muted">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Client</th>
-                    <th className="px-4 py-3 font-semibold">Story angle</th>
+                    <th className="px-4 py-3 font-semibold">Testimonial angle</th>
                     <th className="px-4 py-3 font-semibold">Link created</th>
                     <th className="px-4 py-3 font-semibold">Completed</th>
                     <th className="px-4 py-3 font-semibold">Client link</th>

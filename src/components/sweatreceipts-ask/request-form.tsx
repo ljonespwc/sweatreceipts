@@ -398,7 +398,7 @@ export default function RequestForm({
             2
           </p>
           <h2 className="font-display text-2xl font-bold leading-tight text-text">
-            Choose the story angle
+            Choose the testimonial angle
           </h2>
           <p className="mt-2 text-sm leading-6 text-text-muted">
             Choose the angle that best matches this client&apos;s story.
@@ -407,7 +407,7 @@ export default function RequestForm({
 
         <fieldset>
           <legend className="text-sm font-semibold text-text">
-            What kind of client story are you trying to capture?
+            What kind of testimonial are you trying to capture?
           </legend>
           <p className="mt-1 text-sm leading-6 text-text-muted">
             The questions will adapt from there.

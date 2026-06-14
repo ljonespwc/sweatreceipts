@@ -22,6 +22,7 @@ import {
 import ScaledCardPreview from "./scaled-card-preview";
 import { downscalePhoto } from "./downscale";
 import { useCoachSession } from "@/lib/use-coach-session";
+import { useSignedUpThisDevice } from "@/lib/use-signed-up";
 
 /* ============================================
    THE RECEIPT PRINTER
@@ -217,16 +218,15 @@ export default function ReceiptPrinter({
     setLogoError(null);
   }
 
-  useEffect(() => {
-    setUnlocked(localStorage.getItem(UNLOCK_KEY) === "1");
-  }, []);
-
-  // A coach who already has an account (verified email on file) skips the
-  // download email gate — we already have their email.
+  // Anyone who already signed up on this device (the survey, on any surface)
+  // or who is logged in skips the download survey gate — we already have their
+  // email. useSignedUpThisDevice covers both the shared signup flag and the
+  // Printer's own legacy unlock flag.
+  const signedUp = useSignedUpThisDevice();
   const loggedIn = useCoachSession();
   useEffect(() => {
-    if (loggedIn) setUnlocked(true);
-  }, [loggedIn]);
+    if (signedUp || loggedIn) setUnlocked(true);
+  }, [signedUp, loggedIn]);
 
   // Lock body scroll + close on Escape while the survey modal is open.
   useEffect(() => {

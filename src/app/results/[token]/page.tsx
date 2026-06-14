@@ -156,7 +156,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
             SweatReceipts
           </p>
           <h1 className="mt-3 font-display text-4xl font-bold leading-tight md:text-5xl">
-            {requestRow.client_first_name}&apos;s client story
+            {requestRow.client_first_name}&apos;s testimonial
           </h1>
           <p className="mt-4 max-w-3xl text-lg leading-8 text-text-muted">
             Turn one client conversation into clearer proof, stronger copy, and
