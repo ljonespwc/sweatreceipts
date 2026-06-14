@@ -6,11 +6,11 @@ import type { ArticleWithLikes } from "@/types/blog";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sweatreceipts.com";
 
 export const metadata: Metadata = {
-  title: "Must Reads | SweatReceipts",
+  title: "The Playbook | SweatReceipts",
   description:
     "Practical guides on testimonials, transformation stories, social proof, and turning client wins into marketing assets.",
   openGraph: {
-    title: "Must Reads | SweatReceipts",
+    title: "The Playbook | SweatReceipts",
     description:
       "Practical guides for fitness coaches turning client wins into marketing proof.",
     url: `${siteUrl}/articles`,
@@ -21,13 +21,13 @@ export const metadata: Metadata = {
         url: `${siteUrl}/images/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "SweatReceipts Must Reads",
+        alt: "The SweatReceipts Playbook",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Must Reads | SweatReceipts",
+    title: "The Playbook | SweatReceipts",
     description:
       "Practical guides for fitness coaches turning client wins into marketing proof.",
     images: [`${siteUrl}/images/og-image.png`],
@@ -69,7 +69,7 @@ export default async function ArticlesPage() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "SweatReceipts Must Reads",
+    name: "The SweatReceipts Playbook",
     description:
       "Practical guides on testimonials, transformation stories, social proof, and marketing assets for fitness coaches.",
     url: `${siteUrl}/articles`,

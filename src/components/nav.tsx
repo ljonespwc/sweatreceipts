@@ -177,23 +177,25 @@ export default function Nav({ showFox = false }: { showFox?: boolean }) {
       {/* Nav content row */}
       <nav className="relative">
         <div className="mx-auto flex h-[64px] max-w-6xl items-center gap-1.5 px-3 sm:gap-2 sm:px-6 lg:pr-24">
-          <Image
-            src="/images/logo.png"
-            alt="SweatReceipts"
-            width={2091}
-            height={495}
-            priority
-            loading="eager"
-            className="h-auto w-[160px] shrink-0 select-none"
-          />
+          <Link href="/" aria-label="SweatReceipts home" className="shrink-0">
+            <Image
+              src="/images/logo.png"
+              alt="SweatReceipts"
+              width={2091}
+              height={495}
+              priority
+              loading="eager"
+              className="h-auto w-[160px] select-none"
+            />
+          </Link>
 
           {/* Tablet / desktop inline nav */}
           <div className="ml-auto hidden items-center gap-1.5 sm:flex sm:gap-2">
             <Link
               href="/articles"
-              className="inline-flex shrink-0 rounded-full px-1.5 py-2 font-hand text-xl font-bold leading-none text-primary transition-colors hover:bg-primary-light sm:px-3 sm:text-2xl"
+              className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-text transition-colors hover:bg-primary-light hover:text-primary"
             >
-              Must Reads
+              The Playbook
             </Link>
 
             {hasCoachSession ? (
@@ -209,7 +211,7 @@ export default function Nav({ showFox = false }: { showFox?: boolean }) {
               <>
                 <Link
                   href="/coach/login"
-                  className="inline-flex shrink-0 whitespace-nowrap rounded-full px-1.5 py-2 font-hand text-xl font-bold leading-none text-primary transition-colors hover:bg-primary-light sm:px-3 sm:text-2xl"
+                  className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-text transition-colors hover:bg-primary-light hover:text-primary"
                 >
                   Sign In
                 </Link>
@@ -349,7 +351,7 @@ export default function Nav({ showFox = false }: { showFox?: boolean }) {
                   onClick={() => setMenuOpen(false)}
                   className="block px-4 py-2.5 text-sm font-semibold text-text transition-colors hover:bg-primary-light"
                 >
-                  Must Reads
+                  The Playbook
                 </Link>
                 <Link
                   href={hasCoachSession ? "/coach" : "/coach/login"}

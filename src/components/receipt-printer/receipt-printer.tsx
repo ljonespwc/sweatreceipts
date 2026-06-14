@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { X } from "lucide-react";
+import First100ApplicationForm from "@/components/first-100/first-100-application-form";
 import TransformationCard, {
   cardThemes,
 } from "@/components/mockups/transformation-card";
@@ -27,8 +29,10 @@ import { useCoachSession } from "@/lib/use-coach-session";
    Free public card maker: one form drives a live
    (deliberately down-scaled) preview of both
    portable cards; downloads are watermarked,
-   server-rendered PNGs behind an email gate.
-   Nothing the coach types is stored.
+   server-rendered PNGs behind the four-question
+   survey gate (email + signup, shared with The
+   Receipt Request). Nothing the coach types is
+   stored.
    ============================================ */
 
 const UNLOCK_KEY = "sr-receipt-printer-unlocked";
@@ -185,8 +189,7 @@ export default function ReceiptPrinter({
   const [themeSlug, setThemeSlug] = useState(cardThemes[0].slug);
 
   const [unlocked, setUnlocked] = useState(false);
-  const [gateOpen, setGateOpen] = useState(false);
-  const [email, setEmail] = useState("");
+  const [surveyOpen, setSurveyOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [photoError, setPhotoError] = useState<string | null>(null);
@@ -224,6 +227,21 @@ export default function ReceiptPrinter({
   useEffect(() => {
     if (loggedIn) setUnlocked(true);
   }, [loggedIn]);
+
+  // Lock body scroll + close on Escape while the survey modal is open.
+  useEffect(() => {
+    if (!surveyOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setSurveyOpen(false);
+    }
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [surveyOpen]);
 
   // Any edit dismisses a stale download error (e.g. "add before and after
   // photos") so it can't linger after the coach has fixed the gap.
@@ -332,48 +350,20 @@ export default function ReceiptPrinter({
       return;
     }
     if (!unlocked) {
-      setGateOpen(true);
+      setSurveyOpen(true);
       return;
     }
     void runExport();
   }
 
-  async function submitEmail(event: React.FormEvent) {
-    event.preventDefault();
-    setBusy(true);
-    setError(null);
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const response = await fetch("/api/print/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email,
-          cardType: card,
-          format,
-          sourcePath: "/receipt-printer",
-          utmSource: params.get("utm_source"),
-          utmMedium: params.get("utm_medium"),
-          utmCampaign: params.get("utm_campaign"),
-          utmContent: params.get("utm_content"),
-        }),
-      });
-      if (!response.ok) {
-        const data = (await response.json().catch(() => null)) as
-          | { error?: string }
-          | null;
-        setError(data?.error ?? "Something went wrong. Please try again.");
-        setBusy(false);
-        return;
-      }
-      localStorage.setItem(UNLOCK_KEY, "1");
-      setUnlocked(true);
-      setGateOpen(false);
-      await runExport();
-    } catch {
-      setError("Something went wrong. Please try again.");
-      setBusy(false);
-    }
+  // The survey (email + four questions) cleared: the coach now has free
+  // access to both tools and a magic link is on its way. Remember this device,
+  // close the modal, and print the card right away — no waiting on the email.
+  function handleSurveySuccess() {
+    localStorage.setItem(UNLOCK_KEY, "1");
+    setUnlocked(true);
+    setSurveyOpen(false);
+    void runExport();
   }
 
   return (
@@ -711,35 +701,6 @@ export default function ReceiptPrinter({
             </p>
           ) : null}
 
-          {gateOpen && !unlocked ? (
-            <form
-              onSubmit={submitEmail}
-              className="w-full max-w-sm rounded-[8px] border border-gold-callout-border bg-gold-callout p-5"
-            >
-              <p className="font-display text-lg font-bold text-text">
-                Where should we send your receipts?
-              </p>
-              <p className="mt-1 text-sm text-text-muted">
-                Drop your email once and download as many cards as you like.
-              </p>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@yourcoachingbiz.com"
-                className={`${inputClass} mt-3`}
-              />
-              <button
-                type="submit"
-                disabled={busy}
-                className="mt-3 inline-flex w-full items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-primary-hover disabled:opacity-70"
-              >
-                {busy ? "Printing…" : "Unlock downloads"}
-              </button>
-            </form>
-          ) : null}
-
           {downloaded ? (
             <div className="w-full max-w-sm rounded-[8px] border border-gold-callout-border bg-gold-callout p-5">
               <p className="font-display text-lg font-bold text-text">
@@ -759,6 +720,46 @@ export default function ReceiptPrinter({
           ) : null}
         </div>
       </div>
+
+      {surveyOpen ? (
+        <div
+          className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-[oklch(20%_0.02_30/0.55)] p-4 backdrop-blur-sm"
+          onClick={() => setSurveyOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Get free access and download your card"
+            onClick={(event) => event.stopPropagation()}
+            className="relative my-4 w-full max-w-lg rounded-[12px] border border-border bg-bg p-6 shadow-[0_30px_80px_oklch(20%_0.02_30/0.35)] sm:p-8"
+          >
+            <button
+              type="button"
+              onClick={() => setSurveyOpen(false)}
+              aria-label="Close"
+              className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-primary-light hover:text-primary"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            <p className="font-hand text-2xl font-bold text-primary">
+              One last step, then it&apos;s yours
+            </p>
+            <p className="mt-2 text-sm leading-6 text-text-muted">
+              Answer four quick questions and your card downloads right away.
+              We&apos;ll email your secure sign-in link too, so The Receipt
+              Printer and The Receipt Request are both yours.
+            </p>
+
+            <div className="mt-5">
+              <First100ApplicationForm
+                onSuccess={handleSurveySuccess}
+                submitLabel="Get my card"
+              />
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

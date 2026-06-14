@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import Nav from "@/components/nav";
 import type { ArticleWithLikes } from "@/types/blog";
 import { formatReadingTime } from "@/lib/blog/reading-time";
 import LikeButton from "@/components/blog/LikeButton";
@@ -29,21 +30,22 @@ export default function ArticlePageContent({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
+      <Nav />
       <main className="min-h-screen bg-bg">
         <article>
           <section className="mesh-green relative overflow-hidden">
-            <div className="mx-auto max-w-4xl px-6 pb-8 pt-20 sm:pb-10 sm:pt-24">
+            <div className="mx-auto max-w-4xl px-6 pb-8 pt-28 sm:pb-10 sm:pt-32">
               <Link
                 href="/articles"
                 className="mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-bg/90 px-4 py-2 text-sm font-semibold text-text shadow-sm transition-colors hover:border-primary/35 hover:bg-white"
               >
                 <ArrowLeft className="h-4 w-4" />
-                Back to all Must Reads
+                Back to The Playbook
               </Link>
 
               <header>
                 <p className="font-hand text-2xl font-bold text-primary sm:text-3xl">
-                  Must Read for Coaches
+                  The Playbook
                 </p>
                 <h1 className="mt-3 break-words font-display text-[clamp(2.15rem,6vw,4.75rem)] font-extrabold leading-[1.06] text-text">
                   {article.title}

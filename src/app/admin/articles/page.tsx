@@ -50,7 +50,7 @@ export default async function AdminArticlesPage() {
         <header className="flex flex-col gap-5 border-b border-border pb-6 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="font-hand text-3xl font-bold text-primary">
-              Must Reads
+              The Playbook
             </p>
             <h1 className="font-display text-4xl font-bold text-text">
               Manage articles

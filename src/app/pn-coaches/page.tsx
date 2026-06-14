@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
-  ArrowLeft,
   CheckCircle2,
   ClipboardList,
   FileText,
@@ -9,6 +7,7 @@ import {
   MessageCircle,
   Sparkles,
 } from "lucide-react";
+import Nav from "@/components/nav";
 import First100ApplicationForm from "@/components/first-100/first-100-application-form";
 
 export const metadata: Metadata = {
@@ -268,17 +267,10 @@ function ClientRequestPreview() {
 export default function PNCoachesPage() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-bg text-text">
-      <section className="relative overflow-hidden bg-bg mesh-blue px-6 pb-16 pt-8 lg:pb-20">
+      <Nav />
+      <section className="relative overflow-hidden bg-bg mesh-blue px-6 pb-16 pt-28 lg:pb-20 lg:pt-32">
         <div className="relative z-10 mx-auto max-w-6xl">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-full bg-bg/80 px-4 py-2 text-sm font-semibold text-text transition-colors hover:bg-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to SweatReceipts home
-          </Link>
-
-          <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_520px] lg:items-center">
+          <div className="grid gap-12 lg:grid-cols-[1fr_520px] lg:items-center">
             <div>
               <p className="font-hand text-3xl font-bold text-primary sm:text-4xl">
                 Free access for PN coaches

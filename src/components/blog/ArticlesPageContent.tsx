@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import Nav from "@/components/nav";
 import ArticleCard from "@/components/blog/ArticleCard";
 import BlogCTA from "@/components/blog/BlogCTA";
 import type { ArticleWithLikes } from "@/types/blog";
@@ -17,20 +16,13 @@ export default function ArticlesPageContent({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
+      <Nav />
       <main className="min-h-screen bg-bg">
-        <section className="mesh-warm relative overflow-hidden px-6 pb-6 pt-8 sm:pb-8">
+        <section className="mesh-warm relative overflow-hidden px-6 pb-6 pt-28 sm:pb-8">
           <div className="relative mx-auto max-w-5xl">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-bg/90 px-4 py-2 text-sm font-semibold text-text shadow-sm transition-colors hover:border-primary/35 hover:bg-white"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back to SweatReceipts home
-            </Link>
-
-            <div className="mx-auto mt-12 max-w-4xl text-center sm:mt-14">
+            <div className="mx-auto max-w-4xl text-center">
               <p className="font-hand text-2xl font-bold text-primary sm:text-3xl">
-                Must Reads for Coaches
+                The Playbook
               </p>
               <h1 className="mx-auto mt-3 max-w-4xl break-words font-display text-[clamp(2.15rem,6vw,4.75rem)] font-extrabold leading-[1.06] text-text">
                 Practical proof-building for fitness coaches.
@@ -49,7 +41,7 @@ export default function ArticlesPageContent({
             {articles.length === 0 ? (
               <div className="rounded-[8px] border border-border bg-surface px-6 py-16 text-center">
                 <h2 className="font-display text-2xl font-bold text-text">
-                  No must reads published yet.
+                  Nothing in The Playbook yet.
                 </h2>
                 <p className="mx-auto mt-3 max-w-xl text-text-muted">
                   The article catalog is ready. Published posts will appear

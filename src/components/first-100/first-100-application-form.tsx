@@ -47,6 +47,11 @@ type ApplicationFormVariant = "first100" | "pn";
 
 type First100ApplicationFormProps = {
   variant?: ApplicationFormVariant;
+  /** Called after a successful submit. The Receipt Printer uses this to fire
+      the card download the moment the survey clears. */
+  onSuccess?: () => void;
+  /** Override the submit button label (e.g. "Get my card" in the Printer). */
+  submitLabel?: string;
 };
 
 const formCopyByVariant: Record<
@@ -76,6 +81,8 @@ const formCopyByVariant: Record<
 
 export default function First100ApplicationForm({
   variant = "first100",
+  onSuccess,
+  submitLabel,
 }: First100ApplicationFormProps) {
   const formCopy = formCopyByVariant[variant];
   const [email, setEmail] = useState("");
@@ -162,6 +169,7 @@ export default function First100ApplicationForm({
       }
 
       setStatus("success");
+      onSuccess?.();
     } catch (error) {
       setStatus("error");
       setErrorMsg(
@@ -310,7 +318,7 @@ export default function First100ApplicationForm({
             Sending
           </>
         ) : (
-          "Get free access"
+          submitLabel ?? "Get free access"
         )}
       </button>
       <p className="mt-3 text-center text-sm font-medium text-text-muted">
