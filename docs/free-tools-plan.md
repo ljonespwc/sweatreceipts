@@ -1,6 +1,6 @@
 # Free Tools Plan — The Receipt Printer + The Receipt Request
 
-**Status:** Strategy locked, not yet built. Created 2026-06-13.
+**Status:** Phases 1–8 shipped (2026-06-13/14, PRs #15–#21). Two deliberate deferrals: **session-on-submit** was *not* done — Lance chose the "middle option" (keep the magic link so email ownership stays verified, which matters for marketing, and just suppress the survey for already-logged-in coaches); **entitlement-based feature gating** was deferred until a paid tier actually exists (no speculative infra, per `mindset.md`). Created 2026-06-13.
 **Purpose:** Integrate the two free tools into one coherent funnel — shared signup, parallel landings, cross-promotion, and a dashboard that serves free and (eventually) paid users. This doc is the durable reference; build in the phases at the bottom.
 
 ---
