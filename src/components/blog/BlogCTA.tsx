@@ -37,16 +37,22 @@ export default function BlogCTA({
             {ctaText || DEFAULT_HEADING}
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-text-muted">
-            Be amongst the first 100 coaches to get free access to{" "}
-            <strong className="font-bold text-text">The Receipt Request</strong>{" "}
-            inside SweatReceipts, a new and effective way to ask your clients
-            for stronger testimonials.
+            Make a share-ready card from a client win in under two minutes with{" "}
+            <strong className="font-bold text-text">The Receipt Printer</strong>.
+            Free, no login. Or let your client tell the story with{" "}
+            <Link
+              href="/receipt-request"
+              className="font-semibold text-primary underline-offset-2 hover:underline"
+            >
+              The Receipt Request
+            </Link>
+            .
           </p>
           <Link
-            href="/receipt-request"
+            href="/receipt-printer"
             className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
           >
-            Join the first 100
+            Make a free card
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

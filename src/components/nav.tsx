@@ -196,72 +196,85 @@ export default function Nav({ showFox = false }: { showFox?: boolean }) {
               Must Reads
             </Link>
 
-            <Link
-              href={hasCoachSession ? "/coach" : "/coach/login"}
-              className="inline-flex shrink-0 whitespace-nowrap rounded-full px-1.5 py-2 font-hand text-xl font-bold leading-none text-primary transition-colors hover:bg-primary-light sm:px-3 sm:text-2xl"
-            >
-              {hasCoachSession ? "Your Dashboard" : "Sign In"}
-            </Link>
-
-            <div ref={toolsRef} className="relative shrink-0">
-              <button
-                type="button"
-                onClick={() => setToolsOpen((open) => !open)}
-                aria-haspopup="menu"
-                aria-expanded={toolsOpen}
-                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-primary px-2.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-primary-hover sm:px-4 sm:py-2.5 sm:text-sm"
+            {hasCoachSession ? (
+              // Signed in: the dashboard hubs both tools, so it's the only
+              // primary action — no redundant Free tools dropdown.
+              <Link
+                href="/coach"
+                className="inline-flex shrink-0 whitespace-nowrap rounded-full bg-primary px-2.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-primary-hover sm:px-4 sm:py-2.5 sm:text-sm"
               >
-                Free tools
-                <svg
-                  aria-hidden
-                  viewBox="0 0 24 24"
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    toolsOpen ? "rotate-180" : ""
-                  }`}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+                Your Dashboard
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/coach/login"
+                  className="inline-flex shrink-0 whitespace-nowrap rounded-full px-1.5 py-2 font-hand text-xl font-bold leading-none text-primary transition-colors hover:bg-primary-light sm:px-3 sm:text-2xl"
                 >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </button>
+                  Sign In
+                </Link>
 
-              {toolsOpen && (
-                <div
-                  role="menu"
-                  className="absolute right-0 top-[calc(100%+10px)] w-64 overflow-hidden rounded-[12px] border border-border bg-bg shadow-[0_12px_32px_oklch(30%_0.02_240/0.16)]"
-                >
-                  <Link
-                    href="/receipt-printer"
-                    role="menuitem"
-                    onClick={() => setToolsOpen(false)}
-                    className="block px-4 py-3 transition-colors hover:bg-primary-light"
+                <div ref={toolsRef} className="relative shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setToolsOpen((open) => !open)}
+                    aria-haspopup="menu"
+                    aria-expanded={toolsOpen}
+                    className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-primary px-2.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-primary-hover sm:px-4 sm:py-2.5 sm:text-sm"
                   >
-                    <span className="block text-sm font-semibold text-text">
-                      The Receipt Printer
-                    </span>
-                    <span className="mt-0.5 block text-xs text-text-muted">
-                      Make a transformation card now
-                    </span>
-                  </Link>
-                  <Link
-                    href="/receipt-request"
-                    role="menuitem"
-                    onClick={() => setToolsOpen(false)}
-                    className="block border-t border-border/60 px-4 py-3 transition-colors hover:bg-primary-light"
-                  >
-                    <span className="block text-sm font-semibold text-text">
-                      The Receipt Request
-                    </span>
-                    <span className="mt-0.5 block text-xs text-text-muted">
-                      Let your client tell the story
-                    </span>
-                  </Link>
+                    Free tools
+                    <svg
+                      aria-hidden
+                      viewBox="0 0 24 24"
+                      className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                        toolsOpen ? "rotate-180" : ""
+                      }`}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+
+                  {toolsOpen && (
+                    <div
+                      role="menu"
+                      className="absolute right-0 top-[calc(100%+10px)] w-64 overflow-hidden rounded-[12px] border border-border bg-bg shadow-[0_12px_32px_oklch(30%_0.02_240/0.16)]"
+                    >
+                      <Link
+                        href="/receipt-printer"
+                        role="menuitem"
+                        onClick={() => setToolsOpen(false)}
+                        className="block px-4 py-3 transition-colors hover:bg-primary-light"
+                      >
+                        <span className="block text-sm font-semibold text-text">
+                          The Receipt Printer
+                        </span>
+                        <span className="mt-0.5 block text-xs text-text-muted">
+                          Make a transformation card now
+                        </span>
+                      </Link>
+                      <Link
+                        href="/receipt-request"
+                        role="menuitem"
+                        onClick={() => setToolsOpen(false)}
+                        className="block border-t border-border/60 px-4 py-3 transition-colors hover:bg-primary-light"
+                      >
+                        <span className="block text-sm font-semibold text-text">
+                          The Receipt Request
+                        </span>
+                        <span className="mt-0.5 block text-xs text-text-muted">
+                          Let your client tell the story
+                        </span>
+                      </Link>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
+              </>
+            )}
           </div>
 
           {/* Mobile menu — the inline links don't fit on a phone */}
@@ -296,36 +309,40 @@ export default function Nav({ showFox = false }: { showFox?: boolean }) {
                 role="menu"
                 className="absolute right-0 top-[calc(100%+8px)] w-64 overflow-hidden rounded-[12px] border border-border bg-bg shadow-[0_12px_32px_oklch(30%_0.02_240/0.16)]"
               >
-                <p className="px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-[0.08em] text-text-muted">
-                  Free tools
-                </p>
-                <Link
-                  href="/receipt-printer"
-                  role="menuitem"
-                  onClick={() => setMenuOpen(false)}
-                  className="block px-4 py-2.5 transition-colors hover:bg-primary-light"
-                >
-                  <span className="block text-sm font-semibold text-text">
-                    The Receipt Printer
-                  </span>
-                  <span className="mt-0.5 block text-xs text-text-muted">
-                    Make a transformation card now
-                  </span>
-                </Link>
-                <Link
-                  href="/receipt-request"
-                  role="menuitem"
-                  onClick={() => setMenuOpen(false)}
-                  className="block px-4 py-2.5 transition-colors hover:bg-primary-light"
-                >
-                  <span className="block text-sm font-semibold text-text">
-                    The Receipt Request
-                  </span>
-                  <span className="mt-0.5 block text-xs text-text-muted">
-                    Let your client tell the story
-                  </span>
-                </Link>
-                <div className="my-1 border-t border-border/60" />
+                {!hasCoachSession && (
+                  <>
+                    <p className="px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-[0.08em] text-text-muted">
+                      Free tools
+                    </p>
+                    <Link
+                      href="/receipt-printer"
+                      role="menuitem"
+                      onClick={() => setMenuOpen(false)}
+                      className="block px-4 py-2.5 transition-colors hover:bg-primary-light"
+                    >
+                      <span className="block text-sm font-semibold text-text">
+                        The Receipt Printer
+                      </span>
+                      <span className="mt-0.5 block text-xs text-text-muted">
+                        Make a transformation card now
+                      </span>
+                    </Link>
+                    <Link
+                      href="/receipt-request"
+                      role="menuitem"
+                      onClick={() => setMenuOpen(false)}
+                      className="block px-4 py-2.5 transition-colors hover:bg-primary-light"
+                    >
+                      <span className="block text-sm font-semibold text-text">
+                        The Receipt Request
+                      </span>
+                      <span className="mt-0.5 block text-xs text-text-muted">
+                        Let your client tell the story
+                      </span>
+                    </Link>
+                    <div className="my-1 border-t border-border/60" />
+                  </>
+                )}
                 <Link
                   href="/articles"
                   role="menuitem"

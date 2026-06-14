@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { redirect } from "next/navigation";
 import {
-  ArrowLeft,
-  ArrowRight,
   CheckCircle2,
   ClipboardList,
   FileText,
@@ -10,6 +8,7 @@ import {
   MessageCircle,
   Sparkles,
 } from "lucide-react";
+import Nav from "@/components/nav";
 import First100ApplicationForm from "@/components/first-100/first-100-application-form";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -266,9 +265,8 @@ function ClientRequestPreview() {
 }
 
 export default async function ReceiptRequestPage() {
-  // Session-aware: a coach who already has access skips the signup and is
-  // pointed straight to their dashboard. If auth is unavailable for any
-  // reason, fall back to the signed-out signup view rather than erroring.
+  // A coach who already has access skips the signup and goes straight to the
+  // dashboard. If auth is unavailable, fall back to the signup view.
   let coach: Awaited<ReturnType<typeof getAcceptedCoachForUser>> | null = null;
   try {
     const supabase = await createClient();
@@ -277,21 +275,14 @@ export default async function ReceiptRequestPage() {
   } catch {
     coach = null;
   }
-  const firstName = coach?.name?.trim().split(/\s+/)[0] ?? null;
+  if (coach) redirect("/coach");
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-bg text-text">
-      <section className="relative overflow-hidden bg-bg mesh-blue px-6 pb-16 pt-8 lg:pb-20">
+      <Nav />
+      <section className="relative overflow-hidden bg-bg mesh-blue px-6 pb-16 pt-28 lg:pb-20 lg:pt-32">
         <div className="relative z-10 mx-auto max-w-6xl">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-full bg-bg/80 px-4 py-2 text-sm font-semibold text-text transition-colors hover:bg-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to SweatReceipts home
-          </Link>
-
-          <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_520px] lg:items-center">
+          <div className="grid gap-12 lg:grid-cols-[1fr_520px] lg:items-center">
             <div>
               <p className="font-hand text-3xl font-bold text-primary sm:text-4xl">
                 Free access to The Receipt Request
@@ -305,22 +296,12 @@ export default async function ReceiptRequestPage() {
                 putting your client on the spot.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                {coach ? (
-                  <Link
-                    href="/coach"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover"
-                  >
-                    Go to your dashboard
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                ) : (
-                  <a
-                    href="#get-access"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover"
-                  >
-                    Get free access
-                  </a>
-                )}
+                <a
+                  href="#get-access"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover"
+                >
+                  Get free access
+                </a>
                 <p className="text-sm font-semibold text-text-muted">
                   No credit card. No obligation. Bring your client wins.
                 </p>
@@ -498,40 +479,17 @@ export default async function ReceiptRequestPage() {
               </p>
               <div className="mt-6 rounded-[8px] border border-gold-callout-border/35 bg-gold-callout/75 p-5">
                 <p className="font-display text-xl font-bold text-text">
-                  {coach ? "You already have access." : "Free access starts right away."}
+                  Free access starts right away.
                 </p>
                 <p className="mt-2 leading-7 text-text-muted">
-                  {coach
-                    ? "Head to your dashboard to create a Receipt Request and turn a client win into usable proof."
-                    : "Answer four quick questions and we'll email your secure sign-in link so you can open your new testimonials dashboard."}
+                  Answer four quick questions and we&apos;ll email your secure
+                  sign-in link so you can open your new testimonials dashboard.
                 </p>
               </div>
             </div>
 
             <div id="get-access">
-              {coach ? (
-                <div className="rounded-[8px] border border-border bg-bg p-6 shadow-sm md:p-8">
-                  <p className="font-hand text-2xl font-bold text-primary">
-                    {firstName ? `Welcome back, ${firstName}.` : "Welcome back."}
-                  </p>
-                  <p className="mt-3 font-display text-2xl font-bold leading-tight text-text">
-                    You&apos;re already in.
-                  </p>
-                  <p className="mt-3 leading-7 text-text-muted">
-                    Your testimonials dashboard is ready. Create a Receipt
-                    Request and turn a client win into usable proof.
-                  </p>
-                  <Link
-                    href="/coach"
-                    className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover"
-                  >
-                    Go to your dashboard
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              ) : (
-                <First100ApplicationForm />
-              )}
+              <First100ApplicationForm />
             </div>
           </div>
         </div>
