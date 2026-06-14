@@ -178,7 +178,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
             href={printerHref}
             className="mt-4 inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover md:mt-0"
           >
-            Make a card
+            Make a free card
             <ArrowRight className="h-4 w-4" />
           </Link>
         </section>
