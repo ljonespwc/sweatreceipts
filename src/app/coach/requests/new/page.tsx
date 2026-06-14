@@ -47,7 +47,7 @@ export default async function NewRequestPage({
               SweatReceipts
             </p>
             <h1 className="mt-3 max-w-4xl font-display text-4xl font-bold leading-tight text-text">
-              Create a Client Story Request 🎉
+              Create a Receipt Request 🎉
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-text-muted">
               Choose the kind of proof you need, pick a few questions, and send your

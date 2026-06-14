@@ -711,7 +711,7 @@ export default function Home() {
                 While we&apos;re building the full platform,
                 <br />
                 we&apos;re giving 100 coaches free access to the first workflow
-                inside SweatReceipts: Client Story Request.
+                inside SweatReceipts: The Receipt Request.
               </p>
               <div className="relative mx-auto mt-8 flex max-w-lg justify-center">
                 <div className="flex min-w-0 flex-col items-center gap-5">
