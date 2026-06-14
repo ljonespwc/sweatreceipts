@@ -9,7 +9,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import Nav from "@/components/nav";
-import First100ApplicationForm from "@/components/first-100/first-100-application-form";
+import RequestAccessSlot from "@/components/free-tools/request-access-slot";
 import { createClient } from "@/lib/supabase/server";
 import {
   getAcceptedCoachForUser,
@@ -285,25 +285,26 @@ export default async function ReceiptRequestPage() {
           <div className="grid gap-12 lg:grid-cols-[1fr_520px] lg:items-center">
             <div>
               <p className="font-hand text-3xl font-bold text-primary sm:text-4xl">
-                Free access to The Receipt Request
+                A free tool for coaches — here&apos;s how it works
               </p>
               <h1 className="mt-4 max-w-4xl break-words font-display text-[clamp(2.35rem,7vw,5.9rem)] font-black leading-[0.95] text-text">
-                Your client got the win. Now comes the hard part.
+                Get the testimonial without the awkward ask.
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl">
-                The Receipt Request turns the testimonial ask into a guided client
-                conversation, so you get the story behind the result without
-                putting your client on the spot.
+                Send your client one link. An AI assistant interviews them in a
+                low-pressure chat, and you get usable proof back — the story,
+                the best lines, and ready-to-use copy. It&apos;s free; the four
+                quick questions below just set up your account.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
                   href="#get-access"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover"
                 >
-                  Get free access
+                  Start free
                 </a>
                 <p className="text-sm font-semibold text-text-muted">
-                  No credit card. No obligation. Bring your client wins.
+                  Free for coaches. No credit card. Bring your client wins.
                 </p>
               </div>
             </div>
@@ -489,7 +490,7 @@ export default async function ReceiptRequestPage() {
             </div>
 
             <div id="get-access">
-              <First100ApplicationForm />
+              <RequestAccessSlot />
             </div>
           </div>
         </div>

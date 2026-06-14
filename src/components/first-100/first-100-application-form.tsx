@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Check, Loader2 } from "lucide-react";
+import { SIGNED_UP_KEY } from "@/lib/use-signed-up";
 
 const clientCountOptions = [
   { value: "0-2", label: "Just getting started", detail: "0-2 active clients" },
@@ -173,6 +174,13 @@ export default function First100ApplicationForm({
         throw new Error(result.error || "Server error");
       }
 
+      // Remember on this device so other surfaces stop re-asking the survey
+      // (the session itself still only comes from the magic link).
+      try {
+        localStorage.setItem(SIGNED_UP_KEY, "1");
+      } catch {
+        // localStorage unavailable — non-fatal.
+      }
       setStatus("success");
       onSuccess?.();
     } catch (error) {

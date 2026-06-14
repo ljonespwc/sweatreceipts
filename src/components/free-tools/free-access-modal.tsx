@@ -5,6 +5,7 @@ import Link from "next/link";
 import { X } from "lucide-react";
 import First100ApplicationForm from "@/components/first-100/first-100-application-form";
 import { useCoachSession } from "@/lib/use-coach-session";
+import { useSignedUpThisDevice } from "@/lib/use-signed-up";
 
 /* ============================================
    FREE ACCESS MODAL
@@ -33,6 +34,7 @@ export default function FreeAccessModal({
 }) {
   const [open, setOpen] = useState(false);
   const loggedIn = useCoachSession();
+  const signedUp = useSignedUpThisDevice();
 
   useEffect(() => {
     if (!open) return;
@@ -54,6 +56,16 @@ export default function FreeAccessModal({
     return (
       <Link href="/coach" className={triggerClassName}>
         Go to your dashboard
+      </Link>
+    );
+  }
+
+  // Signed up on this device but no session yet — they just need their magic
+  // link. Point them to sign-in instead of re-asking the survey.
+  if (signedUp) {
+    return (
+      <Link href="/coach/login" className={triggerClassName}>
+        Check your email to sign in
       </Link>
     );
   }
