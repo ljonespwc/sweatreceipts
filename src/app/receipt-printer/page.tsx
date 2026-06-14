@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Nav from "@/components/nav";
 import ReceiptPrinter from "@/components/receipt-printer/receipt-printer";
+import { FIELD_MAX } from "@/lib/receipt-printer/schema";
 
 export const metadata: Metadata = {
   title: "The Receipt Printer: Free Transformation Card Maker | SweatReceipts",
@@ -14,7 +15,37 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PrintPage() {
+type PrintPageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+export default async function PrintPage({ searchParams }: PrintPageProps) {
+  // Optional deep-link prefill (e.g. from a Receipt Request result). Values
+  // are untrusted, so trim and cap each to the card's field limit.
+  const params = await searchParams;
+  const pick = (key: string, max: number) => {
+    const raw = params[key];
+    const value = Array.isArray(raw) ? raw[0] : raw;
+    return typeof value === "string" && value.trim()
+      ? value.trim().slice(0, max)
+      : undefined;
+  };
+  const seed: {
+    brand?: string;
+    clientName?: string;
+    headline?: string;
+    quote?: string;
+  } = {};
+  const brand = pick("brand", FIELD_MAX.brand);
+  const clientName = pick("clientName", FIELD_MAX.clientName);
+  const headline = pick("headline", FIELD_MAX.headline);
+  const quote = pick("quote", FIELD_MAX.quote);
+  if (brand) seed.brand = brand;
+  if (clientName) seed.clientName = clientName;
+  if (headline) seed.headline = headline;
+  if (quote) seed.quote = quote;
+  const initialForm = Object.keys(seed).length > 0 ? seed : undefined;
+
   return (
     <>
       <Nav />
@@ -38,7 +69,7 @@ export default function PrintPage() {
       </section>
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 sm:px-6">
-        <ReceiptPrinter />
+        <ReceiptPrinter initialForm={initialForm} />
       </main>
     </>
   );
