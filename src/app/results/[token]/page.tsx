@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
+  ArrowRight,
   FileText,
   MessageSquare,
   Megaphone,
@@ -115,6 +116,20 @@ export default async function ResultPage({ params }: ResultPageProps) {
     : [];
   const bestUsableLines = resultRow.best_usable_lines || [];
   const suggestedUses = resultRow.suggested_uses || [];
+
+  // Deep-link into The Receipt Printer, pre-filled with the words from this
+  // story (client name, the win as a headline, a strong quote). The coach
+  // adds their brand and the numbers/photos.
+  const printerParams = new URLSearchParams({
+    clientName: requestRow.client_first_name,
+  });
+  if (resultRow.proof_summary?.client_win) {
+    printerParams.set("headline", resultRow.proof_summary.client_win);
+  }
+  if (bestUsableLines[0]?.quote) {
+    printerParams.set("quote", bestUsableLines[0].quote);
+  }
+  const printerHref = `/receipt-printer?${printerParams.toString()}`;
   const draftVariations = resultRow.draft_variations?.length
     ? resultRow.draft_variations
     : resultRow.polished_draft
@@ -147,6 +162,25 @@ export default async function ResultPage({ params }: ResultPageProps) {
             Turn one client conversation into clearer proof, stronger copy, and
             easier ways to share the story.
           </p>
+        </section>
+
+        <section className="mt-6 rounded-[8px] border border-primary/20 bg-primary-light/45 p-5 shadow-sm md:flex md:items-center md:justify-between md:gap-6 md:p-6">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-2xl font-bold text-text">
+              Turn this win into a shareable card
+            </h2>
+            <p className="mt-2 leading-7 text-text-muted">
+              Drop {requestRow.client_first_name}&apos;s win and a strong quote
+              straight into The Receipt Printer, then download a polished card.
+            </p>
+          </div>
+          <Link
+            href={printerHref}
+            className="mt-4 inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover md:mt-0"
+          >
+            Make a card
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </section>
 
         {proofSummaryItems.length ? (

@@ -169,8 +169,16 @@ function toPayload(form: FormState): ReceiptPayload {
   };
 }
 
-export default function ReceiptPrinter() {
-  const [form, setForm] = useState<FormState>(DEMO);
+export default function ReceiptPrinter({
+  initialForm,
+}: {
+  /** Seed the form (e.g. deep-linked from a Receipt Request result). When
+      present, start from a blank card with these fields filled, not the demo. */
+  initialForm?: Partial<FormState>;
+} = {}) {
+  const [form, setForm] = useState<FormState>(
+    initialForm ? { ...EMPTY, ...initialForm } : DEMO
+  );
   const [card, setCard] = useState<ReceiptCardType>("transformation");
   const [format, setFormat] = useState<ReceiptFormat>("square");
   const [themeSlug, setThemeSlug] = useState(cardThemes[0].slug);
@@ -727,17 +735,17 @@ export default function ReceiptPrinter() {
           {downloaded ? (
             <div className="w-full max-w-sm rounded-[8px] border border-gold-callout-border bg-gold-callout p-5">
               <p className="font-display text-lg font-bold text-text">
-                That took two minutes.
+                Got the numbers. Need the words?
               </p>
               <p className="mt-1 text-sm leading-relaxed text-text-muted">
-                Imagine every client win turned into cards, a case study page,
-                and a wall of love, without the watermark and in your branding.
+                The Receipt Request sends your client one link and an AI
+                assistant draws out a testimonial worth quoting. Free.
               </p>
               <Link
                 href="/receipt-request"
                 className="mt-3 inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
               >
-                Join the first 100
+                Try The Receipt Request
               </Link>
             </div>
           ) : null}
