@@ -14,7 +14,7 @@ import First100ApplicationForm from "@/components/first-100/first-100-applicatio
 export const metadata: Metadata = {
   title: "Join the First 100 Coaches | SweatReceipts",
   description:
-    "Join the first 100 coaches getting free access to the Client Story Request workflow inside SweatReceipts.",
+    "Join the first 100 coaches getting free access to The Receipt Request inside SweatReceipts.",
   openGraph: {
     title: "Join the First 100 Coaches",
     description:
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 const flowSteps = [
   {
     icon: ClipboardList,
-    title: "Create a Client Story Request",
+    title: "Create a Receipt Request",
     copy: "Choose the story angle, pick the questions, and name the win while the details are still fresh.",
   },
   {
@@ -196,7 +196,7 @@ function ClientRequestPreview() {
             SweatReceipts
           </p>
           <h2 className="mt-3 font-display text-3xl font-bold leading-tight">
-            Create a Client Story Request
+            Create a Receipt Request
           </h2>
           <p className="mt-2 text-sm leading-6 text-text-muted-on-dark">
             Pick the angle, choose the prompts, and send one secure link.
@@ -281,7 +281,7 @@ export default function First100Page() {
                 Your client got the win. Now comes the hard part.
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl">
-                The Client Story Request turns the testimonial ask into a guided client
+                The Receipt Request turns the testimonial ask into a guided client
                 conversation, so you get the story behind the result without
                 putting your client on the spot.
               </p>
@@ -346,7 +346,7 @@ export default function First100Page() {
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="font-hand text-3xl font-bold leading-none text-primary-light">
-              How the Client Story Request works
+              How the Receipt Request works
             </p>
             <h2 className="mt-3 font-display text-[clamp(2.2rem,6vw,4.7rem)] font-black leading-none">
               One client win becomes proof you can actually use.

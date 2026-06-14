@@ -14,7 +14,7 @@ import First100ApplicationForm from "@/components/first-100/first-100-applicatio
 export const metadata: Metadata = {
   title: "Free Access for PN Coaches | SweatReceipts",
   description:
-    "PN coaches can get free access to the Client Story Request workflow inside SweatReceipts.",
+    "PN coaches can get free access to The Receipt Request inside SweatReceipts.",
   openGraph: {
     title: "Free Access for PN Coaches",
     description:
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 const flowSteps = [
   {
     icon: ClipboardList,
-    title: "Create a Client Story Request",
+    title: "Create a Receipt Request",
     copy: "Choose the story angle, pick the questions, and name the win while the details are still fresh.",
   },
   {
@@ -202,7 +202,7 @@ function ClientRequestPreview() {
             SweatReceipts
           </p>
           <h2 className="mt-3 font-display text-3xl font-bold leading-tight">
-            Create a Client Story Request
+            Create a Receipt Request
           </h2>
           <p className="mt-2 text-sm leading-6 text-text-muted-on-dark">
             Pick the angle, choose the prompts, and send one secure link.
@@ -289,7 +289,7 @@ export default function PNCoachesPage() {
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl">
                 SweatReceipts helps PN coaches make the testimonial ask easier
                 for both coach and client. Instead of handing a client a blank
-                box, you send one guided Client Story Request and get back
+                box, you send one guided Receipt Request and get back
                 usable proof from the conversation.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -383,7 +383,7 @@ export default function PNCoachesPage() {
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="font-hand text-3xl font-bold leading-none text-primary-light">
-              How the Client Story Request works
+              How the Receipt Request works
             </p>
             <h2 className="mt-3 font-display text-[clamp(2.2rem,6vw,4.7rem)] font-black leading-none">
               One client win becomes proof you can actually use.
@@ -510,7 +510,7 @@ export default function PNCoachesPage() {
                 </p>
                 <p className="mt-2 leading-7 text-text-muted">
                   Answer four quick questions and we&apos;ll email your secure
-                  sign-in link so you can try the Client Story Request with a
+                  sign-in link so you can try the Receipt Request with a
                   real client win.
                 </p>
               </div>

@@ -37,8 +37,8 @@ export default function BlogCTA({
             {ctaText || DEFAULT_HEADING}
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-text-muted">
-            Be amongst the first 100 coaches to get free access to the{" "}
-            <strong className="font-bold text-text">Client Story Request</strong>{" "}
+            Be amongst the first 100 coaches to get free access to{" "}
+            <strong className="font-bold text-text">The Receipt Request</strong>{" "}
             inside SweatReceipts, a new and effective way to ask your clients
             for stronger testimonials.
           </p>
