@@ -18,7 +18,7 @@ function getResultEmailBody({
 }: SendCoachResultEmailParams) {
   return `Hey ${coachName} -
 
-${clientFirstName} finished their client story.
+${clientFirstName} finished their testimonial.
 
 "${resultOrWin}"
 
@@ -47,7 +47,7 @@ export async function sendCoachResultEmail(params: SendCoachResultEmailParams) {
       from: FROM_RESULT,
       to: params.coachEmail,
       replyTo,
-      subject: `New SweatReceipts story from ${params.clientFirstName}`,
+      subject: `New SweatReceipts testimonial from ${params.clientFirstName}`,
       text: getResultEmailBody(params),
     });
 
