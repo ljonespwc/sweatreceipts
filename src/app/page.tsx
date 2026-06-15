@@ -38,7 +38,7 @@ export default function Home() {
               </p>
               <p>
                 So the wins pile up and stay invisible. The PR, the dress size,
-                the client in tears — gone by Friday, working for nobody.
+                the client in tears. Gone by Friday, working for nobody.
               </p>
               <p className="text-text font-semibold text-xl">
                 We built two free tools to fix exactly that.
@@ -244,7 +244,7 @@ export default function Home() {
                   </p>
                   <p className="mt-2 flex-1 leading-relaxed text-text-muted">
                     Send one link and an AI assistant interviews your client in a
-                    low-pressure chat — no awkward ask, no blank box. You get the
+                    low-pressure chat. No awkward ask, no blank box. You get the
                     story, the best lines, and ready-to-use copy back.
                   </p>
                   <Link
@@ -278,7 +278,7 @@ export default function Home() {
                   </p>
                   <p className="mt-2 flex-1 leading-relaxed text-text-muted">
                     Drop in a win and watch a polished transformation or quote
-                    card build itself — coach-branded, editorial-quality, sized
+                    card build itself. Coach-branded, editorial-quality, sized
                     for every platform. No Canva, no design work.
                   </p>
                   <Link
@@ -323,8 +323,8 @@ export default function Home() {
                 <p>
                   <strong className="text-text font-semibold">
                     Repurpose one win a dozen ways
-                  </strong>{" "}
-                  — and never stare at a blank Canva template again.
+                  </strong>
+                  , and never stare at a blank Canva template again.
                 </p>
               </div>
             </ScrollReveal>

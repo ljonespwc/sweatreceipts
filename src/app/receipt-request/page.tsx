@@ -19,7 +19,7 @@ import {
 export const metadata: Metadata = {
   title: "The Receipt Request | SweatReceipts",
   description:
-    "Get free access to The Receipt Request inside SweatReceipts — turn one real client win into testimonial proof prospects can believe.",
+    "Get free access to The Receipt Request inside SweatReceipts. Turn one real client win into testimonial proof prospects can believe.",
   openGraph: {
     title: "The Receipt Request",
     description:
@@ -285,14 +285,14 @@ export default async function ReceiptRequestPage() {
           <div className="grid gap-12 lg:grid-cols-[1fr_520px] lg:items-center">
             <div>
               <p className="font-hand text-3xl font-bold text-primary sm:text-4xl">
-                A free tool for coaches — here&apos;s how it works
+                A free tool for coaches. Here&apos;s how it works.
               </p>
               <h1 className="mt-4 max-w-4xl break-words font-display text-[clamp(2.35rem,7vw,5.9rem)] font-black leading-[0.95] text-text">
                 Get the testimonial without the awkward ask.
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl">
                 Send your client one link. An AI assistant interviews them in a
-                low-pressure chat, and you get usable proof back — the story,
+                low-pressure chat, and you get usable proof back: the story,
                 the best lines, and ready-to-use copy. It&apos;s free; the four
                 quick questions below just set up your account.
               </p>

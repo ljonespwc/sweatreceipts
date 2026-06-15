@@ -12,7 +12,7 @@ export default function AlreadySignedUpPanel() {
       </p>
       <p className="mx-auto mt-2 max-w-md text-base leading-relaxed text-text-muted">
         You signed up on this device. Check your email for your secure sign-in
-        link — or grab a fresh one below.
+        link, or grab a fresh one below.
       </p>
       <Link
         href="/coach/login"
