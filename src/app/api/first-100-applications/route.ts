@@ -211,7 +211,7 @@ export async function POST(request: Request) {
           to: founderEmail,
           subject: accessStartedSubject(sourcePath, email),
           text: [
-            `${email} got free access to SweatReceipts — both free tools (The Receipt Printer + The Receipt Request).`,
+            `${email} got free access to both free tools in SweatReceipts (The Receipt Printer + The Receipt Request).`,
             `Time: ${new Date().toISOString()}`,
             "",
             `Active clients: ${clientCount}`,

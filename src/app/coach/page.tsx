@@ -100,9 +100,9 @@ export default async function CoachPage() {
                 </span>
                 <p className="text-sm leading-6 text-text-muted">
                   <span className="font-semibold text-text">
-                    Request a testimonial
+                    Request a testimonial.
                   </span>{" "}
-                  — send a client one link. An AI assistant interviews them in a
+                  Send a client one link. An AI assistant interviews them in a
                   low-pressure chat, and you get usable proof back: the summary,
                   the best lines, and ready-to-use copy.
                 </p>
@@ -113,9 +113,9 @@ export default async function CoachPage() {
                 </span>
                 <p className="text-sm leading-6 text-text-muted">
                   <span className="font-semibold text-text">
-                    Make a free card
+                    Make a free card.
                   </span>{" "}
-                  — drop in a win and download a polished, share-ready card for
+                  Drop in a win and download a polished, share-ready card for
                   social platforms. No design work, no Canva.
                 </p>
               </div>
