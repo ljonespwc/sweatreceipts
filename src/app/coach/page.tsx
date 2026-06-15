@@ -93,34 +93,80 @@ export default async function CoachPage() {
             <p className="mt-1 font-display text-xl font-bold text-text">
               Two free tools, one job: turn client wins into proof.
             </p>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-sage-light text-sage">
-                  <MessageCircle className="h-5 w-5" />
-                </span>
-                <p className="text-sm leading-6 text-text-muted">
-                  <span className="font-semibold text-text">
-                    Request a testimonial.
-                  </span>{" "}
-                  Send a client one link. An AI assistant interviews them in a
-                  low-pressure chat, and you get usable proof back: the summary,
-                  the best lines, and ready-to-use copy.
-                </p>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-text-muted">
+              Here is how each one works. Start with whichever fits the win you
+              have right now.
+            </p>
+
+            <div className="mt-5 grid gap-6 sm:grid-cols-2">
+              {/* Request a testimonial */}
+              <div>
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-sage-light text-sage">
+                    <MessageCircle className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="font-display text-lg font-bold text-text">
+                      Request a testimonial
+                    </p>
+                    <p className="text-xs text-text-muted">
+                      Get the words from a client, without the awkward ask.
+                    </p>
+                  </div>
+                </div>
+                <ol className="mt-3 space-y-2">
+                  {[
+                    "Pick the angle and questions, then name the win.",
+                    "Send your client one secure link, with a ready-to-send message.",
+                    "An AI assistant interviews them. You get back the summary, best lines, and ready-to-use copy.",
+                  ].map((step, i) => (
+                    <li key={i} className="flex items-start gap-2.5">
+                      <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-sage text-[11px] font-bold text-white">
+                        {i + 1}
+                      </span>
+                      <span className="text-sm leading-6 text-text-muted">
+                        {step}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
               </div>
-              <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-gold-callout/70 text-primary">
-                  <Sparkles className="h-5 w-5" />
-                </span>
-                <p className="text-sm leading-6 text-text-muted">
-                  <span className="font-semibold text-text">
-                    Make a free card.
-                  </span>{" "}
-                  Drop in a win and download a polished, share-ready card for
-                  social platforms. No design work, no Canva.
-                </p>
+
+              {/* Make a free card */}
+              <div>
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-gold-callout/70 text-primary">
+                    <Sparkles className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="font-display text-lg font-bold text-text">
+                      Make a free card
+                    </p>
+                    <p className="text-xs text-text-muted">
+                      Turn any win into a share-ready card.
+                    </p>
+                  </div>
+                </div>
+                <ol className="mt-3 space-y-2">
+                  {[
+                    "Drop in the win: the numbers, a quote, and before and after photos.",
+                    "Pick a look: a theme and the format for any platform.",
+                    "Download a polished card. Yours to post anywhere.",
+                  ].map((step, i) => (
+                    <li key={i} className="flex items-start gap-2.5">
+                      <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-primary text-[11px] font-bold text-white">
+                        {i + 1}
+                      </span>
+                      <span className="text-sm leading-6 text-text-muted">
+                        {step}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
               </div>
             </div>
-            <p className="mt-4 text-sm font-semibold text-text">
+
+            <p className="mt-5 text-sm font-semibold text-text">
               Start with either one below.
             </p>
           </section>
